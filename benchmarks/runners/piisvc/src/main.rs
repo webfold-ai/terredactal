@@ -4,14 +4,19 @@
 use pii_core::{Engine, PassConfig};
 
 fn main() {
+    // PII_RESONANCE=1 → the one-web suffix-filtration detector (prose model via PII_RESONANCE_PROSE);
+    // otherwise the deterministic regex+checksum+secrets tier. Same harness, apples-to-apples.
+    let res = std::env::var("PII_RESONANCE").is_ok();
+    let tool = if res { "pii-svc-resonance" } else { "pii-svc" };
     bench_harness::run(
-        "pii-svc",
-        || {
+        tool,
+        move || {
             Engine::new(
                 PassConfig {
-                    regex: true,
+                    regex: !res,
                     ner: false,
                     identity: false,
+                    resonance: res,
                 },
                 None,
                 None,
