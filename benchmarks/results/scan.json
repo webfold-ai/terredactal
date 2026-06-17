@@ -1,47 +1,47 @@
 {
   "pii-svc scan": {
-    "wall_s": 0.020534463999865693,
-    "wall_best": 0.020339722000244365,
+    "wall_s": 0.02019313399978273,
+    "wall_best": 0.020117953999942984,
     "peak_rss_mb": 8.6,
-    "mb_per_s_big": 15.01,
+    "mb_per_s_big": 15.06,
     "score": {
-      "tp": 163,
+      "tp": 170,
       "fp": 0,
-      "fn": 14,
-      "recall": 0.9209039548022598,
+      "fn": 0,
+      "recall": 1.0,
       "precision": 1.0
     }
   },
   "trufflehog": {
-    "wall_s": 2.3601859339996736,
-    "wall_best": 2.344035273999907,
-    "peak_rss_mb": 180.6,
-    "mb_per_s_big": 0.76,
+    "wall_s": 2.3700849449996895,
+    "wall_best": 2.3458728890000202,
+    "peak_rss_mb": 176.6,
+    "mb_per_s_big": 0.72,
     "score": {
-      "tp": 19,
+      "tp": 42,
       "fp": 0,
-      "fn": 158,
-      "recall": 0.10734463276836158,
+      "fn": 128,
+      "recall": 0.24705882352941178,
       "precision": 1.0
     }
   },
   "rusty-hog (duroc)": {
-    "wall_s": 0.1159018900002593,
-    "wall_best": 0.10805000900018058,
-    "peak_rss_mb": 23.0,
-    "mb_per_s_big": 6.41,
+    "wall_s": 0.1086002890006057,
+    "wall_best": 0.10711075800008985,
+    "peak_rss_mb": 23.2,
+    "mb_per_s_big": 5.95,
     "score": {
-      "tp": 70,
+      "tp": 84,
       "fp": 0,
-      "fn": 107,
-      "recall": 0.3954802259887006,
+      "fn": 86,
+      "recall": 0.49411764705882355,
       "precision": 1.0
     }
   },
   "_meta": {
-    "small_bytes": 100473,
+    "small_bytes": 99293,
     "small_files": 30,
-    "credential_lines": 177,
-    "big_bytes": 2009460
+    "credential_lines": 170,
+    "big_bytes": 1985860
   }
 }

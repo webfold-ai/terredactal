@@ -3,7 +3,7 @@
     "rows": {
       "ADDRESS": {
         "tp": 0,
-        "fn": 56,
+        "fn": 62,
         "fp": 0,
         "confusion": 0,
         "precision": null,
@@ -11,52 +11,52 @@
         "f1": 0.0
       },
       "AU_ABN": {
-        "tp": 33,
-        "fn": 41,
-        "fp": 0,
-        "confusion": 0,
-        "precision": 1.0,
-        "recall": 0.44594594594594594,
-        "f1": 0.616822429906542
-      },
-      "AU_MEDICARE": {
-        "tp": 41,
-        "fn": 36,
-        "fp": 0,
-        "confusion": 0,
-        "precision": 1.0,
-        "recall": 0.5324675324675324,
-        "f1": 0.6949152542372882
-      },
-      "AU_TFN": {
-        "tp": 35,
-        "fn": 41,
-        "fp": 0,
-        "confusion": 0,
-        "precision": 1.0,
-        "recall": 0.4605263157894737,
-        "f1": 0.6306306306306306
-      },
-      "CREDENTIAL": {
-        "tp": 200,
-        "fn": 18,
-        "fp": 0,
-        "confusion": 0,
-        "precision": 1.0,
-        "recall": 0.9174311926605505,
-        "f1": 0.9569377990430622
-      },
-      "CREDIT_CARD": {
-        "tp": 191,
+        "tp": 70,
         "fn": 0,
         "fp": 0,
-        "confusion": 5,
+        "confusion": 0,
         "precision": 1.0,
         "recall": 1.0,
         "f1": 1.0
       },
+      "AU_MEDICARE": {
+        "tp": 65,
+        "fn": 0,
+        "fp": 0,
+        "confusion": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "AU_TFN": {
+        "tp": 93,
+        "fn": 0,
+        "fp": 0,
+        "confusion": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "CREDENTIAL": {
+        "tp": 200,
+        "fn": 0,
+        "fp": 0,
+        "confusion": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "CREDIT_CARD": {
+        "tp": 161,
+        "fn": 2,
+        "fp": 0,
+        "confusion": 0,
+        "precision": 1.0,
+        "recall": 0.9877300613496932,
+        "f1": 0.9938271604938271
+      },
       "EMAIL": {
-        "tp": 225,
+        "tp": 233,
         "fn": 0,
         "fp": 0,
         "confusion": 0,
@@ -65,26 +65,26 @@
         "f1": 1.0
       },
       "IBAN": {
-        "tp": 0,
-        "fn": 95,
-        "fp": 0,
-        "confusion": 0,
-        "precision": null,
-        "recall": 0.0,
-        "f1": 0.0
-      },
-      "IP_ADDRESS": {
-        "tp": 155,
-        "fn": 32,
+        "tp": 84,
+        "fn": 2,
         "fp": 0,
         "confusion": 0,
         "precision": 1.0,
-        "recall": 0.8288770053475936,
-        "f1": 0.9064327485380117
+        "recall": 0.9767441860465116,
+        "f1": 0.988235294117647
+      },
+      "IP_ADDRESS": {
+        "tp": 209,
+        "fn": 1,
+        "fp": 0,
+        "confusion": 0,
+        "precision": 1.0,
+        "recall": 0.9952380952380953,
+        "f1": 0.9976133651551313
       },
       "PERSON": {
         "tp": 0,
-        "fn": 154,
+        "fn": 164,
         "fp": 0,
         "confusion": 0,
         "precision": null,
@@ -92,51 +92,51 @@
         "f1": 0.0
       },
       "PHONE": {
-        "tp": 101,
-        "fn": 133,
-        "fp": 19,
-        "confusion": 23,
-        "precision": 0.8416666666666667,
-        "recall": 0.43162393162393164,
-        "f1": 0.5706214689265537
+        "tp": 227,
+        "fn": 0,
+        "fp": 17,
+        "confusion": 1,
+        "precision": 0.930327868852459,
+        "recall": 1.0,
+        "f1": 0.9639065817409767
       },
       "SSN": {
-        "tp": 0,
-        "fn": 125,
+        "tp": 133,
+        "fn": 0,
         "fp": 0,
         "confusion": 0,
-        "precision": null,
-        "recall": 0.0,
-        "f1": 0.0
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
       },
       "URL": {
-        "tp": 0,
-        "fn": 95,
+        "tp": 96,
+        "fn": 0,
         "fp": 0,
         "confusion": 0,
-        "precision": null,
-        "recall": 0.0,
-        "f1": 0.0
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
       }
     },
     "universal4": {
-      "tp": 672,
-      "fn": 165,
-      "fp": 19,
-      "precision": 0.9725036179450073,
-      "recall": 0.8028673835125448,
-      "f1": 0.8795811518324609
+      "tp": 830,
+      "fn": 3,
+      "fp": 17,
+      "precision": 0.9799291617473436,
+      "recall": 0.9963985594237695,
+      "f1": 0.9880952380952382
     },
-    "overall_precision": 0.981,
-    "total_tp": 981,
-    "total_fp": 19,
-    "total_confusion": 28
+    "overall_precision": 0.989294710327456,
+    "total_tp": 1571,
+    "total_fp": 17,
+    "total_confusion": 1
   },
   "worka": {
     "rows": {
       "ADDRESS": {
         "tp": 0,
-        "fn": 56,
+        "fn": 62,
         "fp": 0,
         "confusion": 0,
         "precision": null,
@@ -145,7 +145,7 @@
       },
       "AU_ABN": {
         "tp": 0,
-        "fn": 74,
+        "fn": 70,
         "fp": 0,
         "confusion": 0,
         "precision": null,
@@ -154,7 +154,7 @@
       },
       "AU_MEDICARE": {
         "tp": 0,
-        "fn": 77,
+        "fn": 65,
         "fp": 0,
         "confusion": 0,
         "precision": null,
@@ -163,7 +163,7 @@
       },
       "AU_TFN": {
         "tp": 0,
-        "fn": 76,
+        "fn": 93,
         "fp": 0,
         "confusion": 0,
         "precision": null,
@@ -172,7 +172,7 @@
       },
       "CREDENTIAL": {
         "tp": 0,
-        "fn": 218,
+        "fn": 200,
         "fp": 0,
         "confusion": 0,
         "precision": null,
@@ -180,10 +180,10 @@
         "f1": 0.0
       },
       "CREDIT_CARD": {
-        "tp": 191,
+        "tp": 163,
         "fn": 0,
         "fp": 0,
-        "confusion": 7,
+        "confusion": 10,
         "precision": 1.0,
         "recall": 1.0,
         "f1": 1.0
@@ -192,13 +192,13 @@
         "tp": 0,
         "fn": 0,
         "fp": 0,
-        "confusion": 3,
+        "confusion": 1,
         "precision": null,
         "recall": null,
         "f1": null
       },
       "EMAIL": {
-        "tp": 225,
+        "tp": 233,
         "fn": 0,
         "fp": 0,
         "confusion": 0,
@@ -209,15 +209,15 @@
       "HOSTNAME": {
         "tp": 0,
         "fn": 0,
-        "fp": 103,
-        "confusion": 67,
+        "fp": 100,
+        "confusion": 51,
         "precision": 0.0,
         "recall": null,
         "f1": 0.0
       },
       "IBAN": {
         "tp": 0,
-        "fn": 95,
+        "fn": 86,
         "fp": 0,
         "confusion": 0,
         "precision": null,
@@ -225,18 +225,18 @@
         "f1": 0.0
       },
       "IP_ADDRESS": {
-        "tp": 187,
+        "tp": 210,
         "fn": 0,
-        "fp": 135,
+        "fp": 133,
         "confusion": 0,
-        "precision": 0.5807453416149069,
+        "precision": 0.6122448979591837,
         "recall": 1.0,
-        "f1": 0.7347740667976425
+        "f1": 0.759493670886076
       },
       "ITIN": {
         "tp": 0,
         "fn": 0,
-        "fp": 16,
+        "fp": 12,
         "confusion": 1,
         "precision": 0.0,
         "recall": null,
@@ -244,7 +244,7 @@
       },
       "PERSON": {
         "tp": 0,
-        "fn": 154,
+        "fn": 164,
         "fp": 0,
         "confusion": 0,
         "precision": null,
@@ -252,34 +252,25 @@
         "f1": 0.0
       },
       "PHONE": {
-        "tp": 226,
-        "fn": 8,
-        "fp": 397,
-        "confusion": 287,
-        "precision": 0.36276083467094705,
-        "recall": 0.9658119658119658,
-        "f1": 0.5274212368728122
-      },
-      "ROUTING": {
-        "tp": 0,
-        "fn": 0,
-        "fp": 0,
-        "confusion": 1,
-        "precision": null,
-        "recall": null,
-        "f1": null
+        "tp": 224,
+        "fn": 3,
+        "fp": 380,
+        "confusion": 278,
+        "precision": 0.3708609271523179,
+        "recall": 0.986784140969163,
+        "f1": 0.5391095066185319
       },
       "SSN": {
-        "tp": 125,
+        "tp": 133,
         "fn": 0,
         "fp": 0,
-        "confusion": 28,
+        "confusion": 43,
         "precision": 1.0,
         "recall": 1.0,
         "f1": 1.0
       },
       "URL": {
-        "tp": 95,
+        "tp": 96,
         "fn": 0,
         "fp": 0,
         "confusion": 0,
@@ -289,22 +280,22 @@
       }
     },
     "universal4": {
-      "tp": 829,
-      "fn": 8,
-      "fp": 532,
-      "precision": 0.6091109478324761,
-      "recall": 0.9904420549581839,
-      "f1": 0.7543221110100091
+      "tp": 830,
+      "fn": 3,
+      "fp": 513,
+      "precision": 0.6180193596425912,
+      "recall": 0.9963985594237695,
+      "f1": 0.7628676470588236
     },
-    "overall_precision": 0.6170588235294118,
-    "total_tp": 1049,
-    "total_fp": 651,
-    "total_confusion": 394
+    "overall_precision": 0.6288598574821853,
+    "total_tp": 1059,
+    "total_fp": 625,
+    "total_confusion": 384
   },
   "cloakrs": {
     "rows": {
       "ADDRESS": {
-        "tp": 56,
+        "tp": 62,
         "fn": 0,
         "fp": 0,
         "confusion": 0,
@@ -314,7 +305,7 @@
       },
       "AU_ABN": {
         "tp": 0,
-        "fn": 74,
+        "fn": 70,
         "fp": 0,
         "confusion": 0,
         "precision": null,
@@ -323,7 +314,7 @@
       },
       "AU_MEDICARE": {
         "tp": 0,
-        "fn": 77,
+        "fn": 65,
         "fp": 0,
         "confusion": 0,
         "precision": null,
@@ -332,7 +323,7 @@
       },
       "AU_TFN": {
         "tp": 0,
-        "fn": 76,
+        "fn": 93,
         "fp": 0,
         "confusion": 0,
         "precision": null,
@@ -340,16 +331,16 @@
         "f1": 0.0
       },
       "CREDENTIAL": {
-        "tp": 111,
-        "fn": 107,
+        "tp": 102,
+        "fn": 98,
         "fp": 0,
         "confusion": 0,
         "precision": 1.0,
-        "recall": 0.5091743119266054,
-        "f1": 0.6747720364741641
+        "recall": 0.51,
+        "f1": 0.6754966887417219
       },
       "CREDIT_CARD": {
-        "tp": 191,
+        "tp": 163,
         "fn": 0,
         "fp": 0,
         "confusion": 0,
@@ -358,7 +349,7 @@
         "f1": 1.0
       },
       "EMAIL": {
-        "tp": 225,
+        "tp": 233,
         "fn": 0,
         "fp": 0,
         "confusion": 0,
@@ -367,52 +358,52 @@
         "f1": 1.0
       },
       "IBAN": {
-        "tp": 93,
+        "tp": 84,
         "fn": 2,
         "fp": 0,
         "confusion": 0,
         "precision": 1.0,
-        "recall": 0.9789473684210527,
-        "f1": 0.9893617021276596
+        "recall": 0.9767441860465116,
+        "f1": 0.988235294117647
       },
       "IP_ADDRESS": {
-        "tp": 148,
-        "fn": 39,
+        "tp": 162,
+        "fn": 48,
         "fp": 0,
         "confusion": 0,
         "precision": 1.0,
-        "recall": 0.7914438502673797,
-        "f1": 0.8835820895522388
+        "recall": 0.7714285714285715,
+        "f1": 0.870967741935484
       },
       "PERSON": {
-        "tp": 137,
-        "fn": 17,
+        "tp": 149,
+        "fn": 15,
         "fp": 0,
         "confusion": 0,
         "precision": 1.0,
-        "recall": 0.8896103896103896,
-        "f1": 0.9415807560137458
+        "recall": 0.9085365853658537,
+        "f1": 0.9520766773162939
       },
       "PHONE": {
-        "tp": 185,
-        "fn": 49,
+        "tp": 172,
+        "fn": 55,
         "fp": 0,
         "confusion": 0,
         "precision": 1.0,
-        "recall": 0.7905982905982906,
-        "f1": 0.883054892601432
+        "recall": 0.7577092511013216,
+        "f1": 0.8621553884711779
       },
       "SSN": {
-        "tp": 125,
+        "tp": 133,
         "fn": 0,
         "fp": 0,
-        "confusion": 28,
+        "confusion": 43,
         "precision": 1.0,
         "recall": 1.0,
         "f1": 1.0
       },
       "URL": {
-        "tp": 95,
+        "tp": 96,
         "fn": 0,
         "fp": 0,
         "confusion": 0,
@@ -422,23 +413,23 @@
       }
     },
     "universal4": {
-      "tp": 749,
-      "fn": 88,
+      "tp": 730,
+      "fn": 103,
       "fp": 0,
       "precision": 1.0,
-      "recall": 0.8948626045400239,
-      "f1": 0.9445145018915511
+      "recall": 0.8763505402160864,
+      "f1": 0.9341010876519513
     },
     "overall_precision": 1.0,
-    "total_tp": 1366,
+    "total_tp": 1356,
     "total_fp": 0,
-    "total_confusion": 28
+    "total_confusion": 43
   },
   "datafog": {
     "rows": {
       "ADDRESS": {
         "tp": 0,
-        "fn": 56,
+        "fn": 62,
         "fp": 0,
         "confusion": 0,
         "precision": null,
@@ -447,7 +438,7 @@
       },
       "AU_ABN": {
         "tp": 0,
-        "fn": 74,
+        "fn": 70,
         "fp": 0,
         "confusion": 0,
         "precision": null,
@@ -456,7 +447,7 @@
       },
       "AU_MEDICARE": {
         "tp": 0,
-        "fn": 77,
+        "fn": 65,
         "fp": 0,
         "confusion": 0,
         "precision": null,
@@ -465,7 +456,7 @@
       },
       "AU_TFN": {
         "tp": 0,
-        "fn": 76,
+        "fn": 93,
         "fp": 0,
         "confusion": 0,
         "precision": null,
@@ -474,7 +465,7 @@
       },
       "CREDENTIAL": {
         "tp": 0,
-        "fn": 218,
+        "fn": 200,
         "fp": 0,
         "confusion": 0,
         "precision": null,
@@ -482,16 +473,16 @@
         "f1": 0.0
       },
       "CREDIT_CARD": {
-        "tp": 191,
+        "tp": 163,
         "fn": 0,
-        "fp": 155,
-        "confusion": 20,
-        "precision": 0.5520231213872833,
+        "fp": 138,
+        "confusion": 13,
+        "precision": 0.5415282392026578,
         "recall": 1.0,
-        "f1": 0.7113594040968343
+        "f1": 0.7025862068965518
       },
       "EMAIL": {
-        "tp": 225,
+        "tp": 233,
         "fn": 0,
         "fp": 0,
         "confusion": 0,
@@ -501,7 +492,7 @@
       },
       "IBAN": {
         "tp": 0,
-        "fn": 95,
+        "fn": 86,
         "fp": 0,
         "confusion": 0,
         "precision": null,
@@ -509,17 +500,17 @@
         "f1": 0.0
       },
       "IP_ADDRESS": {
-        "tp": 155,
-        "fn": 32,
+        "tp": 156,
+        "fn": 54,
         "fp": 0,
         "confusion": 0,
         "precision": 1.0,
-        "recall": 0.8288770053475936,
-        "f1": 0.9064327485380117
+        "recall": 0.7428571428571429,
+        "f1": 0.8524590163934427
       },
       "PERSON": {
         "tp": 0,
-        "fn": 154,
+        "fn": 164,
         "fp": 0,
         "confusion": 0,
         "precision": null,
@@ -527,26 +518,26 @@
         "f1": 0.0
       },
       "PHONE": {
-        "tp": 185,
-        "fn": 49,
+        "tp": 172,
+        "fn": 55,
         "fp": 109,
-        "confusion": 43,
-        "precision": 0.6292517006802721,
-        "recall": 0.7905982905982906,
-        "f1": 0.7007575757575758
+        "confusion": 31,
+        "precision": 0.6120996441281139,
+        "recall": 0.7577092511013216,
+        "f1": 0.6771653543307088
       },
       "SSN": {
-        "tp": 125,
+        "tp": 133,
         "fn": 0,
-        "fp": 58,
-        "confusion": 35,
-        "precision": 0.6830601092896175,
+        "fp": 44,
+        "confusion": 50,
+        "precision": 0.751412429378531,
         "recall": 1.0,
-        "f1": 0.8116883116883116
+        "f1": 0.8580645161290322
       },
       "URL": {
         "tp": 0,
-        "fn": 95,
+        "fn": 96,
         "fp": 0,
         "confusion": 0,
         "precision": null,
@@ -557,30 +548,30 @@
         "tp": 0,
         "fn": 0,
         "fp": 0,
-        "confusion": 92,
+        "confusion": 99,
         "precision": null,
         "recall": null,
         "f1": null
       }
     },
     "universal4": {
-      "tp": 756,
-      "fn": 81,
-      "fp": 264,
-      "precision": 0.7411764705882353,
-      "recall": 0.9032258064516129,
-      "f1": 0.8142164781906299
+      "tp": 724,
+      "fn": 109,
+      "fp": 247,
+      "precision": 0.7456230690010298,
+      "recall": 0.8691476590636255,
+      "f1": 0.802660753880266
     },
-    "overall_precision": 0.7323358270989194,
-    "total_tp": 881,
-    "total_fp": 322,
-    "total_confusion": 190
+    "overall_precision": 0.7465156794425087,
+    "total_tp": 857,
+    "total_fp": 291,
+    "total_confusion": 193
   },
   "presidio": {
     "rows": {
       "ADDRESS": {
         "tp": 0,
-        "fn": 56,
+        "fn": 62,
         "fp": 0,
         "confusion": 0,
         "precision": null,
@@ -589,7 +580,7 @@
       },
       "AU_ABN": {
         "tp": 0,
-        "fn": 74,
+        "fn": 70,
         "fp": 0,
         "confusion": 0,
         "precision": null,
@@ -598,7 +589,7 @@
       },
       "AU_MEDICARE": {
         "tp": 0,
-        "fn": 77,
+        "fn": 65,
         "fp": 0,
         "confusion": 0,
         "precision": null,
@@ -607,7 +598,7 @@
       },
       "AU_TFN": {
         "tp": 0,
-        "fn": 76,
+        "fn": 93,
         "fp": 0,
         "confusion": 0,
         "precision": null,
@@ -618,14 +609,14 @@
         "tp": 0,
         "fn": 0,
         "fp": 109,
-        "confusion": 110,
+        "confusion": 124,
         "precision": 0.0,
         "recall": null,
         "f1": 0.0
       },
       "CREDENTIAL": {
         "tp": 0,
-        "fn": 218,
+        "fn": 200,
         "fp": 0,
         "confusion": 0,
         "precision": null,
@@ -633,10 +624,10 @@
         "f1": 0.0
       },
       "CREDIT_CARD": {
-        "tp": 191,
+        "tp": 163,
         "fn": 0,
         "fp": 0,
-        "confusion": 3,
+        "confusion": 4,
         "precision": 1.0,
         "recall": 1.0,
         "f1": 1.0
@@ -644,8 +635,8 @@
       "DATE": {
         "tp": 0,
         "fn": 0,
-        "fp": 505,
-        "confusion": 298,
+        "fp": 468,
+        "confusion": 255,
         "precision": 0.0,
         "recall": null,
         "f1": 0.0
@@ -654,13 +645,13 @@
         "tp": 0,
         "fn": 0,
         "fp": 109,
-        "confusion": 192,
+        "confusion": 222,
         "precision": 0.0,
         "recall": null,
         "f1": 0.0
       },
       "EMAIL": {
-        "tp": 225,
+        "tp": 233,
         "fn": 0,
         "fp": 0,
         "confusion": 0,
@@ -669,16 +660,16 @@
         "f1": 1.0
       },
       "IBAN": {
-        "tp": 47,
-        "fn": 48,
+        "tp": 37,
+        "fn": 49,
         "fp": 0,
         "confusion": 0,
         "precision": 1.0,
-        "recall": 0.49473684210526314,
-        "f1": 0.6619718309859155
+        "recall": 0.43023255813953487,
+        "f1": 0.6016260162601627
       },
       "IP_ADDRESS": {
-        "tp": 187,
+        "tp": 210,
         "fn": 0,
         "fp": 0,
         "confusion": 0,
@@ -689,8 +680,8 @@
       "ITIN": {
         "tp": 0,
         "fn": 0,
-        "fp": 31,
-        "confusion": 2,
+        "fp": 21,
+        "confusion": 3,
         "precision": 0.0,
         "recall": null,
         "f1": 0.0
@@ -699,7 +690,7 @@
         "tp": 0,
         "fn": 0,
         "fp": 0,
-        "confusion": 81,
+        "confusion": 98,
         "precision": null,
         "recall": null,
         "f1": null
@@ -708,7 +699,7 @@
         "tp": 0,
         "fn": 0,
         "fp": 0,
-        "confusion": 14,
+        "confusion": 1,
         "precision": null,
         "recall": null,
         "f1": null
@@ -726,59 +717,59 @@
         "tp": 0,
         "fn": 0,
         "fp": 0,
-        "confusion": 35,
+        "confusion": 50,
         "precision": null,
         "recall": null,
         "f1": null
       },
       "PERSON": {
-        "tp": 151,
-        "fn": 3,
+        "tp": 162,
+        "fn": 2,
         "fp": 1,
-        "confusion": 31,
-        "precision": 0.993421052631579,
-        "recall": 0.9805194805194806,
-        "f1": 0.9869281045751634
+        "confusion": 29,
+        "precision": 0.9938650306748467,
+        "recall": 0.9878048780487805,
+        "f1": 0.9908256880733946
       },
       "PHONE": {
-        "tp": 217,
-        "fn": 17,
-        "fp": 122,
-        "confusion": 149,
-        "precision": 0.640117994100295,
-        "recall": 0.9273504273504274,
-        "f1": 0.7574171029668413
+        "tp": 205,
+        "fn": 22,
+        "fp": 124,
+        "confusion": 127,
+        "precision": 0.6231003039513677,
+        "recall": 0.9030837004405287,
+        "f1": 0.737410071942446
       },
       "SSN": {
-        "tp": 125,
+        "tp": 133,
         "fn": 0,
-        "fp": 58,
-        "confusion": 35,
-        "precision": 0.6830601092896175,
+        "fp": 44,
+        "confusion": 50,
+        "precision": 0.751412429378531,
         "recall": 1.0,
-        "f1": 0.8116883116883116
+        "f1": 0.8580645161290322
       },
       "URL": {
-        "tp": 95,
+        "tp": 96,
         "fn": 0,
         "fp": 0,
-        "confusion": 266,
+        "confusion": 288,
         "precision": 1.0,
         "recall": 1.0,
         "f1": 1.0
       }
     },
     "universal4": {
-      "tp": 820,
-      "fn": 17,
-      "fp": 122,
-      "precision": 0.8704883227176221,
-      "recall": 0.9796893667861409,
-      "f1": 0.9218662169758293
+      "tp": 811,
+      "fn": 22,
+      "fp": 124,
+      "precision": 0.8673796791443851,
+      "recall": 0.9735894357743097,
+      "f1": 0.917420814479638
     },
-    "overall_precision": 0.5697192820984813,
-    "total_tp": 1238,
-    "total_fp": 935,
-    "total_confusion": 1217
+    "overall_precision": 0.5858156028368794,
+    "total_tp": 1239,
+    "total_fp": 876,
+    "total_confusion": 1252
   }
 }

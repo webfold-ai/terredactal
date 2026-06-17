@@ -20,6 +20,7 @@
 //! The catch-all entry point is [`redact`].
 
 pub mod identity;
+pub mod intl;
 pub mod merge;
 pub mod ner;
 pub mod regex_pass;
@@ -139,6 +140,7 @@ impl Engine {
         if self.passes.regex {
             spans.extend(regex_pass::scan(text));
             spans.extend(secrets::scan(text)); // credentials: API keys, PEM keys, JWTs, keyword=VALUE
+            spans.extend(intl::scan(text)); // international IDs: SSN, IBAN, URL, national IDs
         }
         if self.passes.identity {
             if let Some(idl) = &self.identity {

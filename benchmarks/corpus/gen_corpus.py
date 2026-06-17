@@ -223,9 +223,27 @@ def gen_jwt(rng: random.Random) -> str:
 
 
 def gen_api_key(rng: random.Random) -> str:
-    prefix = rng.choice(["sk-", "sk_live_", "ghp_", "xoxb-", "AIza", "SG."])
+    """A realistically-shaped provider API key. Each follows the actual provider
+    format (length + segments) so a shape-based detector validates it — earlier
+    versions emitted a malformed SendGrid key that real detectors correctly
+    reject."""
     alpha = string.ascii_letters + string.digits
-    return prefix + "".join(rng.choice(alpha) for _ in range(rng.randint(24, 36)))
+
+    def rnd(n: int) -> str:
+        return "".join(rng.choice(alpha) for _ in range(n))
+
+    kind = rng.choice(["openai", "stripe", "github", "slack", "google", "sendgrid"])
+    if kind == "openai":
+        return "sk-" + rnd(rng.randint(40, 48))
+    if kind == "stripe":
+        return "sk_live_" + rnd(24)
+    if kind == "github":
+        return "ghp_" + rnd(36)
+    if kind == "slack":
+        return f"xoxb-{rng.randint(10**11, 10**12)}-{rnd(24)}"
+    if kind == "google":
+        return "AIza" + rnd(35)
+    return f"SG.{rnd(22)}.{rnd(43)}"  # SendGrid: SG.<22>.<43>
 
 
 def gen_aws_key(rng: random.Random) -> str:
