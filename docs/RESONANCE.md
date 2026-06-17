@@ -304,3 +304,5 @@ The four-merge hashmap discipline (Set / Map / Accumulator / Graph, one `insert_
 merge the only freedom) is vendored in `crates/pii-core/src/hash.rs`; the detector is in
 `crates/pii-core/src/resonance.rs`. The numbers in §1 reproduce from the benchmark runners
 under `benchmarks/runners/` on any machine.
+`crates/pii-core/src/resonance.rs`. The numbers in §1 are measured on one machine against the
+same labelled corpus, scored vs gold.

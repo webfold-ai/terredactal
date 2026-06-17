@@ -87,6 +87,7 @@ The detection cost is **constant per byte and data-independent** (no search to
 vary with content) — ~5.5 cycles/byte; producing the redacted copy is a further
 `O(text)` rewrite at ~280 MB/s. Reproduce with the runners under
 `benchmarks/runners/`. The full rationale is in
+`O(text)` rewrite at ~280 MB/s. The full rationale is in
 [`docs/RESONANCE.md`](docs/RESONANCE.md).
 
 [gline-rs]: https://crates.io/crates/gline-rs
