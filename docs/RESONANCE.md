@@ -218,22 +218,27 @@ Regex matches a **regular language** — a single-pass DFA with fixed state. Two
 
 ---
 
-## 9. Why no SIMD (as a foundation)
+## 9. Why SIMD doesn't help here (we're a different shape)
 
 SIMD's job, everywhere it appears in this space — simdjson's structural-character scan,
-`memchr`, SwissTable's control-byte scan, lol-html's `<`-scanner — is to **find candidate
-positions fast**, i.e. to make a *search* cheaper by classifying many bytes per instruction.
+`memchr`, SwissTable's control-byte scan, lol-html's `<`-scanner — is to make a *contiguous
+scan* cheap: classify many **adjacent** bytes per instruction. It works because the data is
+read in order and the decision is local.
 
-We have **nothing to search for.** Every byte is processed identically — one hash, one load —
-regardless of content. There is no "skip to the next interesting byte"; *every* byte is read
-the same way, so there is no scan to vectorise away. The base operation is already one load
-per byte.
+Our read is not a scan. Each byte's answer is "is *this window* in the prose set," resolved by
+hashing to a **random** table slot. To vectorise it you would hash 8 windows at once (the
+multiply vectorises fine) and then **gather** 8 bits from 8 unrelated addresses — and a
+hardware gather over random addresses is micro-coded as ~8 serial loads, so it does **not**
+parallelise the part that actually costs. Worse: the scalar out-of-order core *already*
+overlaps those loads (≈5.5 cycles/byte means the single load is mostly hidden), and a gather
+would *serialise* them.
 
-SIMD is still **available as the next 2–4×**: you can hash 8–16 windows per instruction across
-lanes and gather their bits. But it is *polish, not foundation.* The competitors **need** SIMD
-because their base operation (a DFA transition, a trie hop) is expensive; ours is already
-~5.5 cycles/byte without it. Speed that doesn't depend on SIMD also means it doesn't depend on
-a particular CPU's vector width.
+So, unlike the competitors, **SIMD is not headroom we're leaving on the table — the operation
+isn't SIMD-shaped.** They *need* SIMD because their base op (a DFA transition, a trie hop, a
+contiguous classify-scan) is expensive and contiguous; ours is one random-address load that
+the pipeline already hides. The speed comes from doing *one* load per byte, not from vector
+width — which also means there's no AVX2/AVX-512/NEON path to maintain and the number is the
+same on any CPU.
 
 ---
 
