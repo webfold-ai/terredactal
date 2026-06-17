@@ -1,0 +1,15 @@
+[package]
+name = "piisvc-runner"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "piisvc-runner"
+path = "src/main.rs"
+
+[dependencies]
+bench-harness = { path = "../harness" }
+# The detector under test: pii-svc's own engine core, deterministic tier only
+# (regex+checksum+secrets; NER compiled out via default-features = false).
+pii-core = { path = "../../../crates/pii-core", default-features = false }

@@ -1,0 +1,15 @@
+[package]
+name = "worka-runner"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "worka-runner"
+path = "src/main.rs"
+
+[dependencies]
+bench-harness = { path = "../harness" }
+# worka-ai/pii, default features (deterministic recognizers; Candle NER off).
+# Pinned to the revision benchmarked.
+pii = { git = "https://github.com/worka-ai/pii", rev = "44cdeb5457d55d838e8f349bce6478b3e400ab6c" }

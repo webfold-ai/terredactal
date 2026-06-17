@@ -1,6 +1,9 @@
 [workspace]
 resolver = "2"
 members = ["crates/*"]
+# benchmarks/runners is its own detached workspace (throwaway comparison runners
+# that pull competitor crates by git); keep it out of the published workspace.
+exclude = ["benchmarks"]
 # crates:
 #   pii-core — the detection library: deterministic regex+checksum pass (AU IDs, Luhn, ...),
 #              the gline-rs / GLiNER-PII contextual NER wrapper, span-merge, and the wire types
