@@ -8,6 +8,8 @@
 //!
 //! `findings` offsets are byte offsets into the *original* `text`; `end` is exclusive.
 
+use std::collections::HashMap;
+
 use serde::{Deserialize, Serialize};
 
 /// `POST /redact` request body.
@@ -15,6 +17,10 @@ use serde::{Deserialize, Serialize};
 pub struct RedactRequest {
     /// The text to scan and redact.
     pub text: String,
+    /// Optional per-label redaction policy. Each key is an entity type (e.g. `PERSON`, `ID`);
+    /// each value is either `show` or `redact`. Labels not listed default to `redact`.
+    #[serde(default, skip_serializing_if = "HashMap::is_empty")]
+    pub policy: HashMap<String, String>,
 }
 
 /// `POST /redact` response body.

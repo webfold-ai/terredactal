@@ -44,11 +44,9 @@ paths:
       operationId: redact
       summary: Detect and redact PII in a block of text.
       description: |
-        If `PII_SVC_TOKEN` is set on the server, this endpoint requires
-        `Authorization: Bearer <token>`. Otherwise it is open.
-      security:
-        - bearerAuth: []
-        - {}   # also allow unauthenticated when the server's token is unset
+        `redacted_text` is the request `text` with detected spans replaced by
+        `[ENTITY_TYPE]`. Pass `policy` to override this per label (e.g. show
+        `PERSON` but redact `ID`).
       requestBody:
         required: true
         content:
@@ -60,6 +58,14 @@ paths:
                 summary: Australian identifiers + email + phone
                 value:
                   text: "email jane.doe@example.com, TFN 123456782, call 0412 345 678"
+              show_person:
+                summary: Show names, redact IDs
+                value:
+                  text: "Patient Aiden Park (MRN-7430182)"
+                  policy:
+                    PERSON: show
+                    ID: redact
+
       responses:
         '200':
           description: Redaction succeeded.
@@ -116,6 +122,18 @@ components:
         text:
           type: string
           description: The text to scan and redact.
+        policy:
+          type: object
+          description: |
+            Optional per-label redaction policy. Each key is an entity type
+            (e.g. `PERSON`, `ID`, `EMAIL_ADDRESS`). Each value is `show` or
+            `redact`. Labels not listed default to `redact`.
+          additionalProperties:
+            type: string
+            enum: [show, redact]
+          example:
+            PERSON: show
+            ID: redact
 
     RedactResponse:
       type: object

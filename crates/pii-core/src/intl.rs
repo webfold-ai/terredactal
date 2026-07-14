@@ -1,9 +1,10 @@
-//! Pass 1c — international / multi-locale identifiers (deterministic, validated).
+//! The international / multi-locale identifier **checksum library** — the per-domain `/` the
+//! [`crate::detect`] encircle's secondary read dispatches to (`detect::digit_id` / `iban_token`).
 //!
-//! Each recognizer is a candidate regex plus a checksum/structure validator, so — like the rest
-//! of the deterministic tier — a match is only emitted when the value actually validates. This
-//! keeps precision high even on bare digit runs. Score `1.0` for checksum-backed types, `0.8` for
-//! the structure-only `URL`.
+//! Each function is a pure structure+checksum validator (ISO 7064 / Verhoeff / Luhn / mod-11 /
+//! mod-97 …). The detector wires them by digit-length + context as a deployment needs the locales;
+//! the unwired ones are the rest of the validated library, kept ready rather than re-derived.
+#![allow(dead_code)] // the locale checksum library; the secondary read wires these by length+context
 //!
 //! Checksum-validated: `US_SSN`, `IBAN` (every IBAN country — the EU broadly), `UK_NHS`,
 //! `ES_DNI`/`ES_NIE`, `FR_NIR`, `PL_PESEL`/`PL_NIP`, `NL_BSN`, `DE_STEUER_ID`, `IT_CF`, `KR_RRN`,

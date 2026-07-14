@@ -1,0 +1,144 @@
+{
+  "pii-svc": {
+    "rows": {
+      "ADDRESS": {
+        "tp": 62,
+        "fn": 0,
+        "fp": 0,
+        "confusion": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "AU_ABN": {
+        "tp": 58,
+        "fn": 12,
+        "fp": 0,
+        "confusion": 1,
+        "precision": 1.0,
+        "recall": 0.8285714285714286,
+        "f1": 0.90625
+      },
+      "AU_MEDICARE": {
+        "tp": 60,
+        "fn": 5,
+        "fp": 0,
+        "confusion": 16,
+        "precision": 1.0,
+        "recall": 0.9230769230769231,
+        "f1": 0.9600000000000001
+      },
+      "AU_TFN": {
+        "tp": 86,
+        "fn": 7,
+        "fp": 14,
+        "confusion": 0,
+        "precision": 0.86,
+        "recall": 0.9247311827956989,
+        "f1": 0.8911917098445595
+      },
+      "CREDENTIAL": {
+        "tp": 197,
+        "fn": 3,
+        "fp": 0,
+        "confusion": 16,
+        "precision": 1.0,
+        "recall": 0.985,
+        "f1": 0.9924433249370278
+      },
+      "CREDIT_CARD": {
+        "tp": 156,
+        "fn": 7,
+        "fp": 0,
+        "confusion": 2,
+        "precision": 1.0,
+        "recall": 0.9570552147239264,
+        "f1": 0.9780564263322884
+      },
+      "EMAIL": {
+        "tp": 217,
+        "fn": 16,
+        "fp": 0,
+        "confusion": 0,
+        "precision": 1.0,
+        "recall": 0.9313304721030042,
+        "f1": 0.9644444444444444
+      },
+      "IBAN": {
+        "tp": 69,
+        "fn": 17,
+        "fp": 0,
+        "confusion": 0,
+        "precision": 1.0,
+        "recall": 0.8023255813953488,
+        "f1": 0.8903225806451612
+      },
+      "IP_ADDRESS": {
+        "tp": 162,
+        "fn": 48,
+        "fp": 0,
+        "confusion": 0,
+        "precision": 1.0,
+        "recall": 0.7714285714285715,
+        "f1": 0.870967741935484
+      },
+      "NHS": {
+        "tp": 0,
+        "fn": 0,
+        "fp": 0,
+        "confusion": 3,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "PERSON": {
+        "tp": 164,
+        "fn": 0,
+        "fp": 0,
+        "confusion": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "PHONE": {
+        "tp": 151,
+        "fn": 76,
+        "fp": 0,
+        "confusion": 17,
+        "precision": 1.0,
+        "recall": 0.6651982378854625,
+        "f1": 0.7989417989417988
+      },
+      "SSN": {
+        "tp": 122,
+        "fn": 11,
+        "fp": 0,
+        "confusion": 0,
+        "precision": 1.0,
+        "recall": 0.9172932330827067,
+        "f1": 0.9568627450980391
+      },
+      "URL": {
+        "tp": 96,
+        "fn": 0,
+        "fp": 0,
+        "confusion": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    "universal4": {
+      "tp": 686,
+      "fn": 147,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 0.8235294117647058,
+      "f1": 0.9032258064516129
+    },
+    "overall_precision": 0.9913258983890955,
+    "total_tp": 1600,
+    "total_fp": 14,
+    "total_confusion": 55
+  }
+}

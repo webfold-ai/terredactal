@@ -1,0 +1,16 @@
+[package]
+name = "cloakrs-runner"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "cloakrs-runner"
+path = "src/main.rs"
+
+[dependencies]
+bench-harness = { path = "../harness" }
+# kadir/cloakrs, pinned to the revision benchmarked. Universal + US-locale
+# recognizers (US is the locale our corpus's national IDs use).
+cloakrs-core = { git = "https://github.com/kadir/cloakrs", rev = "98ff2cf6124d169764d6f53cdda37ca0729b5633" }
+cloakrs-locales = { git = "https://github.com/kadir/cloakrs", rev = "98ff2cf6124d169764d6f53cdda37ca0729b5633" }

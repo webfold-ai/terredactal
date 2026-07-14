@@ -1,8 +1,8 @@
 //! `pii-redactor` — a Dioxus app that redacts PII & secrets **entirely on the
 //! device**. The exact same `pii-core` engine the `pii-svc` server runs is
-//! compiled into this binary (regex+checksum, secrets, intl IDs, identity
-//! denylist, and the optional resonance pass — everything except the ONNX/model
-//! NER pass, which has no place in a browser/phone). Text is never sent anywhere:
+//! compiled into this binary (the encircle — one hashed GET per byte, `PII = ¬prose` —
+//! plus the identity denylist; everything except the ONNX/model NER pass, which has
+//! no place in a browser/phone). Text is never sent anywhere:
 //! on the web target the redaction runs in WebAssembly in the tab; on desktop and
 //! mobile it runs natively. No network, no account, no telemetry.
 //!

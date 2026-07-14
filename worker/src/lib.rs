@@ -17,7 +17,7 @@
 //! thing an attacker can do is redact their own text. Front it with Cloudflare
 //! rate-limiting if you expose it publicly.
 
-use pii_core::{Engine, PassConfig, RedactRequest};
+use pii_core::{Engine, LabelPolicy, PassConfig, RedactRequest};
 use worker::{event, Context, Env, Method, Request, Response, Result};
 
 /// Build the deterministic, model-free engine. Cheap to construct per request
@@ -57,13 +57,14 @@ async fn fetch(req: Request, env: Env, _ctx: Context) -> Result<Response> {
     }
 }
 
-/// Parse `{ "text": "..." }`, run the engine, return `{ redacted_text, findings }`.
-/// A bad/absent body is a `400`; nothing here can panic or block.
+/// Parse `{ "text": "...", "policy": { "PERSON": "show", "ID": "redact" } }`, run the engine,
+/// return `{ redacted_text, findings }`. A bad/absent body is a `400`; nothing here can panic or block.
 async fn redact(mut req: Request) -> Result<Response> {
     let Ok(body) = req.json::<RedactRequest>().await else {
         return Response::error("expected JSON body { \"text\": \"...\" }", 400);
     };
-    let resp = engine().redact(&body.text);
+    let policy = LabelPolicy::from_map(&body.policy);
+    let resp = engine().redact_with_policy(&body.text, &policy);
     Response::from_json(&resp)
 }
 

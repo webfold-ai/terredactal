@@ -27,7 +27,7 @@ use axum::response::IntoResponse;
 use axum::routing::{get, post};
 use axum::{Json, Router};
 use opentelemetry_otlp::WithExportConfig as _;
-use pii_core::{Engine, RedactRequest, RedactResponse};
+use pii_core::{Engine, LabelPolicy, RedactRequest, RedactResponse};
 use tracing_subscriber::layer::SubscriberExt as _;
 use tracing_subscriber::util::SubscriberInitExt as _;
 use tracing_subscriber::Layer as _;
@@ -281,11 +281,12 @@ async fn redact(
     let Ok(Json(req)) = body else {
         return (
             StatusCode::BAD_REQUEST,
-            "expected JSON body { \"text\": \"...\" }",
+            "expected JSON body { \"text\": \"...\", optional \"policy\": { ... } }",
         )
             .into_response();
     };
-    let resp: RedactResponse = state.engine.redact(&req.text);
+    let policy = LabelPolicy::from_map(&req.policy);
+    let resp: RedactResponse = state.engine.redact_with_policy(&req.text, &policy);
     (StatusCode::OK, Json(resp)).into_response()
 }
 

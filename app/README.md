@@ -4,8 +4,8 @@ A [Dioxus](https://dioxuslabs.com) app that strips PII and secrets from text
 **entirely on the device** — web, desktop, Android and iOS from this one Rust
 codebase. The detection engine is [`pii-core`](../crates/pii-core) (the same one
 [`pii-svc`](../crates/pii-svc) runs), compiled in with `default-features = false`
-so it's the pure-Rust passes only — **regex+checksum, secrets, intl national
-IDs, identity denylist, and the optional resonance pass** — no ONNX model. On
+so it's the pure-Rust passes only — **the encircle (one hashed GET per byte,
+`PII = ¬prose`) and the identity denylist** — no ONNX model. On
 the web target this runs as WebAssembly in the tab; on desktop/mobile it runs
 natively. **Nothing is uploaded — no network call, no account, no telemetry.**
 
@@ -54,9 +54,10 @@ rather than wired into the `apps` workflow.
 
 ## What the controls do
 
-- **Secrets & IDs** (on) — the `pii-core` regex+checksum / secrets / intl passes:
-  emails, phones, IPs, credit cards (Luhn), AU TFN/ABN/Medicare, SSN/IBAN/national
-  IDs, API keys, PEM private keys, JWTs, `keyword=VALUE` secrets.
+- **Secrets & IDs** (on) — the `pii-core` encircle: one hashed GET per byte flags
+  every run the prose model never saw (`PII = ¬prose`), then a secondary read names
+  it — emails, IPs, Luhn cards, API keys, PEM private keys, JWTs, and the catch-all
+  high-entropy `SECRET` (national IDs, phones, unknown credentials).
 - **Aggressive (catch unknown)** (off) — the [resonance](../docs/RESONANCE.md)
   prose-membership pass. Catches high-entropy / never-before-seen secrets and odd
   spans the patterns miss, at the cost of more false positives. Uses bundled

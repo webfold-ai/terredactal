@@ -9,30 +9,25 @@ release.
 
 ### Changed
 
-- **One-pass deterministic detection** (`pii-core::detect`) — the three separate
-  detector passes (`regex_pass`, `secrets`, `intl`) are collapsed into a single
-  sweep over the text. The pattern-shaped recognizers (email, phone, AU-IDs,
-  credentials, ~30 international IDs) are compiled into **one DFA** — a single
-  `(state, byte) → state` transition table — so advancing every pattern is one
-  array GET per byte rather than a per-pattern matcher run D times; IP/card and a
-  few group-repetition shapes are direct byte validators at their trigger bytes;
-  the merge resolves overlaps. On a 20 MB mixed corpus this runs at **~189 MB/s vs
-  42 MB/s for the previous regex-crate three-pass baseline** (4.5×) — one pass, no
-  SIMD, within ~4× of a raw n-gram counter (the GET-speed ceiling).
-- **Zero-dependency** — detection no longer depends on the `regex` crate (nor its
-  `regex-automata` / `regex-syntax` / `aho-corasick` tree). Pattern shapes run on
-  an in-tree regex-syntax engine (`pii-core::tmatch`, a prefiltered membership
-  matcher with per-byte dispatch — no backtracking); IPv4/IPv6/card/AU-phone and
-  the credential captures are direct byte validators feeding the existing
-  checksums. Smaller WASM bundle for the local-first browser/worker builds, one
-  fewer dependency to vet.
-- **More precise phone detection** — recognizers are now *format-anchored*
-  (word-bounded), so a phone- or ID-shaped window *embedded inside a longer digit
-  run* is no longer matched. On the test corpus this drops 3,776 false-positive
-  `PHONE_NUMBER` spans (all confirmed embedded substrings) while keeping every
-  genuine standalone match; the same anchoring keeps SSN-shaped values from being
-  mislabelled `AU_TFN`. Every genuine finding the regex-crate baseline produced is
-  reproduced span-for-span.
+- **Detection is the encircle — one hashed GET per byte** (`pii-core::detect`,
+  `Substrate/Algebra/Web.lean`, `THE_HASHMAP_PATH`). The whole pattern stack
+  (`tmatch` regex engine, the `regex_pass`/`secrets`/`intl` passes, the per-recognizer
+  dispatch) is collapsed to a single bit-array membership read: roll an 8-byte window,
+  one multiply-shift, one bit-load against a prose model certified once. A window the
+  prose saw is Null (folds); one it never saw is Being — the PII. `PII = ¬prose`, the
+  complement. The unseen runs are the spans; the type is a **secondary read** of the
+  few flagged spans (email `@`, Luhn card, dotted-quad IP, PEM banner, provider prefix,
+  else `SECRET`) — never a per-byte stage. No pattern list, no verify-hash, no
+  backtracking, no second pass. On a 20 MB corpus, with a representative prose model:
+  **626 MB/s** (vs 35–48 MB/s for the prior regex/tmatch tiers), data-independent
+  (~one load per byte regardless of content), and **alien-robust** — an unknown
+  provider's key is unseen too, caught with no prefix list.
+- **The one knob is the prose model** (`PII_RESONANCE_PROSE` → a representative
+  corpus; the bundled English seed is the zero-config default). Precision tracks the
+  model's coverage of the deployment's prose; the speed does not move with it.
+- **Removed** the `regex` crate, the in-tree `tmatch` engine, and the `intl`
+  national-ID module — the encircle subsumes them (their spans are now caught as
+  `SECRET`). Smaller WASM bundle, far less surface to vet.
 
 ### Added
 

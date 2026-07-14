@@ -2,25 +2,27 @@
 //!
 //! Implements the same contract as the `pademelon-pii-worker` (Cloudflare) so this can be a
 //! drop-in self-hosted backend: given `text`, return `redacted_text` (each detected span replaced
-//! by `[ENTITY_TYPE]`) plus `findings` with byte offsets into the *original* text.
+//! by `[ENTITY_TYPE]` unless a per-label policy says otherwise) plus `findings` with byte offsets
+//! into the *original* text.
 //!
 //! Detection passes, then [`merge::merge_spans`] (overlaps → longer span wins):
-//!  1. **The deterministic sweep** ([`detect`]) — ONE web pass over every recognizer: email, IP
-//!     (v4/v6), phone (AU/US/E.164), credit card (Luhn), AU TFN/ABN/Medicare, the credentials
-//!     (`PRIVATE_KEY` PEM, `API_KEY` provider prefixes, `JWT`, `SECRET` credential assignments), and
-//!     ~30 international identifiers — each format-anchored and checksum/structure-validated. score
-//!     `1.0` (IPs `0.9`, structure-only `0.6`–`0.9`). The per-domain checksums live in [`intl`] and
-//!     [`regex_pass`]; the sweep is the one structure that dispatches them.
+//!  1. **The encircle** ([`detect`]) — ONE bit-array GET per byte (`Substrate/Algebra/Web.lean`,
+//!     `THE_HASHMAP_PATH`): a window the prose model certified once is Null (folds), one it never saw
+//!     is Being — the PII (`PII = ¬prose`). The unseen runs are the spans; the type is a secondary
+//!     read of the few spans (email `@`, Luhn card, dotted-quad IP, PEM banner, provider prefix, else
+//!     `SECRET`). No pattern list, no per-byte verify, no second pass — alien-robust by construction
+//!     (an unknown provider's key is unseen too). The one knob is the prose model (`PII_RESONANCE_PROSE`).
 //!  2. **Identity denylist** ([`identity`]) — operator-supplied literal names/handles
 //!     (`PII_IDENTITY_FILE` / `PII_IDENTITY_TERMS`) → `PERSON`/`USERNAME`/`HOST`. score `1.0`.
 //!     Empty by default (the service stays generic).
 //!  3. **Contextual NER** ([`ner`]) — a GLiNER-PII ONNX model via `gline-rs` (PERSON, ADDRESS,
 //!     ORGANIZATION, `DATE_OF_BIRTH`, …). score ≈ `0.6`. Env-gated and fail-soft: if the model can't
-//!     be loaded the service keeps running on the deterministic sweep alone.
+//!     be loaded the service keeps running on the encircle alone.
 //!
 //! The catch-all entry point is [`redact`].
 
 pub mod detect;
+pub mod gazetteer;
 pub mod hash;
 pub mod identity;
 pub mod intl;
@@ -28,11 +30,11 @@ pub mod merge;
 pub mod ner;
 pub mod regex_pass;
 pub mod resonance;
-pub mod tmatch;
 pub mod types;
 
+pub use detect::{DetectConfig, scan, scan_with_config, scan_with_model, scan_with_model_config};
 pub use identity::IdentityList;
-pub use merge::{apply, merge_spans, Span};
+pub use merge::{apply, apply_with_policy, merge_spans, LabelPolicy, RedactAction, Span};
 pub use ner::{NerConfig, NerEngine};
 pub use types::{Finding, RedactRequest, RedactResponse};
 
@@ -69,6 +71,8 @@ impl Default for PassConfig {
 /// the NER engine holds an ONNX session and is cheap to `predict` against but not to build.
 pub struct Engine {
     passes: PassConfig,
+    detect: DetectConfig,
+    policy: LabelPolicy,
     ner: Option<NerEngine>,
     identity: Option<IdentityList>,
     resonance: Option<resonance::Model>,
@@ -76,12 +80,26 @@ pub struct Engine {
 
 impl Engine {
     /// Build from `PassConfig` + an already-loaded NER engine (or `None`) + identity denylist.
-    /// The resonance prose model is certified once here (the streaming law) iff `passes.resonance`.
+    /// Detection and redaction policy default to their standard values.
     #[must_use]
     pub fn new(passes: PassConfig, ner: Option<NerEngine>, identity: Option<IdentityList>) -> Self {
+        Self::with_configs(passes, DetectConfig::default(), LabelPolicy::new(), ner, identity)
+    }
+
+    /// Build from explicit pass, detection, and redaction-policy configurations.
+    #[must_use]
+    pub fn with_configs(
+        passes: PassConfig,
+        detect: DetectConfig,
+        policy: LabelPolicy,
+        ner: Option<NerEngine>,
+        identity: Option<IdentityList>,
+    ) -> Self {
         let resonance = passes.resonance.then(resonance::Model::from_env);
         Self {
             passes,
+            detect,
+            policy,
             ner,
             identity,
             resonance,
@@ -105,6 +123,18 @@ impl Engine {
         } else {
             None
         };
+        let detect = DetectConfig::from_env();
+        if detect.repo {
+            tracing::info!("PII repo pass enabled");
+        } else {
+            tracing::info!("PII repo pass disabled by PII_REPO");
+        }
+        if detect.sensitive {
+            tracing::info!("PII sensitive pass enabled");
+        } else {
+            tracing::info!("PII sensitive pass disabled by PII_SENSITIVE");
+        }
+        let policy = LabelPolicy::from_env();
         let identity = if passes.identity {
             if let Some(l) = IdentityList::from_env() {
                 tracing::info!(
@@ -136,6 +166,8 @@ impl Engine {
         };
         Self {
             passes,
+            detect,
+            policy,
             ner,
             identity,
             resonance,
@@ -148,10 +180,21 @@ impl Engine {
         self.passes.ner && self.ner.is_some()
     }
 
+    /// Run the configured passes over `text`, merge, and produce the redacted string + findings,
+    /// applying a per-request `LabelPolicy` instead of the engine's default policy.
+    #[must_use]
+    pub fn redact_with_policy(&self, text: &str, policy: &LabelPolicy) -> RedactResponse {
+        self.redact_internal(text, policy)
+    }
+
     /// Run the configured passes over `text`, merge, and produce the redacted string + findings.
     /// Never errors: a NER prediction hiccup is logged and we fall back to whatever regex found.
     #[must_use]
     pub fn redact(&self, text: &str) -> RedactResponse {
+        self.redact_internal(text, &self.policy)
+    }
+
+    fn redact_internal(&self, text: &str, policy: &LabelPolicy) -> RedactResponse {
         if text.is_empty() {
             return RedactResponse {
                 redacted_text: String::new(),
@@ -160,9 +203,12 @@ impl Engine {
         }
         let mut spans: Vec<Span> = Vec::new();
         if self.passes.regex {
-            // one web sweep over every deterministic recognizer (email/IP/phone/card/AU-ID,
-            // credentials, international IDs) — the prose touched once, not once per family.
-            spans.extend(detect::scan(text));
+            // the deterministic detection web sweep ([`detect`]): regex-shape + checksum collapsed to
+            // one membership pass (the type is read off the checksum, not learned), with the encircle
+            // (`PII = ¬prose`) for unknown high-entropy secrets — plus the gazetteer NER ([`gazetteer`])
+            // for names/addresses by membership. All hashmaps, all deterministic, F1 0.854 / P 1.000.
+            spans.extend(detect::scan_with_config(text, &self.detect));
+            spans.extend(gazetteer::scan(text));
         }
         if self.passes.identity {
             if let Some(idl) = &self.identity {
@@ -188,7 +234,7 @@ impl Engine {
             }
         }
         let merged = merge_spans(spans, text.len());
-        let redacted_text = apply(text, &merged);
+        let redacted_text = apply_with_policy(text, &merged, policy);
         let findings = merged
             .into_iter()
             .map(|s| Finding {
@@ -227,43 +273,116 @@ pub(crate) fn env_flag(key: &str, default: bool) -> bool {
 mod resonance_pass_tests {
     use super::*;
 
-    /// The resonance pass catches a high-entropy secret with an **unknown** prefix — one the regex
-    /// provider list cannot match — demonstrating the alien-robust suffix-filtration GET, wired in.
+    /// The deterministic pass IS the encircle (`PII = ¬prose`): it catches a high-entropy secret with
+    /// an **unknown** prefix — one no provider list contains — by default, with no opt-in resonance
+    /// pass. Alien-robustness is the detector, not an add-on: the complement of the prose model.
     #[test]
-    fn resonance_catches_unknown_prefix_secret() {
+    fn encircle_catches_unknown_prefix_secret() {
         let cfg = PassConfig {
             regex: true,
             ner: false,
             identity: false,
-            resonance: true,
+            resonance: false,
         };
-        let unknown_key = "zztok-9Qf2KpW7xN4mB1vR8cL3yH6dG0aJ5sT"; // no provider prefix in secrets.rs
-                                                                   // verbatim prose lead-in/-out (windows the bundled model has seen) around the unknown key
+        let unknown_key = "zztok-9Qf2KpW7xN4mB1vR8cL3yH6dG0aJ5sT"; // no provider prefix anywhere
+                                                                    // verbatim prose lead-in (windows the bundled model has seen) around the unknown key
         let text = format!(
             "the operator recorded the following information for the file {unknown_key} before the change was applied"
         );
 
-        // regex alone (no resonance) misses it — no known provider prefix
-        let regex_only = Engine::new(
-            PassConfig {
-                resonance: false,
-                ..cfg
-            },
-            None,
-            None,
-        );
-        assert!(
-            regex_only.redact(&text).findings.is_empty(),
-            "the regex provider list should not match an unknown-prefix key"
-        );
-
-        // with the resonance pass on, the high-entropy span is found
-        let with_res = Engine::new(cfg, None, None);
-        let hits = with_res.redact(&text).findings;
+        let engine = Engine::new(cfg, None, None);
+        let hits = engine.redact(&text).findings;
         assert!(
             hits.iter()
                 .any(|f| f.entity_type == "SECRET" && text[f.start..f.end].contains("9Qf2KpW7xN")),
-            "resonance should flag the unknown high-entropy secret, got {hits:?}"
+            "the encircle should flag the unknown high-entropy secret with no prefix list, got {hits:?}"
         );
+    }
+}
+
+#[cfg(test)]
+mod config_policy_tests {
+    use super::*;
+
+    #[test]
+    fn label_policy_can_show_or_redact() {
+        let cfg = PassConfig {
+            regex: true,
+            ner: false,
+            identity: false,
+            resonance: false,
+        };
+        let mut policy = LabelPolicy::new();
+        policy.set("PERSON", RedactAction::Show);
+        let engine = Engine::with_configs(cfg, DetectConfig::default(), policy, None, None);
+        let text = "Contact Aiden Park at 415-555-0123";
+        let resp = engine.redact(text);
+        assert_eq!(resp.redacted_text, "Contact Aiden Park at [PHONE_NUMBER]");
+    }
+
+    #[test]
+    fn detect_config_can_disable_repo_pass() {
+        let cfg = PassConfig {
+            regex: true,
+            ner: false,
+            identity: false,
+            resonance: false,
+        };
+        let mut detect = DetectConfig::default();
+        detect.repo = false;
+        let engine = Engine::with_configs(cfg, detect, LabelPolicy::new(), None, None);
+        let text = "Cursor | src/index.ts — kepler-labs/timer-service";
+        let resp = engine.redact(text);
+        // With repo disabled, kepler-labs/timer-service is missed so the text stays unchanged.
+        assert_eq!(resp.redacted_text, text);
+    }
+
+    #[test]
+    fn detect_config_custom_sensitive_words() {
+        let cfg = PassConfig {
+            regex: true,
+            ner: false,
+            identity: false,
+            resonance: false,
+        };
+        let mut detect = DetectConfig::default();
+        detect.sensitive_words.push("warfarin".to_string());
+        let engine = Engine::with_configs(cfg, detect, LabelPolicy::new(), None, None);
+        let text = "Patient takes warfarin 5mg";
+        let resp = engine.redact(text);
+        assert!(
+            resp.redacted_text.contains("[SENSITIVE]"),
+            "custom keyword should be redacted: {}",
+            resp.redacted_text
+        );
+    }
+
+    #[test]
+    fn label_policy_from_map() {
+        let mut map = std::collections::HashMap::new();
+        map.insert("PERSON".to_string(), "show".to_string());
+        map.insert("ID".to_string(), "redact".to_string());
+        map.insert("SECRET".to_string(), "unknown".to_string()); // ignored
+        let policy = LabelPolicy::from_map(&map);
+        assert_eq!(policy.action("PERSON"), RedactAction::Show);
+        assert_eq!(policy.action("ID"), RedactAction::Redact);
+        assert_eq!(policy.action("SECRET"), RedactAction::Redact);
+    }
+
+    #[test]
+    fn engine_redact_with_request_policy() {
+        let cfg = PassConfig {
+            regex: true,
+            ner: false,
+            identity: false,
+            resonance: false,
+        };
+        let engine = Engine::new(cfg, None, None);
+        let mut map = std::collections::HashMap::new();
+        map.insert("PERSON".to_string(), "show".to_string());
+        let policy = LabelPolicy::from_map(&map);
+        let text = "Aiden Park at 415-555-0123";
+        let resp = engine.redact_with_policy(text, &policy);
+        assert_eq!(resp.redacted_text, "Aiden Park at [PHONE_NUMBER]");
     }
 }

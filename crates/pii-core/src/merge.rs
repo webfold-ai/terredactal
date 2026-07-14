@@ -1,6 +1,7 @@
 //! Internal span type + merge/apply — ported from the `pademelon-pii-worker`.
 
 use std::borrow::Cow;
+use std::collections::HashMap;
 
 /// A detected span before it becomes a [`crate::Finding`]. `end` is exclusive; both are byte
 /// offsets into the original text. `entity_type` is `'static` for regex hits and owned for NER
@@ -59,11 +60,87 @@ pub fn merge_spans(mut spans: Vec<Span>, text_len: usize) -> Vec<Span> {
     kept
 }
 
+/// What to do with a detected span when building the redacted string.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum RedactAction {
+    /// Leave the original text unchanged.
+    Show,
+    /// Replace with `[ENTITY_TYPE]`.
+    Redact,
+}
+
+impl Default for RedactAction {
+    fn default() -> Self { Self::Redact }
+}
+
+/// Per-label redaction policy. Labels not listed default to [`RedactAction::Redact`].
+#[derive(Debug, Clone, Default)]
+pub struct LabelPolicy {
+    actions: HashMap<String, RedactAction>,
+}
+
+impl LabelPolicy {
+    /// An empty policy: every label is redacted.
+    #[must_use]
+    pub fn new() -> Self { Self::default() }
+
+    /// Set the action for a label.
+    pub fn set(&mut self, label: impl Into<String>, action: RedactAction) {
+        self.actions.insert(label.into(), action);
+    }
+
+    /// Lookup the action for a label.
+    #[must_use]
+    pub fn action(&self, label: &str) -> RedactAction {
+        self.actions.get(label).copied().unwrap_or_default()
+    }
+
+    /// Build from env: `PII_POLICY_SHOW=label1,label2` and `PII_POLICY_REDACT=label3`.
+    /// Defaults every label to [`RedactAction::Redact`].
+    pub fn from_env() -> Self {
+        let mut policy = Self::new();
+        if let Ok(v) = std::env::var("PII_POLICY_SHOW") {
+            for label in v.split(',') {
+                let label = label.trim();
+                if !label.is_empty() { policy.set(label, RedactAction::Show); }
+            }
+        }
+        if let Ok(v) = std::env::var("PII_POLICY_REDACT") {
+            for label in v.split(',') {
+                let label = label.trim();
+                if !label.is_empty() { policy.set(label, RedactAction::Redact); }
+            }
+        }
+        policy
+    }
+
+    /// Parse a map of label → action string (`"show"` / `"redact"`). Unknown action strings are
+    /// ignored; missing labels default to [`RedactAction::Redact`].
+    pub fn from_map(map: &std::collections::HashMap<String, String>) -> Self {
+        let mut policy = Self::new();
+        for (label, action) in map {
+            match action.trim().to_ascii_lowercase().as_str() {
+                "show" => policy.set(label, RedactAction::Show),
+                "redact" => policy.set(label, RedactAction::Redact),
+                _ => {}
+            }
+        }
+        policy
+    }
+}
+
 /// Build the redacted string: each span becomes `[ENTITY_TYPE]`. `spans` must be the
 /// non-overlapping, start-sorted output of [`merge_spans`] (and the offsets must fall on UTF-8
 /// char boundaries, which regex matches and located substrings do).
 #[must_use]
 pub fn apply(text: &str, spans: &[Span]) -> String {
+    apply_with_policy(text, spans, &LabelPolicy::new())
+}
+
+/// Build the redacted string with a per-label policy. Spans with action [`RedactAction::Show`] are
+/// left unchanged; spans with action [`RedactAction::Redact`] become `[ENTITY_TYPE]`.
+#[must_use]
+pub fn apply_with_policy(text: &str, spans: &[Span], policy: &LabelPolicy) -> String {
     let mut out = String::with_capacity(text.len());
     let mut pos = 0usize;
     for s in spans {
@@ -75,9 +152,16 @@ pub fn apply(text: &str, spans: &[Span]) -> String {
             continue; // defensive — merge_spans already enforces this
         }
         out.push_str(&text[pos..s.start]);
-        out.push('[');
-        out.push_str(&s.entity_type);
-        out.push(']');
+        match policy.action(&s.entity_type) {
+            RedactAction::Show => {
+                out.push_str(&text[s.start..s.end]);
+            }
+            RedactAction::Redact => {
+                out.push('[');
+                out.push_str(&s.entity_type);
+                out.push(']');
+            }
+        }
         pos = s.end;
     }
     out.push_str(&text[pos..]);

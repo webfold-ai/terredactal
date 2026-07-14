@@ -1,0 +1,18 @@
+# Build output
+runners/target/
+__pycache__/
+*.pyc
+
+# Large / regenerable intermediates (NOTE: git .gitignore has no inline comments
+# — every pattern must be on its own line)
+results/scan_work/
+results/detections/
+results/timing/
+
+# Secret-shaped synthetic fixtures. The corpus + the packed scan files embed
+# AWS/Stripe/GitHub-key-shaped strings and JWTs by design, which would trip
+# GitHub push protection and secret scanners. Deterministic (seeded) —
+# regenerate with:  python3 corpus/gen_corpus.py --n 600
+# Committed instead: the generator, the runners, and results/*.{json,md}.
+corpus/corpus.jsonl
+corpus/gold.jsonl

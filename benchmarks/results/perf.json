@@ -1,0 +1,65 @@
+{
+  "pii-svc": {
+    "lang": "rust",
+    "mb_per_s": 29.14,
+    "docs_per_s": 185734.0,
+    "us_per_doc": 5.384,
+    "us_per_doc_best": 5.372,
+    "init_ms": 0.0,
+    "peak_rss_mb": 6.1,
+    "repeats": 800,
+    "corpus_bytes": 98693,
+    "docs": 600,
+    "binary_kb": 2081.0
+  },
+  "worka": {
+    "lang": "rust",
+    "mb_per_s": 11.31,
+    "docs_per_s": 72085.0,
+    "us_per_doc": 13.872,
+    "us_per_doc_best": 13.676,
+    "init_ms": 8.23,
+    "peak_rss_mb": 7.2,
+    "repeats": 800,
+    "corpus_bytes": 98693,
+    "docs": 600,
+    "binary_kb": 2079.0
+  },
+  "cloakrs": {
+    "lang": "rust",
+    "mb_per_s": 6.8,
+    "docs_per_s": 43368.0,
+    "us_per_doc": 23.058,
+    "us_per_doc_best": 22.896,
+    "init_ms": 0.01,
+    "peak_rss_mb": 8.1,
+    "repeats": 800,
+    "corpus_bytes": 98693,
+    "docs": 600,
+    "binary_kb": 2489.0
+  },
+  "datafog": {
+    "lang": "python",
+    "mb_per_s": 1.17,
+    "docs_per_s": 7446.0,
+    "us_per_doc": 134.294,
+    "us_per_doc_best": 131.153,
+    "init_ms": 167.54,
+    "peak_rss_mb": 32.9,
+    "repeats": 60,
+    "corpus_bytes": 98693,
+    "docs": 600
+  },
+  "presidio": {
+    "lang": "python",
+    "mb_per_s": 0.01,
+    "docs_per_s": 59.0,
+    "us_per_doc": 17005.1,
+    "us_per_doc_best": 15513.322,
+    "init_ms": 3382.6,
+    "peak_rss_mb": 784.6,
+    "repeats": 1,
+    "corpus_bytes": 98693,
+    "docs": 600
+  }
+}

@@ -16,10 +16,11 @@ use crate::merge::Span;
 
 /// The context key is a `KGRAM`-byte window — long enough that a specific PII value's window is
 /// unseen in prose, hashed whole to one load (the hashmap, independent of key length).
-const KGRAM: usize = 8;
-/// The seen-set is `2^SEEN_BITS` bits (64 Mbit = 8 MB). Prose fills it sparsely; a window it never
-/// saw collides to a set bit only rarely (the Bloom-style false-"seen" rate).
-const SEEN_BITS: u32 = 26;
+pub const KGRAM: usize = 8;
+/// The seen-set is `2^SEEN_BITS` bits (256 Mbit = 32 MB). 4× the prior capacity cuts Bloom
+/// collisions from ~16% to ~4% at this corpus size, so short PII like "aidenpark" is far less
+/// likely to falsely appear "seen" by the prose model.
+const SEEN_BITS: u32 = 28;
 /// A PII span is a sustained irreducible run (≥ this many bytes whose window the prose never saw).
 const MIN_LEN: usize = 8;
 
@@ -39,6 +40,10 @@ fn slot(window: u64) -> usize {
 
 /// A compact, diverse English seed — production should point `PII_RESONANCE_PROSE` at a real corpus
 /// (the larger the prose, the better the `KGRAM`-window coverage); this is the zero-config default.
+/// The bundled English prose seed — the declarative readout ([`crate::declare`]) declares this as
+/// the `O` (not-PII) class, so "PII = ¬prose" is one declaration among the rest.
+pub const PROSE_SEED: &str = ENGLISH_PROSE;
+
 const ENGLISH_PROSE: &str = "\
 The quick brown fox jumps over the lazy dog while the children play in the garden near the old house. \
 Our team reviewed the request last week and the operator recorded the following information for the file \
@@ -90,7 +95,8 @@ impl Model {
     /// **The coordinate read — one hashed GET, one load.** The window is irreducible iff the prose
     /// never saw it (its bucket bit is unset): B/U Being (the PII) vs NB Null (the prose redundancy).
     #[inline]
-    fn is_unseen(&self, window: u64) -> bool {
+    #[must_use]
+    pub fn is_unseen(&self, window: u64) -> bool {
         let s = slot(window);
         self.seen[s >> 6] & (1u64 << (s & 63)) == 0
     }

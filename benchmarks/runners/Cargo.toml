@@ -1,0 +1,15 @@
+# Standalone workspace for the benchmark runners. The `[workspace]` table here
+# detaches this subtree from the parent pii-svc workspace (members = crates/*),
+# so these throwaway runner crates never ship in the published crates.
+[workspace]
+resolver = "2"
+members = ["harness", "piisvc", "worka", "cloakrs"]
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1

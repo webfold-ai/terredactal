@@ -26,6 +26,7 @@ tracing = { workspace = true }
 gline-rs = { workspace = true, optional = true }
 orp = { workspace = true, optional = true }
 hf-hub = { workspace = true, optional = true }
+tregex = { version = "0.1.0", path = "../../../tregex" }
 
 [lints]
 workspace = true
