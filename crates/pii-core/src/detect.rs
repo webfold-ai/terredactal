@@ -398,6 +398,14 @@ fn ipv6_at(t: &[u8], i: usize) -> Option<usize> {
     while j < n && hexc(t[j]) {
         j += 1;
     }
+    // A word character right after the run (`::dark`, `a:b:cx`) means the run is the start of a
+    // longer token, not an address; the left side is checked the same way.
+    if i > 0 && is_word(t[i - 1]) {
+        return None;
+    }
+    if j < n && is_word(t[j]) {
+        return None;
+    }
     let run = &t[i..j];
     if run.contains(&b':') && run.iter().any(u8::is_ascii_hexdigit) {
         if let Ok(s) = std::str::from_utf8(run) {
@@ -801,6 +809,10 @@ mod tests {
         assert!(has("from 2001:db8::1 and fe80::1", "IP_ADDRESS"));
         // a MAC address / clock time / bare `::` are not IPv6.
         assert!(!has("mac 00:1A:2B:3C:4D:5E at 12:34:56 path ::", "IP_ADDRESS"));
+        // Rust paths and prose with `::` followed by hex-looking letters are not IPv6 (`::da` in `ies::dark`).
+        assert!(!has("see `domain-ontologies::darkweb` catalogue", "IP_ADDRESS"));
+        assert!(!has("use std::fmt::Debug and core::cell", "IP_ADDRESS"));
+        assert!(has("addr=::1 ok", "IP_ADDRESS") && has("[fe80::1]:80", "IP_ADDRESS"));
     }
 
     #[test]
