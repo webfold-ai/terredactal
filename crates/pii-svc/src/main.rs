@@ -326,7 +326,15 @@ async fn redact(
         )
             .into_response();
     };
-    let resp: RedactResponse = state.engine.redact(&req.text);
+    // One span per request so the OTLP exporter (if configured) has something to send. Sizes and
+    // counts only: never the text, the redacted text, or a finding's value.
+    let span = tracing::info_span!(
+        "redact",
+        text_bytes = req.text.len(),
+        findings = tracing::field::Empty
+    );
+    let resp: RedactResponse = span.in_scope(|| state.engine.redact(&req.text));
+    span.record("findings", resp.findings.len());
     (StatusCode::OK, Json(resp)).into_response()
 }
 
