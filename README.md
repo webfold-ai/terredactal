@@ -318,6 +318,7 @@ charts/pii-svc/                 Helm chart — HA Kubernetes deploy via Gateway 
 | `PII_IDENTITY_TERMS` | *(unset)* | inline `;`-separated identity-denylist terms |
 | `PII_MODEL_ID` | `knowledgator/gliner-pii-base-v1.0` | HF Hub repo for the GLiNER-PII model |
 | `PII_LABELS` | *(built-in PII set)* | comma-separated override of the NER entity labels |
+| `PII_NER_THREADS` | *(`gline-rs` default, 4)* | ONNX Runtime threads for the NER pass |
 | `HF_TOKEN` | *(unset)* | Hugging Face token (gated repos / rate limits) |
 | `HF_HOME` | *(`hf-hub` default)* | model cache dir (the compose volume mounts `/var/cache/pii-model`) |
 | `RUST_LOG` | `info` | `tracing` EnvFilter |

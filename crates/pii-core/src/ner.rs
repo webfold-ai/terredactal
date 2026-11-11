@@ -123,14 +123,35 @@ mod backend {
     use anyhow::{Context, Result};
 
     // gline-rs is exported as the `gliner` crate.
+    use gliner::model::output::decoded::SpanOutput;
+    use gliner::model::pipeline::span::SpanMode;
     use gliner::model::pipeline::token::TokenMode;
     use gliner::model::{input::text::TextInput, params::Parameters, GLiNER};
     use orp::params::RuntimeParameters;
 
+    /// `GLiNER` checkpoints come in two architectures with different ONNX inputs: span mode
+    /// (`span_idx` / `span_mask`; the default `knowledgator/gliner-pii-base-v1.0` is one) and
+    /// token mode. Driving a model with the wrong pipeline fails on *every* inference with
+    /// "input tensors mismatch", which the fail-soft engine would turn into a silent
+    /// regex-only service, so the mode is established once at load time.
+    enum Model {
+        Span(GLiNER<SpanMode>),
+        Token(GLiNER<TokenMode>),
+    }
+
+    impl Model {
+        fn inference(&self, input: TextInput) -> gliner::util::result::Result<SpanOutput> {
+            match self {
+                Model::Span(m) => m.inference(input),
+                Model::Token(m) => m.inference(input),
+            }
+        }
+    }
+
     /// A loaded `GLiNER` model + the configured label set. Holds an ONNX session; build once at
     /// startup and share (`Arc`) — `inference` is the cheap part, `new` is not.
     pub struct NerEngine {
-        model: GLiNER<TokenMode>,
+        model: Model,
         labels: Vec<String>,
         score: f32,
     }
@@ -151,15 +172,51 @@ mod backend {
                 .get("onnx/model.onnx")
                 .or_else(|_| repo.get("model.onnx"))
                 .with_context(|| format!("fetch ONNX weights for {}", cfg.model_id))?;
-            let model = GLiNER::<TokenMode>::new(
-                Parameters::default(),
-                RuntimeParameters::default(),
-                tokenizer.to_str().context("tokenizer path not UTF-8")?,
-                model_path.to_str().context("model path not UTF-8")?,
-            )
+            let tokenizer = tokenizer.to_str().context("tokenizer path not UTF-8")?;
+            let model_path = model_path.to_str().context("model path not UTF-8")?;
+            // `PII_NER_THREADS` sets the ONNX Runtime thread count (gline-rs defaults to 4).
+            let threads = std::env::var("PII_NER_THREADS")
+                .ok()
+                .and_then(|t| t.trim().parse::<usize>().ok())
+                .filter(|&t| t > 0);
+            let runtime = || {
+                let rt = RuntimeParameters::default();
+                match threads {
+                    Some(t) => rt.with_threads(t),
+                    None => rt,
+                }
+            };
             // gline-rs returns `Box<dyn Error + Send + Sync>`, which doesn't impl `Error` — so
             // `anyhow::Context` doesn't apply; map it to an `anyhow::Error` carrying the message.
-            .map_err(|e| anyhow::anyhow!("construct GLiNER model: {e}"))?;
+            let span =
+                GLiNER::<SpanMode>::new(Parameters::default(), runtime(), tokenizer, model_path)
+                    .map_err(|e| anyhow::anyhow!("construct GLiNER model: {e}"))?;
+            // One probe inference decides the mode: a span-mode pipeline cannot feed a token-mode
+            // model (and vice versa), and the mismatch only surfaces when inference runs.
+            let probe = TextInput::from_str(&["probe"], &["person name"])
+                .map_err(|e| anyhow::anyhow!("build GLiNER probe input: {e}"))?;
+            let model = match span.inference(probe) {
+                Ok(_) => Model::Span(span),
+                Err(span_err) => {
+                    drop(span);
+                    let token = GLiNER::<TokenMode>::new(
+                        Parameters::default(),
+                        runtime(),
+                        tokenizer,
+                        model_path,
+                    )
+                    .map_err(|e| anyhow::anyhow!("construct GLiNER model: {e}"))?;
+                    let probe = TextInput::from_str(&["probe"], &["person name"])
+                        .map_err(|e| anyhow::anyhow!("build GLiNER probe input: {e}"))?;
+                    token.inference(probe).map_err(|token_err| {
+                        anyhow::anyhow!(
+                            "{} runs in neither GLiNER mode (span: {span_err}; token: {token_err})",
+                            cfg.model_id
+                        )
+                    })?;
+                    Model::Token(token)
+                }
+            };
             Ok(Self {
                 model,
                 labels: cfg.labels.clone(),
