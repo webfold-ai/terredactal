@@ -1,12 +1,15 @@
 //! `cargo run -p pii-svc --example piibench -- ~/Workspace/pii-bench/pii_datasets`
 //!
-//! Scores the regex+checksum pass against PIIBench raw datasets (ai4privacy_400k,
-//! gretel_finance) on the entity types our engine explicitly supports.
+//! Scores the regex+checksum pass against `PIIBench` raw datasets (`ai4privacy_400k`,
+//! `gretel_finance`) on the entity types our engine explicitly supports.
 //! Both gold labels and engine predictions are normalised to canonical names so the
 //! type-aware `score_overlap` function can match them.
 //!
 //! With --ner (requires pii-core/song-ner feature + env vars), scores the combined
 //! regex+NER engine on the SAME rows and prints a side-by-side comparison table.
+
+// A command-line report: stdout/stderr are the output.
+#![allow(clippy::print_stdout, clippy::print_stderr)]
 
 use pii_core::{
     eval::{f1, score_overlap},
@@ -49,7 +52,7 @@ const SUPPORTED_ALL: &[&str] = &[
     "DATE",
 ];
 
-/// Map the engine's emitted entity_type to a canonical benchmark name.
+/// Map the engine's emitted `entity_type` to a canonical benchmark name.
 fn canon_engine(t: &str, ner_mode: bool) -> Option<&'static str> {
     match t {
         // Regex pass types
@@ -101,7 +104,7 @@ fn canon_ai4privacy(label: &str) -> Option<&'static str> {
     }
 }
 
-/// Map a gretel_finance label to a canonical benchmark name.
+/// Map a `gretel_finance` label to a canonical benchmark name.
 fn canon_gretel(label: &str) -> Option<&'static str> {
     match label {
         "email" => Some("EMAIL"),
@@ -147,18 +150,17 @@ fn load_ai4privacy(dir: &Path, limit: usize) -> Vec<Row> {
         if rows.len() >= limit {
             break;
         }
-        let line = line.unwrap();
-        let v: Value = match serde_json::from_str(&line) {
-            Ok(v) => v,
-            _ => continue,
+        // a read error ends the file (it would otherwise repeat forever)
+        let Ok(line) = line else { break };
+        let Ok(v) = serde_json::from_str::<Value>(&line) else {
+            continue;
         };
         let text = match v["source_text"].as_str() {
             Some(t) => t.to_string(),
             None => continue,
         };
-        let mask = match v["privacy_mask"].as_array() {
-            Some(m) => m,
-            None => continue,
+        let Some(mask) = v["privacy_mask"].as_array() else {
+            continue;
         };
         if mask.is_empty() {
             continue;
@@ -205,10 +207,10 @@ fn load_gretel(dir: &Path, limit: usize) -> Vec<Row> {
         if rows.len() >= limit {
             break;
         }
-        let line = line.unwrap();
-        let v: Value = match serde_json::from_str(&line) {
-            Ok(v) => v,
-            _ => continue,
+        // a read error ends the file (it would otherwise repeat forever)
+        let Ok(line) = line else { break };
+        let Ok(v) = serde_json::from_str::<Value>(&line) else {
+            continue;
         };
         let text = match v["generated_text"].as_str() {
             Some(t) => t.to_string(),
@@ -216,9 +218,8 @@ fn load_gretel(dir: &Path, limit: usize) -> Vec<Row> {
         };
         let spans_raw = v["pii_spans"].as_str().unwrap_or("[]");
         let spans: Value = serde_json::from_str(spans_raw).unwrap_or(Value::Array(vec![]));
-        let spans = match spans.as_array() {
-            Some(a) => a,
-            None => continue,
+        let Some(spans) = spans.as_array() else {
+            continue;
         };
 
         let gold: Vec<_> = spans
@@ -250,15 +251,14 @@ fn load_gretel(dir: &Path, limit: usize) -> Vec<Row> {
 
 // ── Scoring ──────────────────────────────────────────────────────────────────────────────────────
 
+/// `(tp, fp, fn)` per key (entity type, or dataset source).
+type Counts = HashMap<String, (usize, usize, usize)>;
+
 fn score_rows(
     rows: &[Row],
     engine: &Engine,
     ner_mode: bool,
-) -> (
-    HashMap<String, (usize, usize, usize)>,
-    (usize, usize, usize),
-    HashMap<String, (usize, usize, usize)>,
-) {
+) -> (Counts, (usize, usize, usize), Counts) {
     let mut type_counts: HashMap<String, (usize, usize, usize)> = SUPPORTED_ALL
         .iter()
         .map(|&t| (t.to_string(), (0usize, 0usize, 0usize)))
@@ -289,7 +289,9 @@ fn score_rows(
                 .cloned()
                 .collect();
             let (tp, fp, fn_) = score_overlap(&gold_t, &pred_t, 0.80);
-            let e = type_counts.get_mut(typ).unwrap();
+            let Some(e) = type_counts.get_mut(typ) else {
+                continue;
+            };
             e.0 += tp;
             e.1 += fp;
             e.2 += fn_;
@@ -332,10 +334,7 @@ fn print_table(
             continue;
         }
         let (p, r, f) = f1(tp, fp, fn_);
-        println!(
-            "  {:<16} {:>8} {:>8} {:>8}   {:>6.3} {:>6.3} {:>6.3}",
-            typ, tp, fp, fn_, p, r, f
-        );
+        println!("  {typ:<16} {tp:>8} {fp:>8} {fn_:>8}   {p:>6.3} {r:>6.3} {f:>6.3}");
     }
     println!("  {}", "─".repeat(68));
     let (tp, fp, fn_) = agg;
@@ -346,7 +345,7 @@ fn print_table(
     );
     println!();
     let mut src_vec: Vec<_> = src_counts.iter().collect();
-    src_vec.sort_by_key(|(s, _)| s.clone());
+    src_vec.sort_by_key(|(s, _)| (*s).clone());
     for (src, (tp, fp, fn_)) in &src_vec {
         let (p, r, f) = f1(*tp, *fp, *fn_);
         println!("    {src:<16}  P={p:.3}  R={r:.3}  F1={f:.3}");
@@ -387,10 +386,7 @@ fn print_comparison(
         } else {
             ""
         };
-        println!(
-            "  {:<16}  {:>7.3}  {:>7.3}  {:>+7.3}{}",
-            typ, rf, nf, delta, flag
-        );
+        println!("  {typ:<16}  {rf:>7.3}  {nf:>7.3}  {delta:>+7.3}{flag}");
     }
     println!("  {}", "─".repeat(46));
     let (_, _, rf) = f1(ragg.0, ragg.1, ragg.2);
@@ -420,11 +416,13 @@ fn main() {
         .iter()
         .skip(1)
         .find(|a| !a.starts_with('-') && a.parse::<usize>().is_err())
-        .map(PathBuf::from)
-        .unwrap_or_else(|| {
-            let home = std::env::var("HOME").unwrap_or_default();
-            PathBuf::from(home).join("Workspace/pii-bench/pii_datasets")
-        });
+        .map_or_else(
+            || {
+                let home = std::env::var("HOME").unwrap_or_default();
+                PathBuf::from(home).join("Workspace/pii-bench/pii_datasets")
+            },
+            PathBuf::from,
+        );
 
     let regex_engine = Engine::new(
         PassConfig {
@@ -481,8 +479,8 @@ fn main() {
 
     // ── NER pass + comparison ──────────────────────────────────────────────────────────────────
     if let Some(ref ne) = ner_engine {
-        let (ntc, nagg, _nsrc) = score_rows(&rows, ne, true);
-        print_table("Regex + NER pass (song SmolLM2-135M)", &ntc, nagg, &_nsrc);
+        let (ntc, nagg, nsrc) = score_rows(&rows, ne, true);
+        print_table("Regex + NER pass (song SmolLM2-135M)", &ntc, nagg, &nsrc);
         print_comparison(rows.len(), &rtc, ragg, &ntc, nagg);
 
         let (_, _, rf) = f1(ragg.0, ragg.1, ragg.2);

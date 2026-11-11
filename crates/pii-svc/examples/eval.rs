@@ -3,6 +3,9 @@
 //! Runs every eval case through the appropriate pass, prints a P/R/F1 table per category,
 //! and shows a false-positive breakdown. Does NOT exit non-zero on failures — diagnostic only.
 
+// A command-line report: stdout/stderr are the output.
+#![allow(clippy::print_stdout, clippy::print_stderr)]
+
 use pii_core::{
     eval::{eval_cases, f1, score_exact, score_overlap, EvalCase},
     resonance, Engine, PassConfig,
@@ -32,6 +35,7 @@ fn prf_row(label: &str, tp: usize, fp: usize, fn_: usize, n_cases: usize) {
     );
 }
 
+#[allow(clippy::too_many_lines)] // a linear report, one section after another
 fn main() {
     // Build engines once — the resonance model construction is the expensive part.
     let regex_engine = Engine::new(

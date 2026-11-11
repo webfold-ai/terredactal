@@ -10,11 +10,24 @@ pub struct EvalCase {
     pub note: &'static str,
 }
 
+/// Locate `needle` in `text` and label it `etype`.
+///
+/// Panics if a fixture names a needle that is not in its own text: that is a bug in the labeled
+/// dataset below, and silently dropping the case would make the eval report look better than the
+/// detectors are. This is the one deliberate `panic` in the crate, and it is unreachable from the
+/// redaction path.
+#[allow(clippy::panic)]
 fn sp(text: &str, needle: &str, etype: &str) -> (String, usize, usize) {
     let s = text
         .find(needle)
-        .unwrap_or_else(|| panic!("eval span: needle {:?} not in {:?}", needle, text));
+        .unwrap_or_else(|| panic!("eval span: needle {needle:?} not in {text:?}"));
     (etype.to_string(), s, s + needle.len())
+}
+
+/// ASCII digit for `d` (`0..=9`). The fixtures only ever pass computed decimal digits; anything
+/// else maps to `'0'` rather than panicking.
+fn digit(d: u32) -> char {
+    char::from_digit(d, 10).unwrap_or('0')
 }
 
 /// Accumulate `(tp, fp, fn_)` for **exact-match** span evaluation (i2b2 standard).
@@ -95,6 +108,10 @@ pub fn f1(tp: usize, fp: usize, fn_: usize) -> (f32, f32, f32) {
 
 /// Build the full labeled evaluation dataset. All checksum-valid values are computed at runtime
 /// using the same formulas as `intl.rs` so they stay correct if validators change.
+///
+/// # Panics
+///
+/// If a fixture's needle does not occur in its own text (a bug in this dataset, never in input).
 #[allow(clippy::too_many_lines)]
 pub fn eval_cases() -> Vec<EvalCase> {
     let mut cases: Vec<EvalCase> = Vec::new();
@@ -280,7 +297,7 @@ pub fn eval_cases() -> Vec<EvalCase> {
         let rrn: String = base
             .iter()
             .chain(std::iter::once(&check))
-            .map(|&d| char::from_digit(d, 10).unwrap())
+            .map(|&d| digit(d))
             .collect();
         let rrn_fmt = format!("{}-{}", &rrn[..6], &rrn[6..]);
         let text = format!("RRN: {rrn_fmt} verified.");
@@ -317,7 +334,7 @@ pub fn eval_cases() -> Vec<EvalCase> {
         let nid: String = base
             .iter()
             .chain(std::iter::once(&check))
-            .map(|&d| char::from_digit(d, 10).unwrap())
+            .map(|&d| digit(d))
             .collect();
         let text = format!("Thai ID: {nid}.");
         let spn = sp(&text, &nid, "TH_NID");
@@ -336,10 +353,7 @@ pub fn eval_cases() -> Vec<EvalCase> {
         const MAP: &[u8; 11] = b"10X98765432";
         let base: [u32; 17] = [1, 1, 0, 1, 0, 5, 1, 9, 4, 9, 1, 2, 3, 1, 0, 0, 2];
         let sum: u32 = (0..17).map(|i| base[i] * W[i]).sum();
-        let mut ric: String = base
-            .iter()
-            .map(|&d| char::from_digit(d, 10).unwrap())
-            .collect();
+        let mut ric: String = base.iter().map(|&d| digit(d)).collect();
         ric.push(MAP[(sum % 11) as usize] as char);
         let text = format!("RIC: {ric}.");
         let spn = sp(&text, &ric, "CN_RIC");
@@ -359,10 +373,7 @@ pub fn eval_cases() -> Vec<EvalCase> {
         let even = d[1] + d[3] + d[5] + d[7];
         d[9] = (odd * 7 + 100 - even) % 10;
         d[10] = d[..10].iter().sum::<u32>() % 10;
-        let tckn: String = d
-            .iter()
-            .map(|&x| char::from_digit(x, 10).unwrap())
-            .collect();
+        let tckn: String = d.iter().map(|&x| digit(x)).collect();
         let text = format!("Kimlik no: {tckn}.");
         let spn = sp(&text, &tckn, "TR_TCKN");
         cases.push(EvalCase {
@@ -383,7 +394,7 @@ pub fn eval_cases() -> Vec<EvalCase> {
         let pesel: String = base
             .iter()
             .chain(std::iter::once(&check))
-            .map(|&d| char::from_digit(d, 10).unwrap())
+            .map(|&d| digit(d))
             .collect();
         let text = format!("PESEL: {pesel}.");
         let spn = sp(&text, &pesel, "PL_PESEL");
@@ -406,10 +417,7 @@ pub fn eval_cases() -> Vec<EvalCase> {
         }
         let r = sum % 11;
         d[11] = if r <= 1 { 0 } else { 11 - r };
-        let my_num: String = d
-            .iter()
-            .map(|&x| char::from_digit(x, 10).unwrap())
-            .collect();
+        let my_num: String = d.iter().map(|&x| digit(x)).collect();
         let text = format!("Individual number: {my_num}.");
         let spn = sp(&text, &my_num, "JP_MYNUMBER");
         cases.push(EvalCase {
@@ -446,7 +454,7 @@ pub fn eval_cases() -> Vec<EvalCase> {
         let uid: String = base
             .iter()
             .chain(std::iter::once(&check))
-            .map(|&d| char::from_digit(d as u32, 10).unwrap())
+            .map(|&d| digit(d as u32))
             .collect();
         let text = format!("Aadhaar UID: {uid}.");
         let spn = sp(&text, &uid, "IN_AADHAAR");

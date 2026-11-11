@@ -66,22 +66,22 @@ fn bench_detect(c: &mut Criterion) {
 
     grp.throughput(Throughput::Bytes(MIXED_1KB.len() as u64));
     grp.bench_function("1kb_mixed_pii", |b| {
-        b.iter(|| engine_regex.redact(MIXED_1KB))
+        b.iter(|| engine_regex.redact(MIXED_1KB));
     });
 
     grp.throughput(Throughput::Bytes(text_10kb.len() as u64));
     grp.bench_function("10kb_mixed_pii", |b| {
-        b.iter(|| engine_regex.redact(&text_10kb))
+        b.iter(|| engine_regex.redact(&text_10kb));
     });
 
     grp.throughput(Throughput::Bytes(text_100kb.len() as u64));
     grp.bench_function("100kb_mixed_pii", |b| {
-        b.iter(|| engine_regex.redact(&text_100kb))
+        b.iter(|| engine_regex.redact(&text_100kb));
     });
 
     grp.throughput(Throughput::Bytes(CLEAN_1KB.len() as u64));
     grp.bench_function("1kb_clean_prose", |b| {
-        b.iter(|| engine_regex.redact(CLEAN_1KB))
+        b.iter(|| engine_regex.redact(CLEAN_1KB));
     });
 
     grp.finish();
@@ -96,17 +96,17 @@ fn bench_resonance(c: &mut Criterion) {
 
     grp.throughput(Throughput::Bytes(WITH_SECRET_1KB.len() as u64));
     grp.bench_function("1kb_with_secret", |b| {
-        b.iter(|| resonance::scan_with(&model, WITH_SECRET_1KB))
+        b.iter(|| resonance::scan_with(&model, WITH_SECRET_1KB));
     });
 
     grp.throughput(Throughput::Bytes(CLEAN_1KB.len() as u64));
     grp.bench_function("1kb_clean_prose", |b| {
-        b.iter(|| resonance::scan_with(&model, CLEAN_1KB))
+        b.iter(|| resonance::scan_with(&model, CLEAN_1KB));
     });
 
     grp.throughput(Throughput::Bytes(text_10kb.len() as u64));
     grp.bench_function("10kb_with_secrets", |b| {
-        b.iter(|| resonance::scan_with(&model, &text_10kb))
+        b.iter(|| resonance::scan_with(&model, &text_10kb));
     });
 
     grp.finish();

@@ -1,7 +1,7 @@
 //! Song Transformer NER backend (`PII_NER_BACKEND=song`).
 //!
 //! When the `song-ner` feature is compiled, this module exposes a real `SongNerEngine` that calls
-//! the emitted-C song Transformer via FFI, tokenizes input with a HuggingFace `tokenizer.json`,
+//! the emitted-C song Transformer via FFI, tokenizes input with a `HuggingFace` `tokenizer.json`,
 //! and parses JSON output from the generative NER prompt. Without the feature, the type is a
 //! zero-cost stub — `from_env` always returns `None` and `scan` always returns an empty vec.
 //!
@@ -24,7 +24,7 @@ use anyhow::Result;
 
 // ── Shared helpers (no FFI; compiled for the `song-ner` backend and for the unit tests) ───────────
 
-/// Build the ChatML instruction prompt for generative NER (SmolLM2-Instruct format).
+/// Build the `ChatML` instruction prompt for generative NER (SmolLM2-Instruct format).
 #[cfg(any(test, feature = "song-ner"))]
 pub(crate) fn build_ner_prompt(text: &str) -> String {
     // SmolLM2 uses ChatML: <|im_start|>role\ncontent<|im_end|>\n
@@ -55,20 +55,18 @@ pub(crate) fn build_ner_prompt(text: &str) -> String {
 ///   substring search on `text` alone could land on any unrelated occurrence of a common word.
 /// - An entity whose `text` is empty or does not occur in `original_text`.
 #[cfg(any(test, feature = "song-ner"))]
+#[allow(clippy::unnecessary_wraps)] // the `song-ner` caller returns this straight out of `scan`
 pub(crate) fn parse_ner_json(raw: &str, original_text: &str) -> Result<Vec<Span>> {
-    let json = match raw.find('{') {
-        Some(i) => &raw[i..],
-        None => return Ok(Vec::new()),
+    let Some(json) = raw.find('{').and_then(|i| raw.get(i..)) else {
+        return Ok(Vec::new());
     };
-    // Truncated output may not close the outer object; try to be lenient, but serde_json
-    // requires valid JSON so we just return empty on any parse error.
-    let v: serde_json::Value = match serde_json::from_str(json) {
-        Ok(v) => v,
-        Err(_) => return Ok(Vec::new()),
+    // Truncated output may not close the outer object; serde_json requires valid JSON, so any
+    // parse error yields an empty result.
+    let Ok(v) = serde_json::from_str::<serde_json::Value>(json) else {
+        return Ok(Vec::new());
     };
-    let entities = match v.get("entities").and_then(|e| e.as_array()) {
-        Some(a) => a,
-        None => return Ok(Vec::new()),
+    let Some(entities) = v.get("entities").and_then(|e| e.as_array()) else {
+        return Ok(Vec::new());
     };
     let text_len = original_text.len();
     let offset = |ent: &serde_json::Value, key: &str| -> Option<usize> {
@@ -342,6 +340,7 @@ impl SongNerEngine {
 // ── Tests ─────────────────────────────────────────────────────────────────────────────────────────
 
 #[cfg(test)]
+#[allow(clippy::unwrap_used)]
 mod tests {
     use super::*;
 
@@ -480,9 +479,7 @@ mod tests {
     fn valid_and_invalid_entities_mixed() {
         // One good, one with end out-of-range.
         let t = text();
-        let raw = format!(
-            r#"{{"entities":[{{"text":"Alice","entity_type":"PERSON","start":8,"end":13}},{{"text":"X","entity_type":"PERSON","start":0,"end":99999}}]}}"#,
-        );
+        let raw = r#"{"entities":[{"text":"Alice","entity_type":"PERSON","start":8,"end":13},{"text":"X","entity_type":"PERSON","start":0,"end":99999}]}"#.to_string();
         let spans = parse_ner_json(&raw, t).unwrap();
         assert_eq!(spans.len(), 1);
         assert_eq!(spans[0].start, 8);

@@ -847,6 +847,7 @@ fn emit_action(
 
 /// Scan `text` for every deterministic identifier/credential in ONE web sweep.
 #[must_use]
+#[allow(clippy::too_many_lines)] // one linear sweep; splitting it would only move the state around
 pub fn scan(text: &str) -> Vec<Span> {
     let reg = registry();
     let t = text.as_bytes();
