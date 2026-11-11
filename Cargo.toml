@@ -39,9 +39,12 @@ serde_json = "1"
 anyhow = "1"
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
-opentelemetry = "0.32"
-opentelemetry_sdk = { version = "0.32", features = ["rt-tokio"] }
-opentelemetry-otlp = { version = "0.32", default-features = false, features = ["trace", "http-proto", "reqwest-client"] }
+opentelemetry = "0.33"
+# `experimental_trace_batch_span_processor_with_async_runtime`: the OTLP exporter is built with the
+# async `reqwest-client`, which needs a Tokio reactor. The SDK's default BatchSpanProcessor exports
+# from a plain OS thread (no reactor), so pii-svc uses the Tokio-runtime batch processor instead.
+opentelemetry_sdk = { version = "0.33", features = ["rt-tokio", "experimental_trace_batch_span_processor_with_async_runtime"] }
+opentelemetry-otlp = { version = "0.33", default-features = false, features = ["trace", "http-proto", "reqwest-client"] }
 tracing-opentelemetry = "0.34"
 # GLiNER inference engine (ONNX-backed via `ort`) + its runtime-params helper crate + the
 # Hugging Face Hub model downloader. All MIT/Apache-2.0. NOTE: `gline-rs` is young — the public

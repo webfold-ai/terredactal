@@ -112,13 +112,13 @@ async fn main() -> anyhow::Result<()> {
 /// Init the global `tracing` subscriber: env-filter (`RUST_LOG`, default `info`) + a stderr fmt
 /// layer + — if `OTEL_EXPORTER_OTLP_ENDPOINT` is set — an OTLP/HTTP batch span exporter. Returns
 /// the tracer provider, if any, so `main` can `shutdown()` it (flush) on the way out.
-fn init_telemetry() -> Option<opentelemetry_sdk::trace::TracerProvider> {
+fn init_telemetry() -> Option<opentelemetry_sdk::trace::SdkTracerProvider> {
     let filter = tracing_subscriber::EnvFilter::try_from_default_env()
         .unwrap_or_else(|_| tracing_subscriber::EnvFilter::new("info"));
     let fmt = tracing_subscriber::fmt::layer()
         .with_writer(std::io::stderr)
         .boxed();
-    let provider: Option<opentelemetry_sdk::trace::TracerProvider> =
+    let provider: Option<opentelemetry_sdk::trace::SdkTracerProvider> =
         std::env::var("OTEL_EXPORTER_OTLP_ENDPOINT")
             .ok()
             .filter(|e| !e.trim().is_empty())
@@ -132,12 +132,20 @@ fn init_telemetry() -> Option<opentelemetry_sdk::trace::TracerProvider> {
                     .with_endpoint(format!("{}/v1/traces", endpoint.trim_end_matches('/')))
                     .build()
                     .ok()?; // exporter-build failure ⇒ run without trace export
-                let resource = opentelemetry_sdk::Resource::new([opentelemetry::KeyValue::new(
-                    "service.name",
-                    service,
-                )]);
-                let p = opentelemetry_sdk::trace::TracerProvider::builder()
-                    .with_batch_exporter(exporter, opentelemetry_sdk::runtime::Tokio)
+                let resource = opentelemetry_sdk::Resource::builder()
+                    .with_service_name(service)
+                    .build();
+                // The exporter uses the async reqwest client, so batches must be exported from
+                // inside the Tokio runtime: the SDK's default (thread-based) batch processor has
+                // no reactor and every export would fail.
+                let batch =
+                    opentelemetry_sdk::trace::span_processor_with_async_runtime::BatchSpanProcessor::builder(
+                        exporter,
+                        opentelemetry_sdk::runtime::Tokio,
+                    )
+                    .build();
+                let p = opentelemetry_sdk::trace::SdkTracerProvider::builder()
+                    .with_span_processor(batch)
                     .with_resource(resource)
                     .build();
                 opentelemetry::global::set_tracer_provider(p.clone());
