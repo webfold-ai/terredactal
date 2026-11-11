@@ -50,7 +50,12 @@ fn make_100kb(base: &str) -> String {
 
 fn bench_detect(c: &mut Criterion) {
     let engine_regex = Engine::new(
-        PassConfig { regex: true, ner: false, identity: false, resonance: false },
+        PassConfig {
+            regex: true,
+            ner: false,
+            identity: false,
+            resonance: false,
+        },
         None,
         None,
     );
@@ -109,7 +114,12 @@ fn bench_resonance(c: &mut Criterion) {
 
 fn bench_engine_redact(c: &mut Criterion) {
     let engine = Engine::new(
-        PassConfig { regex: true, ner: false, identity: false, resonance: false },
+        PassConfig {
+            regex: true,
+            ner: false,
+            identity: false,
+            resonance: false,
+        },
         None,
         None,
     );
@@ -117,9 +127,7 @@ fn bench_engine_redact(c: &mut Criterion) {
     let mut grp = c.benchmark_group("engine_redact");
 
     grp.throughput(Throughput::Bytes(MIXED_1KB.len() as u64));
-    grp.bench_function("regex_only_1kb", |b| {
-        b.iter(|| engine.redact(MIXED_1KB))
-    });
+    grp.bench_function("regex_only_1kb", |b| b.iter(|| engine.redact(MIXED_1KB)));
 
     grp.finish();
 }

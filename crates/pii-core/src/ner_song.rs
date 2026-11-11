@@ -149,7 +149,12 @@ mod inner {
         /// (argmax of the logits from the last prime step).
         fn song_prime(token_ids: *const c_int, n: c_int) -> c_int;
         /// One autoregressive step at `pos`. Returns the greedy next token.
-        fn song_decode_one(tok: c_int, pos: c_int, vocab_size: c_int, logits_out: *mut c_double) -> c_int;
+        fn song_decode_one(
+            tok: c_int,
+            pos: c_int,
+            vocab_size: c_int,
+            logits_out: *mut c_double,
+        ) -> c_int;
         fn song_free();
     }
 
@@ -166,15 +171,23 @@ mod inner {
         pub fn from_env() -> Option<Result<Self>> {
             let blob = match std::env::var("PII_SONG_MODEL") {
                 Ok(v) => v,
-                Err(e) => { eprintln!("[NER] PII_SONG_MODEL missing: {e}"); return None; }
+                Err(e) => {
+                    eprintln!("[NER] PII_SONG_MODEL missing: {e}");
+                    return None;
+                }
             };
             let layout = match std::env::var("PII_SONG_LAYOUT") {
                 Ok(v) => v,
-                Err(e) => { eprintln!("[NER] PII_SONG_LAYOUT missing: {e}"); return None; }
+                Err(e) => {
+                    eprintln!("[NER] PII_SONG_LAYOUT missing: {e}");
+                    return None;
+                }
             };
             eprintln!("[NER] loading blob={blob:?} layout={layout:?}");
             let result = Self::load(&blob, &layout);
-            if let Err(ref e) = result { eprintln!("[NER] load failed: {e}"); }
+            if let Err(ref e) = result {
+                eprintln!("[NER] load failed: {e}");
+            }
             Some(result)
         }
 
@@ -188,8 +201,9 @@ mod inner {
                 bail!("PII_SONG_LAYOUT path not found: {layout:?}");
             }
 
-            let tok_path = std::env::var("PII_SONG_TOKENIZER")
-                .context("PII_SONG_TOKENIZER must point to tokenizer.json when PII_NER_BACKEND=song")?;
+            let tok_path = std::env::var("PII_SONG_TOKENIZER").context(
+                "PII_SONG_TOKENIZER must point to tokenizer.json when PII_NER_BACKEND=song",
+            )?;
             let tokenizer = Tokenizer::from_file(&tok_path)
                 .map_err(|e| anyhow::anyhow!("load tokenizer from {tok_path:?}: {e}"))?;
 
@@ -216,7 +230,10 @@ mod inner {
             unsafe { song_init(c_layout.as_ptr(), c_blob.as_ptr(), threads) };
             eprintln!("[song_init] done");
 
-            Ok(SongNerEngine { vocab_size: voc, tokenizer })
+            Ok(SongNerEngine {
+                vocab_size: voc,
+                tokenizer,
+            })
         }
 
         pub fn scan(&self, text: &str) -> Result<Vec<Span>> {
@@ -242,7 +259,12 @@ mod inner {
                     gen.clear();
                 } else {
                     for step_idx in 0..MAX_DECODE - 1 {
-                        tok = song_decode_one(tok, n_prompt + step_idx as c_int, self.vocab_size, std::ptr::null_mut());
+                        tok = song_decode_one(
+                            tok,
+                            n_prompt + step_idx as c_int,
+                            self.vocab_size,
+                            std::ptr::null_mut(),
+                        );
                         if tok == EOS {
                             break;
                         }
@@ -266,7 +288,11 @@ mod inner {
                 .map_err(|e| anyhow::anyhow!("detokenize: {e}"))?;
             if std::env::var("PII_NER_DEBUG").is_ok() {
                 eprintln!("[NER DEBUG] input: {:?}", &text[..text.len().min(80)]);
-                eprintln!("[NER DEBUG] generated ({} tokens): {:?}", generated_ids.len(), &generated_text[..generated_text.len().min(200)]);
+                eprintln!(
+                    "[NER DEBUG] generated ({} tokens): {:?}",
+                    generated_ids.len(),
+                    &generated_text[..generated_text.len().min(200)]
+                );
             }
             parse_ner_json(&generated_text, text)
         }
@@ -296,8 +322,7 @@ impl SongNerEngine {
     /// Always returns `None` when the `song-ner` feature is not enabled.
     pub fn from_env() -> Option<Result<Self>> {
         #[cfg(feature = "song-ner")]
-        return inner::SongNerEngine::from_env()
-            .map(|r| r.map(|e| SongNerEngine { inner: e }));
+        return inner::SongNerEngine::from_env().map(|r| r.map(|e| SongNerEngine { inner: e }));
         #[cfg(not(feature = "song-ner"))]
         None
     }
@@ -377,7 +402,10 @@ mod tests {
     fn missing_entity_type_field_skipped() {
         let raw = r#"{"entities":[{"text":"Alice","start":8,"end":13}]}"#;
         let spans = parse_ner_json(raw, text()).unwrap();
-        assert!(spans.is_empty(), "entity without entity_type should be dropped");
+        assert!(
+            spans.is_empty(),
+            "entity without entity_type should be dropped"
+        );
     }
 
     #[test]
@@ -468,7 +496,10 @@ mod tests {
         let spans = parse_ner_json(raw, text()).unwrap();
         // normalize_entity should upper-case it
         assert!(
-            spans[0].entity_type.chars().all(|c| c.is_uppercase() || c == '_'),
+            spans[0]
+                .entity_type
+                .chars()
+                .all(|c| c.is_uppercase() || c == '_'),
             "entity_type should be normalised to UPPER_SNAKE, got {:?}",
             spans[0].entity_type
         );
@@ -533,9 +564,15 @@ mod tests {
             let Some(tok) = load_tok() else { return };
             let enc = tok.encode("Hello world", false).unwrap();
             let ids = enc.get_ids();
-            assert!(!ids.is_empty(), "tokenizer should produce at least one token");
+            assert!(
+                !ids.is_empty(),
+                "tokenizer should produce at least one token"
+            );
             // vocab IDs should all be < 2^17 (reasonable upper bound for any real tokenizer)
-            assert!(ids.iter().all(|&id| id < (1 << 17)), "token IDs look too large: {ids:?}");
+            assert!(
+                ids.iter().all(|&id| id < (1 << 17)),
+                "token IDs look too large: {ids:?}"
+            );
         }
 
         #[test]
@@ -544,10 +581,16 @@ mod tests {
             let prompt = super::super::build_ner_prompt("Alice works at Acme Corp.");
             let enc = tok.encode(prompt.as_str(), true).unwrap();
             let ids = enc.get_ids();
-            assert!(ids.len() > 10, "NER prompt should tokenize to more than 10 tokens");
+            assert!(
+                ids.len() > 10,
+                "NER prompt should tokenize to more than 10 tokens"
+            );
             let decoded = tok.decode(ids, true).unwrap();
             // After a BPE round-trip the prompt text should survive intact
-            assert!(decoded.contains("Alice"), "decoded prompt should contain the input text");
+            assert!(
+                decoded.contains("Alice"),
+                "decoded prompt should contain the input text"
+            );
         }
     }
 

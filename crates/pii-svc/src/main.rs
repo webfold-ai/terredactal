@@ -256,14 +256,23 @@ fn run_scan(mut paths: Vec<String>) -> anyhow::Result<()> {
 #[allow(clippy::print_stdout, clippy::print_stderr)]
 fn run_probe_corpus() -> anyhow::Result<()> {
     use pii_core::resonance::probe_corpus;
-    let path = std::env::args().nth(2).ok_or_else(|| {
-        anyhow::anyhow!("usage: pii-svc probe-corpus <path>")
-    })?;
+    let path = std::env::args()
+        .nth(2)
+        .ok_or_else(|| anyhow::anyhow!("usage: pii-svc probe-corpus <path>"))?;
     let bytes = std::fs::read(&path).with_context(|| format!("read {path:?}"))?;
     let q = probe_corpus(&bytes);
-    println!("drag         {drag}%      (RE-PAIR compression)", drag = q.drag_pct);
-    println!("bits/byte    {bpb:.2}     (unigram entropy; English ≈ 5–5.5, random ≈ 8.0)", bpb = q.bits_per_byte);
-    println!("fold         {fold:.1}%     ((8 − H₁) / 8 × 100)", fold = q.fold_pct);
+    println!(
+        "drag         {drag}%      (RE-PAIR compression)",
+        drag = q.drag_pct
+    );
+    println!(
+        "bits/byte    {bpb:.2}     (unigram entropy; English ≈ 5–5.5, random ≈ 8.0)",
+        bpb = q.bits_per_byte
+    );
+    println!(
+        "fold         {fold:.1}%     ((8 − H₁) / 8 × 100)",
+        fold = q.fold_pct
+    );
     println!("rating       {rating}", rating = q.rating);
     if q.rating == "poor" {
         eprintln!("WARN: corpus quality is 'poor' — resonance pass will produce false positives");

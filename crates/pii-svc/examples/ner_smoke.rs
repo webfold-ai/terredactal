@@ -19,7 +19,13 @@ fn main() {
     for text in &samples {
         println!("INPUT:  {text}");
         let resp = engine.redact(text);
-        println!("FINDS:  {:?}", resp.findings.iter().map(|f| (&f.entity_type, &text[f.start..f.end])).collect::<Vec<_>>());
+        println!(
+            "FINDS:  {:?}",
+            resp.findings
+                .iter()
+                .map(|f| (&f.entity_type, &text[f.start..f.end]))
+                .collect::<Vec<_>>()
+        );
         println!();
     }
 }

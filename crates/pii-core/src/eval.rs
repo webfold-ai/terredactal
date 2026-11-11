@@ -75,9 +75,21 @@ pub fn score_overlap(
 
 /// Compute `(precision, recall, F1)` from accumulated counts.
 pub fn f1(tp: usize, fp: usize, fn_: usize) -> (f32, f32, f32) {
-    let p = if tp + fp == 0 { 1.0 } else { tp as f32 / (tp + fp) as f32 };
-    let r = if tp + fn_ == 0 { 1.0 } else { tp as f32 / (tp + fn_) as f32 };
-    let f = if p + r < f32::EPSILON { 0.0 } else { 2.0 * p * r / (p + r) };
+    let p = if tp + fp == 0 {
+        1.0
+    } else {
+        tp as f32 / (tp + fp) as f32
+    };
+    let r = if tp + fn_ == 0 {
+        1.0
+    } else {
+        tp as f32 / (tp + fn_) as f32
+    };
+    let f = if p + r < f32::EPSILON {
+        0.0
+    } else {
+        2.0 * p * r / (p + r)
+    };
     (p, r, f)
 }
 
@@ -113,78 +125,150 @@ pub fn eval_cases() -> Vec<EvalCase> {
 
     // ── Category A — Structured PII (regex + checksum) ──────────────────────────────────────
 
-    pos!("Contact jane.doe@acmecorp.com.au for the invoice.",
-         "jane.doe@acmecorp.com.au", "EMAIL_ADDRESS", ["cat_a", "regex"],
-         "email address in a sentence");
+    pos!(
+        "Contact jane.doe@acmecorp.com.au for the invoice.",
+        "jane.doe@acmecorp.com.au",
+        "EMAIL_ADDRESS",
+        ["cat_a", "regex"],
+        "email address in a sentence"
+    );
 
-    pos!("Call us on 0412 345 678 today.",
-         "0412 345 678", "PHONE_NUMBER", ["cat_a", "regex"],
-         "AU mobile phone grouped format");
+    pos!(
+        "Call us on 0412 345 678 today.",
+        "0412 345 678",
+        "PHONE_NUMBER",
+        ["cat_a", "regex"],
+        "AU mobile phone grouped format"
+    );
 
-    pos!("Office line: +61 3 9876 5432.",
-         "+61 3 9876 5432", "PHONE_NUMBER", ["cat_a", "regex"],
-         "AU landline in E.164 format");
+    pos!(
+        "Office line: +61 3 9876 5432.",
+        "+61 3 9876 5432",
+        "PHONE_NUMBER",
+        ["cat_a", "regex"],
+        "AU landline in E.164 format"
+    );
 
-    pos!("Reach us at +1 415-555-1212.",
-         "+1 415-555-1212", "PHONE_NUMBER", ["cat_a", "regex"],
-         "US phone in E.164 — scanner captures full +1 prefix");
+    pos!(
+        "Reach us at +1 415-555-1212.",
+        "+1 415-555-1212",
+        "PHONE_NUMBER",
+        ["cat_a", "regex"],
+        "US phone in E.164 — scanner captures full +1 prefix"
+    );
 
-    pos!("TFN 123 456 782 on record.",
-         "123 456 782", "AU_TFN", ["cat_a", "regex"],
-         "AU TFN — ATO published valid example");
+    pos!(
+        "TFN 123 456 782 on record.",
+        "123 456 782",
+        "AU_TFN",
+        ["cat_a", "regex"],
+        "AU TFN — ATO published valid example"
+    );
 
-    pos!("ABN 51 824 753 556 registered.",
-         "51 824 753 556", "AU_ABN", ["cat_a", "regex"],
-         "AU ABN grouped");
+    pos!(
+        "ABN 51 824 753 556 registered.",
+        "51 824 753 556",
+        "AU_ABN",
+        ["cat_a", "regex"],
+        "AU ABN grouped"
+    );
 
     // Medicare: 4+5+1 digits; check = W·d[0..8] mod 10 == d[8], IRN = d[9]. Valid: d[8]=0, IRN=1.
-    pos!("Medicare: 2123 45670 1.",
-         "2123 45670 1", "AU_MEDICARE", ["cat_a", "regex"],
-         "AU Medicare 10-digit with IRN (Σ=170, 170%10=0=d[8])");
+    pos!(
+        "Medicare: 2123 45670 1.",
+        "2123 45670 1",
+        "AU_MEDICARE",
+        ["cat_a", "regex"],
+        "AU Medicare 10-digit with IRN (Σ=170, 170%10=0=d[8])"
+    );
 
-    pos!("Visa 4111 1111 1111 1111 expires 12/26.",
-         "4111 1111 1111 1111", "CREDIT_CARD", ["cat_a", "regex"],
-         "Visa test card — Luhn valid");
+    pos!(
+        "Visa 4111 1111 1111 1111 expires 12/26.",
+        "4111 1111 1111 1111",
+        "CREDIT_CARD",
+        ["cat_a", "regex"],
+        "Visa test card — Luhn valid"
+    );
 
-    pos!("MC 5500 0000 0000 0004 issued.",
-         "5500 0000 0000 0004", "CREDIT_CARD", ["cat_a", "regex"],
-         "Mastercard test card — Luhn valid");
+    pos!(
+        "MC 5500 0000 0000 0004 issued.",
+        "5500 0000 0000 0004",
+        "CREDIT_CARD",
+        ["cat_a", "regex"],
+        "Mastercard test card — Luhn valid"
+    );
 
-    pos!("SSN 219-09-9999 on file.",
-         "219-09-9999", "US_SSN", ["cat_a", "regex"],
-         "US SSN — valid area/group/serial");
+    pos!(
+        "SSN 219-09-9999 on file.",
+        "219-09-9999",
+        "US_SSN",
+        ["cat_a", "regex"],
+        "US SSN — valid area/group/serial"
+    );
 
-    pos!("Pay to GB82 WEST 1234 5698 7654 32.",
-         "GB82 WEST 1234 5698 7654 32", "IBAN", ["cat_a", "regex"],
-         "GB IBAN — canonical Wikipedia example");
+    pos!(
+        "Pay to GB82 WEST 1234 5698 7654 32.",
+        "GB82 WEST 1234 5698 7654 32",
+        "IBAN",
+        ["cat_a", "regex"],
+        "GB IBAN — canonical Wikipedia example"
+    );
 
-    pos!("NHS number 401 023 2137.",
-         "401 023 2137", "UK_NHS", ["cat_a", "regex"],
-         "UK NHS mod-11 valid (Σ=92, 11-92%11=7=d[9])");
+    pos!(
+        "NHS number 401 023 2137.",
+        "401 023 2137",
+        "UK_NHS",
+        ["cat_a", "regex"],
+        "UK NHS mod-11 valid (Σ=92, 11-92%11=7=d[9])"
+    );
 
-    pos!("NRIC: S1234567D issued.",
-         "S1234567D", "SG_NRIC", ["cat_a", "regex"],
-         "SG NRIC S-prefix mod-11 valid (Σ=106, 106%11=7→D)");
+    pos!(
+        "NRIC: S1234567D issued.",
+        "S1234567D",
+        "SG_NRIC",
+        ["cat_a", "regex"],
+        "SG NRIC S-prefix mod-11 valid (Σ=106, 106%11=7→D)"
+    );
 
-    pos!("Taiwan ID: A123456789.",
-         "A123456789", "TW_NID", ["cat_a", "regex"],
-         "Taiwan NID — known valid from intl test");
+    pos!(
+        "Taiwan ID: A123456789.",
+        "A123456789",
+        "TW_NID",
+        ["cat_a", "regex"],
+        "Taiwan NID — known valid from intl test"
+    );
 
-    pos!("Codice fiscale RSSMRA85T10A562S.",
-         "RSSMRA85T10A562S", "IT_CF", ["cat_a", "regex"],
-         "IT Codice Fiscale — roundtrip-computed check char S");
+    pos!(
+        "Codice fiscale RSSMRA85T10A562S.",
+        "RSSMRA85T10A562S",
+        "IT_CF",
+        ["cat_a", "regex"],
+        "IT Codice Fiscale — roundtrip-computed check char S"
+    );
 
-    pos!("DNI: 12345678Z valid.",
-         "12345678Z", "ES_DNI", ["cat_a", "regex"],
-         "ES DNI — 12345678 mod23=14 → Z");
+    pos!(
+        "DNI: 12345678Z valid.",
+        "12345678Z",
+        "ES_DNI",
+        ["cat_a", "regex"],
+        "ES DNI — 12345678 mod23=14 → Z"
+    );
 
-    pos!("NINO AB 12 34 56 A issued.",
-         "AB 12 34 56 A", "UK_NINO", ["cat_a", "regex"],
-         "UK NINO — structural pattern only, no checksum");
+    pos!(
+        "NINO AB 12 34 56 A issued.",
+        "AB 12 34 56 A",
+        "UK_NINO",
+        ["cat_a", "regex"],
+        "UK NINO — structural pattern only, no checksum"
+    );
 
-    pos!("In PAN: ABCDE1234F on file.",
-         "ABCDE1234F", "IN_PAN", ["cat_a", "regex"],
-         "IN PAN — structural 5UC+4dig+1UC");
+    pos!(
+        "In PAN: ABCDE1234F on file.",
+        "ABCDE1234F",
+        "IN_PAN",
+        ["cat_a", "regex"],
+        "IN PAN — structural 5UC+4dig+1UC"
+    );
 
     // KR RRN: W=[2,3,4,5,6,7,8,9,2,3,4,5], base=[9,0,0,1,0,1,1,2,3,4,5,6]
     // Σ=124, check=(11-124%11)%10=8 → "900101-1234568"
@@ -193,7 +277,9 @@ pub fn eval_cases() -> Vec<EvalCase> {
         let base: [u32; 12] = [9, 0, 0, 1, 0, 1, 1, 2, 3, 4, 5, 6];
         let sum: u32 = (0..12).map(|i| base[i] * W[i]).sum();
         let check = (11 - sum % 11) % 10;
-        let rrn: String = base.iter().chain(std::iter::once(&check))
+        let rrn: String = base
+            .iter()
+            .chain(std::iter::once(&check))
             .map(|&d| char::from_digit(d, 10).unwrap())
             .collect();
         let rrn_fmt = format!("{}-{}", &rrn[..6], &rrn[6..]);
@@ -228,7 +314,9 @@ pub fn eval_cases() -> Vec<EvalCase> {
         let base: [u32; 12] = [1, 1, 0, 1, 7, 0, 0, 3, 0, 1, 2, 3];
         let sum: u32 = (0..12).map(|i| base[i] * (13 - i as u32)).sum();
         let check = (11 - sum % 11) % 10;
-        let nid: String = base.iter().chain(std::iter::once(&check))
+        let nid: String = base
+            .iter()
+            .chain(std::iter::once(&check))
             .map(|&d| char::from_digit(d, 10).unwrap())
             .collect();
         let text = format!("Thai ID: {nid}.");
@@ -248,7 +336,10 @@ pub fn eval_cases() -> Vec<EvalCase> {
         const MAP: &[u8; 11] = b"10X98765432";
         let base: [u32; 17] = [1, 1, 0, 1, 0, 5, 1, 9, 4, 9, 1, 2, 3, 1, 0, 0, 2];
         let sum: u32 = (0..17).map(|i| base[i] * W[i]).sum();
-        let mut ric: String = base.iter().map(|&d| char::from_digit(d, 10).unwrap()).collect();
+        let mut ric: String = base
+            .iter()
+            .map(|&d| char::from_digit(d, 10).unwrap())
+            .collect();
         ric.push(MAP[(sum % 11) as usize] as char);
         let text = format!("RIC: {ric}.");
         let spn = sp(&text, &ric, "CN_RIC");
@@ -268,7 +359,10 @@ pub fn eval_cases() -> Vec<EvalCase> {
         let even = d[1] + d[3] + d[5] + d[7];
         d[9] = (odd * 7 + 100 - even) % 10;
         d[10] = d[..10].iter().sum::<u32>() % 10;
-        let tckn: String = d.iter().map(|&x| char::from_digit(x, 10).unwrap()).collect();
+        let tckn: String = d
+            .iter()
+            .map(|&x| char::from_digit(x, 10).unwrap())
+            .collect();
         let text = format!("Kimlik no: {tckn}.");
         let spn = sp(&text, &tckn, "TR_TCKN");
         cases.push(EvalCase {
@@ -286,7 +380,9 @@ pub fn eval_cases() -> Vec<EvalCase> {
         let base: [u32; 10] = [4, 4, 0, 5, 1, 4, 0, 1, 4, 5];
         let sum: u32 = (0..10).map(|i| base[i] * W[i]).sum();
         let check = (10 - sum % 10) % 10;
-        let pesel: String = base.iter().chain(std::iter::once(&check))
+        let pesel: String = base
+            .iter()
+            .chain(std::iter::once(&check))
             .map(|&d| char::from_digit(d, 10).unwrap())
             .collect();
         let text = format!("PESEL: {pesel}.");
@@ -310,7 +406,10 @@ pub fn eval_cases() -> Vec<EvalCase> {
         }
         let r = sum % 11;
         d[11] = if r <= 1 { 0 } else { 11 - r };
-        let my_num: String = d.iter().map(|&x| char::from_digit(x, 10).unwrap()).collect();
+        let my_num: String = d
+            .iter()
+            .map(|&x| char::from_digit(x, 10).unwrap())
+            .collect();
         let text = format!("Individual number: {my_num}.");
         let spn = sp(&text, &my_num, "JP_MYNUMBER");
         cases.push(EvalCase {
@@ -344,7 +443,9 @@ pub fn eval_cases() -> Vec<EvalCase> {
             c = D[c][P[(i + 1) % 8][v]];
         }
         let check = INV[c];
-        let uid: String = base.iter().chain(std::iter::once(&check))
+        let uid: String = base
+            .iter()
+            .chain(std::iter::once(&check))
             .map(|&d| char::from_digit(d as u32, 10).unwrap())
             .collect();
         let text = format!("Aadhaar UID: {uid}.");
@@ -360,49 +461,76 @@ pub fn eval_cases() -> Vec<EvalCase> {
     // Category A negatives ─────────────────────────────────────────────────────────────────────
 
     // Area 666 is explicitly rejected by ssn_ok (along with 000 and 900+).
-    neg!("Ref 666-45-6789 processed.",
-         ["cat_a", "negative"],
-         "SSN area 666 — rejected by ssn_ok, should not match US_SSN");
+    neg!(
+        "Ref 666-45-6789 processed.",
+        ["cat_a", "negative"],
+        "SSN area 666 — rejected by ssn_ok, should not match US_SSN"
+    );
 
-    neg!("count: 1234567890",
-         ["cat_a", "negative"],
-         "9 digits that fail TFN/ABN/etc checksums — no match expected");
+    neg!(
+        "count: 1234567890",
+        ["cat_a", "negative"],
+        "9 digits that fail TFN/ABN/etc checksums — no match expected"
+    );
 
-    neg!("4111 1111 1111 1112",
-         ["cat_a", "negative"],
-         "Luhn-invalid Visa-shaped number — should not match CREDIT_CARD");
+    neg!(
+        "4111 1111 1111 1112",
+        ["cat_a", "negative"],
+        "Luhn-invalid Visa-shaped number — should not match CREDIT_CARD"
+    );
 
-    neg!("order 3201014501020003 shipped",
-         ["cat_a", "negative"],
-         "16-digit run without NIK keyword — ID_NIK should not fire");
+    neg!(
+        "order 3201014501020003 shipped",
+        ["cat_a", "negative"],
+        "16-digit run without NIK keyword — ID_NIK should not fire"
+    );
 
-    neg!("Call 12:34:56 to confirm.",
-         ["cat_a", "negative"],
-         "Colon-separated time string should not match any identifier");
+    neg!(
+        "Call 12:34:56 to confirm.",
+        ["cat_a", "negative"],
+        "Colon-separated time string should not match any identifier"
+    );
 
-    neg!("Result: 1234 (ref AB12 3456 7890)",
-         ["cat_a", "negative"],
-         "UK VAT-shaped GB number but not a valid IBAN (length < 20)");
+    neg!(
+        "Result: 1234 (ref AB12 3456 7890)",
+        ["cat_a", "negative"],
+        "UK VAT-shaped GB number but not a valid IBAN (length < 20)"
+    );
 
     // ── Category B — Credentials ──────────────────────────────────────────────────────────────
 
-    pos!("Set ANTHROPIC_KEY=sk-ant-api03-AAAAAAAAAAAAAAAAAAAAAAAA in env.",
-         "sk-ant-api03-AAAAAAAAAAAAAAAAAAAAAAAA", "API_KEY", ["cat_b", "regex"],
-         "Anthropic API key sk-ant- prefix (≥20 suffix chars)");
+    pos!(
+        "Set ANTHROPIC_KEY=sk-ant-api03-AAAAAAAAAAAAAAAAAAAAAAAA in env.",
+        "sk-ant-api03-AAAAAAAAAAAAAAAAAAAAAAAA",
+        "API_KEY",
+        ["cat_b", "regex"],
+        "Anthropic API key sk-ant- prefix (≥20 suffix chars)"
+    );
 
     // "PAT" is not in the credential keyword list — assign_at won't fire here.
-    pos!("GitHub PAT: ghp_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA00 issued.",
-         "ghp_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA00", "API_KEY", ["cat_b", "regex"],
-         "GitHub PAT ghp_ prefix (PAT is not a KW so assign_at doesn't shadow API_KEY)");
+    pos!(
+        "GitHub PAT: ghp_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA00 issued.",
+        "ghp_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA00",
+        "API_KEY",
+        ["cat_b", "regex"],
+        "GitHub PAT ghp_ prefix (PAT is not a KW so assign_at doesn't shadow API_KEY)"
+    );
 
-    pos!("Auth: eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.dozjgNryP4J3jVmNHl0w ok.",
-         "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.dozjgNryP4J3jVmNHl0w", "JWT",
-         ["cat_b", "regex"],
-         "JWT three-part base64 token");
+    pos!(
+        "Auth: eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.dozjgNryP4J3jVmNHl0w ok.",
+        "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.dozjgNryP4J3jVmNHl0w",
+        "JWT",
+        ["cat_b", "regex"],
+        "JWT three-part base64 token"
+    );
 
-    pos!("export HF_TOKEN=hf_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-         "hf_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA", "API_KEY", ["cat_b", "regex"],
-         "HuggingFace hf_ prefix token (≥30 alphanumeric suffix)");
+    pos!(
+        "export HF_TOKEN=hf_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "hf_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "API_KEY",
+        ["cat_b", "regex"],
+        "HuggingFace hf_ prefix token (≥30 alphanumeric suffix)"
+    );
 
     // PEM key block
     {
@@ -429,75 +557,113 @@ pub fn eval_cases() -> Vec<EvalCase> {
         });
     }
 
-    pos!("DB_PASSWORD=hunter2supersecret",
-         "hunter2supersecret", "SECRET", ["cat_b", "regex"],
-         "Env-var keyword=value assignment (≥6 chars)");
+    pos!(
+        "DB_PASSWORD=hunter2supersecret",
+        "hunter2supersecret",
+        "SECRET",
+        ["cat_b", "regex"],
+        "Env-var keyword=value assignment (≥6 chars)"
+    );
 
-    pos!("api_key: \"abcdef123456\"",
-         "abcdef123456", "SECRET", ["cat_b", "regex"],
-         "Quoted key: value assignment");
+    pos!(
+        "api_key: \"abcdef123456\"",
+        "abcdef123456",
+        "SECRET",
+        ["cat_b", "regex"],
+        "Quoted key: value assignment"
+    );
 
     // Category B negatives ─────────────────────────────────────────────────────────────────────
 
-    neg!("the secret to success is persistence",
-         ["cat_b", "negative"],
-         "Prose with 'secret' — no assignment separator, should not fire");
+    neg!(
+        "the secret to success is persistence",
+        ["cat_b", "negative"],
+        "Prose with 'secret' — no assignment separator, should not fire"
+    );
 
-    neg!("password: null",
-         ["cat_b", "negative"],
-         "'null' value is 4 chars < 6 — assign_at should reject it");
+    neg!(
+        "password: null",
+        ["cat_b", "negative"],
+        "'null' value is 4 chars < 6 — assign_at should reject it"
+    );
 
-    neg!("Set API_KEY to the value from the vault.",
-         ["cat_b", "negative"],
-         "API_KEY prose description — no := separator, should not fire");
+    neg!(
+        "Set API_KEY to the value from the vault.",
+        ["cat_b", "negative"],
+        "API_KEY prose description — no := separator, should not fire"
+    );
 
     // assign_at stops scan at '<', so '<env.PW>' has 0 bytes before '<' — value too short.
-    neg!("PASSWORD=<env.PW>",
-         ["cat_b", "negative"],
-         "Shell substitution with < > — assign_at stops at '<', value length 0 < 6");
+    neg!(
+        "PASSWORD=<env.PW>",
+        ["cat_b", "negative"],
+        "Shell substitution with < > — assign_at stops at '<', value length 0 < 6"
+    );
 
     // ── Category C — Resonance (entropy-based secret detection) ──────────────────────────────
 
     // These unknwon-prefix keys have no recognisable pattern — only the resonance pass catches them.
-    pos!("the operator recorded zztok-9Qf2KpW7xN4mB1vR3tY6bH1cQ for the file",
-         "zztok-9Qf2KpW7xN4mB1vR3tY6bH1cQ", "SECRET", ["cat_c", "resonance"],
-         "Unknown-prefix API key — high entropy, no regex prefix");
+    pos!(
+        "the operator recorded zztok-9Qf2KpW7xN4mB1vR3tY6bH1cQ for the file",
+        "zztok-9Qf2KpW7xN4mB1vR3tY6bH1cQ",
+        "SECRET",
+        ["cat_c", "resonance"],
+        "Unknown-prefix API key — high entropy, no regex prefix"
+    );
 
-    pos!("bearer PROD-D8gXpq7Zm3kR5nWv2cJ6tL9bE1yFhAu embedded in request",
-         "PROD-D8gXpq7Zm3kR5nWv2cJ6tL9bE1yFhAu", "SECRET", ["cat_c", "resonance"],
-         "Unknown bearer token — high entropy, no known prefix");
+    pos!(
+        "bearer PROD-D8gXpq7Zm3kR5nWv2cJ6tL9bE1yFhAu embedded in request",
+        "PROD-D8gXpq7Zm3kR5nWv2cJ6tL9bE1yFhAu",
+        "SECRET",
+        ["cat_c", "resonance"],
+        "Unknown bearer token — high entropy, no known prefix"
+    );
 
     // 40-char hex credential (similar length/entropy to a git SHA but in a credential context)
-    pos!("credential fingerprint: a3f7c2b8d1e4f9a6c3b2d1e4f9a6c3b2d1e4f9a6",
-         "a3f7c2b8d1e4f9a6c3b2d1e4f9a6c3b2d1e4f9a6", "SECRET", ["cat_c", "resonance"],
-         "40-char hex credential — high entropy hex run");
+    pos!(
+        "credential fingerprint: a3f7c2b8d1e4f9a6c3b2d1e4f9a6c3b2d1e4f9a6",
+        "a3f7c2b8d1e4f9a6c3b2d1e4f9a6c3b2d1e4f9a6",
+        "SECRET",
+        ["cat_c", "resonance"],
+        "40-char hex credential — high entropy hex run"
+    );
 
     // Category C negatives (false-positive probes) ─────────────────────────────────────────────
 
     // Verbatim ENGLISH_PROSE — the model has seen all these 8-grams; expect zero findings.
-    neg!(crate::resonance::ENGLISH_PROSE,
-         ["cat_c", "resonance", "negative"],
-         "Verbatim training prose — model has seen all 8-grams; any finding is a FP");
+    neg!(
+        crate::resonance::ENGLISH_PROSE,
+        ["cat_c", "resonance", "negative"],
+        "Verbatim training prose — model has seen all 8-grams; any finding is a FP"
+    );
 
     // UUID: high entropy but structurally common; may be a FP — reported, not hidden.
-    neg!("Request ID: 550e8400-e29b-41d4-a716-446655440000 processed.",
-         ["cat_c", "resonance", "negative"],
-         "UUID — high entropy but ubiquitous; FP here documents resonance's precision limit");
+    neg!(
+        "Request ID: 550e8400-e29b-41d4-a716-446655440000 processed.",
+        ["cat_c", "resonance", "negative"],
+        "UUID — high entropy but ubiquitous; FP here documents resonance's precision limit"
+    );
 
     // SHA-256 hex: expected FP (known hard case for entropy-threshold detectors).
-    neg!("Checksum: a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae3 ok.",
-         ["cat_c", "resonance", "negative"],
-         "SHA-256 hex — EXPECTED false positive from resonance; documents known limitation");
+    neg!(
+        "Checksum: a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae3 ok.",
+        ["cat_c", "resonance", "negative"],
+        "SHA-256 hex — EXPECTED false positive from resonance; documents known limitation"
+    );
 
     // Held-out English prose (not in ENGLISH_PROSE seed).
-    neg!("The tribunal reviewed the application and found no grounds for dismissal.",
-         ["cat_c", "resonance", "negative"],
-         "Held-out natural English prose — should produce no resonance findings");
+    neg!(
+        "The tribunal reviewed the application and found no grounds for dismissal.",
+        ["cat_c", "resonance", "negative"],
+        "Held-out natural English prose — should produce no resonance findings"
+    );
 
     // Low-entropy repeating string.
-    neg!("Token: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.",
-         ["cat_c", "resonance", "negative"],
-         "All-same-char long token — low entropy, should not fire resonance");
+    neg!(
+        "Token: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.",
+        ["cat_c", "resonance", "negative"],
+        "All-same-char long token — low entropy, should not fire resonance"
+    );
 
     cases
 }

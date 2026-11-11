@@ -32,8 +32,8 @@ use std::sync::OnceLock;
 
 use crate::hash::{first_merge, insert_with_ord, OMap};
 use crate::intl::{
-    aadhaar_ok, ae_eid_ok, bsn_ok, cn_ric_ok, codice_fiscale_ok, de_idnr_ok, dni_ok, id_nik_ok,
-    il_id_ok, iban_ok, jp_corp_ok, jp_mynumber_ok, my_nric_ok, nhs_ok, nie_ok, nip_ok, nir_ok,
+    aadhaar_ok, ae_eid_ok, bsn_ok, cn_ric_ok, codice_fiscale_ok, de_idnr_ok, dni_ok, iban_ok,
+    id_nik_ok, il_id_ok, jp_corp_ok, jp_mynumber_ok, my_nric_ok, nhs_ok, nie_ok, nip_ok, nir_ok,
     nz_ird_ok, pan_ok, pesel_ok, rrn_ok, sa_id_ok, sg_nric_ok, ssn_ok, th_nid_ok, tr_tckn_ok,
     tw_nid_ok, vn_cccd_ok,
 };
@@ -148,8 +148,7 @@ const API_PATTERNS: &[&str] = &[
     r"https://discordapp\.com/api/webhooks/[0-9]+/[A-Za-z0-9_\-]+",
 ];
 
-const JWT_PATTERN: &str =
-    r"\beyJ[A-Za-z0-9_\-]{8,}\.[A-Za-z0-9_\-]{8,}\.[A-Za-z0-9_\-]{8,}\b";
+const JWT_PATTERN: &str = r"\beyJ[A-Za-z0-9_\-]{8,}\.[A-Za-z0-9_\-]{8,}\.[A-Za-z0-9_\-]{8,}\b";
 
 /// Compile a lowercased keyword matcher into `contexts`, returning its index (the context table is
 /// small and sparse). Resolved at the call site so the digit and pattern builders never share a
@@ -191,32 +190,106 @@ fn registry() -> &'static Registry {
         dr("AU_MEDICARE", 11, lead_any, medicare_ok, 1.0, None, 102);
         // international bare-digit IDs.
         dr("FR_NIR", 15, lead_12, nir_ok, 1.0, None, 5);
-        dr("PL_PESEL", 11, lead_any, pesel_ok, 0.9, add_ctx(&mut contexts, r"\bpesel\b"), 6);
-        dr("NL_BSN", 9, lead_any, bsn_ok, 0.9, add_ctx(&mut contexts, r"\bbsn\b"), 8);
-        dr("DE_STEUER_ID", 11, lead_any, de_idnr_ok, 0.9,
-            add_ctx(&mut contexts, r"\bsteuer\b|\bidnr\b"), 9);
-        dr("JP_MYNUMBER", 12, lead_any, jp_mynumber_ok, 0.9,
-            add_ctx(&mut contexts, r"\bmy[ -]?number\b|\bindividual number\b"), 17);
-        dr("JP_CORP", 13, lead_any, jp_corp_ok, 0.9,
-            add_ctx(&mut contexts, r"\bcorporate number\b|\bhoujin\b|\bhojin\b"), 18);
-        dr("TR_TCKN", 11, lead_1to9, tr_tckn_ok, 0.9,
-            add_ctx(&mut contexts, r"\btckn\b|\bkimlik\b|\bt\.?c\.?\b"), 19);
-        dr("IL_ID", 9, lead_any, il_id_ok, 0.85,
-            add_ctx(&mut contexts, r"\bteudat\b|\bzehut\b|\bisraeli?\b"), 23);
-        dr("SA_ID", 10, lead_12, sa_id_ok, 0.85,
-            add_ctx(&mut contexts, r"\biqama\b|\bsaudi\b|\bnational id\b"), 25);
-        dr("ID_NIK", 16, lead_any, id_nik_ok, 0.7, add_ctx(&mut contexts, r"\bnik\b|\bktp\b"), 26);
-        dr("VN_CCCD", 12, lead_any, vn_cccd_ok, 0.6,
-            add_ctx(&mut contexts, r"\bcccd\b|\bcmnd\b|\bcan cuoc\b"), 28);
+        dr(
+            "PL_PESEL",
+            11,
+            lead_any,
+            pesel_ok,
+            0.9,
+            add_ctx(&mut contexts, r"\bpesel\b"),
+            6,
+        );
+        dr(
+            "NL_BSN",
+            9,
+            lead_any,
+            bsn_ok,
+            0.9,
+            add_ctx(&mut contexts, r"\bbsn\b"),
+            8,
+        );
+        dr(
+            "DE_STEUER_ID",
+            11,
+            lead_any,
+            de_idnr_ok,
+            0.9,
+            add_ctx(&mut contexts, r"\bsteuer\b|\bidnr\b"),
+            9,
+        );
+        dr(
+            "JP_MYNUMBER",
+            12,
+            lead_any,
+            jp_mynumber_ok,
+            0.9,
+            add_ctx(&mut contexts, r"\bmy[ -]?number\b|\bindividual number\b"),
+            17,
+        );
+        dr(
+            "JP_CORP",
+            13,
+            lead_any,
+            jp_corp_ok,
+            0.9,
+            add_ctx(&mut contexts, r"\bcorporate number\b|\bhoujin\b|\bhojin\b"),
+            18,
+        );
+        dr(
+            "TR_TCKN",
+            11,
+            lead_1to9,
+            tr_tckn_ok,
+            0.9,
+            add_ctx(&mut contexts, r"\btckn\b|\bkimlik\b|\bt\.?c\.?\b"),
+            19,
+        );
+        dr(
+            "IL_ID",
+            9,
+            lead_any,
+            il_id_ok,
+            0.85,
+            add_ctx(&mut contexts, r"\bteudat\b|\bzehut\b|\bisraeli?\b"),
+            23,
+        );
+        dr(
+            "SA_ID",
+            10,
+            lead_12,
+            sa_id_ok,
+            0.85,
+            add_ctx(&mut contexts, r"\biqama\b|\bsaudi\b|\bnational id\b"),
+            25,
+        );
+        dr(
+            "ID_NIK",
+            16,
+            lead_any,
+            id_nik_ok,
+            0.7,
+            add_ctx(&mut contexts, r"\bnik\b|\bktp\b"),
+            26,
+        );
+        dr(
+            "VN_CCCD",
+            12,
+            lead_any,
+            vn_cccd_ok,
+            0.6,
+            add_ctx(&mut contexts, r"\bcccd\b|\bcmnd\b|\bcan cuoc\b"),
+            28,
+        );
 
         // ── the combined-pattern rows (separators / letters / literals) ──
-        let typed = |ty, validate: fn(&str) -> bool, score, ctx: Option<u16>, order| Action::Typed {
-            ty,
-            validate,
-            score,
-            ctx,
-            order,
-        };
+        let typed =
+            |ty, validate: fn(&str) -> bool, score, ctx: Option<u16>, order| Action::Typed {
+                ty,
+                validate,
+                score,
+                ctx,
+                order,
+            };
         let mut rows: Vec<PatRow> = Vec::new();
         let mut push = |pattern, action| rows.push(PatRow { pattern, action });
 
@@ -243,11 +316,23 @@ fn registry() -> &'static Registry {
             typed("PHONE_NUMBER", phone_intl_ok, 0.9, None, 221),
         );
         // the separator / letter international IDs.
-        push(r"\b\d{3}[ -]\d{2}[ -]\d{4}\b", typed("US_SSN", ssn_ok, 1.0, None, 0));
-        push(r"\b[A-Z]{2}\d{2}[A-Z0-9 ]{10,42}\b", typed("IBAN", iban_ok, 1.0, None, 1));
-        push(r"\b\d{3}[ -]?\d{3}[ -]?\d{4}\b", typed("UK_NHS", nhs_ok, 1.0, None, 2));
+        push(
+            r"\b\d{3}[ -]\d{2}[ -]\d{4}\b",
+            typed("US_SSN", ssn_ok, 1.0, None, 0),
+        );
+        push(
+            r"\b[A-Z]{2}\d{2}[A-Z0-9 ]{10,42}\b",
+            typed("IBAN", iban_ok, 1.0, None, 1),
+        );
+        push(
+            r"\b\d{3}[ -]?\d{3}[ -]?\d{4}\b",
+            typed("UK_NHS", nhs_ok, 1.0, None, 2),
+        );
         push(r"\b\d{8}[A-Za-z]\b", typed("ES_DNI", dni_ok, 1.0, None, 3));
-        push(r"\b[XYZxyz]\d{7}[A-Za-z]\b", typed("ES_NIE", nie_ok, 1.0, None, 4));
+        push(
+            r"\b[XYZxyz]\d{7}[A-Za-z]\b",
+            typed("ES_NIE", nie_ok, 1.0, None, 4),
+        );
         push(
             r"\b\d{10}\b|\b\d{3}-\d{3}-\d{2}-\d{2}\b|\b\d{3}-\d{2}-\d{2}-\d{3}\b",
             typed("PL_NIP", nip_ok, 0.9, add_ctx(&mut contexts, r"\bnip\b"), 7),
@@ -256,14 +341,31 @@ fn registry() -> &'static Registry {
             r"\b[A-Za-z]{6}\d{2}[A-Za-z]\d{2}[A-Za-z]\d{3}[A-Za-z]\b",
             typed("IT_CF", codice_fiscale_ok, 1.0, None, 10),
         );
-        push(r"\b\d{6}[ -]?\d{7}\b", typed("KR_RRN", rrn_ok, 1.0, None, 11));
-        push(r"\b[STFGMstfgm]\d{7}[A-Za-z]\b", typed("SG_NRIC", sg_nric_ok, 0.95, None, 12));
-        push(r"\b\d{17}[\dXx]\b", typed("CN_RIC", cn_ric_ok, 1.0, None, 13));
-        push(r"\b[A-Z]{5}\d{4}[A-Z]\b", typed("IN_PAN", pan_ok, 1.0, None, 14));
+        push(
+            r"\b\d{6}[ -]?\d{7}\b",
+            typed("KR_RRN", rrn_ok, 1.0, None, 11),
+        );
+        push(
+            r"\b[STFGMstfgm]\d{7}[A-Za-z]\b",
+            typed("SG_NRIC", sg_nric_ok, 0.95, None, 12),
+        );
+        push(
+            r"\b\d{17}[\dXx]\b",
+            typed("CN_RIC", cn_ric_ok, 1.0, None, 13),
+        );
+        push(
+            r"\b[A-Z]{5}\d{4}[A-Z]\b",
+            typed("IN_PAN", pan_ok, 1.0, None, 14),
+        );
         push(
             r"\b[2-9]\d{3}[ -]?\d{4}[ -]?\d{4}\b",
-            typed("IN_AADHAAR", aadhaar_ok, 0.9,
-                add_ctx(&mut contexts, r"\baadhaar\b|\baadhar\b|\buidai\b"), 15),
+            typed(
+                "IN_AADHAAR",
+                aadhaar_ok,
+                0.9,
+                add_ctx(&mut contexts, r"\baadhaar\b|\baadhar\b|\buidai\b"),
+                15,
+            ),
         );
         push(
             r"\b[A-CEGHJ-PR-TW-Z][A-CEGHJ-NPR-TW-Z][ ]?\d{2}[ ]?\d{2}[ ]?\d{2}[ ]?[A-D]\b",
@@ -273,26 +375,57 @@ fn registry() -> &'static Registry {
             r"\b\d[ -]?\d{4}[ -]?\d{5}[ -]?\d{2}[ -]?\d\b",
             typed("TH_NID", th_nid_ok, 1.0, None, 20),
         );
-        push(r"\b[A-Z][12]\d{8}\b", typed("TW_NID", tw_nid_ok, 1.0, None, 21));
-        push(r"\b\d{2,3}[ -]?\d{3}[ -]?\d{3}\b",
-            typed("NZ_IRD", nz_ird_ok, 0.9, add_ctx(&mut contexts, r"\bird\b"), 22));
-        push(r"\b784[ -]?\d{4}[ -]?\d{7}[ -]?\d\b", typed("AE_EID", ae_eid_ok, 1.0, None, 24));
+        push(
+            r"\b[A-Z][12]\d{8}\b",
+            typed("TW_NID", tw_nid_ok, 1.0, None, 21),
+        );
+        push(
+            r"\b\d{2,3}[ -]?\d{3}[ -]?\d{3}\b",
+            typed(
+                "NZ_IRD",
+                nz_ird_ok,
+                0.9,
+                add_ctx(&mut contexts, r"\bird\b"),
+                22,
+            ),
+        );
+        push(
+            r"\b784[ -]?\d{4}[ -]?\d{7}[ -]?\d\b",
+            typed("AE_EID", ae_eid_ok, 1.0, None, 24),
+        );
         push(
             r"\b\d{6}-?\d{2}-?\d{4}\b",
-            typed("MY_NRIC", my_nric_ok, 0.7,
-                add_ctx(&mut contexts, r"\bnric\b|\bmykad\b|\bi/?c\b"), 27),
+            typed(
+                "MY_NRIC",
+                my_nric_ok,
+                0.7,
+                add_ctx(&mut contexts, r"\bnric\b|\bmykad\b|\bi/?c\b"),
+                27,
+            ),
         );
         push(
             r"\b\d{3}-\d{3}-\d{3}-\d{3,5}\b|\b\d{3}-\d{3}-\d{3}\b",
-            typed("PH_TIN", always, 0.6, add_ctx(&mut contexts, r"\btin\b"), 29),
+            typed(
+                "PH_TIN",
+                always,
+                0.6,
+                add_ctx(&mut contexts, r"\btin\b"),
+                29,
+            ),
         );
         push(
             r#"\bhttps://[^\s<>"'\)\]\}]+|\bhttp://[^\s<>"'\)\]\}]+|\bwww\.[^\s<>"'\)\]\}]+"#,
             typed("URL", always, 0.8, None, 30),
         );
         // the canonical AU-ID groupings (TFN 3-3-3, ABN 2-3-3-3, Medicare 4-5-[1]).
-        push(r"\b\d{3}[ \-]\d{3}[ \-]\d{3}\b", Action::AuGroup { order: 103 });
-        push(r"\b\d{2}[ \-]\d{3}[ \-]\d{3}[ \-]\d{3}\b", Action::AuGroup { order: 103 });
+        push(
+            r"\b\d{3}[ \-]\d{3}[ \-]\d{3}\b",
+            Action::AuGroup { order: 103 },
+        );
+        push(
+            r"\b\d{2}[ \-]\d{3}[ \-]\d{3}[ \-]\d{3}\b",
+            Action::AuGroup { order: 103 },
+        );
         push(
             r"\b\d{4}[ \-]\d{5}[ \-]\d\b|\b\d{4}[ \-]\d{5}\b",
             Action::AuGroup { order: 103 },
@@ -317,7 +450,11 @@ fn registry() -> &'static Registry {
             tracing::error!(error = %e, "pii detect: pattern set failed to compile");
             Dfa::empty()
         });
-        debug_assert_eq!(alt_action.len(), dfa.alt_count(), "action map must align with DFA alts");
+        debug_assert_eq!(
+            alt_action.len(),
+            dfa.alt_count(),
+            "action map must align with DFA alts"
+        );
 
         // ── the active[256] union prefilter (NB membership): every DFA start byte ∪ the byte-parser
         //    triggers (IPv4/card/AU-phone at digits & `+`/`(`, IPv6 at hex/`:`, PEM `-`, url/assign
@@ -442,7 +579,11 @@ fn card_at(t: &[u8], i: usize) -> Option<usize> {
     }
     // trim a trailing separator (can't happen given the look-ahead, but keep the end on a digit)
     if (13..=19).contains(&digits) && (j == n || !is_word(t[j])) {
-        let raw: String = t[i..j].iter().filter(|b| b.is_ascii_digit()).map(|&b| b as char).collect();
+        let raw: String = t[i..j]
+            .iter()
+            .filter(|b| b.is_ascii_digit())
+            .map(|&b| b as char)
+            .collect();
         if luhn_ok(&raw) {
             return Some(j);
         }
@@ -544,9 +685,23 @@ fn url_cred_at(t: &[u8], i: usize) -> Option<(usize, usize)> {
 }
 
 const KW: &[&[u8]] = &[
-    b"password", b"passwd", b"pwd", b"secret", b"token", b"apikey", b"api_key", b"api-key",
-    b"accesskey", b"access_key", b"access-key", b"clientsecret", b"client_secret", b"client-secret",
-    b"privatekey", b"private_key", b"private-key",
+    b"password",
+    b"passwd",
+    b"pwd",
+    b"secret",
+    b"token",
+    b"apikey",
+    b"api_key",
+    b"api-key",
+    b"accesskey",
+    b"access_key",
+    b"access-key",
+    b"clientsecret",
+    b"client_secret",
+    b"client-secret",
+    b"privatekey",
+    b"private_key",
+    b"private-key",
 ];
 
 fn is_ident(b: u8) -> bool {
@@ -580,7 +735,12 @@ fn assign_at(t: &[u8], i: usize) -> Option<(usize, usize)> {
         v += 1;
     }
     let vs = v;
-    while v < n && !matches!(t[v], b' ' | b'\t' | b'\n' | b'\r' | b'"' | b'\'' | b'<' | b'>') {
+    while v < n
+        && !matches!(
+            t[v],
+            b' ' | b'\t' | b'\n' | b'\r' | b'"' | b'\'' | b'<' | b'>'
+        )
+    {
         v += 1;
     }
     (v - vs >= 6).then_some((vs, v))
@@ -600,7 +760,10 @@ fn context_hit(reg: &Registry, text: &str, start: usize, end: usize, idx: u16) -
     while hi < text.len() && !text.is_char_boundary(hi) {
         hi += 1;
     }
-    let win: Vec<u8> = text[lo..hi].bytes().map(|b| b.to_ascii_lowercase()).collect();
+    let win: Vec<u8> = text[lo..hi]
+        .bytes()
+        .map(|b| b.to_ascii_lowercase())
+        .collect();
     re.is_match(&win)
 }
 
@@ -671,7 +834,12 @@ fn emit_action(
                         continue;
                     }
                 }
-                insert_with_ord(out, (d.order, i), Span::at(d.ty, i, end, d.score), first_merge);
+                insert_with_ord(
+                    out,
+                    (d.order, i),
+                    Span::at(d.ty, i, end, d.score),
+                    first_merge,
+                );
             }
         }
     }
@@ -742,40 +910,75 @@ pub fn scan(text: &str) -> Vec<Span> {
         // its trigger byte.
         if b.is_ascii_digit() {
             if let Some(e) = ipv4_at(t, i) {
-                insert_with_ord(&mut out, (230, i), Span::at("IP_ADDRESS", i, e, 0.9), first_merge);
+                insert_with_ord(
+                    &mut out,
+                    (230, i),
+                    Span::at("IP_ADDRESS", i, e, 0.9),
+                    first_merge,
+                );
                 maxend = maxend.max(e);
             }
             if let Some(e) = card_at(t, i) {
-                insert_with_ord(&mut out, (231, i), Span::at("CREDIT_CARD", i, e, 1.0), first_merge);
+                insert_with_ord(
+                    &mut out,
+                    (231, i),
+                    Span::at("CREDIT_CARD", i, e, 1.0),
+                    first_merge,
+                );
                 maxend = maxend.max(e);
             }
         }
         if b == b'+' || b == b'0' || b == b'6' {
             if let Some(e) = phone_au_at(t, i) {
-                insert_with_ord(&mut out, (232, i), Span::at("PHONE_NUMBER", i, e, 0.9), first_merge);
+                insert_with_ord(
+                    &mut out,
+                    (232, i),
+                    Span::at("PHONE_NUMBER", i, e, 0.9),
+                    first_merge,
+                );
                 maxend = maxend.max(e);
             }
         }
         if b.is_ascii_hexdigit() || b == b':' {
             if let Some(e) = ipv6_at(t, i) {
-                insert_with_ord(&mut out, (233, i), Span::at("IP_ADDRESS", i, e, 0.9), first_merge);
+                insert_with_ord(
+                    &mut out,
+                    (233, i),
+                    Span::at("IP_ADDRESS", i, e, 0.9),
+                    first_merge,
+                );
                 maxend = maxend.max(e);
             }
         }
         if b == b'-' {
             if let Some(e) = pem_at(t, i) {
-                insert_with_ord(&mut out, (234, i), Span::at("PRIVATE_KEY", i, e, 1.0), first_merge);
+                insert_with_ord(
+                    &mut out,
+                    (234, i),
+                    Span::at("PRIVATE_KEY", i, e, 1.0),
+                    first_merge,
+                );
                 maxend = maxend.max(e);
             }
         }
         if b == b':' {
             if let Some((s, e)) = url_cred_at(t, i) {
-                insert_with_ord(&mut out, (235, s), Span::at("SECRET", s, e, 1.0), first_merge);
+                insert_with_ord(
+                    &mut out,
+                    (235, s),
+                    Span::at("SECRET", s, e, 1.0),
+                    first_merge,
+                );
             }
         }
         if b == b':' || b == b'=' {
             if let Some((s, e)) = assign_at(t, i) {
-                insert_with_ord(&mut out, (236, s), Span::at("SECRET", s, e, 1.0), first_merge);
+                insert_with_ord(
+                    &mut out,
+                    (236, s),
+                    Span::at("SECRET", s, e, 1.0),
+                    first_merge,
+                );
             }
         }
 
@@ -793,7 +996,10 @@ mod tests {
     use crate::merge::{apply, merge_spans};
 
     fn kinds(text: &str) -> Vec<String> {
-        scan(text).into_iter().map(|s| s.entity_type.into_owned()).collect()
+        scan(text)
+            .into_iter()
+            .map(|s| s.entity_type.into_owned())
+            .collect()
     }
     fn has(text: &str, k: &str) -> bool {
         kinds(text).iter().any(|t| t == k)
@@ -808,9 +1014,15 @@ mod tests {
         assert!(has("from 203.0.113.7 today", "IP_ADDRESS"));
         assert!(has("from 2001:db8::1 and fe80::1", "IP_ADDRESS"));
         // a MAC address / clock time / bare `::` are not IPv6.
-        assert!(!has("mac 00:1A:2B:3C:4D:5E at 12:34:56 path ::", "IP_ADDRESS"));
+        assert!(!has(
+            "mac 00:1A:2B:3C:4D:5E at 12:34:56 path ::",
+            "IP_ADDRESS"
+        ));
         // Rust paths and prose with `::` followed by hex-looking letters are not IPv6 (`::da` in `ies::dark`).
-        assert!(!has("see `domain-ontologies::darkweb` catalogue", "IP_ADDRESS"));
+        assert!(!has(
+            "see `domain-ontologies::darkweb` catalogue",
+            "IP_ADDRESS"
+        ));
         assert!(!has("use std::fmt::Debug and core::cell", "IP_ADDRESS"));
         assert!(has("addr=::1 ok", "IP_ADDRESS") && has("[fe80::1]:80", "IP_ADDRESS"));
     }
@@ -845,7 +1057,10 @@ mod tests {
         // or bare run). `123-45-6789` is SSN-valid; it must not slip through as a TFN.
         let k = kinds("id 123-45-6789 end");
         assert!(k.iter().any(|t| t == "US_SSN"), "got {k:?}");
-        assert!(!k.iter().any(|t| t == "AU_TFN"), "SSN-shaped must not be AU_TFN, got {k:?}");
+        assert!(
+            !k.iter().any(|t| t == "AU_TFN"),
+            "SSN-shaped must not be AU_TFN, got {k:?}"
+        );
     }
 
     #[test]
@@ -860,8 +1075,10 @@ mod tests {
         assert_eq!(red(t).matches("[API_KEY]").count(), 2);
         let pem = "-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXkt\n-----END OPENSSH PRIVATE KEY-----";
         assert_eq!(red(pem), "[PRIVATE_KEY]");
-        assert!(red("tok eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.dozjgNryP4J3jVmNHl0w end")
-            .contains("[JWT]"));
+        assert!(red(
+            "tok eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.dozjgNryP4J3jVmNHl0w end"
+        )
+        .contains("[JWT]"));
     }
 
     #[test]
@@ -871,7 +1088,10 @@ mod tests {
         assert!(!r.contains("abcdef123456"));
         assert!(r.contains("DB_PASSWORD=[SECRET]"));
         // a plain sentence with the word "secret" is not redacted.
-        assert_eq!(red("the secret to success is persistence"), "the secret to success is persistence");
+        assert_eq!(
+            red("the secret to success is persistence"),
+            "the secret to success is persistence"
+        );
         // a connection-string password is redacted; here it is also email-shaped
         // (`s3cr3tpw@db.internal`), so in the unified scan the longer EMAIL span wins the merge —
         // the value is still hidden, which is what matters for redaction.

@@ -280,8 +280,8 @@ pub(crate) fn repair(bytes: &[u8], rounds: usize) -> (Vec<u16>, Vec<(u16, u16, u
     for _ in 0..rounds {
         let counts = pair_counts(&syms);
         match counts.into_iter().max_by(|((a1, b1), c1), ((a2, b2), c2)| {
-                c1.cmp(c2).then_with(|| a1.cmp(a2)).then_with(|| b1.cmp(b2))
-            }) {
+            c1.cmp(c2).then_with(|| a1.cmp(a2)).then_with(|| b1.cmp(b2))
+        }) {
             Some(((a, b), count)) if count >= 2 => {
                 if next_id == u16::MAX {
                     break;
@@ -519,7 +519,11 @@ pub(crate) fn build_kn(bytes: &[u8]) -> KnModel {
         if ctx.len() >= 2 {
             let shorter = ctx[1..].to_vec(); // drop oldest (first) context byte
             for (&w, _) in next_map {
-                *cont.entry(shorter.clone()).or_default().entry(w).or_default() += 1;
+                *cont
+                    .entry(shorter.clone())
+                    .or_default()
+                    .entry(w)
+                    .or_default() += 1;
             }
         }
         if ctx.len() == 1 {
@@ -550,7 +554,15 @@ pub(crate) fn build_kn(bytes: &[u8]) -> KnModel {
     }
     let (d1, d2, d3) = kn_discounts(n1, n2, n3, n4);
 
-    KnModel { raw, cont, uni, uni_tot, d1, d2, d3 }
+    KnModel {
+        raw,
+        cont,
+        uni,
+        uni_tot,
+        d1,
+        d2,
+        d3,
+    }
 }
 
 /// Interpolated MKN probability of byte `w` given `ctx`.
@@ -719,7 +731,12 @@ pub fn probe_corpus(bytes: &[u8]) -> CorpusQuality {
         "poor"
     };
 
-    CorpusQuality { drag_pct: drag, bits_per_byte: bpb, fold_pct: fold, rating }
+    CorpusQuality {
+        drag_pct: drag,
+        bits_per_byte: bpb,
+        fold_pct: fold,
+        rating,
+    }
 }
 
 // ── Tests ─────────────────────────────────────────────────────────────────────────────────────────
@@ -738,7 +755,10 @@ mod tests {
         // a verbatim prose lead-in (its windows are seen) + a random credential (its windows are not)
         let t = "recorded the following information sk-ant-api03-A8fK2mZqW9xL4nP7vR3tY6bH1cQ for the file";
         let spans = scan_with(&model, t);
-        assert!(!spans.is_empty(), "should find the irreducible credential run");
+        assert!(
+            !spans.is_empty(),
+            "should find the irreducible credential run"
+        );
         let (s, e, _) = spans[0];
         assert!(
             t[s..e].contains("A8fK2mZqW9xL"),
@@ -764,7 +784,7 @@ mod tests {
         let model = prose_model();
         // short key vs long key — longer should score higher
         let short_key = "abcXY9Zq"; // 8 bytes, just at MIN_LEN
-        let long_key = "abcXY9ZqR7mKpW3nLvH2sT8dQ4yF6j0";  // 32 bytes
+        let long_key = "abcXY9ZqR7mKpW3nLvH2sT8dQ4yF6j0"; // 32 bytes
         let t_short = format!("normal prose text here {short_key} and more prose");
         let t_long = format!("normal prose text here {long_key} and more prose");
         let spans_short = scan_with(&model, &t_short);
@@ -787,7 +807,10 @@ mod tests {
             "bundled English prose should rate at least 'good', got {:?}",
             q
         );
-        assert!(q.bits_per_byte < 8.0, "bits/byte should be below uniform baseline");
+        assert!(
+            q.bits_per_byte < 8.0,
+            "bits/byte should be below uniform baseline"
+        );
     }
 
     #[test]
@@ -815,7 +838,10 @@ mod tests {
         let corpus = b"abababababababababababababababababababababababababab";
         let (syms, rules) = repair(corpus, 64);
         assert!(!rules.is_empty(), "should have produced at least one rule");
-        assert!(syms.len() < corpus.len(), "reduced stream should be shorter");
+        assert!(
+            syms.len() < corpus.len(),
+            "reduced stream should be shorter"
+        );
         let drag = drag_pct(corpus.len(), &syms, &rules);
         assert!(drag > 0, "drag should be positive for repetitive input");
     }
@@ -828,7 +854,10 @@ mod tests {
         let ctx = b"aaaa";
         let p_a = prob_mkn(&model, ctx, b'a');
         let p_z = prob_mkn(&model, ctx, b'z');
-        assert!(p_a > p_z, "common byte 'a' should have higher prob than unseen 'z'");
+        assert!(
+            p_a > p_z,
+            "common byte 'a' should have higher prob than unseen 'z'"
+        );
     }
 
     #[test]
@@ -853,10 +882,17 @@ mod tests {
         let t_bytes = t.as_bytes();
         let spans = scan_with_repair(&repair_state, None, t_bytes);
 
-        assert!(!spans.is_empty(), "RE-PAIR path should find the credential, got no spans");
+        assert!(
+            !spans.is_empty(),
+            "RE-PAIR path should find the credential, got no spans"
+        );
         let (s, e, _) = spans[0];
         // Byte offsets must be valid and cover the secret body.
-        assert!(s <= e && e <= t.len(), "byte offsets out of range: {s}..{e} in text len {}", t.len());
+        assert!(
+            s <= e && e <= t.len(),
+            "byte offsets out of range: {s}..{e} in text len {}",
+            t.len()
+        );
         assert!(
             t[s..e].contains("A8fK2mZqW9xL"),
             "byte-mapped span should cover the credential body, got {:?}",
@@ -868,12 +904,18 @@ mod tests {
     fn kn_calibrated_score_is_higher_for_random_span() {
         // Build the model WITH the KN table (the PII_RESONANCE_CALIBRATE=1 path).
         let model = Model::build_inner(ENGLISH_PROSE.as_bytes(), true);
-        assert!(model.kn.is_some(), "calibrated model should carry a KN table");
+        assert!(
+            model.kn.is_some(),
+            "calibrated model should carry a KN table"
+        );
 
         // A random high-entropy credential — the KN model should find it very surprising.
         let t = "recorded the following information sk-ant-api03-A8fK2mZqW9xL4nP7vR3tY6bH1cQ for the file";
         let spans = scan_with(&model, t);
-        assert!(!spans.is_empty(), "calibrated model should still find the secret");
+        assert!(
+            !spans.is_empty(),
+            "calibrated model should still find the secret"
+        );
         let calibrated_score = spans[0].2;
 
         // Score should be well above 0.5 for a random credential body.
@@ -888,6 +930,9 @@ mod tests {
         assert!(!baseline_spans.is_empty());
         // Both should find the span; KN score may differ from sigmoid but both > 0.5.
         let baseline_score = baseline_spans[0].2;
-        assert!(baseline_score > 0.5, "baseline score should also be > 0.5 for a long random key");
+        assert!(
+            baseline_score > 0.5,
+            "baseline score should also be > 0.5 for a long random key"
+        );
     }
 }
