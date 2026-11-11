@@ -1,5 +1,8 @@
 //! Smoke test: run song NER on one sentence and print the raw generated output.
-//! cargo run -p pii-svc --example ner_smoke --features pii-core/song-ner
+//! `cargo run -p pii-svc --example ner_smoke --features pii-core/song-ner`
+
+// A command-line smoke test: stdout/stderr are the output.
+#![allow(clippy::print_stdout, clippy::print_stderr)]
 
 use pii_core::Engine;
 
@@ -19,7 +22,13 @@ fn main() {
     for text in &samples {
         println!("INPUT:  {text}");
         let resp = engine.redact(text);
-        println!("FINDS:  {:?}", resp.findings.iter().map(|f| (&f.entity_type, &text[f.start..f.end])).collect::<Vec<_>>());
+        println!(
+            "FINDS:  {:?}",
+            resp.findings
+                .iter()
+                .map(|f| (&f.entity_type, &text[f.start..f.end]))
+                .collect::<Vec<_>>()
+        );
         println!();
     }
 }

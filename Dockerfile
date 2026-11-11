@@ -1,4 +1,4 @@
-# pii-svc — multi-stage build. Builder: rust:1.82 (matches workspace rust-version). Runtime:
+# pii-svc — multi-stage build. Builder: rust:1.86 (matches workspace rust-version). Runtime:
 # debian:bookworm-slim + just the certs/libs the binary and the ONNX runtime need.
 #
 # The `ort` crate (pulled in transitively by gline-rs when the `ner` feature is on) needs an
@@ -7,15 +7,16 @@
 # ORT_DYLIB_PATH and adjust accordingly. For a no-ONNX image, build with
 # `--build-arg FEATURES=--no-default-features` (regex/checksum only).
 
-ARG RUST_VERSION=1.82
+ARG RUST_VERSION=1.86
 FROM rust:${RUST_VERSION}-bookworm AS builder
 ARG FEATURES=""
 WORKDIR /src
-COPY Cargo.toml ./
+COPY Cargo.toml Cargo.lock ./
 COPY crates ./crates
-# (No dependency-cache pre-build layer or committed Cargo.lock here — keep it small; add a
-# cargo-chef/locked layer if build time bites.)
-RUN cargo build --release --bin pii-svc ${FEATURES}
+# `--locked`: build exactly the committed Cargo.lock, so the image gets the dependency versions CI
+# tested and RUST_VERSION above is the toolchain those versions need. (No dependency-cache
+# pre-build layer — keep it small; add a cargo-chef layer if build time bites.)
+RUN cargo build --release --locked --bin pii-svc ${FEATURES}
 
 FROM debian:bookworm-slim AS runtime
 RUN apt-get update \

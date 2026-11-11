@@ -1,0 +1,46 @@
+{
+  "generator_version": 1,
+  "seed": 20261111,
+  "docs": 2000,
+  "utf8_bytes": 681518,
+  "code_points": 680555,
+  "non_ascii_docs": 490,
+  "genres": {
+    "clinical_note": 325,
+    "config": 225,
+    "email": 398,
+    "invoice": 350,
+    "log": 255,
+    "support_ticket": 447
+  },
+  "entities": {
+    "AU_ABN": 481,
+    "AU_ACN": 379,
+    "AU_MEDICARE": 328,
+    "AU_TFN": 352,
+    "CREDIT_CARD": 462,
+    "EMAIL": 1573,
+    "IBAN": 389,
+    "IP_ADDRESS": 893,
+    "LOCATION": 939,
+    "PERSON": 2773,
+    "PHONE": 1044,
+    "URL": 519,
+    "US_SSN": 266
+  },
+  "negatives": {
+    "abn_lookalike_11_digits": 334,
+    "card_lookalike_16_digits": 272,
+    "git_sha": 229,
+    "medicare_lookalike_10_digits": 223,
+    "order_number": 757,
+    "tfn_lookalike_9_digits": 327,
+    "timestamp": 2160,
+    "uuid": 372,
+    "version_string": 397
+  },
+  "sha256": {
+    "corpus.jsonl": "73aed4369a6be5449c3cf639ea80c3a84518be1286e4d5870531ed171e115cfc",
+    "gold.jsonl": "317cf3f17d4f5aca99397e4fd393929797a678c1c8db39837f5bb40fa19e99cc"
+  }
+}

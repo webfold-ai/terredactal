@@ -1,7 +1,7 @@
 //! Song Transformer NER backend (`PII_NER_BACKEND=song`).
 //!
 //! When the `song-ner` feature is compiled, this module exposes a real `SongNerEngine` that calls
-//! the emitted-C song Transformer via FFI, tokenizes input with a HuggingFace `tokenizer.json`,
+//! the emitted-C song Transformer via FFI, tokenizes input with a `HuggingFace` `tokenizer.json`,
 //! and parses JSON output from the generative NER prompt. Without the feature, the type is a
 //! zero-cost stub — `from_env` always returns `None` and `scan` always returns an empty vec.
 //!
@@ -17,12 +17,15 @@
 
 #![allow(unsafe_code)] // FFI entry points
 
-use crate::{merge::Span, ner::normalize_entity};
+use crate::merge::Span;
+#[cfg(any(test, feature = "song-ner"))]
+use crate::ner::normalize_entity;
 use anyhow::Result;
 
-// ── Shared helpers (no FFI, always compiled) ──────────────────────────────────────────────────────
+// ── Shared helpers (no FFI; compiled for the `song-ner` backend and for the unit tests) ───────────
 
-/// Build the ChatML instruction prompt for generative NER (SmolLM2-Instruct format).
+/// Build the `ChatML` instruction prompt for generative NER (SmolLM2-Instruct format).
+#[cfg(any(test, feature = "song-ner"))]
 pub(crate) fn build_ner_prompt(text: &str) -> String {
     // SmolLM2 uses ChatML: <|im_start|>role\ncontent<|im_end|>\n
     // BOS = token 1 = <|im_start|>, so encode with add_special_tokens=false.
@@ -43,48 +46,60 @@ pub(crate) fn build_ner_prompt(text: &str) -> String {
 /// Tolerates:
 /// - Garbage prefix before the opening `{` (model preamble / "Sure, here is…").
 /// - Truncated or invalid JSON → empty vec (graceful degradation).
-/// - Out-of-range or zero-length entity spans → silently dropped.
+/// - Offsets that are well-formed but slightly off (`start < end <= len`, yet the slice is not the
+///   entity's `text`): the span is relocated to the occurrence of `text` nearest to `start`.
+///
+/// Drops, without relocating:
+/// - An entity with a missing/non-integer `start` or `end`, an inverted or zero-length range, or an
+///   `end` past the text. Those are not "slightly off" offsets, they are a malformed entity, and a
+///   substring search on `text` alone could land on any unrelated occurrence of a common word.
+/// - An entity whose `text` is empty or does not occur in `original_text`.
+#[cfg(any(test, feature = "song-ner"))]
+#[allow(clippy::unnecessary_wraps)] // the `song-ner` caller returns this straight out of `scan`
 pub(crate) fn parse_ner_json(raw: &str, original_text: &str) -> Result<Vec<Span>> {
-    let json = match raw.find('{') {
-        Some(i) => &raw[i..],
-        None => return Ok(Vec::new()),
+    let Some(json) = raw.find('{').and_then(|i| raw.get(i..)) else {
+        return Ok(Vec::new());
     };
-    // Truncated output may not close the outer object; try to be lenient, but serde_json
-    // requires valid JSON so we just return empty on any parse error.
-    let v: serde_json::Value = match serde_json::from_str(json) {
-        Ok(v) => v,
-        Err(_) => return Ok(Vec::new()),
+    // Truncated output may not close the outer object; serde_json requires valid JSON, so any
+    // parse error yields an empty result.
+    let Ok(v) = serde_json::from_str::<serde_json::Value>(json) else {
+        return Ok(Vec::new());
     };
-    let entities = match v.get("entities").and_then(|e| e.as_array()) {
-        Some(a) => a,
-        None => return Ok(Vec::new()),
+    let Some(entities) = v.get("entities").and_then(|e| e.as_array()) else {
+        return Ok(Vec::new());
     };
     let text_len = original_text.len();
+    let offset = |ent: &serde_json::Value, key: &str| -> Option<usize> {
+        ent.get(key)
+            .and_then(serde_json::Value::as_u64)
+            .and_then(|v| usize::try_from(v).ok())
+    };
     let mut spans = Vec::new();
     for ent in entities {
-        let etype = ent.get("entity_type").and_then(|v| v.as_str());
-        let entity_text = ent.get("text").and_then(|v| v.as_str());
-        let model_start = ent.get("start").and_then(|v| v.as_u64()).map(|v| v as usize);
-        let model_end = ent.get("end").and_then(|v| v.as_u64()).map(|v| v as usize);
-        let Some(t) = etype else { continue };
-        let Some(etxt) = entity_text else { continue };
-        if etxt.is_empty() { continue; }
-
-        // Prefer the model's offsets if they correctly locate the entity text.
-        // Fine-tuned models often produce slightly off offsets, so fall back to
-        // substring search using the "text" field as the authoritative source.
-        let span = if let (Some(s), Some(e)) = (model_start, model_end) {
-            if s < e && e <= text_len && original_text.get(s..e) == Some(etxt) {
-                Some((s, e))
-            } else {
-                // Find the occurrence closest to the predicted start.
-                let hint = model_start.unwrap_or(0);
-                find_span_in_text(original_text, etxt, hint)
-            }
-        } else {
-            find_span_in_text(original_text, etxt, 0)
+        let Some(t) = ent.get("entity_type").and_then(|v| v.as_str()) else {
+            continue;
         };
-
+        let Some(etxt) = ent.get("text").and_then(|v| v.as_str()) else {
+            continue;
+        };
+        if etxt.is_empty() {
+            continue;
+        }
+        // Both offsets must be present and describe a real range inside the text.
+        let (Some(s), Some(e)) = (offset(ent, "start"), offset(ent, "end")) else {
+            continue;
+        };
+        if s >= e || e > text_len {
+            continue;
+        }
+        // Prefer the model's offsets if they locate the entity text exactly. Fine-tuned models
+        // often produce slightly off offsets, so otherwise fall back to the occurrence of the
+        // `text` field closest to the predicted start.
+        let span = if original_text.get(s..e) == Some(etxt) {
+            Some((s, e))
+        } else {
+            find_span_in_text(original_text, etxt, s)
+        };
         if let Some((s, e)) = span {
             spans.push(Span::owned(normalize_entity(t), s, e, 0.7));
         }
@@ -93,18 +108,22 @@ pub(crate) fn parse_ner_json(raw: &str, original_text: &str) -> Result<Vec<Span>
 }
 
 /// Find the byte span of `needle` in `haystack`, preferring the occurrence closest to `hint`.
+#[cfg(any(test, feature = "song-ner"))]
 fn find_span_in_text(haystack: &str, needle: &str, hint: usize) -> Option<(usize, usize)> {
+    // Step past each hit by its first character, not by one byte: `abs + 1` can land inside a
+    // multi-byte character and slicing there panics.
+    let step = needle.chars().next().map_or(1, char::len_utf8);
     let mut best: Option<(usize, usize)> = None;
     let mut best_dist = usize::MAX;
     let mut start = 0;
-    while let Some(pos) = haystack[start..].find(needle) {
+    while let Some(pos) = haystack.get(start..).and_then(|rest| rest.find(needle)) {
         let abs = start + pos;
         let dist = abs.abs_diff(hint);
         if dist < best_dist {
             best_dist = dist;
             best = Some((abs, abs + needle.len()));
         }
-        start = abs + 1;
+        start = abs + step;
     }
     best
 }
@@ -128,7 +147,12 @@ mod inner {
         /// (argmax of the logits from the last prime step).
         fn song_prime(token_ids: *const c_int, n: c_int) -> c_int;
         /// One autoregressive step at `pos`. Returns the greedy next token.
-        fn song_decode_one(tok: c_int, pos: c_int, vocab_size: c_int, logits_out: *mut c_double) -> c_int;
+        fn song_decode_one(
+            tok: c_int,
+            pos: c_int,
+            vocab_size: c_int,
+            logits_out: *mut c_double,
+        ) -> c_int;
         fn song_free();
     }
 
@@ -145,15 +169,23 @@ mod inner {
         pub fn from_env() -> Option<Result<Self>> {
             let blob = match std::env::var("PII_SONG_MODEL") {
                 Ok(v) => v,
-                Err(e) => { eprintln!("[NER] PII_SONG_MODEL missing: {e}"); return None; }
+                Err(e) => {
+                    eprintln!("[NER] PII_SONG_MODEL missing: {e}");
+                    return None;
+                }
             };
             let layout = match std::env::var("PII_SONG_LAYOUT") {
                 Ok(v) => v,
-                Err(e) => { eprintln!("[NER] PII_SONG_LAYOUT missing: {e}"); return None; }
+                Err(e) => {
+                    eprintln!("[NER] PII_SONG_LAYOUT missing: {e}");
+                    return None;
+                }
             };
             eprintln!("[NER] loading blob={blob:?} layout={layout:?}");
             let result = Self::load(&blob, &layout);
-            if let Err(ref e) = result { eprintln!("[NER] load failed: {e}"); }
+            if let Err(ref e) = result {
+                eprintln!("[NER] load failed: {e}");
+            }
             Some(result)
         }
 
@@ -167,8 +199,9 @@ mod inner {
                 bail!("PII_SONG_LAYOUT path not found: {layout:?}");
             }
 
-            let tok_path = std::env::var("PII_SONG_TOKENIZER")
-                .context("PII_SONG_TOKENIZER must point to tokenizer.json when PII_NER_BACKEND=song")?;
+            let tok_path = std::env::var("PII_SONG_TOKENIZER").context(
+                "PII_SONG_TOKENIZER must point to tokenizer.json when PII_NER_BACKEND=song",
+            )?;
             let tokenizer = Tokenizer::from_file(&tok_path)
                 .map_err(|e| anyhow::anyhow!("load tokenizer from {tok_path:?}: {e}"))?;
 
@@ -195,7 +228,10 @@ mod inner {
             unsafe { song_init(c_layout.as_ptr(), c_blob.as_ptr(), threads) };
             eprintln!("[song_init] done");
 
-            Ok(SongNerEngine { vocab_size: voc, tokenizer })
+            Ok(SongNerEngine {
+                vocab_size: voc,
+                tokenizer,
+            })
         }
 
         pub fn scan(&self, text: &str) -> Result<Vec<Span>> {
@@ -221,7 +257,12 @@ mod inner {
                     gen.clear();
                 } else {
                     for step_idx in 0..MAX_DECODE - 1 {
-                        tok = song_decode_one(tok, n_prompt + step_idx as c_int, self.vocab_size, std::ptr::null_mut());
+                        tok = song_decode_one(
+                            tok,
+                            n_prompt + step_idx as c_int,
+                            self.vocab_size,
+                            std::ptr::null_mut(),
+                        );
                         if tok == EOS {
                             break;
                         }
@@ -245,7 +286,11 @@ mod inner {
                 .map_err(|e| anyhow::anyhow!("detokenize: {e}"))?;
             if std::env::var("PII_NER_DEBUG").is_ok() {
                 eprintln!("[NER DEBUG] input: {:?}", &text[..text.len().min(80)]);
-                eprintln!("[NER DEBUG] generated ({} tokens): {:?}", generated_ids.len(), &generated_text[..generated_text.len().min(200)]);
+                eprintln!(
+                    "[NER DEBUG] generated ({} tokens): {:?}",
+                    generated_ids.len(),
+                    &generated_text[..generated_text.len().min(200)]
+                );
             }
             parse_ner_json(&generated_text, text)
         }
@@ -275,8 +320,7 @@ impl SongNerEngine {
     /// Always returns `None` when the `song-ner` feature is not enabled.
     pub fn from_env() -> Option<Result<Self>> {
         #[cfg(feature = "song-ner")]
-        return inner::SongNerEngine::from_env()
-            .map(|r| r.map(|e| SongNerEngine { inner: e }));
+        return inner::SongNerEngine::from_env().map(|r| r.map(|e| SongNerEngine { inner: e }));
         #[cfg(not(feature = "song-ner"))]
         None
     }
@@ -296,6 +340,7 @@ impl SongNerEngine {
 // ── Tests ─────────────────────────────────────────────────────────────────────────────────────────
 
 #[cfg(test)]
+#[allow(clippy::unwrap_used)]
 mod tests {
     use super::*;
 
@@ -356,7 +401,10 @@ mod tests {
     fn missing_entity_type_field_skipped() {
         let raw = r#"{"entities":[{"text":"Alice","start":8,"end":13}]}"#;
         let spans = parse_ner_json(raw, text()).unwrap();
-        assert!(spans.is_empty(), "entity without entity_type should be dropped");
+        assert!(
+            spans.is_empty(),
+            "entity without entity_type should be dropped"
+        );
     }
 
     #[test]
@@ -388,13 +436,50 @@ mod tests {
         assert!(spans.is_empty(), "inverted span must be dropped");
     }
 
+    // parse_ner_json — offset recovery -----------------------------------------
+
+    #[test]
+    fn slightly_off_offsets_relocated_to_text() {
+        // Well-formed range (6..11, inside the text) that is two bytes early: "t Alic" != "Alice".
+        let raw = r#"{"entities":[{"text":"Alice","entity_type":"PERSON","start":6,"end":11}]}"#;
+        let spans = parse_ner_json(raw, text()).unwrap();
+        assert_eq!(spans.len(), 1);
+        assert_eq!((spans[0].start, spans[0].end), (8, 13));
+    }
+
+    #[test]
+    fn relocation_picks_occurrence_nearest_to_start() {
+        let t = "Alice wrote to Alice";
+        // Off-by-one near the second occurrence (15..20); must not snap back to 0..5.
+        let raw = r#"{"entities":[{"text":"Alice","entity_type":"PERSON","start":14,"end":19}]}"#;
+        let spans = parse_ner_json(raw, t).unwrap();
+        assert_eq!(spans.len(), 1);
+        assert_eq!((spans[0].start, spans[0].end), (15, 20));
+    }
+
+    #[test]
+    fn off_offsets_with_text_not_in_document_dropped() {
+        let raw = r#"{"entities":[{"text":"Bob","entity_type":"PERSON","start":6,"end":11}]}"#;
+        let spans = parse_ner_json(raw, text()).unwrap();
+        assert!(spans.is_empty(), "hallucinated entity text must be dropped");
+    }
+
+    #[test]
+    fn relocation_does_not_panic_on_multibyte_needle() {
+        // "é" is two bytes; stepping one byte past a hit would slice mid-character.
+        let t = "éé é";
+        let raw = r#"{"entities":[{"text":"é","entity_type":"PERSON","start":4,"end":6}]}"#;
+        let spans = parse_ner_json(raw, t).unwrap();
+        assert_eq!(spans.len(), 1);
+        assert_eq!((spans[0].start, spans[0].end), (5, 7));
+        assert_eq!(find_span_in_text(t, "é", 0), Some((0, 2)));
+    }
+
     #[test]
     fn valid_and_invalid_entities_mixed() {
         // One good, one with end out-of-range.
         let t = text();
-        let raw = format!(
-            r#"{{"entities":[{{"text":"Alice","entity_type":"PERSON","start":8,"end":13}},{{"text":"X","entity_type":"PERSON","start":0,"end":99999}}]}}"#,
-        );
+        let raw = r#"{"entities":[{"text":"Alice","entity_type":"PERSON","start":8,"end":13},{"text":"X","entity_type":"PERSON","start":0,"end":99999}]}"#.to_string();
         let spans = parse_ner_json(&raw, t).unwrap();
         assert_eq!(spans.len(), 1);
         assert_eq!(spans[0].start, 8);
@@ -408,7 +493,10 @@ mod tests {
         let spans = parse_ner_json(raw, text()).unwrap();
         // normalize_entity should upper-case it
         assert!(
-            spans[0].entity_type.chars().all(|c| c.is_uppercase() || c == '_'),
+            spans[0]
+                .entity_type
+                .chars()
+                .all(|c| c.is_uppercase() || c == '_'),
             "entity_type should be normalised to UPPER_SNAKE, got {:?}",
             spans[0].entity_type
         );
@@ -473,9 +561,15 @@ mod tests {
             let Some(tok) = load_tok() else { return };
             let enc = tok.encode("Hello world", false).unwrap();
             let ids = enc.get_ids();
-            assert!(!ids.is_empty(), "tokenizer should produce at least one token");
+            assert!(
+                !ids.is_empty(),
+                "tokenizer should produce at least one token"
+            );
             // vocab IDs should all be < 2^17 (reasonable upper bound for any real tokenizer)
-            assert!(ids.iter().all(|&id| id < (1 << 17)), "token IDs look too large: {ids:?}");
+            assert!(
+                ids.iter().all(|&id| id < (1 << 17)),
+                "token IDs look too large: {ids:?}"
+            );
         }
 
         #[test]
@@ -484,10 +578,16 @@ mod tests {
             let prompt = super::super::build_ner_prompt("Alice works at Acme Corp.");
             let enc = tok.encode(prompt.as_str(), true).unwrap();
             let ids = enc.get_ids();
-            assert!(ids.len() > 10, "NER prompt should tokenize to more than 10 tokens");
+            assert!(
+                ids.len() > 10,
+                "NER prompt should tokenize to more than 10 tokens"
+            );
             let decoded = tok.decode(ids, true).unwrap();
             // After a BPE round-trip the prompt text should survive intact
-            assert!(decoded.contains("Alice"), "decoded prompt should contain the input text");
+            assert!(
+                decoded.contains("Alice"),
+                "decoded prompt should contain the input text"
+            );
         }
     }
 

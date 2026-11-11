@@ -118,7 +118,7 @@ impl Model {
             let mut seen_sym = vec![0u64; (1usize << SEEN_BITS) / 64].into_boxed_slice();
             let mut sym_window: u128 = 0;
             for (i, &sym) in syms.iter().enumerate() {
-                sym_window = (sym_window << 16) | sym as u128;
+                sym_window = (sym_window << 16) | u128::from(sym);
                 if i + 1 >= KGRAM {
                     let s = sym_slot(sym_window);
                     seen_sym[s >> 6] |= 1u64 << (s & 63);
@@ -274,14 +274,14 @@ fn replace_pair(syms: &[u16], a: u16, b: u16, id: u16) -> Vec<u16> {
 /// exhausted). Returns `(reduced_symbols, rules)` where each rule is `(id, left, right)`.
 /// Symbol values 0..255 are original bytes; 256+ are rule ids.
 pub(crate) fn repair(bytes: &[u8], rounds: usize) -> (Vec<u16>, Vec<(u16, u16, u16)>) {
-    let mut syms: Vec<u16> = bytes.iter().map(|&b| b as u16).collect();
+    let mut syms: Vec<u16> = bytes.iter().map(|&b| u16::from(b)).collect();
     let mut rules: Vec<(u16, u16, u16)> = Vec::new();
     let mut next_id: u16 = 256;
     for _ in 0..rounds {
         let counts = pair_counts(&syms);
         match counts.into_iter().max_by(|((a1, b1), c1), ((a2, b2), c2)| {
-                c1.cmp(c2).then_with(|| a1.cmp(a2)).then_with(|| b1.cmp(b2))
-            }) {
+            c1.cmp(c2).then_with(|| a1.cmp(a2)).then_with(|| b1.cmp(b2))
+        }) {
             Some(((a, b), count)) if count >= 2 => {
                 if next_id == u16::MAX {
                     break;
@@ -325,7 +325,7 @@ struct RepairState {
     /// Rules in the order they were learned: `(id, left, right)`. Applied in this order to encode
     /// any input text into the same symbol space as the training corpus.
     rules: Vec<(u16, u16, u16)>,
-    /// Symbol-space bit array: same SEEN_BITS layout as the byte-space array, but slots are
+    /// Symbol-space bit array: same `SEEN_BITS` layout as the byte-space array, but slots are
     /// indexed by the Fibonacci hash of an 8-symbol (128-bit) window.
     seen_sym: Box<[u64]>,
 }
@@ -347,7 +347,7 @@ fn sym_slot(w: u128) -> usize {
 /// - `offsets`: `offsets[i]` = byte offset in `bytes` where symbol `i` begins.
 ///   An extra sentinel `bytes.len()` is appended so `offsets[syms.len()]` gives the end.
 fn encode_repair(bytes: &[u8], rules: &[(u16, u16, u16)]) -> (Vec<u16>, Vec<usize>) {
-    let mut syms: Vec<u16> = bytes.iter().map(|&b| b as u16).collect();
+    let mut syms: Vec<u16> = bytes.iter().map(|&b| u16::from(b)).collect();
     let mut offsets: Vec<usize> = (0..bytes.len()).collect();
     for &(id, a, b) in rules {
         let mut new_syms = Vec::with_capacity(syms.len());
@@ -387,7 +387,7 @@ fn scan_with_repair(
     let mut sym_window: u128 = 0;
     let mut run: Option<(usize, usize)> = None; // (sym_start, sym_end_excl)
     for (i, &sym) in syms.iter().enumerate() {
-        sym_window = (sym_window << 16) | sym as u128;
+        sym_window = (sym_window << 16) | u128::from(sym);
         if i + 1 >= KGRAM {
             let wstart = i + 1 - KGRAM;
             let s = sym_slot(sym_window);
@@ -430,7 +430,7 @@ fn scan_with_repair(
 // Full three-discount interpolated MKN over bytes (alphabet 0..255, context order KGRAM=8).
 // Used to compute bits/byte for `probe_corpus` — the "how predictable is this corpus?" metric.
 
-/// ctx_bytes → {next_byte → count}
+/// `ctx_bytes` → {`next_byte` → count}
 type CountMap = HashMap<Vec<u8>, HashMap<u8, u32>>;
 
 /// Modified Kneser-Ney language model over bytes.
@@ -454,7 +454,7 @@ fn kn_discounts(n1: u32, n2: u32, n3: u32, n4: u32) -> (f64, f64, f64) {
     if n1 == 0 || n2 == 0 {
         return (0.75, 0.75, 0.75);
     }
-    let (f1, f2, f3, f4) = (n1 as f64, n2 as f64, n3 as f64, n4 as f64);
+    let (f1, f2, f3, f4) = (f64::from(n1), f64::from(n2), f64::from(n3), f64::from(n4));
     let y = f1 / (f1 + 2.0 * f2);
     let d1 = (1.0 - 2.0 * y * f2 / f1).clamp(0.0, 0.95);
     let d2 = if n3 == 0 {
@@ -492,7 +492,7 @@ fn lane_stats(map: &HashMap<u8, u32>) -> (u32, u32, u32, u32) {
 /// Ported from song's `Predict.lean:floorProb`.
 #[inline]
 fn floor_prob(uni: &[u32; 256], uni_tot: u32, w: u8) -> f64 {
-    (uni[w as usize] as f64 + 1.0) / (uni_tot as f64 + 256.0)
+    (f64::from(uni[w as usize]) + 1.0) / (f64::from(uni_tot) + 256.0)
 }
 
 /// Build the MKN model from a byte corpus.
@@ -518,12 +518,16 @@ pub(crate) fn build_kn(bytes: &[u8]) -> KnModel {
     for (ctx, next_map) in &raw {
         if ctx.len() >= 2 {
             let shorter = ctx[1..].to_vec(); // drop oldest (first) context byte
-            for (&w, _) in next_map {
-                *cont.entry(shorter.clone()).or_default().entry(w).or_default() += 1;
+            for &w in next_map.keys() {
+                *cont
+                    .entry(shorter.clone())
+                    .or_default()
+                    .entry(w)
+                    .or_default() += 1;
             }
         }
         if ctx.len() == 1 {
-            for (&w, _) in next_map {
+            for &w in next_map.keys() {
                 uni[w as usize] += 1;
             }
         }
@@ -550,7 +554,15 @@ pub(crate) fn build_kn(bytes: &[u8]) -> KnModel {
     }
     let (d1, d2, d3) = kn_discounts(n1, n2, n3, n4);
 
-    KnModel { raw, cont, uni, uni_tot, d1, d2, d3 }
+    KnModel {
+        raw,
+        cont,
+        uni,
+        uni_tot,
+        d1,
+        d2,
+        d3,
+    }
 }
 
 /// Interpolated MKN probability of byte `w` given `ctx`.
@@ -572,7 +584,8 @@ fn prob_mkn(model: &KnModel, ctx: &[u8], w: u8) -> f64 {
             continue;
         }
         let gamma =
-            (model.d1 * n1 as f64 + model.d2 * n2 as f64 + model.d3 * n3p as f64) / total as f64;
+            (model.d1 * f64::from(n1) + model.d2 * f64::from(n2) + model.d3 * f64::from(n3p))
+                / f64::from(total);
         let cw = next_map.get(&w).copied().unwrap_or(0);
         let dc = match cw {
             0 => 0.0,
@@ -580,15 +593,15 @@ fn prob_mkn(model: &KnModel, ctx: &[u8], w: u8) -> f64 {
             2 => model.d2,
             _ => model.d3,
         };
-        let disc = (cw as f64 - dc).max(0.0);
-        p = gamma * p + disc / total as f64;
+        let disc = (f64::from(cw) - dc).max(0.0);
+        p = gamma * p + disc / f64::from(total);
     }
     p
 }
 
 /// Score `bytes` through the MKN model, returning bits per byte.
 /// Ported from song's `Predict.lean:bitsMKN / scoreMKN`.
-/// Used by Finding 2 Tier B (PII_RESONANCE_CALIBRATE): train on prose, score on input text.
+/// Used by Finding 2 Tier B (`PII_RESONANCE_CALIBRATE`): train on prose, score on input text.
 #[allow(dead_code)]
 fn score_mkn(model: &KnModel, bytes: &[u8]) -> f64 {
     if bytes.is_empty() {
@@ -719,7 +732,12 @@ pub fn probe_corpus(bytes: &[u8]) -> CorpusQuality {
         "poor"
     };
 
-    CorpusQuality { drag_pct: drag, bits_per_byte: bpb, fold_pct: fold, rating }
+    CorpusQuality {
+        drag_pct: drag,
+        bits_per_byte: bpb,
+        fold_pct: fold,
+        rating,
+    }
 }
 
 // ── Tests ─────────────────────────────────────────────────────────────────────────────────────────
@@ -738,7 +756,10 @@ mod tests {
         // a verbatim prose lead-in (its windows are seen) + a random credential (its windows are not)
         let t = "recorded the following information sk-ant-api03-A8fK2mZqW9xL4nP7vR3tY6bH1cQ for the file";
         let spans = scan_with(&model, t);
-        assert!(!spans.is_empty(), "should find the irreducible credential run");
+        assert!(
+            !spans.is_empty(),
+            "should find the irreducible credential run"
+        );
         let (s, e, _) = spans[0];
         assert!(
             t[s..e].contains("A8fK2mZqW9xL"),
@@ -764,7 +785,7 @@ mod tests {
         let model = prose_model();
         // short key vs long key — longer should score higher
         let short_key = "abcXY9Zq"; // 8 bytes, just at MIN_LEN
-        let long_key = "abcXY9ZqR7mKpW3nLvH2sT8dQ4yF6j0";  // 32 bytes
+        let long_key = "abcXY9ZqR7mKpW3nLvH2sT8dQ4yF6j0"; // 32 bytes
         let t_short = format!("normal prose text here {short_key} and more prose");
         let t_long = format!("normal prose text here {long_key} and more prose");
         let spans_short = scan_with(&model, &t_short);
@@ -784,10 +805,12 @@ mod tests {
         let q = probe_corpus(ENGLISH_PROSE.as_bytes());
         assert!(
             q.rating == "good" || q.rating == "excellent",
-            "bundled English prose should rate at least 'good', got {:?}",
-            q
+            "bundled English prose should rate at least 'good', got {q:?}"
         );
-        assert!(q.bits_per_byte < 8.0, "bits/byte should be below uniform baseline");
+        assert!(
+            q.bits_per_byte < 8.0,
+            "bits/byte should be below uniform baseline"
+        );
     }
 
     #[test]
@@ -805,8 +828,7 @@ mod tests {
         let q = probe_corpus(&random_bytes);
         assert!(
             q.rating == "poor" || q.rating == "marginal",
-            "random bytes should rate 'poor' or 'marginal', got {:?}",
-            q
+            "random bytes should rate 'poor' or 'marginal', got {q:?}"
         );
     }
 
@@ -815,7 +837,10 @@ mod tests {
         let corpus = b"abababababababababababababababababababababababababab";
         let (syms, rules) = repair(corpus, 64);
         assert!(!rules.is_empty(), "should have produced at least one rule");
-        assert!(syms.len() < corpus.len(), "reduced stream should be shorter");
+        assert!(
+            syms.len() < corpus.len(),
+            "reduced stream should be shorter"
+        );
         let drag = drag_pct(corpus.len(), &syms, &rules);
         assert!(drag > 0, "drag should be positive for repetitive input");
     }
@@ -828,7 +853,10 @@ mod tests {
         let ctx = b"aaaa";
         let p_a = prob_mkn(&model, ctx, b'a');
         let p_z = prob_mkn(&model, ctx, b'z');
-        assert!(p_a > p_z, "common byte 'a' should have higher prob than unseen 'z'");
+        assert!(
+            p_a > p_z,
+            "common byte 'a' should have higher prob than unseen 'z'"
+        );
     }
 
     #[test]
@@ -840,7 +868,7 @@ mod tests {
         let mut seen_sym = vec![0u64; (1usize << SEEN_BITS) / 64].into_boxed_slice();
         let mut sym_window: u128 = 0;
         for (i, &sym) in syms.iter().enumerate() {
-            sym_window = (sym_window << 16) | sym as u128;
+            sym_window = (sym_window << 16) | u128::from(sym);
             if i + 1 >= KGRAM {
                 let s = sym_slot(sym_window);
                 seen_sym[s >> 6] |= 1u64 << (s & 63);
@@ -853,10 +881,17 @@ mod tests {
         let t_bytes = t.as_bytes();
         let spans = scan_with_repair(&repair_state, None, t_bytes);
 
-        assert!(!spans.is_empty(), "RE-PAIR path should find the credential, got no spans");
+        assert!(
+            !spans.is_empty(),
+            "RE-PAIR path should find the credential, got no spans"
+        );
         let (s, e, _) = spans[0];
         // Byte offsets must be valid and cover the secret body.
-        assert!(s <= e && e <= t.len(), "byte offsets out of range: {s}..{e} in text len {}", t.len());
+        assert!(
+            s <= e && e <= t.len(),
+            "byte offsets out of range: {s}..{e} in text len {}",
+            t.len()
+        );
         assert!(
             t[s..e].contains("A8fK2mZqW9xL"),
             "byte-mapped span should cover the credential body, got {:?}",
@@ -868,12 +903,18 @@ mod tests {
     fn kn_calibrated_score_is_higher_for_random_span() {
         // Build the model WITH the KN table (the PII_RESONANCE_CALIBRATE=1 path).
         let model = Model::build_inner(ENGLISH_PROSE.as_bytes(), true);
-        assert!(model.kn.is_some(), "calibrated model should carry a KN table");
+        assert!(
+            model.kn.is_some(),
+            "calibrated model should carry a KN table"
+        );
 
         // A random high-entropy credential — the KN model should find it very surprising.
         let t = "recorded the following information sk-ant-api03-A8fK2mZqW9xL4nP7vR3tY6bH1cQ for the file";
         let spans = scan_with(&model, t);
-        assert!(!spans.is_empty(), "calibrated model should still find the secret");
+        assert!(
+            !spans.is_empty(),
+            "calibrated model should still find the secret"
+        );
         let calibrated_score = spans[0].2;
 
         // Score should be well above 0.5 for a random credential body.
@@ -888,6 +929,9 @@ mod tests {
         assert!(!baseline_spans.is_empty());
         // Both should find the span; KN score may differ from sigmoid but both > 0.5.
         let baseline_score = baseline_spans[0].2;
-        assert!(baseline_score > 0.5, "baseline score should also be > 0.5 for a long random key");
+        assert!(
+            baseline_score > 0.5,
+            "baseline score should also be > 0.5 for a long random key"
+        );
     }
 }

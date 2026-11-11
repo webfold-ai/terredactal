@@ -112,13 +112,13 @@ async fn main() -> anyhow::Result<()> {
 /// Init the global `tracing` subscriber: env-filter (`RUST_LOG`, default `info`) + a stderr fmt
 /// layer + — if `OTEL_EXPORTER_OTLP_ENDPOINT` is set — an OTLP/HTTP batch span exporter. Returns
 /// the tracer provider, if any, so `main` can `shutdown()` it (flush) on the way out.
-fn init_telemetry() -> Option<opentelemetry_sdk::trace::TracerProvider> {
+fn init_telemetry() -> Option<opentelemetry_sdk::trace::SdkTracerProvider> {
     let filter = tracing_subscriber::EnvFilter::try_from_default_env()
         .unwrap_or_else(|_| tracing_subscriber::EnvFilter::new("info"));
     let fmt = tracing_subscriber::fmt::layer()
         .with_writer(std::io::stderr)
         .boxed();
-    let provider: Option<opentelemetry_sdk::trace::TracerProvider> =
+    let provider: Option<opentelemetry_sdk::trace::SdkTracerProvider> =
         std::env::var("OTEL_EXPORTER_OTLP_ENDPOINT")
             .ok()
             .filter(|e| !e.trim().is_empty())
@@ -132,12 +132,20 @@ fn init_telemetry() -> Option<opentelemetry_sdk::trace::TracerProvider> {
                     .with_endpoint(format!("{}/v1/traces", endpoint.trim_end_matches('/')))
                     .build()
                     .ok()?; // exporter-build failure ⇒ run without trace export
-                let resource = opentelemetry_sdk::Resource::new([opentelemetry::KeyValue::new(
-                    "service.name",
-                    service,
-                )]);
-                let p = opentelemetry_sdk::trace::TracerProvider::builder()
-                    .with_batch_exporter(exporter, opentelemetry_sdk::runtime::Tokio)
+                let resource = opentelemetry_sdk::Resource::builder()
+                    .with_service_name(service)
+                    .build();
+                // The exporter uses the async reqwest client, so batches must be exported from
+                // inside the Tokio runtime: the SDK's default (thread-based) batch processor has
+                // no reactor and every export would fail.
+                let batch =
+                    opentelemetry_sdk::trace::span_processor_with_async_runtime::BatchSpanProcessor::builder(
+                        exporter,
+                        opentelemetry_sdk::runtime::Tokio,
+                    )
+                    .build();
+                let p = opentelemetry_sdk::trace::SdkTracerProvider::builder()
+                    .with_span_processor(batch)
                     .with_resource(resource)
                     .build();
                 opentelemetry::global::set_tracer_provider(p.clone());
@@ -248,14 +256,23 @@ fn run_scan(mut paths: Vec<String>) -> anyhow::Result<()> {
 #[allow(clippy::print_stdout, clippy::print_stderr)]
 fn run_probe_corpus() -> anyhow::Result<()> {
     use pii_core::resonance::probe_corpus;
-    let path = std::env::args().nth(2).ok_or_else(|| {
-        anyhow::anyhow!("usage: pii-svc probe-corpus <path>")
-    })?;
+    let path = std::env::args()
+        .nth(2)
+        .ok_or_else(|| anyhow::anyhow!("usage: pii-svc probe-corpus <path>"))?;
     let bytes = std::fs::read(&path).with_context(|| format!("read {path:?}"))?;
     let q = probe_corpus(&bytes);
-    println!("drag         {drag}%      (RE-PAIR compression)", drag = q.drag_pct);
-    println!("bits/byte    {bpb:.2}     (unigram entropy; English ≈ 5–5.5, random ≈ 8.0)", bpb = q.bits_per_byte);
-    println!("fold         {fold:.1}%     ((8 − H₁) / 8 × 100)", fold = q.fold_pct);
+    println!(
+        "drag         {drag}%      (RE-PAIR compression)",
+        drag = q.drag_pct
+    );
+    println!(
+        "bits/byte    {bpb:.2}     (unigram entropy; English ≈ 5–5.5, random ≈ 8.0)",
+        bpb = q.bits_per_byte
+    );
+    println!(
+        "fold         {fold:.1}%     ((8 − H₁) / 8 × 100)",
+        fold = q.fold_pct
+    );
     println!("rating       {rating}", rating = q.rating);
     if q.rating == "poor" {
         eprintln!("WARN: corpus quality is 'poor' — resonance pass will produce false positives");
@@ -318,7 +335,15 @@ async fn redact(
         )
             .into_response();
     };
-    let resp: RedactResponse = state.engine.redact(&req.text);
+    // One span per request so the OTLP exporter (if configured) has something to send. Sizes and
+    // counts only: never the text, the redacted text, or a finding's value.
+    let span = tracing::info_span!(
+        "redact",
+        text_bytes = req.text.len(),
+        findings = tracing::field::Empty
+    );
+    let resp: RedactResponse = span.in_scope(|| state.engine.redact(&req.text));
+    span.record("findings", resp.findings.len());
     (StatusCode::OK, Json(resp)).into_response()
 }
 

@@ -41,7 +41,11 @@ impl Match {
 #[derive(Clone)]
 enum Seg {
     Lit(Vec<u8>),
-    Class { mask: Box<[bool; 256]>, min: usize, max: usize },
+    Class {
+        mask: Box<[bool; 256]>,
+        min: usize,
+        max: usize,
+    },
     WordB,
 }
 
@@ -264,7 +268,9 @@ impl P<'_> {
                             None => return Err("dangling escape in class".into()),
                         }
                     }
-                    let Some(lo) = self.bump() else { continue; };
+                    let Some(lo) = self.bump() else {
+                        continue;
+                    };
                     if self.peek() == Some(b'-') && self.s.get(self.i + 1) != Some(&b']') {
                         self.i += 1; // '-'
                         let hi = self.bump().ok_or("bad range")?;
@@ -377,7 +383,11 @@ impl P<'_> {
                     segs.push(Seg::Lit(vec![b]));
                 }
             } else {
-                segs.push(Seg::Class { mask: Box::new(mask), min, max });
+                segs.push(Seg::Class {
+                    mask: Box::new(mask),
+                    min,
+                    max,
+                });
             }
         }
         Ok((segs, anch_start, anch_end))
@@ -391,7 +401,10 @@ fn parse(pat: &str) -> Result<(Vec<Vec<Seg>>, bool, bool), String> {
         .and_then(|s| s.strip_suffix(')'))
         .filter(|s| !s.contains('('))
         .unwrap_or(pat);
-    let mut p = P { s: trimmed.as_bytes(), i: 0 };
+    let mut p = P {
+        s: trimmed.as_bytes(),
+        i: 0,
+    };
     let mut alts = Vec::new();
     let (mut as0, mut ae0) = (false, false);
     loop {
@@ -482,11 +495,21 @@ impl Regex {
                 }
             }
         }
-        let k = lit_prefixes.iter().map(|(_, v)| v.len()).min().unwrap_or(1).clamp(1, 8);
-        let kmask = if k >= 8 { u64::MAX } else { (1u64 << (8 * k)) - 1 };
+        let k = lit_prefixes
+            .iter()
+            .map(|(_, v)| v.len())
+            .min()
+            .unwrap_or(1)
+            .clamp(1, 8);
+        let kmask = if k >= 8 {
+            u64::MAX
+        } else {
+            (1u64 << (8 * k)) - 1
+        };
         let lit_bits = 18u32; // 256 Kbit = 32 KB seen-table
         let mut lit_seen = vec![0u64; (1usize << lit_bits) / 64];
-        let mut lit_map: std::collections::HashMap<u64, Vec<usize>> = std::collections::HashMap::new();
+        let mut lit_map: std::collections::HashMap<u64, Vec<usize>> =
+            std::collections::HashMap::new();
         for (ai, v) in &lit_prefixes {
             let mut pre = [0u8; 8];
             pre[..k].copy_from_slice(&v[..k]);
@@ -549,7 +572,10 @@ impl Regex {
                 if let Some(ais) = self.lit_map.get(&w) {
                     for &ai in ais {
                         let end = match &self.pure_lit[ai] {
-                            Some(lit) if i + lit.len() <= n && &hay[i..i + lit.len()] == lit.as_slice() => {
+                            Some(lit)
+                                if i + lit.len() <= n
+                                    && &hay[i..i + lit.len()] == lit.as_slice() =>
+                            {
                                 Some(i + lit.len())
                             }
                             Some(_) => None,
@@ -585,7 +611,11 @@ impl Regex {
     #[must_use]
     pub fn find(&self, hay: &[u8]) -> Option<Match> {
         let n = hay.len();
-        let kmask = if self.k >= 8 { u64::MAX } else { (1u64 << (8 * self.k)) - 1 };
+        let kmask = if self.k >= 8 {
+            u64::MAX
+        } else {
+            (1u64 << (8 * self.k)) - 1
+        };
         let shift = 64 - self.lit_bits;
         let mut i = 0;
         while i <= n {
@@ -605,7 +635,11 @@ impl Regex {
     pub fn find_iter(&self, hay: &[u8]) -> Vec<Match> {
         let mut out = Vec::new();
         let n = hay.len();
-        let kmask = if self.k >= 8 { u64::MAX } else { (1u64 << (8 * self.k)) - 1 };
+        let kmask = if self.k >= 8 {
+            u64::MAX
+        } else {
+            (1u64 << (8 * self.k)) - 1
+        };
         let shift = 64 - self.lit_bits;
 
         // pure-literal hot loop (the tightest membership form)
@@ -637,7 +671,10 @@ impl Regex {
                             }
                         }
                         if best > 0 {
-                            out.push(Match { start: i, end: i + best });
+                            out.push(Match {
+                                start: i,
+                                end: i + best,
+                            });
                             i += best;
                             continue;
                         }
@@ -662,7 +699,10 @@ impl Regex {
                         }
                     }
                     if best > 0 {
-                        out.push(Match { start: i, end: i + best });
+                        out.push(Match {
+                            start: i,
+                            end: i + best,
+                        });
                         i += best;
                         continue;
                     }
@@ -715,7 +755,11 @@ impl Regex {
         let n = hay.len();
         let mut maxend = i;
         if self.has_lit && i + self.k <= n && self.lit_first[hay[i] as usize] {
-            let kmask = if self.k >= 8 { u64::MAX } else { (1u64 << (8 * self.k)) - 1 };
+            let kmask = if self.k >= 8 {
+                u64::MAX
+            } else {
+                (1u64 << (8 * self.k)) - 1
+            };
             let w = window(hay, i, kmask);
             let s = (w.wrapping_mul(C) >> (64 - self.lit_bits)) as usize;
             if self.lit_seen[s >> 6] & (1u64 << (s & 63)) != 0 {
@@ -723,7 +767,8 @@ impl Regex {
                     for &ai in ais {
                         let end = match &self.pure_lit[ai] {
                             Some(lit)
-                                if i + lit.len() <= n && &hay[i..i + lit.len()] == lit.as_slice() =>
+                                if i + lit.len() <= n
+                                    && &hay[i..i + lit.len()] == lit.as_slice() =>
                             {
                                 Some(i + lit.len())
                             }
@@ -780,7 +825,11 @@ impl Regex {
                 out.push((Match { start: i, end }, ai));
             }
             // jump past the longest match at this start (one match per run, not one per byte).
-            i = if !buf.is_empty() && maxend > i { maxend } else { i + 1 };
+            i = if !buf.is_empty() && maxend > i {
+                maxend
+            } else {
+                i + 1
+            };
         }
         out
     }
@@ -1065,25 +1114,39 @@ mod tests {
     use super::*;
 
     fn spans(pat: &str, hay: &str) -> Vec<(usize, usize)> {
-        Regex::new(pat).unwrap().find_iter(hay.as_bytes()).iter().map(|m| (m.start, m.end)).collect()
+        Regex::new(pat)
+            .unwrap()
+            .find_iter(hay.as_bytes())
+            .iter()
+            .map(|m| (m.start, m.end))
+            .collect()
     }
 
     #[test]
     fn literal_alternation() {
-        assert_eq!(spans("error|warning", "a warning and an error"), vec![(2, 9), (17, 22)]);
+        assert_eq!(
+            spans("error|warning", "a warning and an error"),
+            vec![(2, 9), (17, 22)]
+        );
     }
 
     #[test]
     fn class_quantifier_and_boundary() {
         assert_eq!(spans(r"\b\d{6,18}\b", "id 123456 x 12345"), vec![(3, 9)]);
-        assert_eq!(spans(r"[a-f0-9]{32}", "d41d8cd98f00b204e9800998ecf8427e!"), vec![(0, 32)]);
+        assert_eq!(
+            spans(r"[a-f0-9]{32}", "d41d8cd98f00b204e9800998ecf8427e!"),
+            vec![(0, 32)]
+        );
     }
 
     #[test]
     fn lit_prefix_then_class() {
         // the dominant secret-key shape: a literal prefix then a bounded class run
         assert_eq!(
-            spans(r"sk-ant-[A-Za-z0-9\-]{20,}", "k sk-ant-api03-AAAAAAAAAAAAAAAAAAAA z"),
+            spans(
+                r"sk-ant-[A-Za-z0-9\-]{20,}",
+                "k sk-ant-api03-AAAAAAAAAAAAAAAAAAAA z"
+            ),
             vec![(2, 35)]
         );
     }
@@ -1122,7 +1185,10 @@ mod tests {
         let pats = [r"\b\d{3}[ -]\d{2}[ -]\d{4}\b", r"\b\d{6,18}\b"];
         let hits = dfa_hits(&pats, "ssn 123-45-6789 and 9876543210 end");
         // the SSN matches alt 0 across its 11 chars
-        assert!(hits.iter().any(|&(a, s, e)| a == 0 && s == 4 && e == 15), "{hits:?}");
+        assert!(
+            hits.iter().any(|&(a, s, e)| a == 0 && s == 4 && e == 15),
+            "{hits:?}"
+        );
         // the 10-digit run is alt 1 at its full \b-bounded length only
         assert!(hits.iter().any(|&(a, _, e)| a == 1 && e == 30), "{hits:?}");
         // a phone-shaped window embedded in a longer digit run is rejected by \b (start-anchored)

@@ -30,16 +30,19 @@ jobs:
         run: cargo test --workspace --all-features
 
   msrv:
-    name: msrv build (1.82)
+    name: msrv build (1.86)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: dtolnay/rust-toolchain@1.120.0
+      # Keep in step with `rust-version` in Cargo.toml and RUST_VERSION in the Dockerfile.
+      - uses: dtolnay/rust-toolchain@1.86.0
       - uses: Swatinem/rust-cache@v2
       - name: build (no-default-features)
         # Regex/checksum-only path — confirms the workspace still builds on the
-        # declared MSRV without dragging in the ONNX runtime.
-        run: cargo build --workspace --no-default-features
+        # declared MSRV, against the committed lock, without dragging in the ONNX
+        # runtime. Build only: the test targets need a newer toolchain (wiremock,
+        # a dev-dependency, uses let-chains) and run on stable in the job above.
+        run: cargo build --locked --workspace --no-default-features
 
   deny:
     name: cargo-deny

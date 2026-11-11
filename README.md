@@ -133,7 +133,7 @@ vary with content) — ~5.5 cycles/byte; producing the redacted copy is a furthe
 
 ```bash
 cp .env.example .env          # set PII_SVC_TOKEN; optionally PII_MODEL_ID / HF_TOKEN / PII_NER
-docker compose up -d --build  # rust:1.82 builder -> debian-bookworm-slim runtime
+docker compose up -d --build  # rust:1.86 builder -> debian-bookworm-slim runtime
 docker compose logs -f pii-svc
 
 curl http://127.0.0.1:7780/healthz
@@ -294,7 +294,7 @@ crates/pii-svc/                 bin: the axum HTTP server (GET /healthz, POST /r
 crates/pii-client/              lib: async Rust SDK for the HTTP API
 worker/                         Cloudflare Worker — serves the app + POST /redact at the edge
 openapi.yaml                    OpenAPI 3.1 spec for /healthz and /redact
-Dockerfile                      multi-stage: rust:1.82 builder -> debian-bookworm-slim runtime
+Dockerfile                      multi-stage: rust:1.86 builder -> debian-bookworm-slim runtime
 docker-compose.yml              the pii-svc service + pii-model-cache volume; 127.0.0.1:7780
 .env.example                    env for compose
 deny.toml                       cargo-deny — permissive licences only, vulnerabilities denied
@@ -318,6 +318,7 @@ charts/pii-svc/                 Helm chart — HA Kubernetes deploy via Gateway 
 | `PII_IDENTITY_TERMS` | *(unset)* | inline `;`-separated identity-denylist terms |
 | `PII_MODEL_ID` | `knowledgator/gliner-pii-base-v1.0` | HF Hub repo for the GLiNER-PII model |
 | `PII_LABELS` | *(built-in PII set)* | comma-separated override of the NER entity labels |
+| `PII_NER_THREADS` | *(`gline-rs` default, 4)* | ONNX Runtime threads for the NER pass |
 | `HF_TOKEN` | *(unset)* | Hugging Face token (gated repos / rate limits) |
 | `HF_HOME` | *(`hf-hub` default)* | model cache dir (the compose volume mounts `/var/cache/pii-model`) |
 | `RUST_LOG` | `info` | `tracing` EnvFilter |

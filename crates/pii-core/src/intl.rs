@@ -14,8 +14,6 @@
 //! More locales are added by extending [`recognizers`] — the engine wiring does not change.
 //! See `docs/INTL_PII_STRATEGY.md` for the consolidation sources + per-locale algorithms.
 
-
-
 // --------------------------------------------------------------------------
 // validators
 // --------------------------------------------------------------------------
@@ -535,7 +533,6 @@ mod tests {
         assert!(pan_ok("ABCDE1234F"));
         assert!(!pan_ok("ABCDE12345"));
     }
-
 
     // round-trip tests: build a valid value, then assert the validator accepts it.
     #[test]

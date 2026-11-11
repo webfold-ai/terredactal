@@ -66,6 +66,11 @@ pub fn medicare_ok(s: &str) -> bool {
     if d.len() < 10 {
         return false;
     }
+    // Medicare card numbers start with 2 to 6; a 10-digit timestamp or an 04.. mobile number
+    // can pass the check digit by chance and must not be reported as Medicare.
+    if !(2..=6).contains(&d[0]) {
+        return false;
+    }
     let sum: u32 = d[..8].iter().zip(W).map(|(v, w)| v * w).sum();
     sum % 10 == d[8]
 }
@@ -96,5 +101,13 @@ mod tests {
     fn medicare_checksum() {
         assert!(medicare_ok("2123456701"));
         assert!(!medicare_ok("2123456711"));
+    }
+
+    #[test]
+    fn medicare_leading_digit_is_2_to_6() {
+        // 1725353734 and 0491578061 pass the check digit but cannot be Medicare numbers
+        assert!(!medicare_ok("1725353734"));
+        assert!(!medicare_ok("0491578061"));
+        assert!(medicare_ok("6779999512"));
     }
 }

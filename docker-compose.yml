@@ -2,7 +2,7 @@
 # (same {text} -> {redacted_text, findings} contract as the pademelon-pii-worker on Cloudflare).
 #
 #   cp .env.example .env          # set PII_SVC_TOKEN, optionally PII_MODEL_ID / HF_TOKEN
-#   docker compose up -d --build  # builds from ./Dockerfile (rust:1.82 -> debian-slim)
+#   docker compose up -d --build  # builds from ./Dockerfile (rust:1.86 -> debian-slim)
 #
 # Probe / use:
 #   curl http://127.0.0.1:7780/healthz                                         # -> ok

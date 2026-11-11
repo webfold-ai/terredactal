@@ -24,7 +24,11 @@ use pii_core::{merge_spans, Engine, IdentityList, PassConfig};
 use walkdir::WalkDir;
 
 #[derive(Parser)]
-#[command(name = "corpusforge", version, about = "Unified corpus-governance CLI (extract → scan/redact → ontology → corpus → AIBOM)")]
+#[command(
+    name = "corpusforge",
+    version,
+    about = "Unified corpus-governance CLI (extract → scan/redact → ontology → corpus → AIBOM)"
+)]
 struct Cli {
     #[command(subcommand)]
     cmd: Cmd,
@@ -78,7 +82,12 @@ enum Cmd {
 /// opt-in resonance (high-entropy-suffix) pass off — this crate's whole contract is deterministic
 /// and offline, so both stay off unconditionally rather than reading `PII_NER`/`PII_RESONANCE`.
 fn offline_engine() -> Engine {
-    let passes = PassConfig { regex: true, ner: false, identity: true, resonance: false };
+    let passes = PassConfig {
+        regex: true,
+        ner: false,
+        identity: true,
+        resonance: false,
+    };
     Engine::new(passes, None, IdentityList::from_env())
 }
 
@@ -86,9 +95,34 @@ fn offline_engine() -> Engine {
 /// caught later by the UTF-8 read failing).
 fn is_textlike(p: &std::path::Path) -> bool {
     const SKIP: &[&str] = &[
-        "png", "jpg", "jpeg", "gif", "webp", "pdf", "zip", "gz", "tar", "xz", "zst", "bin", "exe",
-        "so", "dylib", "o", "a", "wasm", "mp4", "mov", "mp3", "parquet", "onnx", "safetensors",
-        "woff", "woff2", "ttf", "ico",
+        "png",
+        "jpg",
+        "jpeg",
+        "gif",
+        "webp",
+        "pdf",
+        "zip",
+        "gz",
+        "tar",
+        "xz",
+        "zst",
+        "bin",
+        "exe",
+        "so",
+        "dylib",
+        "o",
+        "a",
+        "wasm",
+        "mp4",
+        "mov",
+        "mp3",
+        "parquet",
+        "onnx",
+        "safetensors",
+        "woff",
+        "woff2",
+        "ttf",
+        "ico",
     ];
     match p.extension().and_then(|e| e.to_str()) {
         Some(ext) => !SKIP.contains(&ext.to_ascii_lowercase().as_str()),
@@ -112,11 +146,15 @@ fn run_scan(path: &std::path::Path, quiet: bool, max_bytes: usize) -> Result<boo
         vec![path.to_path_buf()]
     };
     for f in &entries {
-        let Ok(meta) = std::fs::metadata(f) else { continue };
+        let Ok(meta) = std::fs::metadata(f) else {
+            continue;
+        };
         if meta.len() as usize > max_bytes {
             continue;
         }
-        let Ok(text) = std::fs::read_to_string(f) else { continue }; // non-UTF-8 ⇒ skip (binary)
+        let Ok(text) = std::fs::read_to_string(f) else {
+            continue;
+        }; // non-UTF-8 ⇒ skip (binary)
         files += 1;
         // run only the detection (no redaction) so we can report byte offsets per finding
         let resp = engine.redact(&text);
@@ -124,7 +162,13 @@ fn run_scan(path: &std::path::Path, quiet: bool, max_bytes: usize) -> Result<boo
             total += 1;
             *counts.entry(fnd.entity_type.clone()).or_default() += 1;
             if !quiet {
-                println!("{}:{} {} (score {:.2})", f.display(), fnd.start, fnd.entity_type, fnd.score);
+                println!(
+                    "{}:{} {} (score {:.2})",
+                    f.display(),
+                    fnd.start,
+                    fnd.entity_type,
+                    fnd.score
+                );
             }
         }
     }
@@ -136,7 +180,9 @@ fn run_redact(input: &str, out: Option<PathBuf>) -> Result<()> {
     use std::io::{Read as _, Write as _};
     let text = if input == "-" {
         let mut s = String::new();
-        std::io::stdin().read_to_string(&mut s).context("read stdin")?;
+        std::io::stdin()
+            .read_to_string(&mut s)
+            .context("read stdin")?;
         s
     } else {
         std::fs::read_to_string(input).with_context(|| format!("read {input}"))?
@@ -151,8 +197,11 @@ fn run_redact(input: &str, out: Option<PathBuf>) -> Result<()> {
     );
     eprintln!("corpusforge redact: {} span(s) replaced", merged.len());
     match out {
-        Some(p) => std::fs::write(&p, resp.redacted_text).with_context(|| format!("write {}", p.display()))?,
-        None => std::io::stdout().write_all(resp.redacted_text.as_bytes()).context("write stdout")?,
+        Some(p) => std::fs::write(&p, resp.redacted_text)
+            .with_context(|| format!("write {}", p.display()))?,
+        None => std::io::stdout()
+            .write_all(resp.redacted_text.as_bytes())
+            .context("write stdout")?,
     }
     Ok(())
 }
@@ -163,7 +212,9 @@ fn orchestrate(what: &str, program: &str, args: &[String]) -> Result<()> {
     let status = std::process::Command::new(program)
         .args(args)
         .status()
-        .with_context(|| format!("{what}: failed to run `{program}` — is it installed / on PATH?"))?;
+        .with_context(|| {
+            format!("{what}: failed to run `{program}` — is it installed / on PATH?")
+        })?;
     if !status.success() {
         anyhow::bail!("{what}: `{program}` exited with {status}");
     }
@@ -173,14 +224,28 @@ fn orchestrate(what: &str, program: &str, args: &[String]) -> Result<()> {
 fn main() -> ExitCode {
     let cli = Cli::parse();
     let res: Result<bool> = (|| match cli.cmd {
-        Cmd::Scan { path, quiet, max_bytes } => run_scan(&path, quiet, max_bytes),
+        Cmd::Scan {
+            path,
+            quiet,
+            max_bytes,
+        } => run_scan(&path, quiet, max_bytes),
         Cmd::Redact { input, out } => run_redact(&input, out).map(|()| false),
         Cmd::Extract { args } => orchestrate("extract", "extract4llm", &args).map(|()| false),
-        Cmd::Ontology { args } => orchestrate("ontology", "ontology-runtime", &args).map(|()| false),
+        Cmd::Ontology { args } => {
+            orchestrate("ontology", "ontology-runtime", &args).map(|()| false)
+        }
         Cmd::Corpus { input, out, target } => orchestrate(
             "corpus",
             "python3",
-            &["normalize_selfdata.py".into(), "--in".into(), input, "--out".into(), out, "--target".into(), target],
+            &[
+                "normalize_selfdata.py".into(),
+                "--in".into(),
+                input,
+                "--out".into(),
+                out,
+                "--target".into(),
+                target,
+            ],
         )
         .map(|()| false),
         Cmd::Aibom { out } => {
