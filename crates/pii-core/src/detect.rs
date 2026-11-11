@@ -307,8 +307,13 @@ fn registry() -> &'static Registry {
             r"\b\+?1[ .\-]?\(?[2-9]\d{2}\)?[ .\-]?[2-9]\d{2}[ .\-]?\d{4}\b",
             typed("PHONE_NUMBER", always, 0.9, None, 220),
         );
+        // "(404) 555-0160" keeps its parenthesis; the old `\b\(?` form could not start at a "(".
         push(
-            r"\b\(?[2-9]\d{2}\)?[ .\-][2-9]\d{2}[ .\-]\d{4}\b",
+            r"\([2-9]\d{2}\)[ .\-][2-9]\d{2}[ .\-]\d{4}\b",
+            typed("PHONE_NUMBER", always, 0.9, None, 220),
+        );
+        push(
+            r"\b[2-9]\d{2}[ .\-][2-9]\d{2}[ .\-]\d{4}\b",
             typed("PHONE_NUMBER", always, 0.9, None, 220),
         );
         push(
@@ -320,13 +325,16 @@ fn registry() -> &'static Registry {
             r"\b\d{3}[ -]\d{2}[ -]\d{4}\b",
             typed("US_SSN", ssn_ok, 1.0, None, 0),
         );
+        // the last character is alphanumeric, so a trailing space after the IBAN is not part of it
         push(
-            r"\b[A-Z]{2}\d{2}[A-Z0-9 ]{10,42}\b",
+            r"\b[A-Z]{2}\d{2}[A-Z0-9 ]{10,42}[A-Z0-9]\b",
             typed("IBAN", iban_ok, 1.0, None, 1),
         );
         push(
             r"\b\d{3}[ -]?\d{3}[ -]?\d{4}\b",
-            typed("UK_NHS", nhs_ok, 1.0, None, 2),
+            // a bare 10-digit run passes the NHS check digit about one time in ten, so the keyword is
+            // required; without it the number is left to PHONE_NUMBER / AU_MEDICARE
+            typed("UK_NHS", nhs_ok, 1.0, add_ctx(&mut contexts, r"\bnhs\b"), 2),
         );
         push(r"\b\d{8}[A-Za-z]\b", typed("ES_DNI", dni_ok, 1.0, None, 3));
         push(
@@ -414,7 +422,8 @@ fn registry() -> &'static Registry {
             ),
         );
         push(
-            r#"\bhttps://[^\s<>"'\)\]\}]+|\bhttp://[^\s<>"'\)\]\}]+|\bwww\.[^\s<>"'\)\]\}]+"#,
+            // the last character is never sentence punctuation: "see https://x.org/a." ends at "a"
+            r#"\bhttps?://[^\s<>"'\)\]\}]*[^\s<>"'\)\]\}.,;:!?]|\bwww\.[^\s<>"'\)\]\}]*[^\s<>"'\)\]\}.,;:!?]"#,
             typed("URL", always, 0.8, None, 30),
         );
         // the canonical AU-ID groupings (TFN 3-3-3, ABN 2-3-3-3, Medicare 4-5-[1]).
@@ -426,8 +435,10 @@ fn registry() -> &'static Registry {
             r"\b\d{2}[ \-]\d{3}[ \-]\d{3}[ \-]\d{3}\b",
             Action::AuGroup { order: 103 },
         );
+        // Medicare 4-5-1 (the canonical 10-digit card layout). One pattern: the matcher takes the
+        // first accepting end, so a 4-5 alternative would cut the number short at nine digits.
         push(
-            r"\b\d{4}[ \-]\d{5}[ \-]\d\b|\b\d{4}[ \-]\d{5}\b",
+            r"\b\d{4}[ \-]\d{5}[ \-]\d\b",
             Action::AuGroup { order: 103 },
         );
 
@@ -929,8 +940,11 @@ pub fn scan(text: &str) -> Vec<Span> {
                 maxend = maxend.max(e);
             }
         }
-        if b == b'+' || b == b'0' || b == b'6' {
-            if let Some(e) = phone_au_at(t, i) {
+        // "(02) 5550 8838": the span starts at the parenthesis, so the digits are read from i + 1
+        let paren = b == b'(' && t.get(i + 1) == Some(&b'0') && (i == 0 || !is_word(t[i - 1]));
+        if b == b'+' || b == b'0' || b == b'6' || paren {
+            let at = if paren { i + 1 } else { i };
+            if let Some(e) = phone_au_at(t, at) {
                 insert_with_ord(
                     &mut out,
                     (232, i),
@@ -1043,6 +1057,35 @@ mod tests {
         // the format-anchored win: a phone-shaped window inside a longer digit run is NOT a phone
         // (OLD's unanchored regex matched it — a false positive).
         assert!(!has("ref 4299 5504 5631 7236 done", "PHONE_NUMBER"));
+    }
+
+    #[test]
+    fn phone_keeps_its_opening_parenthesis() {
+        assert_eq!(red("call (404) 555-0160 now"), "call [PHONE_NUMBER] now");
+        assert_eq!(red("call (02) 5550 8838 now"), "call [PHONE_NUMBER] now");
+    }
+
+    #[test]
+    fn uk_nhs_needs_its_keyword() {
+        assert!(has("NHS number 943 476 5919 on file", "UK_NHS"));
+        assert!(!has("ref 943 476 5919 on file", "UK_NHS"));
+        // the AU mobile number passes the NHS check digit by chance; it stays a phone
+        assert!(!has("call 0491575289 today", "UK_NHS"));
+        assert!(has("call 0491575289 today", "PHONE_NUMBER"));
+    }
+
+    #[test]
+    fn medicare_spaced_4_5_1_is_whole() {
+        assert_eq!(red("Medicare 3450 04181 5 ok"), "Medicare [AU_MEDICARE] ok");
+    }
+
+    #[test]
+    fn iban_and_url_do_not_take_trailing_punctuation() {
+        assert_eq!(
+            red("pay GB82 WEST 1234 5698 7654 32 today"),
+            "pay [IBAN] today"
+        );
+        assert_eq!(red("see https://example.com/a/b. ok"), "see [URL]. ok");
     }
 
     #[test]
