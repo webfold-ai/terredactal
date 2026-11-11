@@ -133,7 +133,7 @@ vary with content) — ~5.5 cycles/byte; producing the redacted copy is a furthe
 
 ```bash
 cp .env.example .env          # set PII_SVC_TOKEN; optionally PII_MODEL_ID / HF_TOKEN / PII_NER
-docker compose up -d --build  # rust:1.82 builder -> debian-bookworm-slim runtime
+docker compose up -d --build  # rust:1.86 builder -> debian-bookworm-slim runtime
 docker compose logs -f pii-svc
 
 curl http://127.0.0.1:7780/healthz
@@ -294,7 +294,7 @@ crates/pii-svc/                 bin: the axum HTTP server (GET /healthz, POST /r
 crates/pii-client/              lib: async Rust SDK for the HTTP API
 worker/                         Cloudflare Worker — serves the app + POST /redact at the edge
 openapi.yaml                    OpenAPI 3.1 spec for /healthz and /redact
-Dockerfile                      multi-stage: rust:1.82 builder -> debian-bookworm-slim runtime
+Dockerfile                      multi-stage: rust:1.86 builder -> debian-bookworm-slim runtime
 docker-compose.yml              the pii-svc service + pii-model-cache volume; 127.0.0.1:7780
 .env.example                    env for compose
 deny.toml                       cargo-deny — permissive licences only, vulnerabilities denied

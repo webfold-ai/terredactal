@@ -20,7 +20,11 @@ version = "0.1.0"
 edition = "2021"
 license = "Apache-2.0"
 authors = ["TWN Systems / Tasmanian Cloud"]
-rust-version = "1.82"
+# The lowest toolchain that builds the locked dependency graph: idna_adapter / icu_* 2.2 (via
+# url) declare rust-version 1.86, and nothing reachable from a `cargo build` of any feature set
+# declares more (`cargo tree` per feature set; 1.85 is refused, 1.86 builds). Dev-dependencies are
+# not covered: wiremock 0.6.5 uses let-chains, so the test targets need 1.88.
+rust-version = "1.86"
 repository = "https://github.com/sanguinehost/pii-svc"
 homepage = "https://github.com/sanguinehost/pii-svc"
 
