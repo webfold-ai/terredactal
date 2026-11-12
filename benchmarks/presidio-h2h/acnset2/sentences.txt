@@ -1,0 +1,97 @@
+# Hand-written AU_ACN HELD-OUT set no. 2. Same format and annotation convention as acnset/sentences.txt (see its header);
+# number pool seed 20261114. Written after the rule of the commit that precedes it was frozen, from the failure classes
+# of acndev/ plus ordinary Australian business prose. Not edited after either tool was run on it; never tuned on.
+canonical	Please remit to Larkspur Textiles Pty Ltd (ACN [[{a:0}]]) within 30 days.
+canonical	Our ACN is [[{a:1}]] and our ABN is 51 824 753 556.
+canonical	The vendor's ACN: [[{c:2}]]
+canonical	Under the licence, Redgum Capital Pty Ltd ACN [[{a:3}]] (the Licensor) grants the Licensee a non-exclusive right.
+canonical	Directors' report of Yarra Bend Pty Ltd, ACN [[{a:4}]], for the year ended 30 June 2024.
+canonical	Australian Company Number: [[{a:5}]]
+canonical	Trustee: Osprey Nominees Pty Ltd as trustee for the Osprey Trust ACN [[{a:6}]]
+canonical	Acme Widgets Pty Ltd, A.C.N. [[{a:7}]], Level 2, 55 Pitt Street, Sydney NSW 2000
+canonical	Customer ACN [[{h:8}]] failed the AML check.
+canonical	Sender: billing@kiwi.example.com | ACN [[{a:9}]]
+canonical	I confirm that ACN [[{a:10}]] is the correct entity for the guarantee.
+canonical	Landlord: Pelican Properties Pty Ltd ACN [[{a:11}]]; Tenant: Quokka Coffee Pty Ltd ACN [[{a:12}]].
+canonical	Lodge with ASIC under ACN [[{c:13}]] before the due date.
+canonical	acn = [[{c:14}]]
+canonical	ACN no. [[{a:15}]]
+canonical	Merrigang Sheep Station Pty Ltd - ACN: [[{a:16}]] - Wagga Wagga
+canonical	"company": { "name": "Zeta Pty Ltd", "acn": "[[{c:17}]]" }
+canonical	<ACN>[[{c:18}]]</ACN>
+canonical	acn_number: [[{c:19}]]
+canonical	supplier.acn=[[{c:20}]]
+canonical	The company number for Brolga Freight Pty Ltd is [[{a:21}]].
+suffix	Banksia Bay Holdings Pty Ltd [[{a:22}]]
+suffix	Executed by Fernshaw Investments Pty Limited ([[{a:23}]]) in accordance with section 127.
+suffix	Waratah Mining Proprietary Limited, [[{a:24}]]
+otherlabel	Company registration number: [[{a:25}]]
+otherlabel	ASIC registration no. [[{a:26}]]
+otherlabel	Corporations Act registered company no [[{a:27}]]
+otherlabel	Company reg no. [[{a:28}]]
+otherlabel	Registered Australian company number [[{a:29}]]
+otherlabel	Corporate registration number (ACN) [[{a:30}]]
+otherlabel	ABR record for company [[{a:31}]]
+otherlabel	Co. no [[{a:32}]]
+otherlabel	Incorporated in Queensland, registration number [[{a:33}]].
+otherlabel	Company identifier [[{a:34}]]
+after	The company ([[{a:35}]] ACN) was struck off.
+after	[[{a:36}]] (ACN)
+after	Contact the trustee, [[{a:37}]] ACN, for the deed.
+after	[[{a:38}]] is the ACN for Kestrel Aviation.
+after	Quote [[{a:39}]] as the ACN, not the ABN.
+after	It is registered as [[{a:40}]], which is our ACN.
+format	ACN,Name\n[[{c:41}]],Dingo Digital\n[[{c:42}]],Emu Engineering
+format	Entity | ACN\n--- | ---\nPlatypus Pty Ltd | [[{c:43}]]
+format	ACN:\n[[{a:44}]]
+format	<tr><th>ACN</th><td>[[{a:45}]]</td></tr>
+format	ACN\r\n[[{c:46}]]
+format	- ACN: [[{a:47}]]\n- ABN: 51 824 753 556
+format	[ACN] [[{a:48}]]
+format	Client file\nACN\t[[{a:49}]]\nState\tVIC
+bare	Your order {a:50} has shipped.
+bare	Invoice number {c:51} is overdue.
+bare	Ticket reference: {a:52}
+bare	Her mobile is {a:53} (before the area code was added).
+bare	Batch {c:54} was rejected by the lab.
+bare	Receipt {a:55}
+bare	Tracking {c:56} has no scan events.
+bare	Customer {a:57} asked for a refund.
+bare	Policy no. {c:58} lapsed.
+bare	Claim {a:59} was lodged on Tuesday.
+bare	Meter {c:60} reads 14,203.
+bare	Plot {a:61}, Section 4
+bare	Document control number {c:62}
+bare	Reservation {a:63} for two.
+bare	Gift card {c:64} has a balance of $20.
+bare	PO {a:65} was approved by procurement.
+bare	Waybill {c:66}
+bare	Voucher {a:67} expires on 1 May.
+bare	The licence plate lookup returned {c:68}.
+bare	Matter number: {a:69}
+otherid	TFN: {a:70}
+otherid	His tax file number {c:71} was not disclosed.
+otherid	Medicare {c:72}
+otherid	Driver licence no. {c:73}
+otherid	Employee TFN {a:74}
+otherid	NDIS participant number {c:75}
+otherid	Centrelink CRN {c:76}
+otherid	Student number {a:77}
+otherid	DUNS number {c:78}
+otherid	Bank BSB and account {a:79}
+badsum	ACN {i:0}
+badsum	Acme Pty Ltd (ACN {i:1})
+badsum	Our ACN is {i:2}.
+badsum	Company number: {i:3}
+badsum	Company registration number {i:4}
+badsum	<ACN>{i:5}</ACN>
+badsum	ACN,Name\n{i:6},Dingo Digital
+badsum	{i:7} (ACN)
+nonnine	ACN 004 085 616 9 was too long.
+nonnine	The ACN is shown on the ASIC extract.
+nonnine	Provide an ACN, ABN or ARBN.
+nonnine	ACN {c:80}12
+nonnine	ACN 1234567 is incomplete.
+nonnine	Company number to be advised.
+nonnine	ABN 53 004 085 616 is the trust's ABN.
+nonnine	We do not hold an ACN for this entity.
