@@ -1,0 +1,36 @@
+# Hand-written DEV set of short e-mail, ticket and form layouts (multi-line; \n = line break). Format and annotation
+# convention as in handset/sentences.txt. This is the set the layout-cue rules (greeting, sign-off, person-valued field,
+# `cue_name_spans` in crates/pii-core/src/ner.rs) were written on; names here are disjoint from mailset/.
+greeting	Hi [P:Priya],\n\nCould you send me the revised quote?\n\nThanks,\n[P:Dev]
+greeting	Dear [P:Margaret Oakes],\n\nYour booking is confirmed for [L:Hobart].
+greeting	Hello [P:Callista]!\nThe parcel arrived in [L:Cairns] this morning.
+greeting	Hey [P:Declan],\nare you free tomorrow?
+greeting	Hi [P:Mohammed Rahman],\nWelcome to the team.
+greeting	Hi all,\n\nThe meeting has moved to Thursday.
+greeting	Hi there,\nThanks for getting in touch.
+greeting	Hello Support Team,\n\nMy account is locked.
+signoff	We will see you on Friday.\n\nKind regards,\n[P:Lucinda Hartnett]\nHartnett Legal\n(03) 5550 1234
+signoff	Please find the invoice attached.\n\nBest regards,\n[P:Anil Deshmukh]\nPrairie Wind Energy\nanil@example.com
+signoff	Looking forward to it.\n\nCheers,\n[P:Bridget]
+signoff	Thanks again for your help.\n\nWarm regards,\n[P:Sung-min Park]\nSenior Analyst
+signoff	Talk soon.\nBest,\n[P:Ravi Menon]\n+61 400 555 019
+signoff	Thank you,\n[P:Eleni Papadakis]\nAccounts, Marlin Marine
+signoff	Regards,\nAccounts Team\nMarlin Marine
+signoff	Thanks,\nHR Department
+signoff	Cheers,\nThe Reef Cafe crew
+signoff	Many thanks,\nAcme Pty Ltd\nSydney
+field	Ticket 4411\nAssignee: [P:Jasper Quill]\nStatus: open\nSite: [L:Newcastle]
+field	Reporter: [P:Nia Thompson]\nPriority: high
+field	Resolution: fixed in 3.2. Closed by [P:Marcus].
+field	Approved by [P:Ingrid Solheim] on 3 May.
+field	Authorised by [P:Tomasz Wrona]
+field	From: [P:Gabriela Ferreira] <gabriela.f@example.com>\nTo: [P:Hugh Lamont], Sales\nSubject: Quote
+field	Bill to: [P:Fiona McAllister]\nShip to: [P:Fiona McAllister], 12 Ash Street, [L:Geelong]
+field	Patient: [P:Yusuf Kaya]\nDOB: 12/03/1987
+field	Assignee: unassigned\nOwner: Platform Team
+field	Contact: 0491 570 156\nName: Pty Ltd
+field	On-call: [P:Zainab], +61491579713
+neg	Please send the report to Sales and Accounts before Friday.\nBest,\nthe Finance team
+neg	Thanks to everyone who came to [L:Fremantle] last weekend.
+neg	From Sydney to Perth in four hours.
+neg	Closed by the system after 30 days.

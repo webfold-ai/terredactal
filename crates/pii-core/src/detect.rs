@@ -731,8 +731,7 @@ fn acn_column_header(t: &[u8], start: usize, end: usize) -> bool {
         after = &after[1..];
     }
     let delim = match (before.last(), after.first()) {
-        (Some(d), _) if DELIMS.contains(d) => *d,
-        (None, Some(d)) if DELIMS.contains(d) => *d,
+        (Some(d), _) | (None, Some(d)) if DELIMS.contains(d) => *d,
         // a one-column list: the number is the whole line (NUL never occurs, so a line is one field)
         (None, None) => 0,
         _ => return false,
@@ -740,7 +739,7 @@ fn acn_column_header(t: &[u8], start: usize, end: usize) -> bool {
     if !(after.is_empty() || after[0] == delim) {
         return false;
     }
-    let field = t[line_start..start].iter().filter(|&&b| b == delim).count();
+    let field = t[line_start..start].split(|&b| b == delim).count() - 1;
     // walk back over earlier lines (bounded) until one whose same-numbered field is an ACN header
     let mut hi = line_start;
     for _ in 0..64 {

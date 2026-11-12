@@ -384,6 +384,276 @@ pub fn title_name_spans(text: &str) -> Vec<(usize, usize)> {
     out
 }
 
+/// Sign-off lines after which the next line is the sender's name (lowercase, punctuation trimmed).
+const SIGN_OFFS: &[&str] = &[
+    "kind regards",
+    "best regards",
+    "warm regards",
+    "many thanks",
+    "thank you",
+    "yours sincerely",
+    "yours faithfully",
+    "best wishes",
+    "regards",
+    "thanks",
+    "cheers",
+    "sincerely",
+    "best",
+    "ta",
+];
+
+/// Words that start a greeting line ("Hi Zoe,").
+const GREETINGS: &[&str] = &["hi", "hello", "hey", "dear", "g'day", "gday"];
+
+/// Field labels whose value is a person ("Assignee: Ivy", "Closed by Ivy", "From: Ana Souza <ana@...>"), lowercase.
+const FIELD_CUES: &[&str] = &[
+    "assignee",
+    "assigned to",
+    "owner",
+    "reporter",
+    "author",
+    "requester",
+    "requested by",
+    "closed by",
+    "opened by",
+    "resolved by",
+    "authorised by",
+    "authorized by",
+    "approved by",
+    "reviewed by",
+    "prepared by",
+    "signed by",
+    "submitted by",
+    "contact",
+    "bill to",
+    "ship to",
+    "attn",
+    "attention",
+    "on-call",
+    "on call",
+    "patient",
+    "customer",
+    "client",
+    "name",
+    "from",
+    "to",
+    "cc",
+    "bcc",
+];
+
+/// Capitalised words that follow those cues but are not a name.
+const NOT_A_NAME: &[&str] = &[
+    "all",
+    "team",
+    "everyone",
+    "everybody",
+    "folks",
+    "there",
+    "sir",
+    "madam",
+    "again",
+    "support",
+    "sales",
+    "accounts",
+    "admin",
+    "unassigned",
+    "none",
+    "service",
+    "services",
+    "department",
+    "customer",
+    "client",
+    "pty",
+    "ltd",
+    "limited",
+    "inc",
+    "llc",
+    "corp",
+    "group",
+    "office",
+    "desk",
+    "centre",
+    "center",
+    "manager",
+    "director",
+    "sender",
+    "recipient",
+    "me",
+    "us",
+    "you",
+    "him",
+    "her",
+    "them",
+    "someone",
+    "anyone",
+    "nobody",
+    "staff",
+    "billing",
+    "finance",
+    "hr",
+];
+
+/// One name word at `from`: a capital letter then letters, `-` or an apostrophe, with at least one lower-case
+/// letter. Returns its end.
+fn name_word_end(line: &str, from: usize) -> Option<usize> {
+    let rest = line.get(from..)?;
+    let mut chars = rest.char_indices();
+    let (_, first) = chars.next()?;
+    if !first.is_uppercase() {
+        return None;
+    }
+    let mut end = from + first.len_utf8();
+    let mut lower = false;
+    for (i, c) in chars {
+        if c.is_alphabetic() || c == '-' || c == '\'' || c == '\u{2019}' {
+            lower |= c.is_lowercase();
+            end = from + i + c.len_utf8();
+        } else {
+            break;
+        }
+    }
+    let word = &line[from..end];
+    let core = word.trim_end_matches(|c: char| !c.is_alphabetic());
+    (lower
+        && core.chars().count() >= 2
+        && !NOT_A_NAME.contains(&bare_word(core).as_str())
+        && !NAME_TITLES.contains(&bare_word(core).as_str()))
+    .then_some(from + core.len())
+}
+
+/// One to three name words from `from`, separated by single spaces: `(start, end)` and the byte just after.
+fn name_at(line: &str, from: usize) -> Option<(usize, usize)> {
+    let mut end = name_word_end(line, from)?;
+    for _ in 0..2 {
+        let Some(next) = line
+            .get(end..)
+            .filter(|r| r.starts_with(' '))
+            .map(|_| end + 1)
+        else {
+            break;
+        };
+        match name_word_end(line, next) {
+            Some(e) => end = e,
+            None => break,
+        }
+    }
+    Some((from, end))
+}
+
+/// `body` without the ASCII keyword `kw` at its start (compared case-insensitively), or `None`.
+fn strip_keyword<'a>(body: &'a str, kw: &str) -> Option<&'a str> {
+    let head = body.as_bytes().get(..kw.len())?;
+    head.eq_ignore_ascii_case(kw.as_bytes())
+        .then(|| body.get(kw.len()..))
+        .flatten()
+}
+
+/// Lower-case words that may follow a name after "Closed by Ivy" without making the name longer or doubtful.
+const NAME_FOLLOWERS: &[&str] = &[
+    "on",
+    "at",
+    "in",
+    "for",
+    "and",
+    "today",
+    "yesterday",
+    "after",
+    "before",
+];
+
+/// The name a field cue at the start of `seg` introduces ("Assignee: Ivy", "Closed by Ivy on Monday"), as a range
+/// into `seg`.
+fn field_cue_name(seg: &str) -> Option<(usize, usize)> {
+    let rest = FIELD_CUES.iter().find_map(|c| {
+        strip_keyword(seg, c).filter(|r| {
+            r.starts_with(':') || ((c.ends_with(" by") || c.ends_with(" to")) && r.starts_with(' '))
+        })
+    })?;
+    let colon = rest.starts_with(':');
+    let mut from = seg.len() - rest.len() + usize::from(colon);
+    while seg[from..].starts_with(' ') {
+        from += 1;
+    }
+    let (a, b) = name_at(seg, from)?;
+    let tail = &seg[b..];
+    let after = tail.trim_start_matches(' ');
+    let ends = after.trim().is_empty()
+        || after.starts_with(|c: char| {
+            matches!(c, ',' | '!' | '.' | ';' | ':' | '<' | '(' | '|' | '\t')
+        });
+    // a short lower-case word may follow a spelled-out cue ("Closed by Ivy on Monday")
+    let follower = tail
+        .strip_prefix(' ')
+        .and_then(|t| t.split(|c: char| !c.is_alphabetic()).next())
+        .is_some_and(|w| NAME_FOLLOWERS.contains(&w));
+    (ends || (!colon && follower)).then_some((a, b))
+}
+
+/// Names that the surrounding layout gives away: the greeting `Hi Zoe,`, the line under a sign-off
+/// (`Kind regards,` / `Rosa Bennett`) and a person-valued field (`Assignee: Ivy`, `Closed by Ivy.`,
+/// `From: Ana Souza <ana@example.com>`). Each needs the name to be one to three capitalised words and nothing
+/// else on its line (or only the punctuation, a bracket or a short lower-case continuation that the cue allows),
+/// so a company line or a sentence does not qualify. Returns byte ranges into `text`.
+#[must_use]
+pub fn cue_name_spans(text: &str) -> Vec<(usize, usize)> {
+    let mut out = Vec::new();
+    let mut prev_signoff = false;
+    let mut base = 0;
+    for raw in text.split_inclusive('\n') {
+        let line = raw.trim_end_matches(['\n', '\r']);
+        let indent = line.len() - line.trim_start().len();
+        let body = &line[indent..];
+        let tail_ok = |end: usize| {
+            let tail = body[end..].trim_start_matches(' ');
+            tail.trim().is_empty()
+                || tail.starts_with(|c: char| {
+                    matches!(c, ',' | '!' | '.' | ';' | ':' | '<' | '(' | '|' | '\t')
+                })
+        };
+        let mut hit: Option<(usize, usize)> = None;
+        if prev_signoff {
+            // the whole line is the name
+            if let Some((a, b)) = name_at(body, 0) {
+                if body[b..]
+                    .trim_matches(|c: char| !c.is_alphanumeric())
+                    .is_empty()
+                {
+                    hit = Some((a, b));
+                }
+            }
+        } else if let Some(rest) = GREETINGS
+            .iter()
+            .find_map(|g| strip_keyword(body, g).filter(|r| r.starts_with(' ')))
+        {
+            let from = body.len() - rest.len() + 1;
+            if let Some((a, b)) = name_at(body, from) {
+                if tail_ok(b) {
+                    hit = Some((a, b));
+                }
+            }
+        } else {
+            // a field cue opens the line or a sentence inside it ("Resolution: fixed. Closed by Ivy.")
+            let starts = std::iter::once(0).chain(body.match_indices(". ").map(|(i, _)| i + 2));
+            for seg_start in starts {
+                if let Some((a, b)) = field_cue_name(&body[seg_start..]) {
+                    hit = Some((seg_start + a, seg_start + b));
+                    break;
+                }
+            }
+        }
+        if let Some((a, b)) = hit {
+            out.push((base + indent + a, base + indent + b));
+        }
+        let clean = line
+            .trim()
+            .trim_end_matches(|c: char| !c.is_alphanumeric())
+            .to_lowercase();
+        prev_signoff = SIGN_OFFS.contains(&clean.as_str());
+        base += raw.len();
+    }
+    out
+}
+
 /// `(start, end)` of the words of `s` (maximal runs that are not whitespace), as byte offsets.
 fn word_ranges(s: &str) -> Vec<(usize, usize)> {
     let mut out = Vec::new();
@@ -656,8 +926,11 @@ mod backend {
                     out.extend(hit);
                 }
             }
-            // a lone surname after a title that the model missed
-            for (a, b) in super::title_name_spans(text) {
+            // a lone surname after a title that the model missed, and names the layout gives away
+            for (a, b) in super::title_name_spans(text)
+                .into_iter()
+                .chain(super::cue_name_spans(text))
+            {
                 if !out.iter().any(|m| m.start < b && a < m.end) {
                     out.push(Span::owned("PERSON".to_owned(), a, b, self.score));
                 }
@@ -972,6 +1245,73 @@ mod tests {
         assert_eq!(titled("Mr Ben  Jones"), ["Ben"]);
         // a name that merely starts with a title's letters is not introduced by one
         assert!(titled("Drake Mitchell moved").is_empty());
+    }
+
+    fn cued(text: &str) -> Vec<&str> {
+        cue_name_spans(text)
+            .into_iter()
+            .map(|(a, b)| &text[a..b])
+            .collect()
+    }
+
+    #[test]
+    fn a_greeting_a_sign_off_or_a_field_gives_the_name_away() {
+        assert_eq!(cued("Hi Zo\u{eb},\n\nSee below."), ["Zo\u{eb}"]);
+        assert_eq!(cued("Dear Ben Harper,\nThanks"), ["Ben Harper"]);
+        assert_eq!(cued("Hello Ivy!"), ["Ivy"]);
+        assert_eq!(
+            cued("Thanks for that.\n\nKind regards,\nRosa Bennett\nGreyfell Surveying\n(08) 5550 0000"),
+            ["Rosa Bennett"]
+        );
+        assert_eq!(cued("Cheers,\nJos\u{e9} Wang"), ["Jos\u{e9} Wang"]);
+        assert_eq!(cued("Best,\r\nTessa\r\njack@example.org"), ["Tessa"]);
+        assert_eq!(
+            cued("Assignee: Tessa Abdullah\nStatus: open"),
+            ["Tessa Abdullah"]
+        );
+        assert_eq!(cued("Resolution: fixed. Closed by Ivy."), ["Ivy"]);
+        assert_eq!(cued("Closed by Ivy.\n"), ["Ivy"]);
+        assert_eq!(cued("Authorised by Zoe Fraser"), ["Zoe Fraser"]);
+        assert_eq!(
+            cued("From: Callum Fernandez <c@example.com>"),
+            ["Callum Fernandez"]
+        );
+        assert_eq!(cued("To: Jose Wang, Darwin"), ["Jose Wang"]);
+        assert_eq!(cued("  Bill to: Thomas Petrov\nx"), ["Thomas Petrov"]);
+        assert_eq!(cued("Closed by Ivy on Monday"), ["Ivy"]);
+        assert_eq!(cued("# on-call: Zoe, +61491579713"), Vec::<&str>::new());
+    }
+
+    #[test]
+    fn layout_cues_leave_companies_sentences_and_labels_alone() {
+        // not a name: company words, all capitals, a sentence, a lower-case word, digits, a bare cue word
+        for text in [
+            "Thanks,\nAcme Pty Ltd",
+            "Regards,\nHR Department",
+            "Regards,\nSupport Team",
+            "Best,\nthe team at Acme",
+            "Thanks,\nSee you on Monday",
+            "Cheers,\n\nIvy",
+            "Hi there,\n",
+            "Hi All,",
+            "Hello everyone!",
+            "Hi Ivy and Ben, how are you",
+            "From Sydney to Perth in a day",
+            "To Sydney, with love",
+            "From: unassigned",
+            "Assignee: none",
+            "Closed by the system.",
+            "Closed by 12 Smith Street",
+            "Contact: 0491 570 000",
+            "Name: Pty Ltd",
+            "Dear Mr Hargreaves,",
+            "Best wishes for the new year",
+            "Assigned to Sydney office",
+        ] {
+            assert!(cued(text).is_empty(), "{text:?} -> {:?}", cued(text));
+        }
+        // a Kelvin sign lower-cases to an ASCII letter: no panic, no hit
+        let _ = cued("\u{212a}\u{212a} Ivy,\n\u{212a}");
     }
 
     /// `HF_HOME` must decide where the model is looked for (the deployment manifests rely on it).

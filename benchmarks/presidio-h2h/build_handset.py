@@ -33,6 +33,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--src", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "handset", "sentences.txt"))
     ap.add_argument("--out", required=True)
+    ap.add_argument("--unescape", action="store_true", help="turn the two characters \\n in a line into a line break (multi-line documents)")
+    ap.add_argument("--prefix", default="h", help="document id prefix")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     docs, golds, groups = [], [], {}
@@ -42,9 +44,11 @@ def main():
             if not raw.strip() or raw.startswith("#"):
                 continue
             group, line = raw.split("\t", 1)
+            if a.unescape:
+                line = line.replace("\\n", "\n")
             text, ents = parse(line)
             assert "[P:" not in text and "[L:" not in text, raw
-            doc_id = f"h{len(docs):04d}"
+            doc_id = f"{a.prefix}{len(docs):04d}"
             docs.append({"id": doc_id, "text": text})
             golds.append({"id": doc_id, "entities": ents, "negatives": []})
             groups[doc_id] = group

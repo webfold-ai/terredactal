@@ -169,7 +169,7 @@ def gretel(data, out, n):
         did = f"g{k:05d}"
         docs.append({"id": did, "text": text})
         golds.append({"id": did, "entities": merge_adjacent(dedupe(ents), text), "negatives": [], "ignore": ignore})
-    write_set(out, "gretel", docs, golds, {d["id"]: r["domain"] for d, r in zip(docs, sample(rows, n, "gretel"))})
+    write_set(out, "gretel", docs, golds)
 
 
 def spy(data, out, n):

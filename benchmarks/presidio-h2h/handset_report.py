@@ -49,6 +49,7 @@ def main():
     ap.add_argument("--types", default="PERSON,LOCATION", help="comma-separated scored types (default PERSON,LOCATION; AU_ACN for acnset/)")
     ap.add_argument("--max-errors", type=int, default=0, help="cap on the sentences listed in --out-errors (0 = all)")
     ap.add_argument("--note", help="replaces the 'Hand-written, ...' sentence in the report header")
+    ap.add_argument("--first", type=int, default=0, help="score only the first N documents of the set (a prefix of a seeded sample)")
     ap.add_argument("--label", required=True)
     ap.add_argument("--out-md", required=True)
     ap.add_argument("--out-errors", required=True)
@@ -61,12 +62,18 @@ def main():
     base = a.set_dir or a.handset
     gold, _ = score.load_gold(os.path.join(base, "gold.jsonl"))
     texts = score.load_texts(os.path.join(base, "corpus.jsonl"))
+    full_texts = texts
+    if a.first:
+        keep = list(texts)[: a.first]
+        gold = {d: gold[d] for d in keep}
+        texts = {d: texts[d] for d in keep}
     with open(os.path.join(base, "groups.json"), encoding="utf-8") as f:
         groups = json.load(f)
+    groups = {d: g for d, g in groups.items() if d in gold}
     if a.presidio:
         preds = load_presidio(a.presidio, a.threshold)
     else:
-        preds = score.load_terredactal(a.findings, texts)
+        preds = score.load_terredactal(a.findings, full_texts)
     tmap = dict(m.split("=", 1) for m in a.type_map)
     preds = {d: [(tmap.get(t, t), s, e) for t, s, e in ps] for d, ps in preds.items()}
     preds = {d: [p for p in ps if p[0] in TYPES] for d, ps in preds.items()}  # only the scored types

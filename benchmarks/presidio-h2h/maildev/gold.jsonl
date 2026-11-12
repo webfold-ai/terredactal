@@ -1,0 +1,33 @@
+{"id": "m0000", "entities": [{"type": "PERSON", "start": 3, "end": 8}, {"type": "PERSON", "start": 57, "end": 60}], "negatives": []}
+{"id": "m0001", "entities": [{"type": "PERSON", "start": 5, "end": 19}, {"type": "LOCATION", "start": 52, "end": 58}], "negatives": []}
+{"id": "m0002", "entities": [{"type": "PERSON", "start": 6, "end": 14}, {"type": "LOCATION", "start": 38, "end": 44}], "negatives": []}
+{"id": "m0003", "entities": [{"type": "PERSON", "start": 4, "end": 10}], "negatives": []}
+{"id": "m0004", "entities": [{"type": "PERSON", "start": 3, "end": 18}], "negatives": []}
+{"id": "m0005", "entities": [], "negatives": []}
+{"id": "m0006", "entities": [], "negatives": []}
+{"id": "m0007", "entities": [], "negatives": []}
+{"id": "m0008", "entities": [{"type": "PERSON", "start": 42, "end": 58}], "negatives": []}
+{"id": "m0009", "entities": [{"type": "PERSON", "start": 49, "end": 62}], "negatives": []}
+{"id": "m0010", "entities": [{"type": "PERSON", "start": 32, "end": 39}], "negatives": []}
+{"id": "m0011", "entities": [{"type": "PERSON", "start": 43, "end": 56}], "negatives": []}
+{"id": "m0012", "entities": [{"type": "PERSON", "start": 17, "end": 27}], "negatives": []}
+{"id": "m0013", "entities": [{"type": "PERSON", "start": 11, "end": 26}], "negatives": []}
+{"id": "m0014", "entities": [], "negatives": []}
+{"id": "m0015", "entities": [], "negatives": []}
+{"id": "m0016", "entities": [], "negatives": []}
+{"id": "m0017", "entities": [], "negatives": []}
+{"id": "m0018", "entities": [{"type": "PERSON", "start": 22, "end": 34}, {"type": "LOCATION", "start": 54, "end": 63}], "negatives": []}
+{"id": "m0019", "entities": [{"type": "PERSON", "start": 10, "end": 22}], "negatives": []}
+{"id": "m0020", "entities": [{"type": "PERSON", "start": 36, "end": 42}], "negatives": []}
+{"id": "m0021", "entities": [{"type": "PERSON", "start": 12, "end": 26}], "negatives": []}
+{"id": "m0022", "entities": [{"type": "PERSON", "start": 14, "end": 26}], "negatives": []}
+{"id": "m0023", "entities": [{"type": "PERSON", "start": 6, "end": 23}, {"type": "PERSON", "start": 53, "end": 64}], "negatives": []}
+{"id": "m0024", "entities": [{"type": "PERSON", "start": 9, "end": 25}, {"type": "PERSON", "start": 35, "end": 51}, {"type": "LOCATION", "start": 68, "end": 75}], "negatives": []}
+{"id": "m0025", "entities": [{"type": "PERSON", "start": 9, "end": 19}], "negatives": []}
+{"id": "m0026", "entities": [], "negatives": []}
+{"id": "m0027", "entities": [], "negatives": []}
+{"id": "m0028", "entities": [{"type": "PERSON", "start": 9, "end": 15}], "negatives": []}
+{"id": "m0029", "entities": [], "negatives": []}
+{"id": "m0030", "entities": [{"type": "LOCATION", "start": 31, "end": 40}], "negatives": []}
+{"id": "m0031", "entities": [], "negatives": []}
+{"id": "m0032", "entities": [], "negatives": []}

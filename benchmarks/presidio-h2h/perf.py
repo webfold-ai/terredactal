@@ -27,12 +27,12 @@ import sys
 
 # (label, stats/time key, first-start key, optional)
 TOOLS = [
-    ("Presidio, shipped defaults (spaCy en_core_web_lg), subset", "presidio_default_subset", "presidio_default", True),
-    ("Presidio, defaults + AU (spaCy en_core_web_lg), subset", "presidio_au_subset", "presidio_au", True),
-    ("Presidio, AU + transformers NER (stanford-deidentifier-base), subset", "presidio_transformers_subset", "presidio_transformers", True),
-    ("Presidio, pattern recognizers only, subset", "presidio_patterns_subset", "presidio_patterns", True),
-    ("terredactal, NER on (patterns + GLiNER-PII), subset", "terredactal_ner_subset", "terredactal_ner", True),
-    ("terredactal, NER off (patterns only), subset", "terredactal_det_subset", "terredactal_det", True),
+    ("Presidio, shipped defaults (spaCy en_core_web_lg), subset", "presidio_default_subset", "sub_presidio_default", True),
+    ("Presidio, defaults + AU (spaCy en_core_web_lg), subset", "presidio_au_subset", "sub_presidio_au", True),
+    ("Presidio, AU + transformers NER (stanford-deidentifier-base), subset", "presidio_transformers_subset", "sub_presidio_transformers", True),
+    ("Presidio, pattern recognizers only, subset", "presidio_patterns_subset", "sub_presidio_patterns", True),
+    ("terredactal, NER on (patterns + GLiNER-PII), subset", "terredactal_ner_subset", "sub_terredactal_ner", True),
+    ("terredactal, NER off (patterns only), subset", "terredactal_det_subset", "sub_terredactal_det", True),
     ("Presidio, shipped defaults, whole corpus", "presidio_default", "presidio_default", False),
     ("Presidio, defaults + AU, whole corpus", "presidio_au", "presidio_au", False),
     ("Presidio, pattern recognizers only, whole corpus", "presidio_patterns", "presidio_patterns", False),
