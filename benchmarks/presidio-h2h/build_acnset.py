@@ -56,7 +56,7 @@ def build_line(text, good, bad):
         d = good[i]
         return {"a": spaced(d), "c": d, "h": spaced(d, "-")}[k]
 
-    text = PH.sub(sub, text).replace("\\n", "\n").replace("\\t", "\t")
+    text = PH.sub(sub, text).replace("\\n", "\n").replace("\\t", "\t").replace("\\r", "\r")
     out, ents, last, n = [], [], 0, 0
     for m in MARK.finditer(text):
         pre = text[last : m.start()]

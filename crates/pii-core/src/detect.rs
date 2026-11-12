@@ -605,7 +605,15 @@ fn trim_acn_seps(h: &mut Vec<u8>) {
 /// An ACN keyword directly before byte `start` of `t` (rule 3a).
 fn acn_keyword_before(t: &[u8], start: usize) -> bool {
     let lo = start.saturating_sub(ACN_LOOKBEHIND);
-    let mut head: Vec<u8> = t[lo..start].iter().map(u8::to_ascii_lowercase).collect();
+    // `_` reads as a space, so `acn_number` / `company_number` keys match like the prose forms
+    let mut head: Vec<u8> = t[lo..start]
+        .iter()
+        .map(|&b| if b == b'_' { b' ' } else { b.to_ascii_lowercase() })
+        .collect();
+    // an element named for the keyword: `<ACN>004085616</ACN>`
+    if head.ends_with(b"<acn>") || head.ends_with(b"<company number>") {
+        return true;
+    }
     trim_acn_seps(&mut head);
     for _ in 0..3 {
         if ACN_KEYWORDS.iter().any(|kw| ends_with_word(&head, kw)) {
@@ -1433,6 +1441,10 @@ mod tests {
             ("**ACN:** 004 085 616", "004 085 616"),
             ("ACN | 004 085 616 | active", "004 085 616"),
             ("{ \"acn\": \"004085616\" }", "004085616"),
+            ("<ACN>004085616</ACN>", "004085616"),
+            ("<company_number>004 085 616</company_number>", "004 085 616"),
+            ("acn_number: 004085616", "004085616"),
+            ("supplier_company_no=004085616", "004085616"),
         ] {
             assert_eq!(acns(text), vec![want.to_owned()], "{text:?}");
         }
@@ -1445,6 +1457,8 @@ mod tests {
             "no 004085616",
             "is 004085616",
             "<b>004085616</b>",
+            "<acn_other>004085616</acn_other>",
+            "tacn_number: 004085616",
         ] {
             assert!(acns(text).is_empty(), "{text:?}");
         }
