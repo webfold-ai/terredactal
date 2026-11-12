@@ -3,7 +3,7 @@
 
     python3 build_acnset.py --out acnset
 
-Numbers are drawn from fixed seeded pools (seed 20261112), so the files are reproducible byte for byte. Every ACN in the
+Numbers are drawn from fixed seeded pools (seed 20261112, or --seed), so the files are reproducible byte for byte. Every ACN in the
 pool passes the ASIC check (weights 8..1 on the first eight digits, check digit = (10 - sum mod 10) mod 10); every
 `{i:K}` number fails it. Offsets are code points, as in the other sets. The script verifies that every marked span
 passes the ACN check and that every `{i:K}` fails it.
@@ -16,7 +16,7 @@ import random
 import re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SEED = 20261112
+SEED = 20261112  # default; the dev set (acndev/) uses --seed 20261113
 POOL_ACN = 90
 POOL_BAD = 10
 
@@ -26,8 +26,8 @@ def acn_check(d9):
     return (10 - s % 10) % 10 == int(d9[8])
 
 
-def pools():
-    rng = random.Random(SEED)
+def pools(seed=SEED):
+    rng = random.Random(seed)
     good, bad = [], []
     while len(good) < POOL_ACN:
         d8 = "".join(str(rng.randrange(10)) for _ in range(8))
@@ -74,8 +74,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--src", default=os.path.join(HERE, "acnset", "sentences.txt"))
     ap.add_argument("--out", required=True)
+    ap.add_argument("--seed", type=int, default=SEED)
     a = ap.parse_args()
-    good, bad = pools()
+    good, bad = pools(a.seed)
     os.makedirs(a.out, exist_ok=True)
     docs, golds, groups = [], [], {}
     with open(a.src, encoding="utf-8") as f:
