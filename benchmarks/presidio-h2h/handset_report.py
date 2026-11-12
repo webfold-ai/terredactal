@@ -46,10 +46,13 @@ def main():
     ap.add_argument("--threshold", default="0.0", help="Presidio score threshold key in the .gz (default 0.0)")
     ap.add_argument("--set", dest="set_dir", help="directory with corpus.jsonl, gold.jsonl, groups.json (default: --handset)")
     ap.add_argument("--type-map", action="append", default=[], help="EMITTED=SCORED, e.g. ADDRESS=LOCATION")
+    ap.add_argument("--types", default="PERSON,LOCATION", help="comma-separated scored types (default PERSON,LOCATION; AU_ACN for acnset/)")
     ap.add_argument("--label", required=True)
     ap.add_argument("--out-md", required=True)
     ap.add_argument("--out-errors", required=True)
     a = ap.parse_args()
+    global TYPES
+    TYPES = tuple(a.types.split(","))
 
     if bool(a.findings) == bool(a.presidio):
         raise SystemExit("give exactly one of --findings (terredactal) or --presidio")
