@@ -47,6 +47,8 @@ def main():
     ap.add_argument("--set", dest="set_dir", help="directory with corpus.jsonl, gold.jsonl, groups.json (default: --handset)")
     ap.add_argument("--type-map", action="append", default=[], help="EMITTED=SCORED, e.g. ADDRESS=LOCATION")
     ap.add_argument("--types", default="PERSON,LOCATION", help="comma-separated scored types (default PERSON,LOCATION; AU_ACN for acnset/)")
+    ap.add_argument("--max-errors", type=int, default=0, help="cap on the sentences listed in --out-errors (0 = all)")
+    ap.add_argument("--note", help="replaces the 'Hand-written, ...' sentence in the report header")
     ap.add_argument("--label", required=True)
     ap.add_argument("--out-md", required=True)
     ap.add_argument("--out-errors", required=True)
@@ -67,7 +69,14 @@ def main():
         preds = score.load_terredactal(a.findings, texts)
     tmap = dict(m.split("=", 1) for m in a.type_map)
     preds = {d: [(tmap.get(t, t), s, e) for t, s, e in ps] for d, ps in preds.items()}
-    preds = {d: [p for p in ps if p[0] in TYPES] for d, ps in preds.items()}  # only the two scored types
+    preds = {d: [p for p in ps if p[0] in TYPES] for d, ps in preds.items()}  # only the scored types
+    # "ignore" regions (gold.jsonl): spans of other, location-like kinds (street, building, postcode) that the tools
+    # may legitimately report as LOCATION. A prediction that overlaps one and is not itself a gold span is dropped
+    # from both the false-positive and the true-positive count. Empty for every set except the public corpora.
+    ignore = {d["id"]: d.get("ignore", []) for d in score.load_jsonl(os.path.join(base, "gold.jsonl"))}
+    gset = {d: set(g) for d, g in gold.items()}
+    preds = {d: [p for p in ps if p in gset.get(d, ()) or not any(p[1] < ie and is_ < p[2] for is_, ie in ignore.get(d, []))]
+             for d, ps in preds.items()}
 
     def table(ids):
         g = {d: gold[d] for d in ids}
@@ -79,9 +88,9 @@ def main():
             rows.append((t, ex[t][2], ex[t][1], e, r))
         return rows
 
-    lines = [f"# Hand-written set: {a.label}", "",
-             f"{len(gold)} sentences from `{os.path.basename(os.path.normpath(base))}/`. Hand-written, with the annotation "
-             "convention in `handset/sentences.txt`. Not the synthetic corpus.", "",
+    note = a.note or ("Hand-written, with the annotation convention in `handset/sentences.txt`. Not the synthetic corpus.")
+    lines = [f"# {'Scored set' if a.note else 'Hand-written set'}: {a.label}", "",
+             f"{len(gold)} documents from `{os.path.basename(os.path.normpath(base))}/`. {note}", "",
              "| scope | type | gold | predicted | exact P / R / F1 | relaxed P / R / F1 |", "|---|---|---|---|---|---|"]
     allids = list(gold)
     by_group = defaultdict(list)
@@ -99,6 +108,8 @@ def main():
     # every miss and every extra, exact-or-overlapping (relaxed) judgement shown as plain text
     err = []
     for d in allids:
+        if a.max_errors and len([x for x in err if x.startswith("[")]) >= a.max_errors:
+            break
         t = texts[d]
         g = [(ty, s, e) for ty, s, e in gold[d] if ty in TYPES]
         p = preds.get(d, [])

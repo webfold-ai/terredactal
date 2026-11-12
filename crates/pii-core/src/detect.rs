@@ -502,28 +502,47 @@ fn registry() -> &'static Registry {
 // valid check digit is not enough. The rule (kept deliberately simple):
 //
 //   1. the nine digits (bare, or `NNN NNN NNN` / `NNN-NNN-NNN`) pass the ACN check;
-//   2. an ACN keyword sits DIRECTLY before the number — only separators (space, tab, `:`, `=`,
-//      `#`, `-`, `,`, `(`, quotes) and an optional `no.` / `number` between them — one of
-//      `ACN`, `A.C.N.`, `Australian Company Number`, `company number`, `company no.`, or a
-//      company suffix (`Pty Ltd`, `Pty Limited`, `Proprietary Limited`, `Ltd`);
-//   3. no further digit group continues the number (`ACN 004 085 616 5`, `ACN 004085616-2`);
-//   4. a keyword AFTER the number is not enough ("004 085 616 (ACN)" is not reported), and neither
-//      is the `NNN NNN NNN` grouping without a keyword.
+//   2. no further digit group continues the number (`ACN 004 085 616 5`, `ACN 004085616-2`);
+//   3. the text itself says the number is an ACN, in one of three ways:
+//      a. a keyword DIRECTLY before it: only separators (whitespace, `:`, `=`, `#`, `-`, `,`, `(`,
+//         `)`, `|`, `*`, quotes, an HTML tag) and up to two filler words (`is`, `was`, `are`,
+//         `no.`, `no`, `number`) between them. Keywords: `ACN`, `A.C.N.`, `ACN/ARBN`, `Australian
+//         Company Number`, `company number` / `no.` / `id`, `company registration number` / `no.`,
+//         `company reg. no.`, `Co. No.`, `ASIC number` / `registration number`, or a company
+//         suffix (`Pty Ltd`, `Pty Limited`, `Proprietary Limited`, `Ltd`);
+//      b. the label right AFTER it (`004 085 616 (ACN)`, `... is our ACN`), provided no other
+//         number follows that label (then the label belongs to the next number);
+//      c. a delimited table (CSV / TSV / `|`), or a one-column list, whose header names this
+//         column `ACN` or `Company Number`.
 //
 // Digit runs of other lengths never reach here (`\b\d{6,18}\b` hands over the exact run length),
 // and the digits inside an ABN (`51 824 753 556`) are skipped because the ABN alternative matches
 // first and the sweep jumps past it. A number that is both a valid TFN and a valid ACN is an ACN
-// only when the ACN keyword directly governs it; with a TFN keyword (or none) it stays a TFN.
+// only when one of the ACN readings above governs it; with a TFN keyword (or none) it stays a TFN.
 
 /// Keywords that may directly precede an ACN, lowercase. A keyword must start at a word boundary.
 const ACN_KEYWORDS: &[&str] = &[
     "australian company number",
+    "company registration number",
+    "company registration no.",
+    "company registration no",
+    "company reg. no.",
+    "company reg. no",
+    "company reg no",
     "company number",
     "company no.",
     "company no",
+    "company id",
+    "asic registration number",
+    "asic registration no",
+    "asic number",
+    "acn/arbn",
     "a.c.n.",
     "a.c.n",
     "acn",
+    "co. no.",
+    "co. no",
+    "co no",
     "proprietary limited",
     "pty. limited",
     "pty limited",
@@ -534,13 +553,29 @@ const ACN_KEYWORDS: &[&str] = &[
     "ltd",
 ];
 
-/// How far back the keyword search reads; the longest keyword is 26 bytes.
-const ACN_LOOKBEHIND: usize = 48;
+/// Words that may sit between the keyword and the digits ("ACN is 004...", "ACN no. 004...").
+const ACN_FILLERS: &[&str] = &["is", "was", "are", "number", "no.", "no"];
+
+/// How far back the keyword search reads; the longest keyword is 28 bytes.
+const ACN_LOOKBEHIND: usize = 64;
 
 fn is_acn_sep(b: u8) -> bool {
     matches!(
         b,
-        b' ' | b'\t' | b':' | b'=' | b'#' | b'-' | b',' | b'(' | b'"' | b'\''
+        b' ' | b'\t'
+            | b'\n'
+            | b'\r'
+            | b':'
+            | b'='
+            | b'#'
+            | b'-'
+            | b','
+            | b'('
+            | b')'
+            | b'|'
+            | b'*'
+            | b'"'
+            | b'\''
     )
 }
 
@@ -551,28 +586,42 @@ fn ends_with_word(head: &[u8], kw: &str) -> bool {
         && (head.len() == kw.len() || !head[head.len() - kw.len() - 1].is_ascii_alphanumeric())
 }
 
-/// An ACN keyword directly before byte `start` of `t` (see the rule above).
+/// Drops trailing separators and whole `<tag>` elements from `h`.
+fn trim_acn_seps(h: &mut Vec<u8>) {
+    loop {
+        if h.last().is_some_and(|&b| is_acn_sep(b)) {
+            h.pop();
+        } else if h.last() == Some(&b'>') {
+            match h.iter().rposition(|&b| b == b'<') {
+                Some(open) if !h[open..].contains(&b'\n') => h.truncate(open),
+                _ => return,
+            }
+        } else {
+            return;
+        }
+    }
+}
+
+/// An ACN keyword directly before byte `start` of `t` (rule 3a).
 fn acn_keyword_before(t: &[u8], start: usize) -> bool {
     let lo = start.saturating_sub(ACN_LOOKBEHIND);
     let mut head: Vec<u8> = t[lo..start].iter().map(u8::to_ascii_lowercase).collect();
-    let trim_seps = |h: &mut Vec<u8>| {
-        while h.last().is_some_and(|&b| is_acn_sep(b)) {
-            h.pop();
+    trim_acn_seps(&mut head);
+    for _ in 0..3 {
+        if ACN_KEYWORDS.iter().any(|kw| ends_with_word(&head, kw)) {
+            return true;
         }
-    };
-    trim_seps(&mut head);
-    // an optional "no." / "no" / "number" between the keyword and the digits ("ACN no. 004...")
-    for noise in ["number", "no.", "no"] {
-        if ends_with_word(&head, noise) && head.len() > noise.len() {
-            let keep = head.len() - noise.len();
-            let mut shorter = head[..keep].to_vec();
-            trim_seps(&mut shorter);
-            if ACN_KEYWORDS.iter().any(|kw| ends_with_word(&shorter, kw)) {
-                return true;
-            }
-        }
+        // peel one filler word ("is", "no.", "number", ...) and try again
+        let Some(f) = ACN_FILLERS
+            .iter()
+            .find(|f| ends_with_word(&head, f) && head.len() > f.len())
+        else {
+            return false;
+        };
+        head.truncate(head.len() - f.len());
+        trim_acn_seps(&mut head);
     }
-    ACN_KEYWORDS.iter().any(|kw| ends_with_word(&head, kw))
+    false
 }
 
 /// Another digit group continues the number: a space, hyphen or dot, then a digit.
@@ -580,10 +629,119 @@ fn digit_group_follows(t: &[u8], end: usize) -> bool {
     matches!(t.get(end), Some(b' ' | b'-' | b'.')) && t.get(end + 1).is_some_and(u8::is_ascii_digit)
 }
 
+/// The label right after the number says it is an ACN (rule 3b): `(ACN)`, `ACN`, `is our ACN`.
+fn acn_label_after(t: &[u8], end: usize) -> bool {
+    let after_sep = |mut i: usize| {
+        while t.get(i).is_some_and(|&b| is_acn_sep(b)) {
+            i += 1;
+        }
+        i
+    };
+    let word_at = |i: usize, w: &str| {
+        let wb = w.as_bytes();
+        t.len() >= i + wb.len()
+            && t[i..i + wb.len()].eq_ignore_ascii_case(wb)
+            && !t.get(i + wb.len()).is_some_and(u8::is_ascii_alphanumeric)
+    };
+    let mut i = after_sep(end);
+    for lead in ["is", "as"] {
+        if word_at(i, lead) {
+            i = after_sep(i + lead.len());
+            break;
+        }
+    }
+    for det in ["the", "our", "my", "their", "your"] {
+        if word_at(i, det) {
+            i = after_sep(i + det.len());
+            break;
+        }
+    }
+    for kw in ["australian company number", "a.c.n.", "a.c.n", "acn"] {
+        if word_at(i, kw) {
+            // a number right after the label means the label belongs to that number
+            let j = after_sep(i + kw.len());
+            return !t.get(j).is_some_and(u8::is_ascii_digit);
+        }
+    }
+    false
+}
+
+/// Header names that mark a table column as holding ACNs (rule 3c), lowercase.
+const ACN_COLUMNS: &[&str] = &[
+    "acn",
+    "a.c.n.",
+    "company acn",
+    "company number",
+    "company no",
+    "company no.",
+    "australian company number",
+];
+
+/// `b` without the spaces and carriage returns at its ends (a tab is a delimiter, so `trim_ascii` is not used).
+fn trim_blanks(b: &[u8]) -> &[u8] {
+    let is_blank = |c: &u8| *c == b' ' || *c == b'\r';
+    let lead = b.iter().take_while(|c| is_blank(c)).count();
+    let b = &b[lead..];
+    &b[..b.len() - b.iter().rev().take_while(|c| is_blank(c)).count()]
+}
+
+/// The number at `start..end` is a whole field of a delimited row whose column header says ACN (rule 3c).
+fn acn_column_header(t: &[u8], start: usize, end: usize) -> bool {
+    const DELIMS: &[u8] = b",\t|;";
+    let is_quote = |c: &u8| *c == b'"' || *c == b'\'';
+    let line_start = t[..start].iter().rposition(|&b| b == b'\n').map_or(0, |p| p + 1);
+    let line_end = t[end..].iter().position(|&b| b == b'\n').map_or(t.len(), |p| end + p);
+    let mut before = trim_blanks(&t[line_start..start]);
+    if before.last().is_some_and(is_quote) {
+        before = &before[..before.len() - 1];
+    }
+    let mut after = trim_blanks(&t[end..line_end]);
+    if after.first().is_some_and(is_quote) {
+        after = &after[1..];
+    }
+    let delim = match (before.last(), after.first()) {
+        (Some(d), _) if DELIMS.contains(d) => *d,
+        (None, Some(d)) if DELIMS.contains(d) => *d,
+        // a one-column list: the number is the whole line (NUL never occurs, so a line is one field)
+        (None, None) => 0,
+        _ => return false,
+    };
+    if !(after.is_empty() || after[0] == delim) {
+        return false;
+    }
+    let field = t[line_start..start].iter().filter(|&&b| b == delim).count();
+    // walk back over earlier lines (bounded) until one whose same-numbered field is an ACN header
+    let mut hi = line_start;
+    for _ in 0..64 {
+        if hi == 0 || line_start - hi > 16 * 1024 {
+            return false;
+        }
+        let lo = t[..hi - 1].iter().rposition(|&b| b == b'\n').map_or(0, |p| p + 1);
+        let line = trim_blanks(&t[lo..hi - 1]);
+        if line.is_empty() {
+            return false;
+        }
+        if let Some(f) = line.split(|&b| b == delim).nth(field) {
+            let name: Vec<u8> = trim_blanks(f)
+                .iter()
+                .filter(|&&b| b != b'"' && b != b'*')
+                .map(u8::to_ascii_lowercase)
+                .collect();
+            if ACN_COLUMNS.iter().any(|c| c.as_bytes() == trim_blanks(&name)) {
+                return true;
+            }
+        }
+        hi = lo;
+    }
+    false
+}
+
 /// The nine digits `text[i..end]` are an ACN under the rule above.
 fn acn_at(text: &str, i: usize, end: usize) -> bool {
     let t = text.as_bytes();
-    acn_ok(&text[i..end]) && !digit_group_follows(t, end) && acn_keyword_before(t, i)
+    acn_ok(&text[i..end])
+        && !digit_group_follows(t, end)
+        && (acn_keyword_before(t, i) || acn_label_after(t, end) || acn_column_header(t, i, end))
 }
 
 // ── the byte validators (the shapes a finite automaton expresses awkwardly) ──
@@ -1242,10 +1400,10 @@ mod tests {
         assert!(acns("004 085 616").is_empty());
         assert!(acns("the order was 004 085 616 and shipped").is_empty());
         assert!(acns("ref: 004085616").is_empty());
-        // a keyword after the number, or further away, is not "directly before"
-        assert!(acns("004 085 616 (ACN)").is_empty());
-        assert!(acns("004085616 ACN").is_empty());
+        // a keyword further away is not "directly before"
         assert!(acns("ACN is the company identifier, see 004085616").is_empty());
+        assert!(acns("the ACN field was empty; 004085616").is_empty());
+        assert!(acns("there is no 004085616").is_empty());
         assert!(acns("ACN, see attached: 004085616").is_empty());
         // the keyword must be a word of its own
         assert!(acns("MACN 004085616").is_empty());
@@ -1254,6 +1412,90 @@ mod tests {
         assert!(acns("ACN004085616").is_empty());
         // another company's keyword does not leak onto a later number
         assert!(acns("Acme Pty Ltd sold 004085616 units").is_empty());
+    }
+
+    #[test]
+    fn acn_more_keywords_fillers_and_markup() {
+        for (text, want) in [
+            ("Company registration number: 004 085 616", "004 085 616"),
+            ("Company Reg. No. 004 085 616", "004 085 616"),
+            ("Co. No. 004085616", "004085616"),
+            ("ASIC registration number 004 085 616", "004 085 616"),
+            ("ASIC number: 004085616", "004085616"),
+            ("Registered company ID 004 085 616", "004 085 616"),
+            ("ACN/ARBN 004 085 616", "004 085 616"),
+            ("Corporate identifier (ACN): 004 085 616", "004 085 616"),
+            ("Our ACN is 004 085 616.", "004 085 616"),
+            ("The A.C.N. was 004085616", "004085616"),
+            ("ACN\n004 085 616", "004 085 616"),
+            ("ACN\r\n\r\n004085616", "004085616"),
+            ("<td>ACN</td><td>004 085 616</td>", "004 085 616"),
+            ("**ACN:** 004 085 616", "004 085 616"),
+            ("ACN | 004 085 616 | active", "004 085 616"),
+            ("{ \"acn\": \"004085616\" }", "004085616"),
+        ] {
+            assert_eq!(acns(text), vec![want.to_owned()], "{text:?}");
+        }
+        // a keyword that is not an ACN one, or a filler with nothing behind it
+        for text in [
+            "Company 004085616",
+            "ARBN 004085616",
+            "Registration 004 085 616",
+            "ASIC 004085616",
+            "no 004085616",
+            "is 004085616",
+            "<b>004085616</b>",
+        ] {
+            assert!(acns(text).is_empty(), "{text:?}");
+        }
+    }
+
+    #[test]
+    fn acn_label_after_the_number() {
+        for (text, want) in [
+            ("004 085 616 (ACN)", "004 085 616"),
+            ("004085616 ACN", "004085616"),
+            ("Directors of 004 085 616 ACN are listed", "004 085 616"),
+            ("004 085 616 is the ACN of the trustee", "004 085 616"),
+            ("Use 004085616 as the ACN on the form", "004085616"),
+            ("004085616, ACN of the head lessee", "004085616"),
+            ("(004 085 616) is our ACN", "004 085 616"),
+        ] {
+            assert_eq!(acns(text), vec![want.to_owned()], "{text:?}");
+        }
+        // the label belongs to the number after it, or the number is not checksum-valid
+        assert_eq!(acns("004085616 ACN 010499966"), ["010499966"]);
+        assert_eq!(acns("TFN 100000182 ACN 004085616"), ["004085616"]);
+        assert!(acns("004085617 (ACN)").is_empty());
+        // a word that merely starts like the label
+        assert!(acns("004085616 ACNE").is_empty());
+        assert!(acns("004085616 is the acne cream").is_empty());
+        assert!(acns("004085616 is the").is_empty());
+    }
+
+    #[test]
+    fn acn_column_header_in_delimited_text() {
+        for (text, want) in [
+            ("Name,ACN,State\nMarlin Dive,004085616,QLD", "004085616"),
+            ("Name\tACN\nMarlin Dive\t004 085 616", "004 085 616"),
+            ("name;Company Number\nA;004085616\nB;010499966", "004085616,010499966"),
+            ("| Entity | ACN |\n|---|---|\n| Marlin Dive | 004085616 |", "004085616"),
+            ("\"Name\",\"ACN\"\n\"Marlin Dive\",\"004085616\"", "004085616"),
+            ("ACN\n004085616\n010499966", "004085616,010499966"),
+        ] {
+            assert_eq!(acns(text).join(","), want, "{text:?}");
+        }
+        // another column, no header, a blank line between header and row, or a half-field number
+        for text in [
+            "Name,TFN,State\nMarlin Dive,004085616,QLD",
+            "Name,ACN,State\nMarlin Dive,QLD,004085616",
+            "004085616,Marlin Dive",
+            "Name,ACN\n\nMarlin Dive,004085616",
+            "Name,ACN\nMarlin Dive,x004085616",
+            "Name,ACN\nMarlin Dive,004085616 and more",
+        ] {
+            assert!(acns(text).is_empty(), "{text:?}");
+        }
     }
 
     #[test]
