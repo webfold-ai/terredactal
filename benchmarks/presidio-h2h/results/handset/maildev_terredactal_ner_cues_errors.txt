@@ -1,0 +1,12 @@
+# cue: every PERSON/LOCATION gold span not reproduced exactly (MISSED/OFF) and every prediction that is not an exact gold span (EXTRA/OFF), per sentence. A boundary difference shows as one of each.
+[greeting] Hi all,
+
+The meeting has moved to Thursday.
+    EXTRA/OFF    LOCATION pred 'Thursday' (34,42)
+[field] Bill to: Fiona McAllister
+Ship to: Fiona McAllister, 12 Ash Street, Geelong
+    MISSED/OFF   LOCATION gold 'Geelong' (68,75)
+[neg] Please send the report to Sales and Accounts before Friday.
+Best,
+the Finance team
+    EXTRA/OFF    PERSON   pred 'Best' (60,64)

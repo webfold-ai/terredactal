@@ -18,7 +18,7 @@ signoff	Thank you,\n[P:Sofia Marchetti]\nFinance, Harbour Bakery
 signoff	Regards,\nCustomer Service\nHarbour Bakery
 signoff	Thanks,\nIT Helpdesk
 signoff	Cheers,\nThe Wattle Creek team
-signoff	Many thanks,\nGlobex Pty Ltd\nMelbourne
+signoff	Many thanks,\nGlobex Pty Ltd\n[L:Melbourne]
 field	Ticket 9902\nAssignee: [P:Ottoline Grey]\nStatus: pending\nSite: [L:Launceston]
 field	Reporter: [P:Dimitri Volkov]\nPriority: low
 field	Resolution: duplicate of 9811. Closed by [P:Saoirse].
@@ -32,5 +32,5 @@ field	Contact: 0402 555 118\nName: Holdings Ltd
 field	On-call: [P:Chidi], +61491550123
 neg	Please send the figures to Marketing and Legal by Wednesday.\nBest,\nthe Operations team
 neg	Thanks to all who travelled to [L:Wollongong] for the open day.
-neg	From Brisbane to Cairns in two hours.
+neg	From [L:Brisbane] to [L:Cairns] in two hours.
 neg	Closed by the scheduler after 14 days.

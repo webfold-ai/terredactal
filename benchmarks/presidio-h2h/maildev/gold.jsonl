@@ -15,7 +15,7 @@
 {"id": "m0014", "entities": [], "negatives": []}
 {"id": "m0015", "entities": [], "negatives": []}
 {"id": "m0016", "entities": [], "negatives": []}
-{"id": "m0017", "entities": [], "negatives": []}
+{"id": "m0017", "entities": [{"type": "LOCATION", "start": 26, "end": 32}], "negatives": []}
 {"id": "m0018", "entities": [{"type": "PERSON", "start": 22, "end": 34}, {"type": "LOCATION", "start": 54, "end": 63}], "negatives": []}
 {"id": "m0019", "entities": [{"type": "PERSON", "start": 10, "end": 22}], "negatives": []}
 {"id": "m0020", "entities": [{"type": "PERSON", "start": 36, "end": 42}], "negatives": []}
@@ -29,5 +29,5 @@
 {"id": "m0028", "entities": [{"type": "PERSON", "start": 9, "end": 15}], "negatives": []}
 {"id": "m0029", "entities": [], "negatives": []}
 {"id": "m0030", "entities": [{"type": "LOCATION", "start": 31, "end": 40}], "negatives": []}
-{"id": "m0031", "entities": [], "negatives": []}
+{"id": "m0031", "entities": [{"type": "LOCATION", "start": 5, "end": 11}, {"type": "LOCATION", "start": 15, "end": 20}], "negatives": []}
 {"id": "m0032", "entities": [], "negatives": []}

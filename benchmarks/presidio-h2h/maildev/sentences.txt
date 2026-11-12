@@ -18,7 +18,7 @@ signoff	Thank you,\n[P:Eleni Papadakis]\nAccounts, Marlin Marine
 signoff	Regards,\nAccounts Team\nMarlin Marine
 signoff	Thanks,\nHR Department
 signoff	Cheers,\nThe Reef Cafe crew
-signoff	Many thanks,\nAcme Pty Ltd\nSydney
+signoff	Many thanks,\nAcme Pty Ltd\n[L:Sydney]
 field	Ticket 4411\nAssignee: [P:Jasper Quill]\nStatus: open\nSite: [L:Newcastle]
 field	Reporter: [P:Nia Thompson]\nPriority: high
 field	Resolution: fixed in 3.2. Closed by [P:Marcus].
@@ -32,5 +32,5 @@ field	Contact: 0491 570 156\nName: Pty Ltd
 field	On-call: [P:Zainab], +61491579713
 neg	Please send the report to Sales and Accounts before Friday.\nBest,\nthe Finance team
 neg	Thanks to everyone who came to [L:Fremantle] last weekend.
-neg	From Sydney to Perth in four hours.
+neg	From [L:Sydney] to [L:Perth] in four hours.
 neg	Closed by the system after 30 days.
