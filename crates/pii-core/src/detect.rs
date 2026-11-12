@@ -613,7 +613,13 @@ fn acn_keyword_before(t: &[u8], start: usize) -> bool {
     // `_` reads as a space, so `acn_number` / `company_number` keys match like the prose forms
     let mut head: Vec<u8> = t[lo..start]
         .iter()
-        .map(|&b| if b == b'_' { b' ' } else { b.to_ascii_lowercase() })
+        .map(|&b| {
+            if b == b'_' {
+                b' '
+            } else {
+                b.to_ascii_lowercase()
+            }
+        })
         .collect();
     // an element named for the keyword: `<ACN>004085616</ACN>`
     if head.ends_with(b"<acn>") || head.ends_with(b"<company number>") {
@@ -708,8 +714,14 @@ fn trim_blanks(b: &[u8]) -> &[u8] {
 fn acn_column_header(t: &[u8], start: usize, end: usize) -> bool {
     const DELIMS: &[u8] = b",\t|;";
     let is_quote = |c: &u8| *c == b'"' || *c == b'\'';
-    let line_start = t[..start].iter().rposition(|&b| b == b'\n').map_or(0, |p| p + 1);
-    let line_end = t[end..].iter().position(|&b| b == b'\n').map_or(t.len(), |p| end + p);
+    let line_start = t[..start]
+        .iter()
+        .rposition(|&b| b == b'\n')
+        .map_or(0, |p| p + 1);
+    let line_end = t[end..]
+        .iter()
+        .position(|&b| b == b'\n')
+        .map_or(t.len(), |p| end + p);
     let mut before = trim_blanks(&t[line_start..start]);
     if before.last().is_some_and(is_quote) {
         before = &before[..before.len() - 1];
@@ -735,7 +747,10 @@ fn acn_column_header(t: &[u8], start: usize, end: usize) -> bool {
         if hi == 0 || line_start - hi > 16 * 1024 {
             return false;
         }
-        let lo = t[..hi - 1].iter().rposition(|&b| b == b'\n').map_or(0, |p| p + 1);
+        let lo = t[..hi - 1]
+            .iter()
+            .rposition(|&b| b == b'\n')
+            .map_or(0, |p| p + 1);
         let line = trim_blanks(&t[lo..hi - 1]);
         if line.is_empty() {
             return false;
@@ -746,7 +761,10 @@ fn acn_column_header(t: &[u8], start: usize, end: usize) -> bool {
                 .filter(|&&b| b != b'"' && b != b'*')
                 .map(u8::to_ascii_lowercase)
                 .collect();
-            if ACN_COLUMNS.iter().any(|c| c.as_bytes() == trim_blanks(&name)) {
+            if ACN_COLUMNS
+                .iter()
+                .any(|c| c.as_bytes() == trim_blanks(&name))
+            {
                 return true;
             }
         }
@@ -1458,7 +1476,10 @@ mod tests {
             ("ACN | 004 085 616 | active", "004 085 616"),
             ("{ \"acn\": \"004085616\" }", "004085616"),
             ("<ACN>004085616</ACN>", "004085616"),
-            ("<company_number>004 085 616</company_number>", "004 085 616"),
+            (
+                "<company_number>004 085 616</company_number>",
+                "004 085 616",
+            ),
             ("acn_number: 004085616", "004085616"),
             ("supplier_company_no=004085616", "004085616"),
         ] {
@@ -1512,9 +1533,18 @@ mod tests {
         for (text, want) in [
             ("Name,ACN,State\nMarlin Dive,004085616,QLD", "004085616"),
             ("Name\tACN\nMarlin Dive\t004 085 616", "004 085 616"),
-            ("name;Company Number\nA;004085616\nB;010499966", "004085616,010499966"),
-            ("| Entity | ACN |\n|---|---|\n| Marlin Dive | 004085616 |", "004085616"),
-            ("\"Name\",\"ACN\"\n\"Marlin Dive\",\"004085616\"", "004085616"),
+            (
+                "name;Company Number\nA;004085616\nB;010499966",
+                "004085616,010499966",
+            ),
+            (
+                "| Entity | ACN |\n|---|---|\n| Marlin Dive | 004085616 |",
+                "004085616",
+            ),
+            (
+                "\"Name\",\"ACN\"\n\"Marlin Dive\",\"004085616\"",
+                "004085616",
+            ),
             ("ACN\n004085616\n010499966", "004085616,010499966"),
         ] {
             assert_eq!(acns(text).join(","), want, "{text:?}");
