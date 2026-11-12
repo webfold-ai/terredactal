@@ -26,7 +26,7 @@ requires `Authorization: Bearer <token>`.
 
 ## How it detects
 
-Five passes (the fifth opt-in), then merge — on overlap the **longer span wins**:
+Five passes (the fifth opt-in), then merge — on overlap the **earlier start wins, then the higher score** (a checksum-validated hit beats a looser one at the same place); NER hits always yield to the deterministic ones:
 
 1. **Deterministic regex + checksum** (`pii-core::regex_pass` + `pii-core::intl`,
    score `1.0`, IPs / shape-only IDs `0.9`):
@@ -35,7 +35,13 @@ Five passes (the fifth opt-in), then merge — on overlap the **longer span wins
    weighted mod-11 — weights 1,4,3,7,5,8,6,9,10), `AU_ABN` (11 digits, subtract 1
    from the first digit then weighted mod-89 — weights
    10,1,3,5,7,9,11,13,15,17,19), `AU_MEDICARE` (weights 1,3,7,9,1,3,7,9 on the
-   first 8 digits, sum % 10 == 9th digit).
+   first 8 digits, sum % 10 == 9th digit), `AU_ACN` (9 digits, weights
+   8,7,6,5,4,3,2,1 on the first 8, check digit `(10 - sum % 10) % 10`; **only
+   reported directly after an ACN or company keyword** — `ACN`, `A.C.N.`,
+   `Australian Company Number`, `company number`, or a `Pty Ltd` / `Pty Limited`
+   / `Proprietary Limited` / `Ltd` suffix — because one nine-digit number in ten
+   passes the check by chance; with a TFN keyword a number valid as both stays a
+   TFN).
 
    **International identifiers** (`pii-core::intl`) — checksum-validated where a
    public algorithm exists (ISO 7064, Verhoeff, Luhn, mod-11 / mod-97): `US_SSN`,
@@ -63,7 +69,7 @@ Five passes (the fifth opt-in), then merge — on overlap the **longer span wins
 4. **Contextual NER** (`pii-core::ner`, score ≈ `0.6`):
    a **GLiNER-PII ONNX model** run through [`gline-rs`][gline-rs] (the Rust
    GLiNER inference engine; ONNX via `ort`). GLiNER is zero-shot: it's given
-   the text plus a fixed PII label set (person name, street address,
+   the text plus a fixed PII label set (person name, location, street address,
    organization, date of birth, passport / driver-licence / bank-account
    numbers, username, password) and returns spans for the contextual things
    regex can't catch. The model (`PII_MODEL_ID`, default

@@ -1,13 +1,21 @@
 #!/usr/bin/env python3
-"""Summarises the raw timing files in results/raw/ into a markdown table.
+"""Summarises the timing runs in a raw/ directory into a markdown table.
 
     python3 perf.py results/raw > results/perf.md
 
-Inputs (written by the commands in README.md):
-  <tool>.stats        STATS line from the throughput run (in-process sweeps, median taken here)
-  <tool>.time         WALL_S / MAXRSS_KB from the throughput run (includes writing findings)
-  rss_<tool>.err      WALL_S / MAXRSS_KB from a dedicated run with one sweep and no findings output
-  first_<tool>.err    WALL_S from five cold-start runs (process spawn to FIRST_RESULT); median reported
+Inputs (written by reproduce.sh):
+  <key>.stats         STATS line from a throughput run (in-process sweeps; the median is taken here). Besides the
+                      wall time of each sweep it carries the process CPU time of each sweep (`sweep_cpu_s`) and the
+                      1-minute load average before and after, because the machine that produced a result is usually shared.
+  <key>.time          WALL_S / MAXRSS_KB / CPU_S of the whole throughput process (includes writing findings)
+  rss_<key>.err       the same from a dedicated run with one sweep and no findings output
+                      (optional: when absent, the throughput run's peak RSS is used for both columns)
+  first_<first_key>_N.err   WALL_S from cold-start runs (process spawn to FIRST_RESULT); median reported
+
+The "subset" keys are timed on the first N documents (N = `docs` in the STATS line) so that every tool, including the
+NER arms, is timed on the same text in the same session. docs/s is wall-clock; docs per CPU-second divides by the CPU time
+the process used instead, which does not change when other processes take the cores. Where a tool uses several threads
+the CPU figure is the total over threads.
 """
 
 import glob
@@ -17,11 +25,18 @@ import re
 import statistics
 import sys
 
+# (label, stats/time key, first-start key, optional)
 TOOLS = [
-    ("Presidio, shipped defaults", "presidio_default"),
-    ("Presidio, defaults + AU recognizers", "presidio_au"),
-    ("Presidio, pattern recognizers only", "presidio_patterns"),
-    ("terredactal, det arm (no NER)", "terredactal_det"),
+    ("Presidio, shipped defaults (spaCy en_core_web_lg), subset", "presidio_default_subset", "presidio_default", True),
+    ("Presidio, defaults + AU (spaCy en_core_web_lg), subset", "presidio_au_subset", "presidio_au", True),
+    ("Presidio, AU + transformers NER (stanford-deidentifier-base), subset", "presidio_transformers_subset", "presidio_transformers", True),
+    ("Presidio, pattern recognizers only, subset", "presidio_patterns_subset", "presidio_patterns", True),
+    ("terredactal, NER on (patterns + GLiNER-PII), subset", "terredactal_ner_subset", "terredactal_ner", True),
+    ("terredactal, NER off (patterns only), subset", "terredactal_det_subset", "terredactal_det", True),
+    ("Presidio, shipped defaults, whole corpus", "presidio_default", "presidio_default", False),
+    ("Presidio, defaults + AU, whole corpus", "presidio_au", "presidio_au", False),
+    ("Presidio, pattern recognizers only, whole corpus", "presidio_patterns", "presidio_patterns", False),
+    ("terredactal, NER off (patterns only), whole corpus", "terredactal_det", "terredactal_det", False),
 ]
 
 
@@ -45,32 +60,45 @@ def err_fields(path):
 def main():
     raw = sys.argv[1]
     rows = []
-    for label, key in TOOLS:
-        st = stats(os.path.join(raw, f"{key}.stats"))
-        sweep = statistics.median(st["sweep_s"])
+    for label, key, first_key, optional in TOOLS:
+        stats_path = os.path.join(raw, f"{key}.stats")
+        if optional and not os.path.exists(stats_path):
+            continue
+        st = stats(stats_path)
+        i = sorted(range(len(st["sweep_s"])), key=lambda k: st["sweep_s"][k])[len(st["sweep_s"]) // 2]
+        sweep = st["sweep_s"][i]
+        cpu = st.get("sweep_cpu_s") or []
+        cpu_sweep = cpu[i] if len(cpu) == len(st["sweep_s"]) else None
         mb = st["bytes"] / 1e6
         _, rss_sweep_kb = err_fields(os.path.join(raw, f"{key}.time"))
-        _, rss_kb = err_fields(os.path.join(raw, f"rss_{key}.err"))
-        firsts = sorted(glob.glob(os.path.join(raw, f"first_{key}_*.err")))
-        first = statistics.median(err_fields(p)[0] for p in firsts)
+        rss_path = os.path.join(raw, f"rss_{key}.err")
+        rss_kb = err_fields(rss_path)[1] if os.path.exists(rss_path) else rss_sweep_kb
+        firsts = sorted(glob.glob(os.path.join(raw, f"first_{first_key}_*.err")))
+        first = statistics.median(err_fields(p)[0] for p in firsts) if firsts else float("nan")
         rows.append(
-            (
-                label,
-                st["docs"] / sweep,
-                mb / sweep,
-                len(st["sweep_s"]),
-                sweep,
-                rss_kb / 1024,
-                rss_sweep_kb / 1024,
-                first,
-                len(firsts),
+            dict(
+                label=label,
+                docs=st["docs"],
+                dps=st["docs"] / sweep,
+                cpu_dps=st["docs"] / cpu_sweep if cpu_sweep else float("nan"),
+                mbps=mb / sweep,
+                sweeps=len(st["sweep_s"]),
+                rss=rss_kb / 1024,
+                first=first,
+                nfirst=len(firsts),
+                init=st.get("init_s", st.get("import_and_init_s", float("nan"))),
+                load=st.get("loadavg_before"),
             )
         )
 
-    print("| tool | docs/s | MB/s (UTF-8) | sweeps | median sweep s | peak RSS MB (1 sweep, no output) | peak RSS MB (throughput run) | cold start s (median) | cold-start runs |")
-    print("|---|---|---|---|---|---|---|---|---|")
+    print("| tool | docs timed | docs/s (wall) | docs per CPU-second | MB/s (UTF-8, wall) | sweeps | peak RSS MB | cold start s (median) | model load / init s | load avg before |")
+    print("|---|---|---|---|---|---|---|---|---|---|")
     for r in rows:
-        print(f"| {r[0]} | {r[1]:,.0f} | {r[2]:.2f} | {r[3]} | {r[4]:.3f} | {r[5]:,.0f} | {r[6]:,.0f} | {r[7]:.3f} | {r[8]} |")
+        load = f"{r['load']:.1f}" if r["load"] is not None else "-"
+        print(
+            f"| {r['label']} | {r['docs']:,} | {r['dps']:,.1f} | {r['cpu_dps']:,.1f} | {r['mbps']:.3f} | {r['sweeps']} | "
+            f"{r['rss']:,.0f} | {r['first']:.3f} ({r['nfirst']} runs) | {r['init']:.1f} | {load} |"
+        )
 
 
 if __name__ == "__main__":

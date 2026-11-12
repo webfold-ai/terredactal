@@ -4,7 +4,7 @@
 //! drop-in self-hosted backend: given `text`, return `redacted_text` (each detected span replaced
 //! by `[ENTITY_TYPE]`) plus `findings` with byte offsets into the *original* text.
 //!
-//! Detection passes, then [`merge::merge_spans`] (overlaps → longer span wins):
+//! Detection passes, then [`merge::merge_spans`] (on overlap the earlier start, then the higher score, wins):
 //!  1. **The deterministic sweep** ([`detect`]) — ONE web pass over every recognizer: email, IP
 //!     (v4/v6), phone (AU/US/E.164), credit card (Luhn), AU TFN/ABN/Medicare, the credentials
 //!     (`PRIVATE_KEY` PEM, `API_KEY` provider prefixes, `JWT`, `SECRET` credential assignments), and
@@ -14,9 +14,11 @@
 //!  2. **Identity denylist** ([`identity`]) — operator-supplied literal names/handles
 //!     (`PII_IDENTITY_FILE` / `PII_IDENTITY_TERMS`) → `PERSON`/`USERNAME`/`HOST`. score `1.0`.
 //!     Empty by default (the service stays generic).
-//!  3. **Contextual NER** ([`ner`]) — a GLiNER-PII ONNX model via `gline-rs` (PERSON, ADDRESS,
-//!     ORGANIZATION, `DATE_OF_BIRTH`, …). score ≈ `0.6`. Env-gated and fail-soft: if the model can't
-//!     be loaded the service keeps running on the deterministic sweep alone.
+//!  3. **Contextual NER** ([`ner`]) — a GLiNER-PII ONNX model via `gline-rs` (PERSON, LOCATION,
+//!     ADDRESS, ORGANIZATION, `DATE_OF_BIRTH`, …). score ≈ `0.6`. Env-gated and fail-soft: if the
+//!     model can't be loaded the service keeps running on the deterministic sweep alone. NER spans
+//!     always yield to passes 1-2 ([`without_covered`]): a name inside an e-mail address or URL is
+//!     not reported, and an NER span never deletes a deterministic hit it overlaps.
 //!
 //! The catch-all entry point is [`redact`].
 
@@ -34,7 +36,7 @@ pub mod tmatch;
 pub mod types;
 
 pub use identity::IdentityList;
-pub use merge::{apply, merge_spans, Span};
+pub use merge::{apply, merge_spans, without_covered, Span};
 pub use ner::{NerConfig, NerEngine};
 pub use ner_song::SongNerEngine;
 pub use types::{Finding, RedactRequest, RedactResponse};
@@ -219,38 +221,52 @@ impl Engine {
                     .map(|(s, e, score)| Span::at("SECRET", s, e, score)),
             );
         }
+        // contextual NER hits are weaker evidence than a checksum/pattern hit: they are collected
+        // apart and made to yield wherever a deterministic span already covers the text
+        let mut ner_spans: Vec<Span> = Vec::new();
         if self.passes.ner {
             if let Some(ner) = &self.ner_song {
                 match ner.scan(text) {
-                    Ok(mut s) => spans.append(&mut s),
+                    Ok(mut s) => ner_spans.append(&mut s),
                     Err(e) => {
                         tracing::warn!(error = %e, "song NER pass failed; continuing with regex findings");
                     }
                 }
             } else if let Some(ner) = &self.ner {
                 match ner.scan(text) {
-                    Ok(mut s) => spans.append(&mut s),
+                    Ok(mut s) => ner_spans.append(&mut s),
                     Err(e) => {
                         tracing::warn!(error = %e, "NER pass failed; continuing with regex findings");
                     }
                 }
             }
         }
-        let merged = merge_spans(spans, text.len());
-        let redacted_text = apply(text, &merged);
-        let findings = merged
-            .into_iter()
-            .map(|s| Finding {
-                entity_type: s.entity_type.into_owned(),
-                start: s.start,
-                end: s.end,
-                score: s.score,
-            })
-            .collect();
-        RedactResponse {
-            redacted_text,
-            findings,
-        }
+        combine(text, spans, ner_spans)
+    }
+}
+
+/// Merge the deterministic `spans` with the contextual `ner_spans` into the response. NER hits
+/// yield wherever a deterministic span covers the text (see [`without_covered`]); what is left is
+/// merged once, so a name the model tagged twice is reported once.
+fn combine(text: &str, mut spans: Vec<Span>, ner_spans: Vec<Span>) -> RedactResponse {
+    if !ner_spans.is_empty() {
+        let kept = without_covered(ner_spans, &spans, text);
+        spans.extend(kept);
+    }
+    let merged = merge_spans(spans, text.len());
+    let redacted_text = apply(text, &merged);
+    let findings = merged
+        .into_iter()
+        .map(|s| Finding {
+            entity_type: s.entity_type.into_owned(),
+            start: s.start,
+            end: s.end,
+            score: s.score,
+        })
+        .collect();
+    RedactResponse {
+        redacted_text,
+        findings,
     }
 }
 
@@ -269,6 +285,77 @@ pub(crate) fn env_flag(key: &str, default: bool) -> bool {
             "1" | "true" | "yes" | "on"
         ),
         Err(_) => default,
+    }
+}
+
+#[cfg(test)]
+#[allow(clippy::expect_used)] // tests: a missing needle should abort loudly
+mod ner_merge_tests {
+    use super::*;
+
+    fn person(text: &str, needle: &str) -> Span {
+        let start = text.find(needle).expect("needle in text");
+        Span::owned("PERSON".to_owned(), start, start + needle.len(), 0.6)
+    }
+
+    #[test]
+    fn name_inside_an_email_or_url_is_not_reported() {
+        let text = "mail zoe.chen@example.com or see https://example.com/u/zoe.chen today";
+        let det = detect::scan(text);
+        // what a model might tag: the local part, the surname, the URL path segment
+        let ner = vec![
+            person(text, "zoe.chen@example.com"),
+            person(text, "zoe"),
+            person(text, "chen"),
+            Span::owned("PERSON".to_owned(), 55, 63, 0.6), // "zoe.chen" in the URL
+        ];
+        let resp = combine(text, det, ner);
+        let types: Vec<&str> = resp
+            .findings
+            .iter()
+            .map(|f| f.entity_type.as_str())
+            .collect();
+        assert_eq!(types, ["EMAIL_ADDRESS", "URL"], "{:?}", resp.findings);
+    }
+
+    #[test]
+    fn name_next_to_a_phone_number_does_not_delete_it() {
+        let text = "Contact Zoe Chen 0412 345 678 today";
+        let det = detect::scan(text);
+        assert!(det.iter().any(|s| s.entity_type == "PHONE_NUMBER"));
+        // the model's span starts at the name and swallows the number
+        let ner = vec![Span::owned("PERSON".to_owned(), 8, 29, 0.6)];
+        let resp = combine(text, det, ner);
+        assert_eq!(resp.redacted_text, "Contact [PERSON] [PHONE_NUMBER] today");
+        let name = &resp.findings[0];
+        assert_eq!(&text[name.start..name.end], "Zoe Chen");
+    }
+
+    #[test]
+    fn a_name_tagged_twice_is_reported_once_with_its_type_and_offsets() {
+        let text = "Ask Zoe Chen about Perth";
+        let ner = vec![
+            person(text, "Zoe Chen"),
+            person(text, "Zoe Chen"),
+            Span::owned("LOCATION".to_owned(), 19, 24, 0.6),
+        ];
+        let resp = combine(text, detect::scan(text), ner);
+        let got: Vec<(&str, &str)> = resp
+            .findings
+            .iter()
+            .map(|f| (f.entity_type.as_str(), &text[f.start..f.end]))
+            .collect();
+        assert_eq!(got, [("PERSON", "Zoe Chen"), ("LOCATION", "Perth")]);
+        assert_eq!(resp.redacted_text, "Ask [PERSON] about [LOCATION]");
+    }
+
+    #[test]
+    fn an_acn_is_not_swallowed_by_a_bank_account_span() {
+        // the as-shipped tier tagged "TFN 954531898"-style spans, starting before the number
+        let text = "Supplier ACN: 004 085 616.";
+        let ner = vec![Span::owned("BANK_ACCOUNT".to_owned(), 9, 25, 0.6)];
+        let resp = combine(text, detect::scan(text), ner);
+        assert!(resp.findings.iter().any(|f| f.entity_type == "AU_ACN"));
     }
 }
 

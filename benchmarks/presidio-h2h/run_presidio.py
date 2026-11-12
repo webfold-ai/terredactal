@@ -13,6 +13,11 @@ Arms (each is labelled in the results exactly as configured here):
             (AU_ABN, AU_ACN, AU_TFN, AU_MEDICARE) and the phone recognizer's region list extended
             with "AU". This is the strongest stock configuration for this corpus and the primary
             Presidio arm.
+  transformers  `au` with Presidio's own shipped transformers configuration (presidio_analyzer/conf/transformers.yaml):
+            StanfordAIMI/stanford-deidentifier-base for NER (PER/LOC/ORG/... mapped by that file), run through
+            TransformersNlpEngine on CPU torch. The spaCy half of that config names en_core_web_sm, which is not on
+            PyPI here, so en_core_web_lg (already installed for the other arms) provides the tokenizer. The model
+            must already be in the Hugging Face cache (HF_HOME) and the run is offline (HF_HUB_OFFLINE=1).
   patterns  The `au` recognizer set with the spaCy NER recognizer removed and a blank spaCy
             tokenizer as the NLP engine: pattern recognizers only, no NER model, no lemmatizer
             (so no context-word score boosts). This is the speed-comparable arm.
@@ -32,6 +37,7 @@ import argparse
 import gzip
 import inspect
 import json
+import os
 import socket
 import sys
 import time
@@ -76,6 +82,7 @@ from presidio_anonymizer.entities import RecognizerResult as AnonResult  # noqa:
 ARM_LABELS = {
     "default": "Presidio, shipped defaults: AnalyzerEngine() (spaCy en_core_web_lg NER + default recognizers)",
     "au": "Presidio, defaults + AU recognizers (AU_ABN, AU_ACN, AU_TFN, AU_MEDICARE) + AU phone region; spaCy en_core_web_lg NER",
+    "transformers": "Presidio, defaults + AU recognizers; NER by StanfordAIMI/stanford-deidentifier-base via TransformersNlpEngine (Presidio's transformers.yaml; spaCy en_core_web_lg tokenizer)",
     "patterns": "Presidio pattern recognizers only, no NER model (AU recognizers + AU phone region; blank spaCy tokenizer, SpacyRecognizer removed)",
 }
 
@@ -102,6 +109,20 @@ def build(arm):
         return AnalyzerEngine()
     if arm == "au":
         analyzer = AnalyzerEngine()
+        add_au(analyzer)
+        return analyzer
+    if arm == "transformers":
+        import yaml
+        from presidio_analyzer.nlp_engine import NlpEngineProvider
+
+        import presidio_analyzer
+
+        conf = os.path.join(os.path.dirname(presidio_analyzer.__file__), "conf", "transformers.yaml")
+        with open(conf, encoding="utf-8") as f:
+            cfg = yaml.safe_load(f)
+        cfg["models"][0]["model_name"]["spacy"] = "en_core_web_lg"
+        nlp = NlpEngineProvider(nlp_configuration=cfg).create_engine()
+        analyzer = AnalyzerEngine(nlp_engine=nlp, supported_languages=["en"])
         add_au(analyzer)
         return analyzer
     if arm == "patterns":
@@ -179,13 +200,17 @@ def main():
         analyzer.analyze(text=text, language="en")
 
     sweep_s = []
+    sweep_cpu_s = []
+    load_before = os.getloadavg()[0]
     last = None
     for _ in range(args.sweeps):
         results = []
+        c = time.process_time()
         t = time.perf_counter()
         for _, text in docs:
             results.append(analyzer.analyze(text=text, language="en"))
         sweep_s.append(time.perf_counter() - t)
+        sweep_cpu_s.append(time.process_time() - c)
         last = results
 
     resolver_info = {}
@@ -215,6 +240,9 @@ def main():
         "init_s": init_s,
         "import_and_init_s": time.perf_counter() - T_PROCESS - sum(sweep_s),
         "sweep_s": sweep_s,
+        "sweep_cpu_s": sweep_cpu_s,
+        "loadavg_before": load_before,
+        "loadavg_after": os.getloadavg()[0],
         "warmup_docs": args.warmup_docs,
         "thresholds": THRESHOLDS,
         "recognizers": recognizers,

@@ -114,6 +114,27 @@ fn load_corpus(path: &str, limit: Option<usize>) -> anyhow::Result<Vec<(String, 
     Ok(docs)
 }
 
+/// CPU seconds (user + system, all threads) this process has used, from `/proc/self/stat` (fields 14
+/// and 15, in clock ticks of 1/100 s on Linux). `None` where `/proc` is not available.
+fn cpu_seconds() -> Option<f64> {
+    let stat = std::fs::read_to_string("/proc/self/stat").ok()?;
+    // fields after the command name (which may contain spaces) start at index 3
+    let rest = stat.rsplit_once(')')?.1;
+    let f: Vec<&str> = rest.split_whitespace().collect();
+    let (u, s): (f64, f64) = (f.get(11)?.parse().ok()?, f.get(12)?.parse().ok()?);
+    Some((u + s) / 100.0)
+}
+
+/// The 1-minute load average, so a result can say how busy the machine was.
+fn loadavg() -> Option<f64> {
+    std::fs::read_to_string("/proc/loadavg")
+        .ok()?
+        .split_whitespace()
+        .next()?
+        .parse()
+        .ok()
+}
+
 fn findings_json(engine: &Engine, text: &str) -> Vec<Value> {
     engine
         .redact(text)
@@ -175,13 +196,19 @@ fn main() -> anyhow::Result<()> {
 
     // Timed sweeps: detection only, nothing written.
     let mut sweep_s = Vec::with_capacity(args.sweeps);
+    let mut sweep_cpu_s = Vec::with_capacity(args.sweeps);
     let mut total_findings = 0usize;
+    let load_before = loadavg();
     for _ in 0..args.sweeps {
+        let cpu0 = cpu_seconds();
         let t = Instant::now();
         for (_, text) in &docs {
             total_findings += std::hint::black_box(engine.redact(text)).findings.len();
         }
         sweep_s.push(t.elapsed().as_secs_f64());
+        if let (Some(a), Some(b)) = (cpu0, cpu_seconds()) {
+            sweep_cpu_s.push(b - a);
+        }
     }
 
     let stats = json!({
@@ -190,6 +217,10 @@ fn main() -> anyhow::Result<()> {
         "bytes": bytes,
         "init_s": init_s,
         "sweep_s": sweep_s,
+        "sweep_cpu_s": sweep_cpu_s,
+        "loadavg_before": load_before,
+        "loadavg_after": loadavg(),
+        "ner_threads_env": std::env::var("PII_NER_THREADS").ok(),
         "findings_per_sweep": total_findings.checked_div(args.sweeps).unwrap_or(0),
         "ner_active": engine.ner_active(),
     });

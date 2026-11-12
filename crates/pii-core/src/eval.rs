@@ -190,6 +190,22 @@ pub fn eval_cases() -> Vec<EvalCase> {
         "AU ABN grouped"
     );
 
+    pos!(
+        "Supplier ACN 004 085 616 on file.",
+        "004 085 616",
+        "AU_ACN",
+        ["cat_a", "regex"],
+        "AU ACN grouped, ACN keyword directly before (ASIC's published example)"
+    );
+
+    pos!(
+        "Acme Pty Ltd 010499966 is the registered entity.",
+        "010499966",
+        "AU_ACN",
+        ["cat_a", "regex"],
+        "AU ACN bare, company-suffix context"
+    );
+
     // Medicare: 4+5+1 digits; check = W·d[0..8] mod 10 == d[8], IRN = d[9]. Valid: d[8]=0, IRN=1.
     pos!(
         "Medicare: 2123 45670 1.",
@@ -467,6 +483,18 @@ pub fn eval_cases() -> Vec<EvalCase> {
     }
 
     // Category A negatives ─────────────────────────────────────────────────────────────────────
+
+    neg!(
+        "Order 004 085 616 shipped on Monday.",
+        ["cat_a", "negative"],
+        "nine digits that pass the ACN check but have no ACN keyword — not an ACN"
+    );
+
+    neg!(
+        "ACN 004 085 617 was entered by mistake.",
+        ["cat_a", "negative"],
+        "ACN keyword but a wrong check digit — not an ACN"
+    );
 
     // Area 666 is explicitly rejected by ssn_ok (along with 000 and 900+).
     neg!(

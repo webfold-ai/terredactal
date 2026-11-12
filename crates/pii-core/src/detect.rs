@@ -38,7 +38,7 @@ use crate::intl::{
     tw_nid_ok, vn_cccd_ok,
 };
 use crate::merge::Span;
-use crate::regex_pass::{abn_ok, luhn_ok, medicare_ok, tfn_ok};
+use crate::regex_pass::{abn_ok, acn_ok, luhn_ok, medicare_ok, tfn_ok};
 use crate::tmatch::{Dfa, Regex};
 
 const CONTEXT_WINDOW: usize = 40;
@@ -496,6 +496,96 @@ fn registry() -> &'static Registry {
     })
 }
 
+// ── AU_ACN: a checksum alone is not evidence ────────────────────────────────────────────────
+//
+// Any nine-digit number passes the ACN check one time in ten, and nine-digit TFNs exist, so a
+// valid check digit is not enough. The rule (kept deliberately simple):
+//
+//   1. the nine digits (bare, or `NNN NNN NNN` / `NNN-NNN-NNN`) pass the ACN check;
+//   2. an ACN keyword sits DIRECTLY before the number — only separators (space, tab, `:`, `=`,
+//      `#`, `-`, `,`, `(`, quotes) and an optional `no.` / `number` between them — one of
+//      `ACN`, `A.C.N.`, `Australian Company Number`, `company number`, `company no.`, or a
+//      company suffix (`Pty Ltd`, `Pty Limited`, `Proprietary Limited`, `Ltd`);
+//   3. no further digit group continues the number (`ACN 004 085 616 5`, `ACN 004085616-2`);
+//   4. a keyword AFTER the number is not enough ("004 085 616 (ACN)" is not reported), and neither
+//      is the `NNN NNN NNN` grouping without a keyword.
+//
+// Digit runs of other lengths never reach here (`\b\d{6,18}\b` hands over the exact run length),
+// and the digits inside an ABN (`51 824 753 556`) are skipped because the ABN alternative matches
+// first and the sweep jumps past it. A number that is both a valid TFN and a valid ACN is an ACN
+// only when the ACN keyword directly governs it; with a TFN keyword (or none) it stays a TFN.
+
+/// Keywords that may directly precede an ACN, lowercase. A keyword must start at a word boundary.
+const ACN_KEYWORDS: &[&str] = &[
+    "australian company number",
+    "company number",
+    "company no.",
+    "company no",
+    "a.c.n.",
+    "a.c.n",
+    "acn",
+    "proprietary limited",
+    "pty. limited",
+    "pty limited",
+    "pty. ltd.",
+    "pty. ltd",
+    "pty ltd",
+    "ltd.",
+    "ltd",
+];
+
+/// How far back the keyword search reads; the longest keyword is 26 bytes.
+const ACN_LOOKBEHIND: usize = 48;
+
+fn is_acn_sep(b: u8) -> bool {
+    matches!(
+        b,
+        b' ' | b'\t' | b':' | b'=' | b'#' | b'-' | b',' | b'(' | b'"' | b'\''
+    )
+}
+
+/// `head` (lowercased bytes before the number) ends with `kw` at a word boundary.
+fn ends_with_word(head: &[u8], kw: &str) -> bool {
+    let kw = kw.as_bytes();
+    head.ends_with(kw)
+        && (head.len() == kw.len() || !head[head.len() - kw.len() - 1].is_ascii_alphanumeric())
+}
+
+/// An ACN keyword directly before byte `start` of `t` (see the rule above).
+fn acn_keyword_before(t: &[u8], start: usize) -> bool {
+    let lo = start.saturating_sub(ACN_LOOKBEHIND);
+    let mut head: Vec<u8> = t[lo..start].iter().map(u8::to_ascii_lowercase).collect();
+    let trim_seps = |h: &mut Vec<u8>| {
+        while h.last().is_some_and(|&b| is_acn_sep(b)) {
+            h.pop();
+        }
+    };
+    trim_seps(&mut head);
+    // an optional "no." / "no" / "number" between the keyword and the digits ("ACN no. 004...")
+    for noise in ["number", "no.", "no"] {
+        if ends_with_word(&head, noise) && head.len() > noise.len() {
+            let keep = head.len() - noise.len();
+            let mut shorter = head[..keep].to_vec();
+            trim_seps(&mut shorter);
+            if ACN_KEYWORDS.iter().any(|kw| ends_with_word(&shorter, kw)) {
+                return true;
+            }
+        }
+    }
+    ACN_KEYWORDS.iter().any(|kw| ends_with_word(&head, kw))
+}
+
+/// Another digit group continues the number: a space, hyphen or dot, then a digit.
+fn digit_group_follows(t: &[u8], end: usize) -> bool {
+    matches!(t.get(end), Some(b' ' | b'-' | b'.')) && t.get(end + 1).is_some_and(u8::is_ascii_digit)
+}
+
+/// The nine digits `text[i..end]` are an ACN under the rule above.
+fn acn_at(text: &str, i: usize, end: usize) -> bool {
+    let t = text.as_bytes();
+    acn_ok(&text[i..end]) && !digit_group_follows(t, end) && acn_keyword_before(t, i)
+}
+
 // ── the byte validators (the shapes a finite automaton expresses awkwardly) ──
 
 fn is_word(b: u8) -> bool {
@@ -818,7 +908,9 @@ fn emit_action(
         }
         Action::AuGroup { order } => {
             let nd = s.bytes().filter(u8::is_ascii_digit).count();
-            let ty = if nd == 9 && tfn_ok(s) {
+            let ty = if nd == 9 && acn_at(text, i, end) {
+                "AU_ACN"
+            } else if nd == 9 && tfn_ok(s) {
                 "AU_TFN"
             } else if nd == 11 && abn_ok(s) {
                 "AU_ABN"
@@ -835,6 +927,11 @@ fn emit_action(
             let Some(group) = reg.by_len.get(len) else {
                 return;
             };
+            // an ACN needs its keyword; when one governs the run it is not also a TFN / BSN / ...
+            if len == 9 && acn_at(text, i, end) {
+                insert_with_ord(out, (104, i), Span::at("AU_ACN", i, end, 1.0), first_merge);
+                return;
+            }
             let first = s.as_bytes()[0];
             for d in group {
                 if !(d.leading)(first) || !(d.validate)(s) {
@@ -1093,6 +1190,231 @@ mod tests {
         let k = kinds("TFN 123 456 782, ABN 51 824 753 556, alt 123456782");
         assert!(k.iter().any(|t| t == "AU_TFN"), "got {k:?}");
         assert!(k.iter().any(|t| t == "AU_ABN"), "got {k:?}");
+    }
+
+    // ── AU_ACN ──
+
+    /// The text of every `AU_ACN` span `scan` finds in `text`.
+    fn acns(text: &str) -> Vec<String> {
+        scan(text)
+            .into_iter()
+            .filter(|s| s.entity_type == "AU_ACN")
+            .map(|s| text[s.start..s.end].to_owned())
+            .collect()
+    }
+
+    #[test]
+    fn acn_every_written_form() {
+        for (text, want) in [
+            ("ACN 004 085 616", "004 085 616"),
+            ("ACN 004085616", "004085616"),
+            ("acn=004085616", "004085616"),
+            ("ACN: 004 085 616.", "004 085 616"),
+            ("ACN: 004-085-616", "004-085-616"),
+            ("ACN No. 004 085 616", "004 085 616"),
+            ("ACN number 004085616", "004085616"),
+            ("(ACN 004 085 616)", "004 085 616"),
+            ("A.C.N. 004085616", "004085616"),
+            ("A.C.N 004 085 616", "004 085 616"),
+            ("Australian Company Number: 004 085 616", "004 085 616"),
+            ("australian company number 004085616", "004085616"),
+            ("Company number 004 085 616", "004 085 616"),
+            ("Company No. 004085616", "004085616"),
+            ("Acme Pty Ltd 004 085 616", "004 085 616"),
+            ("Acme Pty Ltd, 004085616", "004085616"),
+            ("Acme Pty. Ltd. (004 085 616)", "004 085 616"),
+            ("Acme Pty Limited 010 499 966", "010 499 966"),
+            ("Acme Proprietary Limited: 010499966", "010499966"),
+            ("Acme Ltd 010499966", "010499966"),
+            ("ABN 51 824 753 556, ACN 004 085 616", "004 085 616"),
+            ("Supplier ACN:\t004085616\n", "004085616"),
+        ] {
+            assert_eq!(acns(text), vec![want.to_owned()], "{text:?}");
+            // typed, and kept by the merge as the only finding of that span
+            assert!(red(text).contains("[AU_ACN]"), "{text:?} -> {}", red(text));
+        }
+    }
+
+    #[test]
+    fn acn_needs_a_keyword_directly_before_it() {
+        // valid checksum, no context: never reported as an ACN (a TFN-valid one stays a TFN)
+        assert!(acns("004085616").is_empty());
+        assert!(acns("004 085 616").is_empty());
+        assert!(acns("the order was 004 085 616 and shipped").is_empty());
+        assert!(acns("ref: 004085616").is_empty());
+        // a keyword after the number, or further away, is not "directly before"
+        assert!(acns("004 085 616 (ACN)").is_empty());
+        assert!(acns("004085616 ACN").is_empty());
+        assert!(acns("ACN is the company identifier, see 004085616").is_empty());
+        assert!(acns("ACN, see attached: 004085616").is_empty());
+        // the keyword must be a word of its own
+        assert!(acns("MACN 004085616").is_empty());
+        assert!(acns("pacn=004085616").is_empty());
+        assert!(acns("Unlimited 004085616").is_empty());
+        assert!(acns("ACN004085616").is_empty());
+        // another company's keyword does not leak onto a later number
+        assert!(acns("Acme Pty Ltd sold 004085616 units").is_empty());
+    }
+
+    #[test]
+    fn acn_invalid_check_digit_is_not_reported_even_with_the_keyword() {
+        for n in ["004085617", "004085610", "010499960", "123456789"] {
+            assert!(acns(&format!("ACN {n}")).is_empty(), "{n}");
+        }
+        assert!(acns("ACN 004 085 617").is_empty());
+        assert!(acns("Acme Pty Ltd 004 085 617").is_empty());
+    }
+
+    #[test]
+    fn acn_digit_run_boundaries() {
+        // runs of 8, 10 and 11 digits, with the keyword, are not nine-digit numbers
+        assert!(acns("ACN 00408561").is_empty());
+        assert!(acns("ACN 0040856160").is_empty());
+        assert!(acns("ACN 00408561600").is_empty());
+        assert!(acns("ACN 4085616").is_empty());
+        // the first nine digits of a longer run are not an ACN
+        assert!(acns("ACN 004085616123").is_empty());
+        // a further digit group abutting the number
+        assert!(acns("ACN 004 085 616 5").is_empty());
+        assert!(acns("ACN 004085616-5").is_empty());
+        assert!(acns("ACN 004085616.5").is_empty());
+        // digits glued to either side
+        assert!(acns("ACN x004085616").is_empty());
+        assert!(acns("ACN 004085616x").is_empty());
+        // ...but sentence punctuation after it is fine
+        assert_eq!(acns("ACN 004085616."), ["004085616"]);
+        assert_eq!(acns("ACN 004085616, ABN 51 824 753 556"), ["004085616"]);
+        assert_eq!(acns("ACN 004085616\n12 Smith St"), ["004085616"]);
+    }
+
+    #[test]
+    fn acn_inside_an_abn_is_not_reported() {
+        // 10 123 456 333: an ABN-valid number whose last nine digits (123 456 333) are a valid ACN
+        assert!(crate::regex_pass::abn_ok("10123456333"));
+        assert!(crate::regex_pass::acn_ok("123456333"));
+        for text in [
+            "ABN 10 123 456 333",
+            "ABN 10123456333",
+            "ABN: 10-123-456-333",
+            "ACN 10 123 456 333",
+            "ACN 10123456333",
+            "Acme Pty Ltd 10 123 456 333",
+            "Acme Pty Ltd (ABN 10 123 456 333)",
+        ] {
+            assert!(acns(text).is_empty(), "{text:?}");
+            assert!(has(text, "AU_ABN"), "{text:?}");
+        }
+        // an ABN-shaped run that is NOT checksum-valid still hides its inner nine digits
+        assert!(acns("ACN 99 123 456 333").is_empty());
+        assert!(acns("ACN 99123456333").is_empty());
+        // and a real ACN next to the ABN is still found
+        assert_eq!(acns("ABN 10 123 456 333, ACN 123 456 333"), ["123 456 333"]);
+    }
+
+    #[test]
+    fn acn_versus_tfn() {
+        // 100000182 passes both the TFN and the ACN check
+        let n = "100000182";
+        assert!(crate::regex_pass::tfn_ok(n) && crate::regex_pass::acn_ok(n));
+        // TFN context: a TFN, never an ACN
+        for text in [
+            "TFN 100000182",
+            "TFN: 100 000 182",
+            "tax file number 100000182",
+        ] {
+            assert!(acns(text).is_empty(), "{text:?}");
+            assert!(has(text, "AU_TFN"), "{text:?}");
+        }
+        // ACN context: an ACN, and the same digits are not also a TFN
+        for text in [
+            "ACN 100000182",
+            "ACN: 100 000 182",
+            "Acme Pty Ltd 100000182",
+        ] {
+            assert_eq!(acns(text).len(), 1, "{text:?}");
+            assert!(!has(text, "AU_TFN"), "{text:?}");
+        }
+        // no context at all: the long-standing behaviour, a TFN
+        assert!(acns(n).is_empty());
+        assert!(has(n, "AU_TFN"));
+        // each number takes the keyword that directly precedes it
+        let both = "ACN 004 085 616, TFN 100 000 182";
+        assert_eq!(acns(both), ["004 085 616"]);
+        assert!(has(both, "AU_TFN"));
+        // a valid TFN is unaffected by an ACN that merely appears nearby
+        let near = "ACN 004085616 and TFN 123456782";
+        assert_eq!(acns(near), ["004085616"]);
+        assert!(has(near, "AU_TFN"));
+    }
+
+    #[test]
+    fn acn_random_valid_checksum_without_context_is_never_reported() {
+        // The danger case: every nine-digit number passes the check one time in ten. A tiny LCG
+        // (no dependency) makes the sample deterministic.
+        let mut x: u64 = 0x2026_1112;
+        let mut next = || {
+            x = x
+                .wrapping_mul(6_364_136_223_846_793_005)
+                .wrapping_add(1_442_695_040_888_963_407);
+            (x >> 33) as u32
+        };
+        let mut valid = 0;
+        let mut with_keyword = 0;
+        while valid < 3000 {
+            let body: String = (0..8)
+                .map(|_| char::from(b'0' + (next() % 10) as u8))
+                .collect();
+            let sum: u32 = body
+                .bytes()
+                .zip([8u32, 7, 6, 5, 4, 3, 2, 1])
+                .map(|(b, w)| u32::from(b - b'0') * w)
+                .sum();
+            let n = format!("{body}{}", (10 - sum % 10) % 10);
+            assert!(crate::regex_pass::acn_ok(&n));
+            valid += 1;
+            let grouped = format!("{} {} {}", &n[..3], &n[3..6], &n[6..]);
+            for num in [&n, &grouped] {
+                for text in [
+                    num.clone(),
+                    format!("see {num} for details"),
+                    format!("Reference {num}."),
+                    format!("order no {num}, shipped"),
+                    format!("ABN 51 824 753 556 and then {num}"),
+                    format!("Contact the company at {num}\nThanks"),
+                ] {
+                    assert!(acns(&text).is_empty(), "{text:?}");
+                }
+                // the same numbers with the keyword directly before them are found
+                if acns(&format!("ACN {num}")) == [num.clone()] {
+                    with_keyword += 1;
+                }
+            }
+        }
+        assert_eq!(
+            with_keyword, 6000,
+            "every valid number is found with the keyword"
+        );
+    }
+
+    #[test]
+    fn acn_random_invalid_checksum_with_keyword_is_never_reported() {
+        let mut x: u64 = 0x1234_5678;
+        let mut next = || {
+            x = x
+                .wrapping_mul(6_364_136_223_846_793_005)
+                .wrapping_add(1_442_695_040_888_963_407);
+            (x >> 33) as u32
+        };
+        for _ in 0..3000 {
+            let n: String = (0..9)
+                .map(|_| char::from(b'0' + (next() % 10) as u8))
+                .collect();
+            if crate::regex_pass::acn_ok(&n) {
+                continue;
+            }
+            assert!(acns(&format!("ACN {n}")).is_empty(), "{n}");
+            assert!(acns(&format!("Acme Pty Ltd {n}")).is_empty(), "{n}");
+        }
     }
 
     #[test]
