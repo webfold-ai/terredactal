@@ -1,0 +1,5 @@
+# terredactal: every PERSON/LOCATION gold span not reproduced exactly (MISSED/OFF) and every prediction that is not an exact gold span (EXTRA/OFF), per sentence. A boundary difference shows as one of each.
+[otherlabel] ABR record for company 710 645 177
+    MISSED/OFF   AU_ACN   gold '710 645 177' (23,34)
+[otherlabel] Incorporated in Queensland, registration number 240 311 148.
+    MISSED/OFF   AU_ACN   gold '240 311 148' (48,59)

@@ -73,3 +73,14 @@
 {"id": "a0072", "entities": [], "negatives": []}
 {"id": "a0073", "entities": [], "negatives": []}
 {"id": "a0074", "entities": [], "negatives": []}
+{"id": "a0075", "entities": [{"type": "AU_ACN", "start": 22, "end": 33}], "negatives": []}
+{"id": "a0076", "entities": [{"type": "AU_ACN", "start": 16, "end": 27}], "negatives": []}
+{"id": "a0077", "entities": [{"type": "AU_ACN", "start": 17, "end": 26}], "negatives": []}
+{"id": "a0078", "entities": [{"type": "AU_ACN", "start": 19, "end": 30}], "negatives": []}
+{"id": "a0079", "entities": [{"type": "AU_ACN", "start": 6, "end": 17}], "negatives": []}
+{"id": "a0080", "entities": [{"type": "AU_ACN", "start": 6, "end": 15}], "negatives": []}
+{"id": "a0081", "entities": [{"type": "AU_ACN", "start": 16, "end": 27}], "negatives": []}
+{"id": "a0082", "entities": [{"type": "AU_ACN", "start": 9, "end": 20}], "negatives": []}
+{"id": "a0083", "entities": [], "negatives": []}
+{"id": "a0084", "entities": [], "negatives": []}
+{"id": "a0085", "entities": [], "negatives": []}

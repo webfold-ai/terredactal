@@ -75,3 +75,14 @@ nonnine	Send the ACN by return email.
 nonnine	ACN {c:64}7 was a typo.
 nonnine	We need an ACN or an ABN.
 nonnine	ABN 51 824 753 556
+otherlabel	ASIC registration no. [[{a:65}]]
+otherlabel	Company reg no. [[{a:66}]] (Tas)
+otherlabel	Company reg. no: [[{c:67}]]
+otherlabel	Company identifier [[{a:68}]]
+format	[ACN] [[{a:69}]]
+format	[ACN: [[{c:70}]]]
+after	It is listed as [[{a:71}]], which is our ACN.
+after	Filed as [[{a:72}]] that is the ACN.
+badsum	Company identifier {i:8}
+badsum	ASIC registration no. {i:9}
+bare	Company identifier unknown, see {a:73}

@@ -45,7 +45,7 @@ def write_set(out, name, docs, golds, groups=None):
             for r in rows:
                 f.write(json.dumps(r, ensure_ascii=False) + "\n")
     with open(os.path.join(d, "groups.json"), "w", encoding="utf-8", newline="\n") as f:
-        json.dump(groups or {r["id"]: "all" for r in docs}, f)
+        json.dump(groups or {r["id"]: "sample" for r in docs}, f)
     n = {}
     for g in golds:
         for e in g["entities"]:

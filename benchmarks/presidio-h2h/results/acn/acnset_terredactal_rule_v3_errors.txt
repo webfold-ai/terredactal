@@ -1,0 +1,5 @@
+# terredactal: every PERSON/LOCATION gold span not reproduced exactly (MISSED/OFF) and every prediction that is not an exact gold span (EXTRA/OFF), per sentence. A boundary difference shows as one of each.
+[otherlabel] Australian Business Register lists company 518 563 650 as active.
+    MISSED/OFF   AU_ACN   gold '518 563 650' (43,54)
+[otherlabel] ASIC extract for company 037 507 305 attached.
+    MISSED/OFF   AU_ACN   gold '037 507 305' (25,36)

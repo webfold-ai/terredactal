@@ -505,12 +505,12 @@ fn registry() -> &'static Registry {
 //   2. no further digit group continues the number (`ACN 004 085 616 5`, `ACN 004085616-2`);
 //   3. the text itself says the number is an ACN, in one of three ways:
 //      a. a keyword DIRECTLY before it: only separators (whitespace, `:`, `=`, `#`, `-`, `,`, `(`,
-//         `)`, `|`, `*`, quotes, an HTML tag) and up to two filler words (`is`, `was`, `are`,
+//         `)`, `|`, `*`, brackets, quotes, an HTML tag) and up to two filler words (`is`, `was`, `are`,
 //         `no.`, `no`, `number`) between them. Keywords: `ACN`, `A.C.N.`, `ACN/ARBN`, `Australian
 //         Company Number`, `company number` / `no.` / `id`, `company registration number` / `no.`,
-//         `company reg. no.`, `Co. No.`, `ASIC number` / `registration number`, or a company
+//         `company reg. no.`, `company identifier`, `Co. No.`, `ASIC number` / `registration number`, or a company
 //         suffix (`Pty Ltd`, `Pty Limited`, `Proprietary Limited`, `Ltd`);
-//      b. the label right AFTER it (`004 085 616 (ACN)`, `... is our ACN`), provided no other
+//      b. the label right AFTER it (`004 085 616 (ACN)`, `..., which is our ACN`), provided no other
 //         number follows that label (then the label belongs to the next number);
 //      c. a delimited table (CSV / TSV / `|`), or a one-column list, whose header names this
 //         column `ACN` or `Company Number`.
@@ -528,12 +528,15 @@ const ACN_KEYWORDS: &[&str] = &[
     "company registration no",
     "company reg. no.",
     "company reg. no",
+    "company reg no.",
     "company reg no",
     "company number",
     "company no.",
     "company no",
     "company id",
+    "company identifier",
     "asic registration number",
+    "asic registration no.",
     "asic registration no",
     "asic number",
     "acn/arbn",
@@ -574,6 +577,8 @@ fn is_acn_sep(b: u8) -> bool {
             | b')'
             | b'|'
             | b'*'
+            | b'['
+            | b']'
             | b'"'
             | b'\''
     )
@@ -652,6 +657,12 @@ fn acn_label_after(t: &[u8], end: usize) -> bool {
             && !t.get(i + wb.len()).is_some_and(u8::is_ascii_alphanumeric)
     };
     let mut i = after_sep(end);
+    for rel in ["which", "that"] {
+        if word_at(i, rel) {
+            i = after_sep(i + rel.len());
+            break;
+        }
+    }
     for lead in ["is", "as"] {
         if word_at(i, lead) {
             i = after_sep(i + lead.len());
@@ -1433,6 +1444,11 @@ mod tests {
             ("Registered company ID 004 085 616", "004 085 616"),
             ("ACN/ARBN 004 085 616", "004 085 616"),
             ("Corporate identifier (ACN): 004 085 616", "004 085 616"),
+            ("ASIC registration no. 004 085 616", "004 085 616"),
+            ("Company reg no. 004085616", "004085616"),
+            ("Company identifier 004 085 616", "004 085 616"),
+            ("[ACN] 004 085 616", "004 085 616"),
+            ("[ACN: 004085616]", "004085616"),
             ("Our ACN is 004 085 616.", "004 085 616"),
             ("The A.C.N. was 004085616", "004085616"),
             ("ACN\n004 085 616", "004 085 616"),
@@ -1474,6 +1490,8 @@ mod tests {
             ("Use 004085616 as the ACN on the form", "004085616"),
             ("004085616, ACN of the head lessee", "004085616"),
             ("(004 085 616) is our ACN", "004 085 616"),
+            ("Listed as 004 085 616, which is our ACN.", "004 085 616"),
+            ("Filed as 004085616 that is the ACN", "004085616"),
         ] {
             assert_eq!(acns(text), vec![want.to_owned()], "{text:?}");
         }
@@ -1485,6 +1503,8 @@ mod tests {
         assert!(acns("004085616 ACNE").is_empty());
         assert!(acns("004085616 is the acne cream").is_empty());
         assert!(acns("004085616 is the").is_empty());
+        assert!(acns("004085616, which is the acne cream").is_empty());
+        assert!(acns("004085616 which is").is_empty());
     }
 
     #[test]
