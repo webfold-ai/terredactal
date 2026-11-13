@@ -7,6 +7,18 @@ release.
 
 ## [Unreleased]
 
+### Added
+
+- **`AU_ACN` recogniser** (`pii-core::detect`): nine digits with the ASIC check digit, reported only next to an ACN or
+  company-number keyword (or a `Pty Ltd` style suffix), because one nine-digit number in ten passes the check by chance.
+  The first rule (frozen before the held-out set was written) scored precision 1.000, recall 0.860 on it; a second tuning round
+  raised recall on that set to 0.960 after its errors had been read, so that figure is not held-out
+  (`benchmarks/presidio-h2h/results/acn/`).
+- **`LOCATION` from the NER tier**, and PERSON layout cues (`pii-core::ner`): a name in a greeting, on a sign-off line or in
+  a person-valued field (`Assignee:`, `Closed by`) is reported even where the model leaves it out. Measured against Presidio
+  on hand-written and public sets in `benchmarks/presidio-h2h/` (README: "Names, places and the NER tier"). With the NER tier
+  on the detector runs at about 2 documents a second and 1.2 GB on the benchmark machine; the pattern tier is unchanged.
+
 ### Changed
 
 - **One-pass deterministic detection** (`pii-core::detect`) — the three separate

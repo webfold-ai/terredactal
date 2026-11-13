@@ -1,0 +1,192 @@
+# presidio-au: every PERSON/LOCATION gold span not reproduced exactly (MISSED/OFF) and every prediction that is not an exact gold span (EXTRA/OFF), per sentence. A boundary difference shows as one of each.
+[anglo] Hannah Pritchard has relocated to Fremantle for the new role.
+    MISSED/OFF   LOCATION gold 'Fremantle' (34,43)
+[anglo] Dame Judith Hartnell was born in Yorkshire.
+    MISSED/OFF   PERSON   gold 'Judith Hartnell' (5,20)
+    EXTRA/OFF    PERSON   pred 'Dame Judith Hartnell' (0,20)
+[anglo] Mrs Dorothy Ainsley has asked for a copy of her statement.
+    MISSED/OFF   PERSON   gold 'Dorothy Ainsley' (4,19)
+    EXTRA/OFF    PERSON   pred 'Mrs Dorothy Ainsley' (0,19)
+[anglo] Ned drove from Alice Springs to Katherine overnight.
+    MISSED/OFF   LOCATION gold 'Alice Springs' (15,28)
+    MISSED/OFF   LOCATION gold 'Katherine' (32,41)
+    EXTRA/OFF    PERSON   pred 'Alice Springs' (15,28)
+[anglo] Is Marcus Delaney still based in Darwin?
+    MISSED/OFF   LOCATION gold 'Darwin' (33,39)
+    EXTRA/OFF    PERSON   pred 'Darwin' (33,39)
+[chinese] Ms Huang Jing flew from Beijing to Melbourne.
+    MISSED/OFF   PERSON   gold 'Huang Jing' (3,13)
+    EXTRA/OFF    PERSON   pred 'Ms Huang Jing' (0,13)
+[aboriginal] Please welcome Tjapaltjarri to the meeting.
+    MISSED/OFF   PERSON   gold 'Tjapaltjarri' (15,27)
+[aboriginal] Yindi Thomas travelled from Arnhem Land to Darwin.
+    MISSED/OFF   LOCATION gold 'Darwin' (43,49)
+    EXTRA/OFF    PERSON   pred 'Darwin' (43,49)
+[aboriginal] Elder Jarrah Wilson spoke about Kakadu at the ceremony.
+    MISSED/OFF   LOCATION gold 'Kakadu' (32,38)
+    EXTRA/OFF    PERSON   pred 'Kakadu' (32,38)
+[aboriginal] We drove from Uluru to Kings Canyon with Dakota Hill.
+    MISSED/OFF   PERSON   gold 'Dakota Hill' (41,52)
+    EXTRA/OFF    LOCATION pred 'Dakota Hill' (41,52)
+[aboriginal] Warrick Nelson is a ranger at Kata Tjuta.
+    MISSED/OFF   LOCATION gold 'Kata Tjuta' (30,40)
+    EXTRA/OFF    PERSON   pred 'Kata Tjuta' (30,40)
+[aboriginal] Ask Narelle Simpson about the cultural tour of the Kimberley.
+    MISSED/OFF   LOCATION gold 'Kimberley' (51,60)
+    EXTRA/OFF    PERSON   pred 'Kimberley' (51,60)
+[aboriginal] Tarni Williams has moved to Cairns for school.
+    MISSED/OFF   LOCATION gold 'Cairns' (28,34)
+    EXTRA/OFF    PERSON   pred 'Cairns' (28,34)
+[aboriginal] Kurt Daniels grew up beside the Murray River.
+    MISSED/OFF   LOCATION gold 'Murray River' (32,44)
+    EXTRA/OFF    LOCATION pred 'the Murray River' (28,44)
+[aboriginal] Gunnar Clarke runs workshops at Mutawintji.
+    MISSED/OFF   LOCATION gold 'Mutawintji' (32,42)
+[aboriginal] Koa Sampson flew to Cooktown on Friday.
+    MISSED/OFF   PERSON   gold 'Koa Sampson' (0,11)
+    MISSED/OFF   LOCATION gold 'Cooktown' (20,28)
+    EXTRA/OFF    PERSON   pred 'Cooktown' (20,28)
+[indian] Mrs Lakshmi Iyer flew from Mumbai to Dubai.
+    MISSED/OFF   PERSON   gold 'Lakshmi Iyer' (4,16)
+    EXTRA/OFF    PERSON   pred 'Mrs Lakshmi Iyer' (0,16)
+[world] Seo-yeon Park works in Seoul.
+    MISSED/OFF   PERSON   gold 'Seo-yeon Park' (0,13)
+[world] Dmitri Volkov is from Novosibirsk.
+    MISSED/OFF   LOCATION gold 'Novosibirsk' (22,33)
+[arabic] Mrs Mariam Qureshi flew from Riyadh to Melbourne.
+    MISSED/OFF   PERSON   gold 'Mariam Qureshi' (4,18)
+    EXTRA/OFF    PERSON   pred 'Mrs Mariam Qureshi' (0,18)
+[greek] Mrs Anna Georgiou travelled from Corfu to Rhodes.
+    MISSED/OFF   PERSON   gold 'Anna Georgiou' (4,17)
+    MISSED/OFF   LOCATION gold 'Rhodes' (42,48)
+    EXTRA/OFF    PERSON   pred 'Mrs Anna Georgiou' (0,17)
+    EXTRA/OFF    PERSON   pred 'Rhodes' (42,48)
+[greek] Maria Dimitriou grew up in Larissa.
+    MISSED/OFF   LOCATION gold 'Larissa' (27,34)
+    EXTRA/OFF    PERSON   pred 'Larissa' (27,34)
+[vietnamese] Le Minh Duc was born in Hue and lives in Sydney.
+    MISSED/OFF   PERSON   gold 'Le Minh Duc' (0,11)
+[vietnamese] Dr Pham Quoc Bao will join us from Da Nang.
+    MISSED/OFF   LOCATION gold 'Da Nang' (35,42)
+    EXTRA/OFF    PERSON   pred 'Da Nang' (35,42)
+[vietnamese] Vo Thanh Tam and Dang Kim Lien travelled to Hai Phong.
+    MISSED/OFF   LOCATION gold 'Hai Phong' (44,53)
+    EXTRA/OFF    PERSON   pred 'Hai Phong' (44,53)
+[vietnamese] Mrs Bui Ngoc Lan flew from Saigon to Melbourne.
+    MISSED/OFF   PERSON   gold 'Bui Ngoc Lan' (4,16)
+    EXTRA/OFF    PERSON   pred 'Mrs Bui Ngoc Lan' (0,16)
+[vietnamese] The parcel for Do Hai Yen is in Can Tho.
+    MISSED/OFF   PERSON   gold 'Do Hai Yen' (15,25)
+    MISSED/OFF   LOCATION gold 'Can Tho' (32,39)
+    EXTRA/OFF    PERSON   pred 'Hai Yen' (18,25)
+[vietnamese] Ngo Duc Thang teaches in Brisbane.
+    MISSED/OFF   PERSON   gold 'Ngo Duc Thang' (0,13)
+    EXTRA/OFF    PERSON   pred 'Thang' (8,13)
+[trap] Will you send the file? Will asked me to chase it.
+    MISSED/OFF   PERSON   gold 'Will' (24,28)
+[trap] Rose picked a rose from the garden in Adelaide.
+    MISSED/OFF   PERSON   gold 'Rose' (0,4)
+[trap] Please wait for Faith; we all have faith she will arrive soon.
+    MISSED/OFF   PERSON   gold 'Faith' (16,21)
+[trap] Miles covered miles on foot every day.
+    MISSED/OFF   PERSON   gold 'Miles' (0,5)
+[trap] Ask Penny for a penny jar donation.
+    MISSED/OFF   PERSON   gold 'Penny' (4,9)
+[trap] Chelsea watched Chelsea play at home.
+    MISSED/OFF   PERSON   gold 'Chelsea' (0,7)
+    EXTRA/OFF    PERSON   pred 'Chelsea' (16,23)
+[trap] Sandy walked along the sandy shore at Manly.
+    MISSED/OFF   LOCATION gold 'Manly' (38,43)
+[trap] Lily and Daisy planted lilies and daisies in Canberra.
+    MISSED/OFF   PERSON   gold 'Lily' (0,4)
+[trap] Autumn arrives in Auckland this autumn.
+    MISSED/OFF   PERSON   gold 'Autumn' (0,6)
+[trap] The Brisbane River flooded after the storm.
+    MISSED/OFF   LOCATION gold 'Brisbane River' (4,18)
+    EXTRA/OFF    LOCATION pred 'The Brisbane River' (0,18)
+[trap] Dean was named dean of the faculty at the University of Newcastle.
+    EXTRA/OFF    PERSON   pred 'dean' (15,19)
+[trap] We took the Pacific Highway to Coffs Harbour.
+    MISSED/OFF   LOCATION gold 'Pacific Highway' (12,27)
+[trap] Georgia Banks lives in Georgia.
+    MISSED/OFF   PERSON   gold 'Georgia Banks' (0,13)
+[trap] Jordan flew to Jordan for the summer.
+    MISSED/OFF   PERSON   gold 'Jordan' (0,6)
+    EXTRA/OFF    LOCATION pred 'Jordan' (0,6)
+[trap] Mr Cook visited the Cook Islands.
+    MISSED/OFF   LOCATION gold 'Cook Islands' (20,32)
+    EXTRA/OFF    LOCATION pred 'the Cook Islands' (16,32)
+[trap] April starts her new job in April.
+    MISSED/OFF   PERSON   gold 'April' (0,5)
+[trap] Holly lives on Holly Street in Hobart.
+    MISSED/OFF   PERSON   gold 'Holly' (0,5)
+[trap] Heath hiked across the heath near Dartmoor.
+    MISSED/OFF   PERSON   gold 'Heath' (0,5)
+    MISSED/OFF   LOCATION gold 'Dartmoor' (34,42)
+[trap] Ash swept the ash off the porch in Ballarat.
+    MISSED/OFF   PERSON   gold 'Ash' (0,3)
+[trap] Sky booked a Sky TV subscription in Darwin.
+    MISSED/OFF   PERSON   gold 'Sky' (0,3)
+    MISSED/OFF   LOCATION gold 'Darwin' (36,42)
+    EXTRA/OFF    PERSON   pred 'Darwin' (36,42)
+[trap] Please contact Robin Lowe if the robin returns.
+    EXTRA/OFF    PERSON   pred 'robin' (33,38)
+[trap] Sage used sage in the stew at a cafe in Byron Bay.
+    MISSED/OFF   PERSON   gold 'Sage' (0,4)
+[trap] Brook fished in a brook near Katoomba.
+    MISSED/OFF   PERSON   gold 'Brook' (0,5)
+[trap] Joy felt joy on arriving in Cairns.
+    MISSED/OFF   PERSON   gold 'Joy' (0,3)
+[mixed] Invoice for Callum Reid of Footscray, ABN 51 824 753 556.
+    MISSED/OFF   LOCATION gold 'Footscray' (27,36)
+[mixed] Meeting with Dr Taylor and Mr Singh in Canberra at 10:30.
+    MISSED/OFF   PERSON   gold 'Taylor' (16,22)
+    EXTRA/OFF    PERSON   pred 'Dr Taylor' (13,22)
+[mixed] Dear Ms Okonkwo, your parcel to Gold Coast has shipped.
+    MISSED/OFF   PERSON   gold 'Okonkwo' (8,15)
+    EXTRA/OFF    PERSON   pred 'Ms Okonkwo' (5,15)
+[mixed] Notes from Wendy Lau: client moved from Cairns to Darwin.
+    MISSED/OFF   LOCATION gold 'Cairns' (40,46)
+    MISSED/OFF   LOCATION gold 'Darwin' (50,56)
+    EXTRA/OFF    PERSON   pred 'Cairns' (40,46)
+    EXTRA/OFF    PERSON   pred 'Darwin' (50,56)
+[mixed] Signed, Amelia Cross, Managing Director, Sydney.
+    MISSED/OFF   PERSON   gold 'Amelia Cross' (8,20)
+[mixed] Customer Hussein Jaber visited the Penrith store on 3 May.
+    MISSED/OFF   PERSON   gold 'Hussein Jaber' (9,22)
+    EXTRA/OFF    PERSON   pred 'Customer Hussein Jaber' (0,22)
+[mixed] Visitors: Eamon Duffy, Siobhan Quinn and Oisin Byrne from Cork.
+    MISSED/OFF   LOCATION gold 'Cork' (58,62)
+[mixed] Her GP, Dr Alvarez, works in Rockhampton.
+    MISSED/OFF   PERSON   gold 'Alvarez' (11,18)
+    EXTRA/OFF    PERSON   pred 'Dr Alvarez' (8,18)
+[mixed] Dispatched to Leila Ahmadi at Hurstville on 5 July.
+    MISSED/OFF   LOCATION gold 'Hurstville' (30,40)
+[mixed] Dear Rosalind, thanks for the note about Kalgoorlie.
+    MISSED/OFF   PERSON   gold 'Rosalind' (5,13)
+    EXTRA/OFF    PERSON   pred 'Dear Rosalind' (0,13)
+[mixed] Dr Vance and Nurse Patel reviewed the chart at the Ipswich hospital.
+    MISSED/OFF   PERSON   gold 'Patel' (19,24)
+    EXTRA/OFF    PERSON   pred 'Nurse Patel' (13,24)
+[mixed] The tenant Orla Hendry of Armidale lodged a complaint.
+    MISSED/OFF   LOCATION gold 'Armidale' (26,34)
+[mixed] Phone Seamus Kerr on 0433 987 654 in Shepparton.
+    MISSED/OFF   LOCATION gold 'Shepparton' (37,47)
+[script] 王磊 lives in 上海.
+    MISSED/OFF   PERSON   gold '王磊' (0,2)
+    MISSED/OFF   LOCATION gold '上海' (12,14)
+[script] 佐藤健 は 東京 に住んでいます。
+    MISSED/OFF   PERSON   gold '佐藤健' (0,3)
+    MISSED/OFF   LOCATION gold '東京' (6,8)
+[script] Мария Иванова родилась в Москве.
+    MISSED/OFF   LOCATION gold 'Москве' (25,31)
+[script] محمد علي يعيش في القاهرة.
+    MISSED/OFF   PERSON   gold 'محمد علي' (0,8)
+    MISSED/OFF   LOCATION gold 'القاهرة' (17,24)
+[script] 김민수 는 서울 에 산다.
+    MISSED/OFF   PERSON   gold '김민수' (0,3)
+    MISSED/OFF   LOCATION gold '서울' (6,8)
+[script] Νίκος Παπαδόπουλος μένει στην Αθήνα.
+    MISSED/OFF   LOCATION gold 'Αθήνα' (30,35)
+[script] Ahmet Yılmaz İstanbul'da yaşıyor.
+    MISSED/OFF   LOCATION gold 'İstanbul' (13,21)

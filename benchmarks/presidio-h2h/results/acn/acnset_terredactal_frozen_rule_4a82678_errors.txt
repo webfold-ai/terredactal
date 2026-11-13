@@ -1,0 +1,42 @@
+# terredactal: every PERSON/LOCATION gold span not reproduced exactly (MISSED/OFF) and every prediction that is not an exact gold span (EXTRA/OFF), per sentence. A boundary difference shows as one of each.
+[canonical] Our A.C.N. is 434 320 180 if the form asks for it.
+    MISSED/OFF   AU_ACN   gold '434 320 180' (14,25)
+[canonical] Entity,ACN,State
+Moreton Cranes,788817023,QLD
+    MISSED/OFF   AU_ACN   gold '788817023' (32,41)
+[otherlabel] Company registration number: 564 221 076
+    MISSED/OFF   AU_ACN   gold '564 221 076' (29,40)
+[otherlabel] Co. No. 579 624 034
+    MISSED/OFF   AU_ACN   gold '579 624 034' (8,19)
+[otherlabel] Registered company ID 230 777 625 (Australia).
+    MISSED/OFF   AU_ACN   gold '230 777 625' (22,33)
+[otherlabel] The applicant's ASIC registration number is 264 601 550.
+    MISSED/OFF   AU_ACN   gold '264 601 550' (44,55)
+[otherlabel] Australian Business Register lists company 518 563 650 as active.
+    MISSED/OFF   AU_ACN   gold '518 563 650' (43,54)
+[otherlabel] ACN/ARBN 127 906 030
+    MISSED/OFF   AU_ACN   gold '127 906 030' (9,20)
+[otherlabel] Corporate identifier (ACN): 353 712 651
+    MISSED/OFF   AU_ACN   gold '353 712 651' (28,39)
+[otherlabel] Company Reg. No. 077 815 868, incorporated in Victoria.
+    MISSED/OFF   AU_ACN   gold '077 815 868' (17,28)
+[otherlabel] ASIC extract for company 037 507 305 attached.
+    MISSED/OFF   AU_ACN   gold '037 507 305' (25,36)
+[after] The company, 440 305 582 (ACN), has been deregistered.
+    MISSED/OFF   AU_ACN   gold '440 305 582' (13,24)
+[after] Directors of 480 062 182 ACN are listed below.
+    MISSED/OFF   AU_ACN   gold '480 062 182' (13,24)
+[after] 664 788 514 is the ACN of the trustee.
+    MISSED/OFF   AU_ACN   gold '664 788 514' (0,11)
+[after] Please check company number: the ACN is 005 877 994.
+    MISSED/OFF   AU_ACN   gold '005 877 994' (40,51)
+[after] Use 529 559 564 as the ACN on the form.
+    MISSED/OFF   AU_ACN   gold '529 559 564' (4,15)
+[format] Seller ACN
+967 917 639
+Buyer ACN
+387 388 043
+    MISSED/OFF   AU_ACN   gold '967 917 639' (11,22)
+    MISSED/OFF   AU_ACN   gold '387 388 043' (33,44)
+[format] <td>ACN</td><td>045 399 504</td>
+    MISSED/OFF   AU_ACN   gold '045 399 504' (16,27)

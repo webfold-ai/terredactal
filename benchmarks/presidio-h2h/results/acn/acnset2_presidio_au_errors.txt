@@ -1,0 +1,63 @@
+# presidio-au: every PERSON/LOCATION gold span not reproduced exactly (MISSED/OFF) and every prediction that is not an exact gold span (EXTRA/OFF), per sentence. A boundary difference shows as one of each.
+[canonical] The vendor's ACN: 866433721
+    MISSED/OFF   AU_ACN   gold '866433721' (18,27)
+[canonical] Customer ACN 656-925-950 failed the AML check.
+    MISSED/OFF   AU_ACN   gold '656-925-950' (13,24)
+[canonical] Sender: billing@kiwi.example.com | ACN 958 377 252
+    MISSED/OFF   AU_ACN   gold '958 377 252' (39,50)
+[canonical] acn_number: 545048093
+    MISSED/OFF   AU_ACN   gold '545048093' (12,21)
+[suffix] Executed by Fernshaw Investments Pty Limited (029 055 641) in accordance with section 127.
+    MISSED/OFF   AU_ACN   gold '029 055 641' (46,57)
+[bare] Your order 624 627 158 has shipped.
+    EXTRA/OFF    AU_ACN   pred '624 627 158' (11,22)
+[bare] Invoice number 100214864 is overdue.
+    EXTRA/OFF    AU_ACN   pred '100214864' (15,24)
+[bare] Ticket reference: 323 744 841
+    EXTRA/OFF    AU_ACN   pred '323 744 841' (18,29)
+[bare] Her mobile is 178 134 631 (before the area code was added).
+    EXTRA/OFF    AU_ACN   pred '178 134 631' (14,25)
+[bare] Batch 218302964 was rejected by the lab.
+    EXTRA/OFF    AU_ACN   pred '218302964' (6,15)
+[bare] Receipt 518 758 953
+    EXTRA/OFF    AU_ACN   pred '518 758 953' (8,19)
+[bare] Tracking 580371188 has no scan events.
+    EXTRA/OFF    AU_ACN   pred '580371188' (9,18)
+[bare] Customer 424 029 532 asked for a refund.
+    EXTRA/OFF    AU_ACN   pred '424 029 532' (9,20)
+[bare] Policy no. 014727532 lapsed.
+    EXTRA/OFF    AU_ACN   pred '014727532' (11,20)
+[bare] Plot 744 780 872, Section 4
+    EXTRA/OFF    AU_ACN   pred '744 780 872' (5,16)
+[bare] Document control number 348678491
+    EXTRA/OFF    AU_ACN   pred '348678491' (24,33)
+[bare] Reservation 293 887 019 for two.
+    EXTRA/OFF    AU_ACN   pred '293 887 019' (12,23)
+[bare] PO 188 566 618 was approved by procurement.
+    EXTRA/OFF    AU_ACN   pred '188 566 618' (3,14)
+[bare] Waybill 647064159
+    EXTRA/OFF    AU_ACN   pred '647064159' (8,17)
+[bare] Voucher 858 560 013 expires on 1 May.
+    EXTRA/OFF    AU_ACN   pred '858 560 013' (8,19)
+[bare] Matter number: 126 364 752
+    EXTRA/OFF    AU_ACN   pred '126 364 752' (15,26)
+[otherid] TFN: 155 905 801
+    EXTRA/OFF    AU_ACN   pred '155 905 801' (5,16)
+[otherid] His tax file number 653274474 was not disclosed.
+    EXTRA/OFF    AU_ACN   pred '653274474' (20,29)
+[otherid] Medicare 190454650
+    EXTRA/OFF    AU_ACN   pred '190454650' (9,18)
+[otherid] Driver licence no. 802325088
+    EXTRA/OFF    AU_ACN   pred '802325088' (19,28)
+[otherid] Employee TFN 647 929 413
+    EXTRA/OFF    AU_ACN   pred '647 929 413' (13,24)
+[otherid] NDIS participant number 572759669
+    EXTRA/OFF    AU_ACN   pred '572759669' (24,33)
+[otherid] Centrelink CRN 108137775
+    EXTRA/OFF    AU_ACN   pred '108137775' (15,24)
+[otherid] Student number 225 812 144
+    EXTRA/OFF    AU_ACN   pred '225 812 144' (15,26)
+[otherid] Bank BSB and account 686 457 938
+    EXTRA/OFF    AU_ACN   pred '686 457 938' (21,32)
+[nonnine] ACN 004 085 616 9 was too long.
+    EXTRA/OFF    AU_ACN   pred '004 085 616' (4,15)

@@ -226,8 +226,9 @@ def main():
         name, rest = spec.split("=", 1)
         kind, path = rest.split(":", 1)
         preds = load_presidio(path, texts) if kind == "presidio" else load_terredactal(path, texts)
-        emitted = check_inventory(name, preds, inv[name]["native"])
-        supported = {common(t) for t in inv[name]["native"]}
+        ikey = name if name in inv else name.removesuffix("-before-cues")  # a second build of the same system
+        emitted = check_inventory(name, preds, inv[ikey]["native"])
+        supported = {common(t) for t in inv[ikey]["native"]}
         runs[name] = {"preds": preds, "supported": supported, "emitted_native": emitted}
 
     gold_types = {t for gs in gold.values() for (t, _, _) in gs}

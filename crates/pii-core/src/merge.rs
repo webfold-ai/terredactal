@@ -59,6 +59,68 @@ pub fn merge_spans(mut spans: Vec<Span>, text_len: usize) -> Vec<Span> {
     kept
 }
 
+/// The parts of the `weak` spans (contextual NER hits) that no `strong` span (a deterministic or
+/// denylist hit) covers.
+///
+/// [`merge_spans`] alone lets the earlier start win before the score, so a 0.6 NER span that starts
+/// a word before an IBAN, e-mail or phone number would silently delete that checksum-validated
+/// hit. Here a strong span always survives and the weak one gives way: a weak span wholly inside a
+/// strong one (a name inside an e-mail address or URL) is dropped, one that only overlaps keeps the
+/// uncovered part(s), trimmed to their first and last alphanumeric character. A part with no
+/// alphanumeric character is dropped.
+#[must_use]
+pub fn without_covered(weak: Vec<Span>, strong: &[Span], text: &str) -> Vec<Span> {
+    let mut cover: Vec<(usize, usize)> = strong
+        .iter()
+        .filter(|s| s.start < s.end)
+        .map(|s| (s.start, s.end))
+        .collect();
+    cover.sort_unstable();
+    let mut out = Vec::with_capacity(weak.len());
+    for w in weak {
+        let mut pieces = vec![(w.start, w.end)];
+        for &(cs, ce) in &cover {
+            if ce <= w.start || cs >= w.end {
+                continue;
+            }
+            let mut next = Vec::with_capacity(pieces.len() + 1);
+            for (a, b) in pieces {
+                if ce <= a || cs >= b {
+                    next.push((a, b));
+                    continue;
+                }
+                if a < cs {
+                    next.push((a, cs));
+                }
+                if ce < b {
+                    next.push((ce, b));
+                }
+            }
+            pieces = next;
+        }
+        for (a, b) in pieces {
+            let Some(piece) = text.get(a..b) else {
+                continue;
+            };
+            let lead = piece.len()
+                - piece
+                    .trim_start_matches(|c: char| !c.is_alphanumeric())
+                    .len();
+            let trail = piece.len() - piece.trim_end_matches(|c: char| !c.is_alphanumeric()).len();
+            if lead + trail >= piece.len() {
+                continue;
+            }
+            out.push(Span {
+                entity_type: w.entity_type.clone(),
+                start: a + lead,
+                end: b - trail,
+                score: w.score,
+            });
+        }
+    }
+    out
+}
+
 /// Build the redacted string: each span becomes `[ENTITY_TYPE]`. `spans` must be the
 /// non-overlapping, start-sorted output of [`merge_spans`] (and the offsets must fall on UTF-8
 /// char boundaries, which regex matches and located substrings do).
@@ -106,6 +168,57 @@ mod tests {
         let text = "a 1.2.3.4 b";
         let merged = merge_spans(vec![Span::at("IP_ADDRESS", 2, 9, 0.9)], text.len());
         assert_eq!(apply(text, &merged), "a [IP_ADDRESS] b");
+    }
+
+    #[test]
+    fn weak_span_inside_a_strong_one_is_dropped() {
+        let text = "mail zoe.chen@example.com now";
+        let strong = vec![Span::at("EMAIL_ADDRESS", 5, 25, 1.0)];
+        let weak = vec![
+            Span::owned("PERSON".to_owned(), 5, 8, 0.6),
+            Span::owned("PERSON".to_owned(), 9, 13, 0.6),
+        ];
+        assert!(without_covered(weak, &strong, text).is_empty());
+    }
+
+    #[test]
+    fn weak_span_that_starts_earlier_does_not_delete_a_strong_one() {
+        // "Contact Zoe Chen 0412 345 678": the NER hit swallows the phone number
+        let text = "Contact Zoe Chen 0412 345 678 today";
+        let strong = vec![Span::at("PHONE_NUMBER", 17, 29, 0.9)];
+        let weak = vec![Span::owned("PERSON".to_owned(), 8, 29, 0.6)];
+        // merge_spans alone keeps the earlier-starting weak span and drops the phone number
+        let mut both = strong.clone();
+        both.extend(weak.clone());
+        assert_eq!(merge_spans(both, text.len())[0].entity_type, "PERSON");
+        // with the strong span taking precedence, the name is trimmed and the phone number stays
+        let mut all = strong;
+        all.extend(without_covered(weak, &all, text));
+        let merged = merge_spans(all, text.len());
+        assert_eq!(merged.len(), 2);
+        assert_eq!(
+            apply(text, &merged),
+            "Contact [PERSON] [PHONE_NUMBER] today"
+        );
+    }
+
+    #[test]
+    fn weak_span_split_by_a_strong_one_keeps_both_sides() {
+        let text = "Ann 0412345678 Lee";
+        let strong = vec![Span::at("PHONE_NUMBER", 4, 14, 0.9)];
+        let weak = vec![Span::owned("PERSON".to_owned(), 0, 18, 0.6)];
+        let out = without_covered(weak, &strong, text);
+        let got: Vec<_> = out.iter().map(|s| (s.start, s.end)).collect();
+        assert_eq!(got, [(0, 3), (15, 18)]);
+    }
+
+    #[test]
+    fn weak_span_far_from_strong_ones_is_untouched() {
+        let text = "Zoe Chen, 0412 345 678";
+        let strong = vec![Span::at("PHONE_NUMBER", 10, 22, 0.9)];
+        let weak = vec![Span::owned("PERSON".to_owned(), 0, 8, 0.6)];
+        let out = without_covered(weak, &strong, text);
+        assert_eq!((out[0].start, out[0].end), (0, 8));
     }
 
     #[test]

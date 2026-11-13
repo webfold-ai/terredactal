@@ -1,0 +1,51 @@
+# presidio-au: every PERSON/LOCATION gold span not reproduced exactly (MISSED/OFF) and every prediction that is not an exact gold span (EXTRA/OFF), per sentence. A boundary difference shows as one of each.
+[canonical] Please add ACN 087-658-713 to the contract schedule.
+    MISSED/OFF   AU_ACN   gold '087-658-713' (15,26)
+[canonical] The Australian Company Number 440 022 211 has been verified against the ASIC register.
+    MISSED/OFF   AU_ACN   gold '440 022 211' (30,41)
+[otherlabel] ACN/ARBN 969 641 932
+    MISSED/OFF   AU_ACN   gold '969 641 932' (9,20)
+[after] 434 482 550 is our ACN
+    MISSED/OFF   AU_ACN   gold '434 482 550' (0,11)
+[bare] Parcel 539169885 left the depot.
+    EXTRA/OFF    AU_ACN   pred '539169885' (7,16)
+[bare] Please call back on 475 703 818.
+    EXTRA/OFF    AU_ACN   pred '475 703 818' (20,31)
+[bare] Order no. 239236125 is delayed.
+    EXTRA/OFF    AU_ACN   pred '239236125' (10,19)
+[bare] Ticket 619 400 798 was closed.
+    EXTRA/OFF    AU_ACN   pred '619 400 798' (7,18)
+[bare] Policy 444366821 renews in March.
+    EXTRA/OFF    AU_ACN   pred '444366821' (7,16)
+[bare] Reference: 433 941 658
+    EXTRA/OFF    AU_ACN   pred '433 941 658' (11,22)
+[bare] Barcode 202530425
+    EXTRA/OFF    AU_ACN   pred '202530425' (8,17)
+[bare] User ID 225 898 304 logged in at 09:12.
+    EXTRA/OFF    AU_ACN   pred '225 898 304' (8,19)
+[bare] Pallet 817874230 is in bay 7.
+    EXTRA/OFF    AU_ACN   pred '817874230' (7,16)
+[bare] File no. 941 808 975
+    EXTRA/OFF    AU_ACN   pred '941 808 975' (9,20)
+[bare] Request 391050481 has been approved.
+    EXTRA/OFF    AU_ACN   pred '391050481' (8,17)
+[bare] Transaction id 006 910 023
+    EXTRA/OFF    AU_ACN   pred '006 910 023' (15,26)
+[otherid] TFN 696 630 896
+    EXTRA/OFF    AU_ACN   pred '696 630 896' (4,15)
+[otherid] Tax file number 062568067 was redacted.
+    EXTRA/OFF    AU_ACN   pred '062568067' (16,25)
+[otherid] Medicare number 526078562
+    EXTRA/OFF    AU_ACN   pred '526078562' (16,25)
+[otherid] Customer reference no. 595 389 558
+    EXTRA/OFF    AU_ACN   pred '595 389 558' (23,34)
+[otherid] Passport no. 730566426
+    EXTRA/OFF    AU_ACN   pred '730566426' (13,22)
+[otherid] Client ID 820004671 was merged into another record.
+    EXTRA/OFF    AU_ACN   pred '820004671' (10,19)
+[otherid] Phone 836 164 955
+    EXTRA/OFF    AU_ACN   pred '836 164 955' (6,17)
+[nonnine] ACN 004 085 616 2 is too long.
+    EXTRA/OFF    AU_ACN   pred '004 085 616' (4,15)
+[bare] Company identifier unknown, see 417 201 613
+    EXTRA/OFF    AU_ACN   pred '417 201 613' (32,43)

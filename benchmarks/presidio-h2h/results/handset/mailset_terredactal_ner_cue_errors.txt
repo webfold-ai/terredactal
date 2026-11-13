@@ -1,0 +1,8 @@
+# terredactal-ner-cue: every PERSON/LOCATION gold span not reproduced exactly (MISSED/OFF) and every prediction that is not an exact gold span (EXTRA/OFF), per sentence. A boundary difference shows as one of each.
+[field] Bill to: Maeve O'Sullivan
+Ship to: Maeve O'Sullivan, 4 Elm Court, Ballarat
+    MISSED/OFF   LOCATION gold 'Ballarat' (66,74)
+[neg] Please send the figures to Marketing and Legal by Wednesday.
+Best,
+the Operations team
+    EXTRA/OFF    PERSON   pred 'Best' (61,65)

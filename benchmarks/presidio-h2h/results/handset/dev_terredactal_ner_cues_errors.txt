@@ -1,0 +1,49 @@
+# terredactal-ner-cues: every PERSON/LOCATION gold span not reproduced exactly (MISSED/OFF) and every prediction that is not an exact gold span (EXTRA/OFF), per sentence. A boundary difference shows as one of each.
+[anglo] Ned drove from Alice Springs to Katherine overnight.
+    MISSED/OFF   LOCATION gold 'Katherine' (32,41)
+    EXTRA/OFF    PERSON   pred 'Katherine' (32,41)
+[trap] Bill paid the bill before leaving.
+    MISSED/OFF   PERSON   gold 'Bill' (0,4)
+[trap] Rose picked a rose from the garden in Adelaide.
+    MISSED/OFF   PERSON   gold 'Rose' (0,4)
+[trap] Grace showed great grace under pressure in Perth.
+    MISSED/OFF   PERSON   gold 'Grace' (0,5)
+[trap] Miles covered miles on foot every day.
+    MISSED/OFF   PERSON   gold 'Miles' (0,5)
+[trap] Ask Penny for a penny jar donation.
+    MISSED/OFF   PERSON   gold 'Penny' (4,9)
+[trap] Chelsea watched Chelsea play at home.
+    MISSED/OFF   PERSON   gold 'Chelsea' (0,7)
+[trap] Sandy walked along the sandy shore at Manly.
+    EXTRA/OFF    LOCATION pred 'sandy shore' (23,34)
+[trap] Lily and Daisy planted lilies and daisies in Canberra.
+    MISSED/OFF   PERSON   gold 'Lily' (0,4)
+    MISSED/OFF   PERSON   gold 'Daisy' (9,14)
+[trap] Autumn arrives in Auckland this autumn.
+    MISSED/OFF   PERSON   gold 'Autumn' (0,6)
+[trap] Georgia Banks lives in Georgia.
+    MISSED/OFF   PERSON   gold 'Georgia Banks' (0,13)
+[trap] April starts her new job in April.
+    EXTRA/OFF    PERSON   pred 'April' (28,33)
+[trap] Heath hiked across the heath near Dartmoor.
+    MISSED/OFF   PERSON   gold 'Heath' (0,5)
+    EXTRA/OFF    LOCATION pred 'Heath' (0,5)
+    EXTRA/OFF    LOCATION pred 'heath' (23,28)
+[trap] Ash swept the ash off the porch in Ballarat.
+    MISSED/OFF   PERSON   gold 'Ash' (0,3)
+[trap] Orange juice from Orange was delivered to Bryce.
+    MISSED/OFF   LOCATION gold 'Orange' (18,24)
+[trap] Sky booked a Sky TV subscription in Darwin.
+    MISSED/OFF   PERSON   gold 'Sky' (0,3)
+[trap] Sage used sage in the stew at a cafe in Byron Bay.
+    MISSED/OFF   PERSON   gold 'Sage' (0,4)
+[trap] Brook fished in a brook near Katoomba.
+    MISSED/OFF   PERSON   gold 'Brook' (0,5)
+    EXTRA/OFF    LOCATION pred 'Brook' (0,5)
+    EXTRA/OFF    LOCATION pred 'brook' (18,23)
+[trap] Joy felt joy on arriving in Cairns.
+    MISSED/OFF   PERSON   gold 'Joy' (0,3)
+[mixed] Dr Vance and Nurse Patel reviewed the chart at the Ipswich hospital.
+    MISSED/OFF   LOCATION gold 'Ipswich' (51,58)
+[script] محمد علي يعيش في القاهرة.
+    MISSED/OFF   PERSON   gold 'محمد علي' (0,8)

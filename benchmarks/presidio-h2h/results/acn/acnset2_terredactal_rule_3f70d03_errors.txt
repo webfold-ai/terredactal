@@ -1,0 +1,15 @@
+# terredactal: every PERSON/LOCATION gold span not reproduced exactly (MISSED/OFF) and every prediction that is not an exact gold span (EXTRA/OFF), per sentence. A boundary difference shows as one of each.
+[otherlabel] ASIC registration no. 766 123 924
+    MISSED/OFF   AU_ACN   gold '766 123 924' (22,33)
+[otherlabel] Company reg no. 371 953 507
+    MISSED/OFF   AU_ACN   gold '371 953 507' (16,27)
+[otherlabel] ABR record for company 710 645 177
+    MISSED/OFF   AU_ACN   gold '710 645 177' (23,34)
+[otherlabel] Incorporated in Queensland, registration number 240 311 148.
+    MISSED/OFF   AU_ACN   gold '240 311 148' (48,59)
+[otherlabel] Company identifier 186 213 650
+    MISSED/OFF   AU_ACN   gold '186 213 650' (19,30)
+[after] It is registered as 395 663 117, which is our ACN.
+    MISSED/OFF   AU_ACN   gold '395 663 117' (20,31)
+[format] [ACN] 760 548 963
+    MISSED/OFF   AU_ACN   gold '760 548 963' (6,17)
