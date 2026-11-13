@@ -7,7 +7,7 @@ code — you agree to abide by its terms.
 
 ## Reporting
 
-Report unacceptable behaviour to **conduct@sanguinehost.com**. All complaints
+Report unacceptable behaviour to **hello@webfold.ai**. All complaints
 will be reviewed and investigated; the project maintainers are obligated to
 respect the privacy and security of the reporter.
 
