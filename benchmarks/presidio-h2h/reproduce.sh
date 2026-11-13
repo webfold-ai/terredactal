@@ -97,6 +97,10 @@ if [ "$NER" = 1 ]; then
     python3 handset_report.py --findings "$FINDINGS/handset_ner.findings.jsonl" --label terredactal-ner \
       --out-md results/handset.md --out-errors results/handset_errors.txt > /dev/null
     NER_RUN="--run terredactal-ner=terredactal:$FINDINGS/terredactal_ner.findings.jsonl"
+    # the same arm from the commit before the PERSON layout cues (99ba617^), when its findings file is present
+    if [ -f "$FINDINGS/terredactal_ner_nocue.findings.jsonl" ]; then
+      NER_RUN="$NER_RUN --run terredactal-ner-before-cues=terredactal:$FINDINGS/terredactal_ner_nocue.findings.jsonl"
+    fi
     NER_PAIR="--pair presidio-au:terredactal-ner --pair presidio-default:terredactal-ner"
   else
     echo "reproduce.sh: the NER arm could not start (no model / no ONNX runtime); NER rows skipped" >&2
