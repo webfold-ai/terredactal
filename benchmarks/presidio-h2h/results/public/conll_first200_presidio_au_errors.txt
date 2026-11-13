@@ -1,0 +1,156 @@
+# presidio-au-first200: every PERSON/LOCATION gold span not reproduced exactly (MISSED/OFF) and every prediction that is not an exact gold span (EXTRA/OFF), per sentence. A boundary difference shows as one of each.
+[sample] Australia - 15 - Matthew Burke ; 14 - Joe Roff , 13 - Daniel Herbert , 12 - Tim Horan ( captain ) , 11 - David Campese ; 10 - Pat Howard , 9 - Sam Payne ; 8 - Michael Brial , 7 - David Wilson , 6 - Owen Finegan , 5 - David Giffin , 4 - Tim Gavin , 3 - Andrew Blades , 2 - Marco Caputo , 1 - Dan Crowley .
+    MISSED/OFF   PERSON   gold 'Tim Horan' (76,85)
+    MISSED/OFF   PERSON   gold 'Pat Howard' (126,136)
+    MISSED/OFF   PERSON   gold 'Andrew Blades' (252,265)
+    MISSED/OFF   PERSON   gold 'Marco Caputo' (272,284)
+[sample] Sudbury Town 1 Brentford 3
+    EXTRA/OFF    LOCATION pred 'Sudbury' (0,7)
+[sample] The source said no new deadline had been set by the Mines and Energy Ministry for Bre-X and Barrick to strike a deal .
+    EXTRA/OFF    PERSON   pred 'Bre-X' (82,87)
+[sample] Karlsruhe 3 ( Reich 29th , Carl 44th , Dundee 69th ) Freiburg 0 .
+    MISSED/OFF   LOCATION gold 'Karlsruhe' (0,9)
+    MISSED/OFF   PERSON   gold 'Carl' (27,31)
+    EXTRA/OFF    PERSON   pred 'Carl 44th' (27,36)
+[sample] BANGUI 1996-12-06
+    MISSED/OFF   LOCATION gold 'BANGUI' (0,6)
+[sample] Tenerife 15 5 4 6 23 17 19
+    EXTRA/OFF    LOCATION pred 'Tenerife' (0,8)
+[sample] SV 1860 Munich 17 4 6 7 25 31 18
+    EXTRA/OFF    LOCATION pred 'Munich' (8,14)
+[sample] The nominees , according to diplomats , are : Kofi Annan of Ghana , the U.N. undersecretary-general for peacekeeping ; Ahmedou Ould Abdallah of Mauritania , the former U.N. special envoy for Burundi ; Amara Essy of the Ivory Coast , its foreign minister and the U.N. General Assembly president in 1994-95 ; and Hamid Algabid of Niger , the secretary-general of the Organisation of the Islamic Conference .
+    MISSED/OFF   LOCATION gold 'Ivory Coast' (219,230)
+    EXTRA/OFF    LOCATION pred 'the Ivory Coast' (215,230)
+[sample] Polish brewer Zywiec 's 1996 profit slump may last into next year due in part to hefty depreciation charges , but recent high investment should help the firm defend its 10-percent market share , the firm 's chief executive said .
+    EXTRA/OFF    LOCATION pred 'Zywiec' (14,20)
+[sample] A police spokesman said two youths believed to be supporters of President Nelson Mandela 's African National Congress ( ANC ) had been killed when unknown gunmen opened fire at the rural settlement of Izingolweni on KwaZulu-Natal province 's south coast on Thursday night .
+    MISSED/OFF   PERSON   gold 'Nelson Mandela' (74,88)
+    MISSED/OFF   LOCATION gold 'Izingolweni' (201,212)
+    EXTRA/OFF    PERSON   pred "Nelson Mandela 's" (74,91)
+    EXTRA/OFF    LOCATION pred 'south coast' (242,253)
+[sample] Havel has been recovering from surgery on Monday which removed a small malignant tumour and half of his right lung .
+    MISSED/OFF   PERSON   gold 'Havel' (0,5)
+[sample] FLORIDA 17 4 6 83 53 40
+    EXTRA/OFF    LOCATION pred 'FLORIDA' (0,7)
+[sample] The official TASR news agency said the explosion blew out all ground floor windows of Frantisek Gaulieder 's family home in Galanta , western Slovakia , and damaged the main entrance , but no-one was injured .
+    MISSED/OFF   PERSON   gold 'Frantisek Gaulieder' (86,105)
+    EXTRA/OFF    PERSON   pred "Frantisek Gaulieder 's" (86,108)
+[sample] A 39-yard interference penalty against Philadelphia 's Troy Vincent set up Faulk 's first score around left end that capped an 80-yard march 5:17 into the game and the rout was on .
+    MISSED/OFF   PERSON   gold 'Faulk' (75,80)
+[sample] The lanky former Leeds United defender did not make his England debut until the age of 30 but eventually won 35 caps and was a key member of the 1966 World Cup winning team with his younger brother , Bobby .
+    EXTRA/OFF    LOCATION pred 'Leeds United' (17,29)
+[sample] Russ Berrie and Co Inc said on Friday that A. Curts Cooke will retire as president and chief operating officer effective July 1 , 1997 .
+    MISSED/OFF   PERSON   gold 'A. Curts Cooke' (43,57)
+    EXTRA/OFF    PERSON   pred 'Russ Berrie' (0,11)
+[sample] Galley suffered a concussion and did not return to the game .
+    MISSED/OFF   PERSON   gold 'Galley' (0,6)
+[sample] The charges against Lahd were : forming a hostile army , carrying weapons on Israel 's side , helping Israel strip off a part of Lebanese territory by violence , forming an armed gang , killing or trying to kill Lebanese civilians by artillery shelling and kidnapping Lebanese citizens for long periods .
+    MISSED/OFF   PERSON   gold 'Lahd' (20,24)
+[sample] JACKSONVILLE AT HOUSTON
+    EXTRA/OFF    LOCATION pred 'JACKSONVILLE' (0,12)
+[sample] Deportivo Coruna 15 9 6 0 23 7 33
+    EXTRA/OFF    PERSON   pred 'Deportivo Coruna' (0,16)
+[sample] PHOENIX AT SACRAMENTO
+    EXTRA/OFF    LOCATION pred 'PHOENIX' (0,7)
+[sample] " I expect that the commission will finish gathering information within two to three weeks and then more details will be provided , " Rosati said .
+    MISSED/OFF   PERSON   gold 'Rosati' (134,140)
+[sample] Midfielders - Bledar Kola , Altin Haxhi , Sokol Prenga , Ervin Fakaj
+    MISSED/OFF   PERSON   gold 'Bledar Kola' (14,25)
+[sample] OESTERSUND , Sweden 1996-12-07
+    MISSED/OFF   LOCATION gold 'OESTERSUND' (0,10)
+[sample] LA CLIPPERS AT NEW YORK
+    EXTRA/OFF    PERSON   pred 'LA CLIPPERS' (0,11)
+[sample] Prison officials said Mills made no special request for a last meal and did not eat the steak , fried potatoes and orange juice offered him .
+    MISSED/OFF   PERSON   gold 'Mills' (22,27)
+[sample] The Russian foreign ministry believes the new directions in the development of Russian-U.S. relations will be worked out there , " Ivanov told Interfax .
+    EXTRA/OFF    PERSON   pred 'Interfax' (143,151)
+[sample] ST LOUIS AT CHICAGO
+    EXTRA/OFF    LOCATION pred 'ST LOUIS' (0,8)
+[sample] But Lebanese political analysts have said that would be out of the question and Lebanese authorities pre-empted the issue by taking legal action against Lahd .
+    MISSED/OFF   PERSON   gold 'Lahd' (153,157)
+[sample] NHL ICE HOCKEY - CANUCKS RW BURE SUSPENDED FOR ONE GAME .
+    MISSED/OFF   PERSON   gold 'BURE' (28,32)
+[sample] Graafschap Doetinchem 18 9 3 6 29 22 30
+    EXTRA/OFF    PERSON   pred 'Graafschap Doetinchem' (0,21)
+[sample] -- Soeren Linding Jakobsen , Copenhagen newsroom +45 33969650
+    MISSED/OFF   PERSON   gold 'Soeren Linding Jakobsen' (3,26)
+    EXTRA/OFF    PERSON   pred '-- Soeren Linding Jakobsen' (0,26)
+[sample] " Although it is clear from the videotape that Mr Bure 's actions were a reaction to the impending hit and there was no intent to injure his opponent , there can be no excuse for this type of conduct , " Burke said .
+    MISSED/OFF   PERSON   gold 'Bure' (50,54)
+    EXTRA/OFF    PERSON   pred "Mr Bure 's" (47,57)
+[sample] Paris Saint-Germain 21 12 6 3 34 15 42
+    EXTRA/OFF    LOCATION pred 'Paris Saint-Germain' (0,19)
+[sample] Cricket - Pakistan beat New Zealand by 46 runs .
+    MISSED/OFF   LOCATION gold 'Pakistan' (10,18)
+[sample] United Arab Emirates 3 Kuwait 2 ( halftime 0-2 )
+    MISSED/OFF   LOCATION gold 'United Arab Emirates' (0,20)
+    MISSED/OFF   LOCATION gold 'Kuwait' (23,29)
+[sample] First Union Capital Markets Corp. - NJ
+    MISSED/OFF   LOCATION gold 'NJ' (36,38)
+[sample] Karlsruhe 3 Freiburg 0
+    EXTRA/OFF    LOCATION pred 'Freiburg' (12,20)
+[sample] Blackburn 16 2 7 7 16 21 13
+    EXTRA/OFF    PERSON   pred 'Blackburn' (0,9)
+[sample] Leeds ' England under-21 striker Lee Bowyer was fined 4,500 pounds ( $ 7,400 ) on Friday for hurling chairs at restaurant staff during a disturbance at a McDonald 's fast-food restaurant .
+    MISSED/OFF   LOCATION gold 'England' (8,15)
+    EXTRA/OFF    LOCATION pred 'Leeds' (0,5)
+[sample] Rangers 4 ( Ferguson 34 , McCoist 71 74 , Laudrup 83 ) Hibernian 3 ( Wright 21 , Jackson 41 , McGinlay 86 ) .
+    MISSED/OFF   PERSON   gold 'McCoist' (26,33)
+    MISSED/OFF   PERSON   gold 'Laudrup' (42,49)
+    MISSED/OFF   PERSON   gold 'McGinlay' (94,102)
+[sample] Barcelona 15 10 4 1 46 19 34
+    EXTRA/OFF    LOCATION pred 'Barcelona' (0,9)
+[sample] Shortly before Lahd 's trial began , a Beirut military prosecutor charged another 89 former Lebanese army soldiers with collaborating with Israel .
+    MISSED/OFF   PERSON   gold 'Lahd' (15,19)
+[sample] A. Parore c Ijaz Ahmad b Saqlain 37
+    MISSED/OFF   PERSON   gold 'A. Parore' (0,9)
+    MISSED/OFF   PERSON   gold 'Ijaz Ahmad' (12,22)
+    EXTRA/OFF    PERSON   pred 'A. Parore c Ijaz Ahmad' (0,22)
+[sample] J. Adams lbw b Moody 5
+    MISSED/OFF   PERSON   gold 'Moody' (15,20)
+[sample] Lille 20 7 7 6 22 28 28
+    EXTRA/OFF    LOCATION pred 'Lille' (0,5)
+[sample] Haitham Haddadin
+    EXTRA/OFF    PERSON   pred 'Haitham Haddadin' (0,16)
+[sample] Yeltsin plans return to Kremlin for Dec 25 - speaker .
+    MISSED/OFF   LOCATION gold 'Kremlin' (24,31)
+[sample] 9 - Paul Gascoigne ( Rangers )
+    MISSED/OFF   PERSON   gold 'Paul Gascoigne' (4,18)
+[sample] Buza last April said he would blow himself up outside the presidential palace unless he was allowed to speak to Berisha , who was at the time meeting Italian President Oscar Luigi Scalfaro .
+    MISSED/OFF   PERSON   gold 'Buza' (0,4)
+[sample] " I will be happy to give him the award personally on January 20 in Lisbon and I 'm confident that Costa himself will be there beside me on that day to shake his hand . "
+    MISSED/OFF   PERSON   gold 'Costa' (99,104)
+    EXTRA/OFF    LOCATION pred 'Costa' (99,104)
+[sample] Mike Cito , 17 , was expelled from St Pius X High School in Albuquerque after an October game in which he used the sharpened chin strap buckles to injure two opposing players and the referee .
+    EXTRA/OFF    LOCATION pred 'St Pius' (35,42)
+[sample] Along with leaders Vicenza , fourth-placed Bologna represent the biggest surprise of this Italian autumn .
+    EXTRA/OFF    LOCATION pred 'Vicenza' (19,26)
+    EXTRA/OFF    LOCATION pred 'Bologna' (43,50)
+[sample] Utrecht 18 4 10 4 26 24 22
+    EXTRA/OFF    LOCATION pred 'Utrecht' (0,7)
+[sample] Zywiec is 31.8-percent owned by Heineken while Carlsberg has the same amount in Okocim .
+    EXTRA/OFF    LOCATION pred 'Zywiec' (0,6)
+    EXTRA/OFF    LOCATION pred 'Okocim' (80,86)
+[sample] 6. Saitoh 121
+    MISSED/OFF   PERSON   gold 'Saitoh' (3,9)
+[sample] Benjamin 9.4-0-43-1 ( 1nb 1w ) , Hooper 10-0-27-2 ( 1nb ) , McLean
+    MISSED/OFF   PERSON   gold 'Benjamin' (0,8)
+    MISSED/OFF   PERSON   gold 'Hooper' (33,39)
+    EXTRA/OFF    PERSON   pred 'Benjamin 9.4-0-43-1' (0,19)
+    EXTRA/OFF    PERSON   pred 'Hooper 10-0-27-2' (33,49)
+[sample] Espanyol 15 4 4 7 17 20 16
+    EXTRA/OFF    LOCATION pred 'Espanyol' (0,8)
+[sample] On Friday , the road leading to Suu Kyi 's lakeside residence in central Rangoon remained closed by police .
+    MISSED/OFF   PERSON   gold 'Suu Kyi' (32,39)
+    EXTRA/OFF    PERSON   pred "Suu Kyi 's" (32,42)
+[sample] Rebels accuse Patasse of tribalism and of arming his civilian supporters and hired guns from Sudan and Chad .
+    MISSED/OFF   PERSON   gold 'Patasse' (14,21)
+[sample] Zimbabwe Open on Saturday ( South African unless stated ) :
+    EXTRA/OFF    LOCATION pred 'Zimbabwe' (0,8)
+[sample] Villa ) , Les Ferdinand ( Newcastle ) , Efan Ekoku ( Wimbledon ) ,
+    MISSED/OFF   LOCATION gold 'Wimbledon' (53,62)
+    EXTRA/OFF    LOCATION pred 'Newcastle' (26,35)
+[sample] 6 - Marcus Gayle ( Wimbledon ) , Gary Speed ( Everton ) , Chris
+    MISSED/OFF   LOCATION gold 'Wimbledon' (19,28)
+[sample] Reading 0 Port Vale 1
+    EXTRA/OFF    LOCATION pred '0 Port Vale' (8,19)

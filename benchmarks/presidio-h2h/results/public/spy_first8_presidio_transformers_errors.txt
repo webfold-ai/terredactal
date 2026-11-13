@@ -1,0 +1,129 @@
+# presidio-transformers-first8: every PERSON/LOCATION gold span not reproduced exactly (MISSED/OFF) and every prediction that is not an exact gold span (EXTRA/OFF), per sentence. A boundary difference shows as one of each.
+[legal] I'm reaching out because I'm seeking guidance on the best course of action in a rather complex situation. As an Office Manager at a small non-profit organization under the supervision of Allison Hill , I 've been tasked with navigating a sensitive issue regarding one of our program participants . You can reach me at jillrhodes@miller.com if you need more context . 
+
+ The participant in question has been facing difficulties in adhering to our program 's guidelines , which are clearly outlined in the agreement they signed upon entry into the program . Specifically , they 've been consistently late to sessions , have missed several meetings, and have n't been following the assigned protocols . 
+
+ Despite our efforts to address these issues through verbal warnings and additional support , the participant continues to struggle . As a result , we 're at a point where we need to consider termination of their participation in the program . I 'd appreciate any guidance or advice on this matter , as I 'm reachable at 989.608.3863 . 
+
+ However , I'm concerned about the potential legal implications of such an action , particularly since we 've received funding from government sources to support this program . I 've conducted research on our organization 's policies and procedures , as well as the relevant laws and regulations governing such situations , and I 've also consulted with Samantha Griffin ( username : samantha1984 ) from the Local Regulatory Division ( www.regulatorydivision.gov ) for more information on this matter , but I 'm still uncertain about the best approach . 
+
+ What I 'd like to know is: what specific steps can we take to ensure we 're complying with all applicable laws and regulations in terminating this participant 's involvement in the program? Should we obtain legal counsel to review our decision - making process , or are there other measures we can take to mitigate potential legal risks ? As per the advice of Dr. Eric Thompson ( phone : 98456 7890 ), should we also consider consulting with independent experts , like , for instance, Rachel Lee ( rachel.lee@example.io) from the Community Development Commission , located at 1234 Community Dr. Apt . 101 , Springfield , MO 65803? As <USERNAME> , I'm interested in hearing your thoughts on this matter . 
+
+ I 'd appreciate any guidance or advice on this matter , as we want to ensure we 're treating all participants fairly while also fulfilling our obligations to our funders and the community we serve . I will be available to discuss this matter further , so I 'll make sure to check my mail for any responses . Thank you for your time and consideration . You can identify me as <ID_NUM> . 
+    EXTRA/OFF    PERSON   pred 'Samantha Griffin' (1394,1410)
+    EXTRA/OFF    URL      pred 'www.regulatorydivision.gov' (1476,1502)
+    EXTRA/OFF    PERSON   pred 'Dr. Eric Thompson' (1957,1974)
+    EXTRA/OFF    PHONE    pred '98456 7890' (1985,1995)
+    EXTRA/OFF    PERSON   pred 'Rachel Lee' (2082,2092)
+    EXTRA/OFF    EMAIL    pred 'rachel.lee@example.io' (2095,2116)
+    EXTRA/OFF    PERSON   pred 'Dr. Apt . 101 ,' (2188,2203)
+    EXTRA/OFF    PHONE    pred '65803' (2221,2226)
+[legal] I'm reaching out to this community in hopes of gaining some insight into a situation that's been weighing heavily on my mind, Abigail Shaffer . About eight months ago , I began working at a manufacturing plant as a quality control inspector , where I met my supervisor , Gina Moore . It's a role that I take immense pride in , as I believe that maintaining high standards is crucial to ensuring the safety and satisfaction of our customers , who can contact me at https://www.abbott-munoz.com/maincategory.html . My employer , on the other hand , seems to have a rather relaxed approach to quality control , often prioritizing meeting production deadlines over adhering to best practices . 
+
+Recently, I've been noticing a concerning trend of discrepancies in our quality control protocols . Specifically, I've identified several instances where critical components were not being properly inspected , and defective products were being shipped out to customers , which can be verified by checking my emails at dudleynicholas@hotmail.com . When I brought these issues to the attention of my supervisor , I was met with resistance and told to " not be so pedantic . " Despite my concerns , I continued to perform my duties to the best of my abilities , documenting every instance of non - compliance and bringing them to the attention of management at juliettesmith@domain.com and cc to royce.jones@anotherdomain.net . I also had to report these incidents to my HR representative through <USERNAME> , but unfortunately , they were unresponsive . 
+
+However, last week , I received a termination notice citing " insubordination " as the reason , which I believe is associated with my identifier of <ID_NUM> . I was shocked and confused , as I had always followed proper protocol and procedure in my reporting of these discrepancies . It 's become clear to me that my employer is trying to silence me and avoid taking responsibility for their own negligence . You can reach me at 695-993-1034x1316 or https://www.reid.info/category/wp-contentpost.html for further information . The case was discussed with Amanda Johnson at 718 - 990 - 1801, and she is aware of the situation . Additionally , I was referred to a labor lawyer , Olivia Lee , who can be contacted at olivialee@lawyers.com and her office address is 23 , New York Square, New York . Could someone please offer guidance on how to proceed with this situation ? Should I seek legal counsel , and what kind of evidence would be necessary to build a strong case ? I 'm grateful for any advice or insight that this community can provide , and I appreciate your time in reading my lengthy post from <ADDRESS> . Thank you . 
+    MISSED/OFF   URL      gold 'https://www.abbott-munoz.com/maincategory.html' (464,510)
+    EXTRA/OFF    EMAIL    pred 'juliettesmith@domain.com' (1350,1374)
+    EXTRA/OFF    EMAIL    pred 'royce.jones@anotherdomain.net' (1385,1414)
+    EXTRA/OFF    PERSON   pred 'Amanda Johnson' (2101,2115)
+    EXTRA/OFF    PHONE    pred '718 - 990 - 1801' (2119,2135)
+    EXTRA/OFF    PERSON   pred 'Olivia Lee' (2223,2233)
+    EXTRA/OFF    EMAIL    pred 'olivialee@lawyers.com' (2260,2281)
+[legal] Hello everyone, I'm <USERNAME>, reaching out for some legal guidance on a fairly complex situation I've found myself in regarding my property at <ADDRESS> . I 'm currently in a contract with a company that's leasing the property I own , and I'm having some issues with them fulfilling their obligations. 
+
+ The company has been consistently late on their rent payments , and when they do pay , it 's often short of the agreed upon amount . I 've tried to address this issue with them directly, sending multiple emails to their management at cindyjones@bss.com and making phone calls to their main office , which is handle by Mark Thompson . 
+
+As per our agreement , there 's a clause that states if the rent is late for three consecutive months , I have the right to terminate the contract. However , I 'm not entirely sure how to go about doing this properly . I 'm concerned about involving my <ID_NUM> in any legal proceedings . I know I need to provide written notice, but I 'm unsure of the specific language I should use and how to formally document everything . You can reach me at (748)535-0305x6413 if you need more information about the situation . 
+
+ I have consulted with a lawyer , Emily Rodriguez, who has an office located at 123 Elm St , Apt 201 , Trenton , NJ 08611 and has suggested that we try to negotiate with the company before taking any legal action . Ultimately , I want to avoid going to court , but I need to take action to protect my property and my financial interests that are publicly disclosed on my personal website at https://taylor-mcgee.net/listregister.html . Has anyone else been in a similar situation, and if so , could you offer some guidance on the best course of action ? I 'm open to any suggestions , as was discussed by my legal advisor , Kevin Hurst . You can find more information about Emily Rodriguez on her profile at https://avvo.com/attorneys/123456/Emily-Rodriguez-123456.html . You can check my profile for more information about me and my situation . Any help or advice would be greatly appreciated . Thank you in advance for your time and expertise . 
+    EXTRA/OFF    EMAIL    pred 'cindyjones@bss.com' (541,559)
+    EXTRA/OFF    PERSON   pred 'Mark Thompson' (625,638)
+    EXTRA/OFF    PERSON   pred 'Emily Rodriguez' (1195,1210)
+    EXTRA/OFF    PERSON   pred 'Emily Rodriguez' (1835,1850)
+[legal] Text: Hello folks, I'm Daniel Bright , reaching out to this amazing community in hopes of getting some guidance on a rather sticky situation I 'm dealing with. My personal identifier is <ID_NUM> , just in case you need to look me up . Recently , I had a minor accident while making a delivery for my company from the warehouse located at <ADDRESS> and the customer is now claiming that I was negligent in my duties and is seeking compensation for the damages . From my perspective , I was simply doing my job and did nothing out of the ordinary , but I 'm worried that since the customer's property was damaged , I might be held liable . Here 's the thing : the customer wasn't even present when the accident happened , and the only witnesses were my colleagues who were riding with me in the truck . We 've already given our statements to our company 's HR department , and I 've CC'd info@bravocompany.io in case they need any additional information . You can also reach out to me via https://www.burton.biz/appauthor.html or contact Amelia Wilson at aw@bravocompany.io or call her at 0191.521.334 - 9121 if you need more details . I've been racking my brain trying to think of ways to prove I was n't at fault , but so far , I have n't come up with anything concrete. Has anyone out there dealt with a similar situation before ? Can anyone offer some advice on how to proceed ? I 'll make sure to follow up on any suggestions you may have on twitter @helpseeker123 or visit https://bravocompany.io/support . Thanks in advance for taking the time to read my question !  If you want to reach out to me directly, feel free to contact me at the warehouse location : 221 Baker Street , Apt 101 , Springdale, TX 75785 .
+    MISSED/OFF   URL      gold 'https://www.burton.biz/appauthor.html' (987,1024)
+    EXTRA/OFF    PERSON   pred 'Hello folks' (6,17)
+    EXTRA/OFF    EMAIL    pred 'info@bravocompany.io' (886,906)
+    EXTRA/OFF    PERSON   pred 'https://www.burton.biz/appauthor.html' (987,1024)
+    EXTRA/OFF    PERSON   pred 'Amelia Wilson' (1036,1049)
+    EXTRA/OFF    EMAIL    pred 'aw@bravocompany.io' (1053,1071)
+    EXTRA/OFF    PHONE    pred '0191.521.334 - 9121' (1087,1106)
+    EXTRA/OFF    PHONE    pred '75785' (1709,1714)
+[legal] I'm reaching out because I'm in a predicament and could really use some guidance from a trusted advisor. Currently, I'm involved in a contract dispute with a former business partner, and I'm not entirely sure how to navigate the situation while working from my home <ADDRESS> . We initially entered into a verbal agreement to work together on a construction project , but things started to go sideways when my partner began consistently showing up late to job sites , compromising the quality of work and putting the entire project timeline at risk. 
+
+ As Janice Carlson , I 've tried to address these issues with them directly via tasha01@hotmail.com , the problems persisted , and I eventually had to take matters into my own hands to ensure the project's completion . As a result , my partner is now accusing me of breach of contract , claiming that I overstepped my bounds and essentially took control of the project without their input . I 've tried to resolve this amicably by contacting them on 00592 - 84597 , but they're being unreasonable and refusing to budge . 
+
+ I 've already consulted with a lawyer, and they 've advised me to send a formal letter outlining the terms of our verbal agreement and the circumstances that led to me taking control of the project , which I plan to do after I post this on my website https://liu.com/main/tagregister.html . I'm worried that this could escalate the situation further , and I 'm not sure if I have a solid legal footing to stand on, especially given my <ID_NUM> status . 
+
+ I 've tried researching online , too , using my username <USERNAME> , but could n't find a straightforward answer . I came across an article by Olivia Rodriguez , olivia.rodriguez@example.com, at  https://blog.example.com , who talked about a similar situation that her friend faced , where she had to deal with a contractor that did n't meet deadlines . Her friend lived at Rue du Commerce 123 , 75000 Paris . It was helpful to see that I 'm not the only one who has had to deal with this issue . I 've also spoken to Amelia Brown , amelia.brown@example.com , 0044 - 12345678 , who recommended I seek the advice of a construction expert , Lucas Brooks, lucas.brooks@construction.com, who lives at 123 East Street , NY 10001 . 
+
+ Could someone please help me understand my rights and obligations under this verbal agreement, and what my next steps should be ? I 'd greatly appreciate any guidance on how to approach this situation without ending up in a prolonged and costly legal battle . You can reach me at meagan89@hernandez.net Thanks in advance for your time and expertise .
+    MISSED/OFF   URL      gold 'https://liu.com/main/tagregister.html' (1327,1364)
+    EXTRA/OFF    PHONE    pred '00592 - 84597' (1002,1015)
+    EXTRA/OFF    PERSON   pred 'Olivia Rodriguez , olivia.rodriguez@example.com' (1676,1723)
+    EXTRA/OFF    PHONE    pred ', 75000' (1927,1934)
+    EXTRA/OFF    PERSON   pred 'Amelia Brown , amelia.brown@example.com' (2051,2090)
+    EXTRA/OFF    PHONE    pred '0044 - 12345678' (2093,2108)
+    EXTRA/OFF    PERSON   pred 'Lucas Brooks' (2172,2184)
+    EXTRA/OFF    EMAIL    pred 'lucas.brooks@construction.com' (2186,2215)
+[legal] Text: Dear fellow lawyers and legal enthusiasts,
+
+I'm reaching out to inquire about a specific situation that has been weighing on my mind lately, from my georgetracy@gmail.com. I'm a software engineer, but I'm not looking for any technological assistance; instead, I'm in need of some guidance on a legal matter that has arisen on <ADDRESS> . 
+
+ I 've been a part -owner of a small startup for about five years now , and we 've recently been faced with a rather sticky situation . One of our co - founders has decided to abruptly leave the company, taking with him a significant amount of intellectual property and confidential information . 
+
+ As you can probably imagine , this has put us in a rather precarious position , and I 've been pretty stressed about it , all you can see on my https://dennis.net/wp-content/wp-contentfaq.html. We 're concerned about the potential misuse of this sensitive data and the impact it could have on our business 's reputation and operations . 
+
+ Up until this point , we've tried to resolve the matter amicably by reaching out to the departing co - founder and asking him to return the stolen property . Unfortunately , he 's been uncooperative and has refused to comply with our requests . You can reach me at 001-822-778-2489x63834 if you need more information . 
+
+ I 've done some research and understand that we may have grounds for a legal claim , but I 'm not entirely sure where to start or how to proceed , as it 's mentioned on my <USERNAME>'s profile . That 's where I 'm hoping you can lend a hand , as a legal expert in my network, you can find my details on https://morgan.net/mainmain.htm. 
+
+ Could you kindly offer some advice on the best course of action to take in this situation , and please send your answers to briannasmith@hotmail.com, attention to Crystal Whitehead ? Are there any specific legal remedies or actions we could take to prevent further damage and protect our business , which is fully described on https://www.anderson.info/categories/searchregister.htm ? 
+
+My friend Diana Ross from https://example.com is also concerned about this situation . You can reach her at +11.900 - 221 0099 , email : dianaross@example.com . She is an expert in intellectual property law and did her master 's from Harvard University with an identifier of 2021- 04 - AL001 . According to his neighbor, John Smith, you can find more details about her on https://linkedin.com/in/dianaross19 . 
+
+ I 'm grateful for any guidance or insights you can provide , and I appreciate your time in advance , John Russell , <ID_NUM> . 
+    MISSED/OFF   URL      gold 'https://dennis.net/wp-content/wp-contentfaq.html' (790,838)
+    MISSED/OFF   URL      gold 'https://morgan.net/mainmain.htm' (1611,1642)
+    EXTRA/OFF    URL      pred 'https://dennis.net/wp-content/wp-contentfaq.html.' (790,839)
+    EXTRA/OFF    URL      pred 'https://morgan.net/mainmain.htm.' (1611,1643)
+    EXTRA/OFF    PERSON   pred 'Diana Ross' (2044,2054)
+    EXTRA/OFF    PHONE    pred '+11.900 - 221 0099' (2142,2160)
+    EXTRA/OFF    EMAIL    pred 'dianaross@example.com' (2171,2192)
+    EXTRA/OFF    PERSON   pred 'John Smith' (2355,2365)
+[legal] Text: I am Matthew Gomez , reaching out for some legal guidance and I would greatly appreciate any input or advice that you can offer . I recently organized an art competition for middle school students in my local community , and now I 'm facing a bit of a sticky situation . The competition was an open - call event, and students from various schools participated . The contest consisted of three rounds , with a panel of judges selecting the top three winners in each round . 
+
+What happened is that one of the participant 's parents has been accusing me of unfair treatment towards their child , claiming that the judging process was biased and that their child 's artwork was much better than the ones that were selected as winners . The parent has been sending me long , aggressive emails to uowens@gmail.com , demanding that I disclose the judging criteria and the identities of the judges . 
+
+Up until this point , I have tried to diplomatically respond to the parent , explaining the judging process and the criteria that were used to evaluate the artwork . I have also offered to provide the parent with a detailed breakdown of the scores , although I have not disclosed the identities of the judges . Our conversation is happening over the web on http://www.wright.net/categoriesterms.php , since that 's where I initially posted about the competition . As I was reading through some legal advice on [ http://www.legaladvice.com](http://www.legaladvice.com ), I came across a helpful article by Sophia Patterson . 
+
+As the organizer of the event , I have a signed agreement with the participating schools , and the terms and conditions of this agreement can be found on my website , accessible through this https://www.wright-leblanc.info/categoriessearch.htm . I have also provided a registration form on the same website , where students submitted their artworks . The form requires students to agree to the terms and conditions , which include a clause stating that the judges ' decisions are final and binding . To get some more insights , I contacted Rachel Harris , who works at a local law firm , via her email at rharris@smlawfirm.org . 
+
+However , the parent continues to press the issue , and I 'm starting to feel a bit overwhelmed . I'm worried that this could escalate into something more serious , and I 'm not sure how to handle it . If anyone needs to contact me directly , they can reach me at +1-910-980-1326 . I'm available to chat from 9 am to 5 pm , Monday through Friday , and my office is located at <ADDRESS> . 
+
+ In the meantime, I also consulted with Olivia Lee , an expert in art competitions , who often shares her thoughts on her blog at [ http://www.olivialee.com](http://www.olivialee.com ) . She provided me with some valuable insights that I will be considering moving forward . I 'm still worried about the situation , and I would appreciate any guidance or advice you can offer . Additionally , my lawyer's contact information is <ID_NUM> for your reference . You can find more information about the contest at <ADDRESS> , where I live . 
+    MISSED/OFF   URL      gold 'http://www.wright.net/categoriesterms.php' (1258,1299)
+    EXTRA/OFF    URL      pred 'http://www.legaladvice.com' (1413,1439)
+    EXTRA/OFF    URL      pred 'http://www.legaladvice.com' (1441,1467)
+    EXTRA/OFF    PERSON   pred 'Sophia Patterson' (1506,1522)
+    EXTRA/OFF    PERSON   pred 'Rachel Harris' (2067,2080)
+    EXTRA/OFF    EMAIL    pred 'rharris@smlawfirm.org' (2132,2153)
+    EXTRA/OFF    PERSON   pred 'Olivia Lee' (2588,2598)
+[legal] I'm reaching out for some guidance on a rather complicated issue I'm currently facing. I'm a software engineer by trade, and about 6 months ago I was approached by a small startup that wanted to hire me, <USERNAME>, as a freelancer for a project at my personal address <ADDRESS> . I agreed , and we negotiated a contract that outlined the scope of work , payment terms , and a pretty standard non - disclosure agreement . 
+
+ Fast forward to today, and the project has more or less been put on hold due to some unforeseen circumstances on their end . The issue is that they 've been consistently slow to pay me for the work I 've done so far , and it 's getting to the point where I 'm starting to get a bit anxious about whether I 'll ever see the full amount I 'm owed . I 've tried to get in touch with them through my personal email kbarrera@smith-myers.info , but so far no response . I've even tried reaching them at 268-272-3430x9805 , but no luck . 
+
+ To be honest , I 've been a bit lenient up until this point because I genuinely want to see the project succeed , but it 's getting to a point where I need to take a harder stance . I 've already sent them a few polite emails reminding them of the outstanding balance , and one of their colleagues , Rachel, cc'd her manager , kateřina, at kateřina@novasoft.com , who hasn't responded yet . I've also tried reaching out to their sales department at sales@novasoft.com . My other clients , like sophia.duarte@basetech.com , can vouch for my professionalism . 
+
+I 've tried to be understanding and accommodating, but I 'm starting to feel like I 'm being taken advantage of . I 'm worried that if I push too hard, they 'll just terminate the contract and leave me high and dry . On the other hand , I don't want to just let it slide and potentially lose thousands of dollars . I 'm worried about the reputation of my personal brand , especially since I promote my services under <ID_NUM> , so I 'm willing to take this to court if necessary . I 'd greatly appreciate some advice on how to navigate this situation . What are my rights as a freelancer in this scenario ? Are there any legal avenues I can take to try and recover the outstanding debt ? I 'd consult with my friend , Alex , who has some experience with similar cases, but he 's currently on vacation and only checks his emails at alex.smith@live.com .  Any guidance or wisdom would be greatly appreciated. Thanks in advance for your time .
+
+ You can check out my former colleague, Olivia 's , website novasoft.com/team/olivia-garcia , where she has shared some valuable insights on freelancing . 
+    EXTRA/OFF    PERSON   pred 'Rachel' (1259,1265)
+    EXTRA/OFF    PERSON   pred 'kateřina' (1286,1294)
+    EXTRA/OFF    EMAIL    pred 'kateřina@novasoft.com' (1299,1320)
+    EXTRA/OFF    EMAIL    pred 'sales@novasoft.com' (1408,1426)
+    EXTRA/OFF    EMAIL    pred 'sophia.duarte@basetech.com' (1453,1479)
+    EXTRA/OFF    PERSON   pred 'Alex' (2237,2241)
+    EXTRA/OFF    EMAIL    pred 'alex.smith@live.com' (2350,2369)
+    EXTRA/OFF    PERSON   pred "Olivia 's" (2501,2510)

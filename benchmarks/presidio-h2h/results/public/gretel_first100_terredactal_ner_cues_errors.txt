@@ -1,0 +1,228 @@
+# terredactal-ner-cues-first100: every PERSON/LOCATION gold span not reproduced exactly (MISSED/OFF) and every prediction that is not an exact gold span (EXTRA/OFF), per sentence. A boundary difference shows as one of each.
+[sample] **Matthew Brown-Benson (MRN-712075, DOB: 1942-03-08)**
+- Lisinopril 20mg, Daily, Dr. Smith
+- Metformin 500mg, Twice Daily, Dr. Johnson
+- Atorvastatin 20mg, Nightly, Dr. Smith
+    EXTRA/OFF    PERSON   pred 'Smith' (85,90)
+    EXTRA/OFF    PERSON   pred 'Johnson' (127,134)
+    EXTRA/OFF    PERSON   pred 'Smith' (169,174)
+[sample] 1994-05-28 04:24:39, LIC-E2882490, 159.82.95.255, pradhan27, 2011-02-28 20:17:21
+    EXTRA/OFF    PERSON   pred 'pradhan27' (50,59)
+[sample] Medication List for MRN-835415, DOB: 1972-12-28, Phone: 0116 4960645, Address: Suite 576, Dillon Station, Underwoodton
+    MISSED/OFF   PHONE    gold '0116 4960645' (56,68)
+[sample] Applicant, born on 1916-11-02, SSN ZZ 42 26 54 T, Medical Record Number MED37209288.
+    MISSED/OFF   US_SSN   gold 'ZZ 42 26 54 T' (35,48)
+[sample] Policyholder: John Doe, Date of Birth: 1943-06-30, Social Security Number: 386 025 449, Address: 196 Amanda Harbor, Georgemouth, NH Finland
+    MISSED/OFF   US_SSN   gold '386 025 449' (75,86)
+    EXTRA/OFF    PERSON   pred 'John Doe' (14,22)
+[sample] **Passport Number: 123456789**
+**Full Name:** [Not specified]
+**Date of Birth:** 1947-08-16
+**Country:** People's Republic of China
+    MISSED/OFF   LOCATION gold "People's Republic of China" (105,131)
+[sample] **Use Case: Patient Record Access**
+
+**Actors:** Patient, Healthcare Provider, System Administrator
+
+**Preconditions:** The patient is registered in the system. The healthcare provider is authenticated.
+
+**Main Flow:**
+1. The patient logs in using their medical record number (S3098044).
+2. The system verifies the medical record number.
+3. The patient requests access to their medical records.
+4. The system retrieves and displays the patient's medical records, including the medical record number (MED63431649), date of birth (1982-02-27), and associated credit card number (2294-7925-0537-).
+5. The healthcare provider reviews the patient's records via the system's IP address (6.181.17.7).
+    MISSED/OFF   CREDIT_CARD gold '2294-7925-0537-' (577,592)
+[sample] **Property Tax Statement**
+
+**Property:** 15582 Carla Trail, Apt. 4695, West Molly, L2G 7E7
+**Assessed Value:** $250,000
+**Tax Rate:** 1.5%
+**Total Taxes Due:** $3,750
+**Payment Deadline:** December 31, 2023
+**Payment Reference:** ZZ 852359 T
+    MISSED/OFF   LOCATION gold 'West Molly' (72,82)
+    MISSED/OFF   US_SSN   gold 'ZZ 852359 T' (231,242)
+[sample] Promotion Details for ECOM-876321: Starts 2023-01-01, ends 2023-12-31, 20% discount on products. Contact youngvanessa@example.com or +1-698-382-8271x3450 for more info. Deliveries to 950 Sridhar Circle, 959756, Shimoga.
+    MISSED/OFF   PHONE    gold '+1-698-382-8271x3450' (133,153)
+    EXTRA/OFF    PHONE    pred '+1-698-382-8271' (133,148)
+[sample] Incident Report: On 2022-01-15 at 14:30, a suspicious vehicle with license plate Y79980748 was observed near the restricted area. The vehicle was occupied by an individual with SSN ZZ 764424 T. Medical assistance was requested under MRN-582489.
+    MISSED/OFF   US_SSN   gold 'ZZ 764424 T' (181,192)
+    EXTRA/OFF    LOCATION pred 'restricted area' (113,128)
+[sample] **Direct Debit Mandate**
+
+I, Mx. Sergio Richards, residing at 8097 Willis Fall Apt. 514, South Elizabeth, Ohio 58482, Trinidad and Tobago, hereby authorize my bank to collect payments from my account number B92825487080 starting from 1989.08.10.
+    MISSED/OFF   PERSON   gold 'Mx. Sergio Richards' (29,48)
+    EXTRA/OFF    PERSON   pred 'Sergio Richards' (33,48)
+[sample] **Training Record**
+
+**Employee ID:** W1929810
+**Name:** Crystal Murphy
+**Date of Birth:** 1963-05-31
+
+**Training History:**
+
+- **Course:** Diversity & Inclusion in the Workplace
+  **Date:** 2021-03-15
+  **Instructor:** Linda Clark
+  **Completion Status:** Completed
+
+- **Course:** Data Protection and Security Awareness
+  **Date:** 2020-09-22
+  **Instructor:** John Doe
+  **Completion Status:** Completed
+    MISSED/OFF   PERSON   gold 'Clark' (226,231)
+    EXTRA/OFF    PERSON   pred 'Linda Clark' (220,231)
+[sample] Runway 12/30, 2,743 meters long, intersects taxiway Alpha at coordinates 56.553299, -26.524318.
+    EXTRA/OFF    LOCATION pred 'taxiway Alpha' (44,57)
+    EXTRA/OFF    LOCATION pred '56.553299, -26.524318' (73,94)
+[sample] **LOAN AGREEMENT**
+
+This Loan Agreement is made and entered into as of January 1, 2023, by and between Emily Thomas-Burns, a citizen of the United States with Social Security Number 401-52-0937, residing at 369 Andrew Trafficway, North Justinstad (hereinafter "Borrower"), and Carter-Adams, a citizen of the United States with Social Security Number 475-43-0359 (hereinafter "Lender").
+
+**LOAN DETAILS**
+
+- Loan Amount: $500,000.00
+- Interest Rate: 5.5% per annum
+- Repayment Schedule: Monthly installments of $2,800.00, due on the 1st day of each month, commencing on February 1, 2023
+    MISSED/OFF   PERSON   gold 'Carter-Adams' (277,289)
+    EXTRA/OFF    LOCATION pred 'United States' (140,153)
+    EXTRA/OFF    LOCATION pred 'United States' (308,321)
+[sample] Our mailing address is 859 Patrick Lookout, Caseshire, Australian Capital Territory. You can reach our Director, Wishi Morar, at hubbardstanley@example.com.
+    MISSED/OFF   PERSON   gold ' Wishi Morar' (112,124)
+    EXTRA/OFF    PERSON   pred 'Wishi Morar' (113,124)
+[sample] Zoning Map for West Billyside (IP5M 2BW) and Billport (143909) at coordinate -80.0043935,-50.664581.
+    MISSED/OFF   LOCATION gold 'Billport' (45,53)
+    EXTRA/OFF    PERSON   pred 'Billport' (45,53)
+[sample] IPv4 Address: 24.29.31.210, Device ID: 481121602586282, Medical Record: MRN-800164, Employee ID: EMP618453.
+    EXTRA/OFF    PERSON   pred 'EMP618453' (97,106)
+[sample] Incident Report: On 2023-03-15 at 14:30, a collision occurred at the intersection of Main St and Elm Ave. Vehicle involved: T36-8207-466-26. Driver's DOB: 1929-06-19. Injuries reported, MRN: MRN-392614. Contact: +910228585132 for details.
+    EXTRA/OFF    LOCATION pred 'Main St' (85,92)
+    EXTRA/OFF    LOCATION pred 'Elm Ave' (97,104)
+[sample] Project ID: 3773-8907-9853-833. Objective: Develop a secure patient record management system. Scope: Integration of SSNs (ZZ169554T, 276-81-0399) and medical record numbers (MED23334329, MRN-800239) for accurate patient identification. Deliverables: A robust, HIPAA-compliant software solution. Tasks: Data mapping, API development, security audits. Milestones: Q1 2024 - System design completion; Q2 2024 - Integration testing; Q3 2024 - System deployment. Resources: Dedicated team of 10 developers (EMP812764, EMP812765, etc.).
+    MISSED/OFF   CREDIT_CARD gold '3773-8907-9853-833' (12,30)
+    MISSED/OFF   US_SSN   gold 'ZZ169554T' (122,131)
+    EXTRA/OFF    PERSON   pred 'EMP812765' (513,522)
+[sample] Distributor agrees to pay Producer, a company with principal place of business at 12345 Finley St, Joan Finley-Gross, SSN ZZ 32 90 72 T, a bank routing number of 988979633, within 30 days of delivery of the media content.
+    MISSED/OFF   US_SSN   gold 'ZZ 32 90 72 T' (122,135)
+[sample] Participants must be at least 18 years old, with a date of birth on or before 1954-09-02, and have a valid medical record number (MRN-66884) and unique identifier (ZZ 039479 T). Contact information should be updated if there are any changes to the email address (ssathe@example.com).
+    MISSED/OFF   US_SSN   gold 'ZZ 039479 T' (164,175)
+[sample] **Cargo Manifest**
+- **Shipment ID**: Io-41626
+- **Carrier**: ABC Logistics
+- **Origin**: New York, USA
+- **Destination**: London, UK
+- **Date of Shipment**: 1995-07-18
+- **License Plate**: 90-761967-20
+- **Package Count**: 10
+- **Weight**: 500 kg
+- **Dimensions**: 120 cm x 80 cm x 60 cm
+- **Items**:
+  - **Description**: Medical Supplies
+  - **Quantity**: 10 boxes
+  - **Value**: $5,000
+- **Hazardous Materials**: None
+- **Customer ID**: MRN-632912
+    EXTRA/OFF    LOCATION pred 'New York' (90,98)
+    EXTRA/OFF    LOCATION pred 'USA' (100,103)
+    EXTRA/OFF    LOCATION pred 'London' (123,129)
+    EXTRA/OFF    LOCATION pred 'UK' (131,133)
+[sample] **Incident Report**
+
+- **Date/Time of Incident**: 07 Feb 2022 03:20:07
+- **Affected System**: 99.91.3.152
+- **Impacted Data**: Medical records (MRN-551097)
+- **Employee Involved**: EMP7471
+- **Response Actions**: System isolated, data integrity check initiated
+- **Lessons Learned**: Implement stricter access controls for medical records
+    EXTRA/OFF    PERSON   pred 'EMP7471' (181,188)
+[sample] **Vaccination Record**
+
+| Patient Name | Date of Birth | Vaccine Type | Date Administered | Provider Signature |
+|---|---|---|---|---|
+| Martyn Lamb-Haynes | 1963-04-13 | MMR | 2022-10-15 | Dr. Anthony Taylor |
+| **MRN-284940** | **Karenshire** |
+    MISSED/OFF   PERSON   gold 'Dr. Anthony Taylor' (190,208)
+    EXTRA/OFF    PERSON   pred 'Anthony Taylor' (194,208)
+[sample] **Imaging Order for Maurice Randall-Pickering**
+- **Patient ID:** MED8794207
+- **Address:** 839 Suresh Street, Rampur, Uttarakhand
+- **Ordered Exam:** Chest X-ray
+- **Referring Physician:** Dr. Garcia, 7949 Garcia Haven, Gonzalezland
+    EXTRA/OFF    PERSON   pred 'Garcia' (194,200)
+[sample] **CUSTOMER AGREEMENT**
+
+THIS AGREEMENT is made and entered into on February 21, 2023, by and between Little Inc (hereinafter "Service Provider") and Kar LLC (hereinafter "Customer").
+
+Service Provider agrees to provide financial services to Customer, including but not limited to, credit card processing using the card number 30162967743354.
+
+Customer agrees to pay Service Provider a fee of 2.9% of each transaction processed, plus a monthly fee of $20.00.
+
+This Agreement may be terminated by either party upon thirty (30) days' written notice.
+
+Customer's Social Security Numbers are 055 628 820 and 274-01-4244. Customer's date of birth is 1945-02-21.
+    MISSED/OFF   US_SSN   gold '055 628 820' (587,598)
+[sample] Subject's Social Security Numbers: 522-25-8195, ZZ 45 05 74 T. Date of Birth: 2011-06-02. Medical Record Numbers: F2438543, MRN-606766. License Plate: X65240693.
+    MISSED/OFF   US_SSN   gold 'ZZ 45 05 74 T' (48,61)
+[sample] Feedback submitted by Timothy Anderson (ggoodwin@example.net, 06535550310) on service P698628.
+    MISSED/OFF   PHONE    gold '06535550310' (62,73)
+[sample] **Voucher for Service Redemption**
+
+**Customer ID:** B-385424-S
+**Medical Record Numbers:** U7500302, S8438829
+**Date of Birth:** 1978-04-23
+**Credit Card Number:** 4953-7144-3145-4459
+
+**Redemption Instructions:** Present this voucher and valid ID at check-in.
+    MISSED/OFF   CREDIT_CARD gold '4953-7144-3145-4459' (165,184)
+[sample] Purchased product with ID C327-4490-95. Contact me via CID-171200 or melanie32@example.net. Born on 1973-06-23. Phone number is 0117 4960561.
+    MISSED/OFF   PHONE    gold '0117 4960561' (128,140)
+[sample] Please contact our Customer Service at (920) 578-6137 or Hitesh Brahmbhatt-Nadig at 9483021324 for any billing inquiries regarding account ZZ 022462 T at 615 Gara Circle, Apt. 86/288.
+    MISSED/OFF   PHONE    gold '9483021324' (84,94)
+    MISSED/OFF   US_SSN   gold 'ZZ 022462 T' (139,150)
+[sample] Our Spring Sale is now live! Enjoy 20% off all applicable categories from 2024-03-11 to 2024-04-11. Valid for customer ID C698-3683-40, contact us at (923) 314-7693 x031 or williamratti@example.net for details.
+    MISSED/OFF   PHONE    gold '(923) 314-7693 x031' (150,169)
+    EXTRA/OFF    PHONE    pred '(923) 314-7693' (150,164)
+[sample] In case of a cybersecurity incident, contact our emergency response team at 06464068035 or 1-946-002-9124. For backup retrieval, reach out to our data recovery specialist at oherrera@example.org. If you need to verify your identity, use the medical record number MRN-4735 or social security number 233-96-3853.
+    MISSED/OFF   PHONE    gold '06464068035' (76,87)
+    MISSED/OFF   PHONE    gold '1-946-002-9124' (91,105)
+[sample] **Confidentiality Obligations:**
+
+The Disclosing Party agrees to keep confidential all Non-Public Information disclosed by the Receiving Party, including but not limited to, credit card numbers 3403 9135 1844 558 and 38840158699327, medical record numbers MED29793091 and W4417891, dates of birth 2019-01-24 and 1924-11-30, and employee ID M4717331.
+    MISSED/OFF   CREDIT_CARD gold '3403 9135 1844 558' (194,212)
+[sample] Incident occurred on 1969-10-22 involving vessel with license plate UB63967111, SSN ZZ 736514 T.
+    MISSED/OFF   US_SSN   gold 'ZZ 736514 T' (84,95)
+[sample] **I, Lopez-Wall, born on 1945-05-22, appoint Brandon, born on 1944-10-23, as my healthcare agent with SSN 072 588 668.**
+    MISSED/OFF   PERSON   gold 'Lopez-Wall' (5,15)
+    MISSED/OFF   US_SSN   gold '072 588 668' (106,117)
+[sample] **ORDER**
+Case Name: Doe v. Smith
+Case Number: 123-456-7890
+Parties Involved: John Doe, Plaintiff; Jane Smith, Defendant
+Date: 2001.11.30
+Decision: The motion to dismiss is hereby granted.
+    EXTRA/OFF    PERSON   pred 'John Doe' (78,86)
+    EXTRA/OFF    PERSON   pred 'Jane Smith' (99,109)
+[sample] Date of Birth: 2014-04-09, Email: daniellindsey@example.org, Last Name: Pineda-Nelson, Postcode: G66 5EG, First Name: Dennis, Last Name: Bajwa, First Name: Lori
+    MISSED/OFF   PERSON   gold 'Pineda-Nelson' (72,85)
+    MISSED/OFF   PERSON   gold 'Dennis' (118,124)
+    MISSED/OFF   PERSON   gold 'Bajwa' (137,142)
+    MISSED/OFF   PERSON   gold 'Lori' (156,160)
+[sample] Bill of Lading No. 5954 5996, dated 1930-06-24, for shipment from 81 Reynolds route, Flat 83o.
+    MISSED/OFF   PHONE    gold '5954 5996' (19,28)
+[sample] Melanie Carson, SSN ZZ 347698 T, Medical Record Number MED29558661, hereby establishes a Charitable Gift Annuity with our non-profit charity.
+    MISSED/OFF   US_SSN   gold 'ZZ 347698 T' (20,31)
+[sample] Under Section 4.2, the drug substance was manufactured by employee Pe-27493 using equipment registered under license plate AJ68665836. The manufacturing process was initiated on 1955-10-21, as recorded in medical records MRN-792178 and MRN-895349.
+    EXTRA/OFF    PERSON   pred 'Pe-27493' (67,75)
+[sample] **Death Certificate**
+- **Name**: Matthew Hunt
+- **Date of Birth**: 1970-11-30
+- **Date and Time of Death**: 2023-03-15, 04:32 AM
+- **Cause of Death**: Natural Causes
+- **Attending Physician**: Dr. A. Smith
+    EXTRA/OFF    PERSON   pred 'A. Smith' (198,206)
+[sample] **NON-DISCLOSURE AGREEMENT**
+
+This NDA is entered into on 2023-07-19 between Megan Long, born on 1990-07-28, and the other party (collectively, "Parties"). Megan can be reached at H.No. 966, Madan Chowk, and via phone at (372)840-4053x9357. The other party's contact details are 7362546159.
+    MISSED/OFF   PHONE    gold '(372)840-4053x9357' (221,239)
+    MISSED/OFF   PHONE    gold '7362546159' (279,289)

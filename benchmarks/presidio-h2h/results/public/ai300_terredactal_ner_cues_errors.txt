@@ -1,0 +1,1900 @@
+# terredactal-ner-cues: every PERSON/LOCATION gold span not reproduced exactly (MISSED/OFF) and every prediction that is not an exact gold span (EXTRA/OFF), per sentence. A boundary difference shows as one of each.
+[sample] /li>
+                <li>Location: 883, Coors Boulevard Southwest, Albuquerque Valley Gardens, NM, 87121-7207</li>
+                <li>Secondary Address: Floor 269</li>
+                <li>Password: \%L2&lt;aYVg3^0</li>
+                <li>Check-in Time: 09:25</li>
+            </ul>
+        </li>
+        <li>
+            <h2>VOLUNTEER B</h2>
+            <ul>
+                <li>Email: C@tutanota.com</li>
+   
+    MISSED/OFF   LOCATION gold 'Albuquerque Valley Gardens' (67,93)
+    MISSED/OFF   LOCATION gold 'NM' (95,97)
+[sample] :
+- Title: Fr
+- Given Name: Théotime
+- Second Given Name: Kazuhiro
+- Last Name: Pirvu
+- Second Last Name: Wolke
+- Email: 68TKPW@hotmail.com
+- Social Security Number: 294.454.3925
+- Driver's License: THÉOT 907103 TK 452
+- Passport Number: 486324061
+- Country: United Kingdom
+- Building Number: 896
+- Street: Holme Island
+- City: Grange-over-Sands
+- State: ENG
+- Postcode: LA11
+- Time of Assessment: 04:52:25
+
+Psychiatrist Information
+    MISSED/OFF   PERSON   gold 'Pirvu' (80,85)
+    MISSED/OFF   PERSON   gold 'Wolke' (106,111)
+    EXTRA/OFF    PHONE    pred '294.454.3925' (166,178)
+[sample] **Couselo**
+Participant's First Name: **-**
+Participant's Social Security Number: **007-85-9854**
+Participant's ID Card Number: **795052930455**
+Participant's Username: **wkbknzp7046**
+Participant's Time in Program: **03**
+Participant's Title: **Admiral**
+Participant's Gender: **Other**
+Participant's Password: **I23tf'Q%~F'**
+
+---
+
+*Please share your detailed feedback on your mentorship program experience.*
+
+---
+
+Location: **[31.892, -96.265]**
+Date: **DATE_BG(07/04/2040**
+    EXTRA/OFF    PERSON   pred 'Couselo' (2,9)
+[sample] Subject: Important Notice Regarding Health Platform Comments
+
+Dear Users,
+
+We are reaching out to inform you about the latest health communication update on our platform. Your feedback and comments play a crucial role in shaping the healthcare information available to our community. Let's take a moment to thank everyone for their active participation and valuable contributi
+    EXTRA/OFF    PERSON   pred 'Users' (67,72)
+[sample] ```
+Privacy Training Log Activities and Attendance  
+Date: 25th October 2001  
+Location: 877, Whitehead Road, Hillsboro, MO, 63050  
+
+Participant A:  
+- Title: Miss  
+- Social Security Number: 252 09 2037  
+- ID Card: 92065986906223  
+- Driver's License: J926835060864  
+- Passport: 511577168  
+- Phone Number: +1-47.375.6127  
+- Country: US  
+- Secondary Address: Townhouse 622  
+- IP Address: 55.111.148.162  
+- Time of Training: 5:27am  
+
+Participant B:  
+- Social Security Number: 5
+    MISSED/OFF   LOCATION gold 'Hillsboro' (110,119)
+    MISSED/OFF   LOCATION gold 'MO' (121,123)
+    MISSED/OFF   LOCATION gold 'US' (339,341)
+[sample] **Parental Consent for Field Trip**
+
+I, **Aydemir Atharva**, the parent/guardian of the child named **Aydemir Atharva**, hereby give my consent for him to participate in the field trip organized by the school on **10:11**, meeting point at **Lutterworth Road**, on **September 27th, 2009**.
+
+**Child's Information:**
+- **Sex:** **M**
+- **Email:** **22aydemir@yahoo.com**
+- **Social Security Number:** **392.818.5841**
+- **Driver's License:** **AYDEM 911221 AA 788**
+- **Passport Num
+    EXTRA/OFF    PHONE    pred '392.818.5841' (403,415)
+[sample] Online Meeting Chat in the Employment Law Platform:
+
+10 - NIR - 13th April 2011
+
+1.02.08.24433.356.88: Good afternoon, everyone! I hope you are all doing well today. Shall we begin discussing the new employment regulations proposed by the government at this 1 PM?
+
+146.971.6261: Hello, thank you for initiating this conversation. I believe it is crucial to address these changes promp
+    MISSED/OFF   LOCATION gold 'NIR' (58,61)
+[sample] umber: 491161184
+   - Country: United States
+   - Address: 77 Street: Cooks Lane
+   - City: Nicholasville State: KY
+   - Zip Code: 40356-8977
+   - Time Zone: 21:56:43
+
+2. Member B - Last Name: Guggi
+   - Sex: O
+   - Social Security Number: 016-94-3498
+   - ID Card Number: 4364870947
+   - Driver's License: I2643761
+   - Passport Number: 930022936
+   - Country: US
+   - Address: 413 Street: Spring Lake Drive
+   - City: Harrodsburg State: KY
+   - Zip Code: 40330
+   - Time: 8:05 P
+    MISSED/OFF   LOCATION gold 'Nicholasville' (92,105)
+    MISSED/OFF   LOCATION gold 'KY' (113,115)
+    MISSED/OFF   PERSON   gold 'Guggi' (193,198)
+    MISSED/OFF   LOCATION gold 'US' (362,364)
+    MISSED/OFF   LOCATION gold 'Harrodsburg' (420,431)
+[sample] The psychoeducation session will involve the following individuals:
+
+- Participant with P1998 who holds the AMBAS903038AL482. 
+- Participant with 75KC25 who possesses the 086335487.
+- Participant with DDd and the DROSI 752202 DD 792.
+- Participant with F1956 and the FILAD-506246-9-299.
+- Participant with 6botan wh
+    EXTRA/OFF    PERSON   pred 'P1998' (88,93)
+    EXTRA/OFF    PERSON   pred 'F1956' (253,258)
+[sample] Monitor and regulate human activities in and around critical habitats to minimize negative impacts on biodiversity.
+10. **027958509**: Conduct regular reviews and updates of the Habitat Conservation Plan to ensure its effectiveness in protecting and conserving critical habitats.
+
+This comprehensive plan aims to uphold legal standards in biodiversity and conservation law, safeguarding the natural heritage for future generations.
+    EXTRA/OFF    LOCATION pred 'critical habitats' (52,69)
+    EXTRA/OFF    LOCATION pred 'critical habitats' (261,278)
+[sample] ssword:** C0$N@u;x!Z?}  
+**Study Time:** 1:13 PM
+
+---
+
+**Candidate:**
+
+**Sex:** Male  
+**Email:** TFLG@yahoo.com  
+**Social Security Number:** 3935802819  
+**Driver's License:** THANA710157TF811  
+**Telephone:** +759.650.344.7592  
+**Country:** GB  
+**Building:** 77  
+**Street:** Kelmarsh Road  
+**City:** Market Harborough  
+**State:** ENG  
+**Postcode:** LE16  
+**Password:** =f7?pT  
+**Study Time:** 18
+
+---
+
+**Study Plan Timeline:**
+
+- **Initial Preparation:** Begin study at 3 
+    MISSED/OFF   LOCATION gold 'GB' (245,247)
+    MISSED/OFF   LOCATION gold 'ENG' (338,341)
+[sample]  United States
+   - Building Number: 486
+
+2. Username: Konradshof, Waxweiler, Rheinland-Pfalz, 54649
+   - Gender: Female
+   - Country: Deutschland
+   - Building Number: 265
+
+3. Username: County Road 5 Northwest, Albion, MN, 55302
+   - Gender: Male
+   - Country: US
+   - Building Number: 82
+
+4. Username: Tweede Zijweg, De Ronde Venen, Utrecht, 3643 PW
+   - Gender: Masculine
+   - Country: Nederland
+   - Building Number: 122
+
+5. Username: Strada Olcenengo, Vercelli, Piemonte, 13100
+   
+    MISSED/OFF   LOCATION gold 'Waxweiler' (67,76)
+    MISSED/OFF   LOCATION gold 'Rheinland-Pfalz' (78,93)
+    MISSED/OFF   LOCATION gold 'Deutschland' (135,146)
+    MISSED/OFF   LOCATION gold 'Albion' (212,218)
+    MISSED/OFF   LOCATION gold 'MN' (220,222)
+    MISSED/OFF   LOCATION gold 'US' (262,264)
+    MISSED/OFF   LOCATION gold 'De Ronde Venen' (319,333)
+    MISSED/OFF   LOCATION gold 'Utrecht' (335,342)
+    MISSED/OFF   LOCATION gold 'Nederland' (389,398)
+    MISSED/OFF   LOCATION gold 'Vercelli' (457,465)
+    MISSED/OFF   LOCATION gold 'Piemonte' (467,475)
+[sample] ne19@tutanota.com",
+			"third_party_social_number": "246-75-2611",
+			"third_party_passport": "278904960",
+			"third_party_ip": "136.161.34.110",
+			"third_party_password": "Ose7]L-6",
+			"third_party_time": "00:42",
+			"third_party_last_name1": "Salomie",
+			"third_party_last_name2": "Brescakovic"
+		},
+		"background": {
+			"agreement_date": "29/07/1984"
+		}
+	}
+}
+    MISSED/OFF   PERSON   gold 'Brescakovic' (287,298)
+    EXTRA/OFF    EMAIL    pred 'ne19@tutanota.com' (0,17)
+[sample]        "data":{
+                  "ID Number":"[MB69958XK]",
+                  "Telephone":"[00059-87579 ]",
+                  "Location":{
+                     "Country":"[United Kingdom]",
+                     "Building":"[263]",
+                     "Street":"[Deadmantree Hill]",
+                     "City":"[Lewes Cooksbridge]",
+                     "State":"[ENG]",
+                     "Postcode":"[BN8 4SU]",
+                     "Secondary Address":""
+                  },
+       
+    MISSED/OFF   PHONE    gold '00059-87579 ' (93,105)
+    MISSED/OFF   LOCATION gold 'ENG' (366,369)
+[sample]  95361-8429, Villa 687"
+          }
+        ]
+      },
+      "Step3": {
+        "Description": "Following the assessments, tailored mental health interventions will be provided to promote resilience and foster recovery.",
+        "Individuals": [
+          {
+            "Location": "404, Atlantic Avenue, Lynwood, CA, 90262"
+          },
+          {
+            "Location": "352, West Prather Road, Ellettsville, IN, 47429-9504, Unit 76"
+          }
+        ]
+      }
+    }
+  }
+}
+    MISSED/OFF   LOCATION gold 'Lynwood' (306,313)
+    MISSED/OFF   LOCATION gold 'CA' (315,317)
+    MISSED/OFF   LOCATION gold 'Ellettsville' (400,412)
+    MISSED/OFF   LOCATION gold 'IN' (414,416)
+[sample] 78.18.146.174</ip_address>
+            <time_of_visit>12:01</time_of_visit>
+            <name>
+                <given_name1>Nurgül</given_name1>
+                <last_name1>Prietzel</last_name1>
+            </name>
+        </personal_information>
+    </patient>
+    
+    <patient>
+        <personal_information>
+            <sex>M</sex>
+            <title>King</title>
+            <birth_date>January/64</birth_date>
+            <identifications>
+                <driver_licen
+    MISSED/OFF   PERSON   gold 'Prietzel' (173,181)
+    EXTRA/OFF    IP_ADDRESS pred '78.18.146.174' (0,13)
+[sample]  LASTNAME2: Fic
+  - Ballot3:
+      SEX: Masculine
+      TITLE: Chief
+      BOD: June 23rd, 1965
+      SOCIALNUMBER: 332993357
+      DRIVERLICENSE: Q191108436355
+      COUNTRY: US
+      BUILDING: 12
+      STREET: West Babcock Road
+      CITY: Madison
+      STATE: IN
+      POSTCODE: 47125-8708
+      SECADDRESS: Lodge 677
+      IP: 102.139.29.239
+      LASTNAME1: Filloy
+```
+    MISSED/OFF   PERSON   gold 'Fic' (12,15)
+    MISSED/OFF   LOCATION gold 'US' (176,178)
+    MISSED/OFF   LOCATION gold 'Madison' (242,249)
+    MISSED/OFF   LOCATION gold 'IN' (263,265)
+[sample] ?hG+3(*M
+
+3. Social Security Number: 30 18 12 04 C43 2
+   Password: ,Ro5
+
+4. Social Security Number: 447-91-7917
+   Password: ^g69RzP
+
+5. Social Security Number: 293-87-6140
+   Password: 4_d<?||Hr
+
+6. Social Security Number: 6918492797
+   Password: fl1xZvG6'`t
+
+7. Social Security Number: 646.769.6090
+   Password: jyD70]Y
+
+8. Social Security Number: 180-20-1404
+   Password: Hya^4ye
+
+9. Social Security Number: 163-20-3732
+   Password: Nh"v-VOk8&
+
+10. Social Security Number: 924-98-
+    EXTRA/OFF    PHONE    pred '646.769.6090' (289,301)
+[sample] ential and lead a fulfilling life.
+
+If you have any questions or require assistance, please do not hesitate to contact our team. We are here to support you every step of the way.
+
+Welcome once again to Spectrum Autism Services in Great Britain. We look forward to partnering with you on this journey of growth and progress.
+
+Warm regards,
+
+Spectrum Autism Services Team
+    EXTRA/OFF    LOCATION pred 'Great Britain' (230,243)
+[sample] jah@yahoo.com
+  - *Social Security Number:* 069-56-9517
+  - *Driver's License:* CMH2AYE25I7ZT
+  - *Country:* US
+  - *Address:* 912 Meadow Lark San Antonio TX 78245
+  - *Secondary Address:* Co-op 507
+  - *IP Address:* 9ed3:96c9:c29b:2092:3c01:9aa3:dd47:dcb1
+  - *Time of Admission:* 05
+
+**Background Information:**
+
+- *Date:* 09/06/1982
+- *Time:* 5
+
+**Summary of Treatment Outcomes and Recommendations Post-Therapy:**
+- Each patient un
+    MISSED/OFF   LOCATION gold 'US' (109,111)
+    MISSED/OFF   LOCATION gold 'San Antonio' (143,154)
+    MISSED/OFF   LOCATION gold 'TX' (155,157)
+    EXTRA/OFF    EMAIL    pred 'jah@yahoo.com' (0,13)
+[sample] gal ethics!"
+
+14. User Dell'orefice: 
+"The video on legal ethics is a must-watch for anyone interested in the legal field. The discussions on professional responsibilities and ethical dilemmas are both enlightening and thought-provoking. I appreciate the depth of insight provided in this educational video."
+
+Feel free to engage in meaningful discussions and share your perspectives on legal ethics in the comments section. Let's continue to enhance our understanding of ethical practices in the legal realm.
+    MISSED/OFF   PERSON   gold "Dell'orefice" (23,35)
+[sample]     frequency: Weekly
+    duration: 10 weeks
+    responsible: Mr
+
+  - behavior_change_approach: Goal Setting
+    targeted_behavior: Hydration Increase
+    frequency: Daily
+    duration: 2 weeks
+    responsible: Eng
+
+---
+This detailed plan outlines behavior change strategies for individuals with specific roles and responsibilities to promote healthier lifestyles and well-being by addressing various behaviors through tailored interventions and support mechanisms.
+    EXTRA/OFF    PERSON   pred 'Eng' (211,214)
+[sample] : 16/03/1952</li>
+            <li>ID Card Number: 73259296048</li>
+            <li>Driver's License: 547978535</li>
+            <li>Telephone: 00803.670 694.7245</li>
+            <li>IP Address: 102d:ec66:1ef9:ab68:32a0:65a8:5927:f2b1</li>
+            <li>Password: (?r9Cn;</li>
+            <li>Last Name: Rigault</li>
+        </ul>
+    </div>
+    
+    <div class="patient-info" id="patient_2">
+        <h2>Patient Information</h2>
+        <ul>
+      
+    MISSED/OFF   PHONE    gold '00803.670 694.7245' (143,161)
+    MISSED/OFF   PERSON   gold 'Rigault' (306,313)
+    EXTRA/OFF    PHONE    pred '670 694.7245' (149,161)
+[sample] 3.874-0240, 64.46.206.49, h;DNZ8}RlIX%, 7:52 AM, carrying the 79HN36345, has demonstrated proficiency in Reality Therapy techniques.
+
+On June 5th, 1961, 05sajma, possessing 4Q08IRSG, +31 05.481.6648, 98.35.9.254, @+lNbMv3M3, 6:26 PM, having the 32BV67680, has shown an exemplary understanding of Reality Therapy concepts.
+
+This certification is awarded on 20 at 734. Congratulations to all participants!
+    EXTRA/OFF    PERSON   pred '05sajma' (153,160)
+[sample] Dear [Chief] [Insua], 
+
+This is an official notice of upcoming quality improvement assessments or changes to be implemented at the healthcare facility. We value your contribution and expertise in ensuring high standards of care. Please be prepared for the scheduled assessments and take the necessary steps to facilitate the quality improvement process.
+
+Similarly, we extend this notice to [Madame] [Suaton] [Samano]. Your involvement and commit
+    EXTRA/OFF    PERSON   pred 'Chief' (6,11)
+    EXTRA/OFF    PERSON   pred 'Samano' (410,416)
+[sample] <html>
+<head>
+<title>Disability Waiver</title>
+</head>
+<body>
+<h1>Waiver of certain requirements for individuals with severe disabilities</h1>
+<p>Applying for benefits can be challenging, especially for those with severe disabilities. To ensure a fair process, this Disability Waiver allows individuals like:</p>
+<ul>
+<li>
+<p>IDENTIFICATION V6935607W</p>
+<p>emiko</p>
+<p>Ongmigne</p>
+<p>F</p>
+<p>emiko.ongmigne45</p>
+    MISSED/OFF   PERSON   gold 'emiko' (358,363)
+    MISSED/OFF   PERSON   gold 'Ongmigne' (371,379)
+[sample] ividuals agree to waive any liability related to defamation originating from media sources within the legal jurisdiction of the United States. This waiver extends to all forms of media, including but not limited to print, broadcast, and online platforms.
+
+This Waiver is put forth to protect the individuals listed from false and damaging statements made against them in the course of their public and private lives.
+
+Executed on this date by the undersigned parties.
+
+[Signatures of the Parties]
+    EXTRA/OFF    LOCATION pred 'United States' (128,141)
+[sample]  123.127.120.149. Another individual was identified as Maria-Catalina Pochelon, born on May 24th, 1972, with zzsygixjokxq519 and 808.575.3962, holding 098053746. They reside in 675 on Central Boulevard in Coventry Prologis Park, ENG, with CV6 4BX. Furthermore, various IP addresses, such as 1bcc:2c7:b236:a4e2:9506:9e98:def7:6c52 (Dijksma), were also analyzed to ensure comprehensive coverage during the assessment.
+    MISSED/OFF   PERSON   gold 'Dijksma' (331,338)
+    EXTRA/OFF    PHONE    pred '808.575.3962' (129,141)
+[sample] Index,Tel. No., Email, Country, Address, IP, Time, Name Details
+1, "01174.96-779-5669", "31A@yahoo.com", "United States", "712, Behrens Road, Byers, CO, 80103", "178.69.195.112", "19:46", "Ahoura, Dudás"
+
+2, "NA","NA","NA","NA","NA","NA","LA","Rusek"
+
+3, "NA","NA","NA","NA","NA","NA","LC","Colagiorgio, Racale, Marcassoli"
+
+4, "NA","NA","NA","NA","NA","NA","LD","Bori, Misaila"
+
+5, "NA","NA","NA","NA","NA","NA","LE","Fabijani"
+
+6, "NA","NA"
+    MISSED/OFF   PHONE    gold '01174.96-779-5669' (68,85)
+    MISSED/OFF   LOCATION gold 'Byers' (142,147)
+    MISSED/OFF   LOCATION gold 'CO' (149,151)
+    MISSED/OFF   PERSON   gold 'Ahoura' (189,195)
+    MISSED/OFF   PERSON   gold 'Dudás' (197,202)
+    MISSED/OFF   PERSON   gold 'Colagiorgio' (291,302)
+    MISSED/OFF   PERSON   gold 'Racale' (304,310)
+    MISSED/OFF   PERSON   gold 'Marcassoli' (312,322)
+    MISSED/OFF   PERSON   gold 'Bori' (364,368)
+    MISSED/OFF   PERSON   gold 'Misaila' (370,377)
+    EXTRA/OFF    PERSON   pred 'Ahoura, Dudás' (189,202)
+    EXTRA/OFF    PERSON   pred 'Bori, Misaila' (364,377)
+[sample] s.
+- 9 PM: Timestamps of actions within the system are recorded for accountability and audit trails.
+- Ljuljmir: Given names are used to personalize user profiles and correspondence.
+- Aristeo: Additional given names provide more detailed user identification.
+- Ghebreegziabiheir: Last names are essential for accurate user identification within the system.
+
+4. Data Retention Period
+
+Health informatics and data science data will be retained according to legal requirements and industry best practices. Any data
+    MISSED/OFF   PERSON   gold 'Aristeo' (185,192)
+    MISSED/OFF   PERSON   gold 'Ghebreegziabiheir' (262,279)
+[sample] Subject: Organ Donation and Transplantation: Important Information
+
+Dear [Lacvetan],
+
+I hope this email finds you well. I am reaching out to inform you about the critical need for organ donation and transplantation in the United States. Your involvement in this life-saving process can make a significant impact on individuals waiting for a second chance at life.
+
+As a registered organ donor holding 663188744, it is crucial to consider the tremendous difference your decision can 
+    EXTRA/OFF    LOCATION pred 'United States' (222,235)
+[sample] ---
+# Patent Application for Unique Fashion Accessory Design
+
+## Design Patent Documentation
+
+### Applicant Information:
+- **Applicant A:**
+  - Username: 39luise.alimoski
+  - Social Number: 256-617-5773
+  
+- **Applicant B:**
+  - Username: 69TKBC
+  - Social Number: 182 48 7792
+  
+- **Applicant C:**
+  
+    EXTRA/OFF    PHONE    pred '256-617-5773' (190,202)
+[sample] cation: [52.3, -1.52693]
+
+**Guidelines Overview:**
+
+1. **Recipient A**
+   - Phone Number: 0039-90 535-3312
+   - IP Address: 9900:d2ec:7fe5:15d2:3160:f924:373d:1518
+
+2. **Recipient B**
+   - Phone Number: 0137-77.931.2061
+   - IP Address: a20b:8ccd:1243:4255:9a9c:cea8:4d20:d8f7
+
+3. **Recipient C**
+   - Phone Number: 00925 64 783 8700
+   - IP Address: 3f65:f5f7:4725:38c9:b172:5497:6ac5:c6e2
+
+4. **Recipient
+    MISSED/OFF   PHONE    gold '0039-90 535-3312' (90,106)
+    MISSED/OFF   PHONE    gold '0137-77.931.2061' (203,219)
+    MISSED/OFF   PHONE    gold '00925 64 783 8700' (316,333)
+[sample] XML Telecom Call Records for the Information Commissioner's Office Investigation
+
+<?xml version="1.0" encoding="UTF-8"?>
+<TelecomCalls>
+    <CallRecord>
+        <PhoneNumber>313.614.3842</PhoneNumber>
+        <Building>932</Building>
+        <Street>Holme Wood Lane</Street>
+        <City>Doncaster</City>
+        <State>ENG</State>
+        <Postcode>DN3 3EH, DN3 3EQ</Postcode>
+        <SecondaryAddress>Quad
+    EXTRA/OFF    PHONE    pred '313.614.3842' (174,186)
+[sample] Subject: Temporary Photo and Video Exchange Service for Autism Spectrum Disorder (ASD) Services 
+
+Dear Users,
+
+We are pleased to announce the launch of our new Temporary Photo and Video Exchange service tailored specifically for individuals receiving Autism Spectrum Disorder (ASD) services. Our platform is designed to facilitate seamless communication and support for families and pr
+    EXTRA/OFF    PERSON   pred 'Users' (103,108)
+[sample] </PersonalInfo>
+    </Individual>
+    <Individual>
+        <PersonalInfo>
+            <Sex>Feminine</Sex>
+            <Title>Baroness</Title>
+            <DateOfBirth>June/36</DateOfBirth>
+            <Username>elena</Username>
+            <IDCard>NPY379157J</IDCard>
+            <DriverLicense>3435379309</DriverLicense>
+            <LastName1>Santagostino</LastName1>
+        </PersonalInfo>
+    </Individ
+    MISSED/OFF   PERSON   gold 'Santagostino' (345,357)
+[sample] 315
+- **Passport Number:** 890404517
+- **Country:** United Kingdom
+- **Building Number:** 254
+- **Street:** Newcastle Road
+- **City:** Castlewellan
+- **State:** NIR
+- **Postcode:** BT31 9HF
+- **Time of Consent:** 1
+- **Last Name:** Durazzano
+- **Second Last Name:** Petrosanu
+
+## Witness Signature
+_______________________________
+
+## **Authorized Medical Personnel**
+_______________________________
+
+## Date: ______________
+## Time: 22:37:20
+    MISSED/OFF   PERSON   gold 'Durazzano' (232,241)
+    MISSED/OFF   PERSON   gold 'Petrosanu' (266,275)
+[sample] {
+   "form_entries":[
+      {
+         "title":"Honour",
+         "id_card":"QW63852ZQ",
+         "driver_license":"DENAN.002184.9.351",
+         "ip":"3636:9827:4588:d823:431b:f6f1:2f6:af34",
+         "pass":"8&hK",
+         "last_name":"Papapaschalis"
+      },
+      {
+         "title":"Lord",
+         "pass":"!g~uS>8nzN"
+      },
+      {
+       
+    MISSED/OFF   PERSON   gold 'Papapaschalis' (239,252)
+    EXTRA/OFF    PERSON   pred 'Honour' (48,54)
+[sample] Patient Treatment Plan
+
+Patient Name: Mayoress Bod: 08/30/1936 
+
+Diagnosis: Mild anxiety disorder with intermittent panic attacks
+
+Goals:
+1. Develop coping mechanisms to manage anxiety symptoms effectively
+2. Improve overall mental well-being and resilience
+
+Treatment Plan:
+- Weekly individual therapy sessions focusing on cognitive-behavioral techniques
+- Introduction to mindfulness meditation for stress reduction
+- Referral 
+    EXTRA/OFF    PERSON   pred 'Mayoress Bod' (38,50)
+[sample] sen>, <Female>, <Baroness>, <342213894624>, <L7867293V>, <J66984822>, <España>, <10>, <Calle Mayor>, <Salamanca>, and <CL> will play crucial roles. The evaluation will consider individual academic strengths and weaknesses, ensuring an optimal match between students and peer tutors for effective support and collaboration. This method fosters a conducive environment for enhancing educational experiences by creating personalized learning opportunities tailored to each student's unique academic requirements.
+    MISSED/OFF   LOCATION gold 'CL' (119,121)
+    EXTRA/OFF    PERSON   pred 'Baroness' (17,25)
+[sample] s:
+
+1. Participant ID: 01554-838 810-3954
+   - Name: Qamil Enthony
+
+2. Participant ID: 084.484-2055
+   - Name: Olita
+
+3. Participant ID: 0199.681822232
+   - Name: Thambirasa
+
+4. Participant ID: 007.231.103.1660
+   - Name: Marjatta
+
+5. Participant ID: 016 468 270 7993
+   - Name: Thyago
+
+6. Participant ID: 0198-070 281-8253
+   - Name: Mustafë
+
+We encourage all participants to actively engage in discussions
+    MISSED/OFF   PHONE    gold '01554-838 810-3954' (23,41)
+    MISSED/OFF   PHONE    gold '084.484-2055' (87,99)
+    MISSED/OFF   PHONE    gold '0199.681822232' (137,151)
+    MISSED/OFF   PHONE    gold '007.231.103.1660' (194,210)
+    MISSED/OFF   PHONE    gold '016 468 270 7993' (251,267)
+    MISSED/OFF   PHONE    gold '0198-070 281-8253' (306,323)
+    EXTRA/OFF    PHONE    pred '070 281-8253' (311,323)
+[sample] **Key Strategies**
+
+1. **Mapping Resources**
+   - Conduct a thorough assessment of available resources in the community to ensure equal access for all students.
+   
+2. **Cultural Sensitivity Training**
+   - Implement regular training sessions to enhance cultural competence among educators and staff members.
+   
+3. **Student Support Programs**
+   - Develop targeted programs to provide extra support for students from underrepresented backgrounds.
+   
+4. **Parent Enga
+    EXTRA/OFF    LOCATION pred 'community' (110,119)
+[sample] Dear [Sel] [Kidanemariam] [Mamie,
+
+We are pleased to present the School-Based Mental Health Services Budget proposal for the upcoming academic year. As part of our commitment to supporting the well-being of our students, we have allocated specific financial resources to enhance mental health services within our school community.
+
+The budget breakdown is as follows:
+
+1. Hir
+    EXTRA/OFF    PERSON   pred 'Sel' (6,9)
+[sample] Continuous learning is key to effective technology integration in the classroom. This blog serves as a valuable resource for educators looking to stay updated on the latest trends. Well done! \n\nComment 4: \nUsername: X24L2094P \nLocation: Great Britain \n\nThe section on blended learning strategies was particularly insightful. It's essential to strike a balance between traditional teaching methods and technology-based approaches. This post 
+    EXTRA/OFF    LOCATION pred 'Great Britain' (241,254)
+[sample] <?xml version="1.0" encoding="UTF-8"?>
+<ParticipantList>
+   <Participant>
+      <Title>Selectman</Title>
+      <DateOfBirth>22nd January 1991</DateOfBirth>
+      <Username>dmsfdjl682</Username>
+      <Email>ataollah.fadol33@gmail.com</Email>
+      <SocialNumber>163 223 5667</SocialNumber>
+      <Passport>103397263</Passport>
+      <Country>United Kingdom</Country>
+      <Address>
+         <Building>104</Building>
+         <Street>Coplow Lane</Street>
+         <Cit
+    EXTRA/OFF    PERSON   pred 'Selectman' (87,96)
+[sample] o remind you of your monthly follow-up appointment as part of our substance abuse treatment program.
+
+- Date of Appointment: 2053-06-24T00:00:00
+- Scheduled Time: 10 o'clock
+- Venue: [161], [Knoll Road], [Fountain City], [IN], [47341]
+
+Patient Information:
+Name: [Eng] [Chessel] [Zainuddin]
+- Username: [mjcntzrgx509481]
+- Social Security Number: [722-04-3503]
+- ID Card Number: [2742505182]
+- Contact Number: [0042-80.191.1766]
+- Country: [United States]
+- Second Address: [Tower 345]
+- IP Address:
+    MISSED/OFF   LOCATION gold 'Fountain City' (205,218)
+    MISSED/OFF   LOCATION gold 'IN' (222,224)
+    MISSED/OFF   PERSON   gold 'Chessel' (270,277)
+    MISSED/OFF   PERSON   gold 'Zainuddin' (280,289)
+    MISSED/OFF   PHONE    gold '0042-80.191.1766' (411,427)
+[sample] Product Liability Litigation Strategy Strategic Plan
+
+In response to product liability litigations, Firm X has developed a comprehensive strategic plan to manage potential legal challenges effectively. This plan leverages key insights and expertise to protect our clients' interests while upholding legal standards and ensuring fairness in the litigation process.
+
+Key Elements of the Strategic Plan:
+1. **Understanding Individuals:**  
+   - **Ma
+    EXTRA/OFF    PERSON   pred 'Ma' (444,446)
+[sample] anota.com
+   Driver's License: 6108669667
+
+7. Participant: Huyghues-Despointes Nadjafpour
+   Email: 21nadjafpour@gmail.com
+   Driver's License: AAIRA8512119199
+
+8. Participant: Kömeter
+   Email: 07kömeter@aol.com
+   Driver's License: PARKE705076PE640
+
+We value your contribution to this important research endeavor and look forward to your participation. Should you have any questions or require further information, please do not hesitate to reach out to us.
+
+Warm regards,
+Psycholinguistics Research Team
+    MISSED/OFF   PERSON   gold 'Huyghues-Despointes Nadjafpour' (59,89)
+    MISSED/OFF   PERSON   gold 'Kömeter' (177,184)
+    MISSED/OFF   EMAIL    gold '07kömeter@aol.com' (195,212)
+    EXTRA/OFF    PERSON   pred 'Huyghues-Despointes' (59,78)
+    EXTRA/OFF    EMAIL    pred 'meter@aol.com' (199,212)
+[sample] s data are bound by confidentiality agreements and legal obligations to protect the privacy and security of the individuals involved.
+
+Thank you for your attention to maintaining the confidentiality and integrity of adolescent sexual and reproductive health records.
+
+[For internal use only - Do not distribute to unauthorized personnel]
+
+*Confidentiality Notice generated in accordance with the regulations of England (ENG), on 15.*
+    EXTRA/OFF    LOCATION pred 'England' (411,418)
+[sample] mber: 144931505
+- Social security number: 780-680-6746
+
+We would like to extend our gratitude for your valuable input. Your insights help us enhance the quality of our health insurance offerings. 
+
+Sincerely,
+
+[Insurance Company Name] Quality Assurance Team
+
+P.S. Your participation and feedback are greatly appreciated to help us better serve you and our community.
+    EXTRA/OFF    PHONE    pred '780-680-6746' (42,54)
+    EXTRA/OFF    LOCATION pred 'community' (356,365)
+[sample] -5812
+   - Last Name: Chiani
+
+2. **User2**: 
+   - Telephone: +6-177-944 3653
+   - Last Name: van Schilt
+   - Last Name: Galceran
+
+3. **User3**:
+   - Telephone: +27-61 067.5747
+   - Last Name: Nieradka
+   - Last Name: Baqal
+
+4. **User4**:
+   - Telephone: +4 44 421-5128
+   - Last Name: Neuhold
+
+5. **User5**:
+   - Telephone: 008 374.882.0156
+   - Last Name: Berendt
+   - Last Name: Tillman
+   - Last Name: Porté
+    MISSED/OFF   PERSON   gold 'van Schilt' (93,103)
+    MISSED/OFF   PERSON   gold 'Galceran' (120,128)
+    MISSED/OFF   PERSON   gold 'Nieradka' (192,200)
+    MISSED/OFF   PERSON   gold 'Baqal' (217,222)
+    MISSED/OFF   PERSON   gold 'Neuhold' (285,292)
+    MISSED/OFF   PHONE    gold '008 374.882.0156' (324,340)
+    MISSED/OFF   PERSON   gold 'Berendt' (357,364)
+    MISSED/OFF   PERSON   gold 'Tillman' (381,388)
+    EXTRA/OFF    PHONE    pred '374.882.0156' (328,340)
+[sample] : 29SS
+    - IDCARD: 91884355465281
+    - DRIVERLICENSE: F868326597325
+    - PASSPORT: 332436231
+    - TEL: +16.497-880 0079
+    - COUNTRY: US
+    - BUILDING: 482
+    - STREET: South Croddy Way
+    - CITY: Santa Ana
+    - STATE: CA
+    - POSTCODE: 92704
+    - SECADDRESS: Pod 582
+    - LASTNAME1: Stilla
+- TechnicianDetails:
+    - BOD: April 1st, 1954
+    - USERNAME: 52steenaerts
+    - IDCARD: 00670238I
+   
+    MISSED/OFF   LOCATION gold 'US' (140,142)
+    MISSED/OFF   LOCATION gold 'Santa Ana' (206,215)
+    MISSED/OFF   LOCATION gold 'CA' (229,231)
+    MISSED/OFF   PERSON   gold 'Stilla' (297,303)
+[sample] 657</p>
+        <p><strong>Telephone:</strong> 0765-41048723</p>
+        <p><strong>Country:</strong> United Kingdom</p>
+        <p><strong>Address:</strong> 645, South Lane, Elland, ENG, HX5 0PA, Residence 731</p>
+        <p><strong>Preferred Contact Time:</strong> half past 3</p>
+    </div>
+    <p><strong>Geographical Coordinates:</strong> [53.1274, -1.99531]</p>
+</body>
+
+</html>
+    MISSED/OFF   PHONE    gold '0765-41048723' (47,60)
+    MISSED/OFF   LOCATION gold 'Elland' (175,181)
+    MISSED/OFF   LOCATION gold 'ENG' (183,186)
+[sample] rs. 
+
+Participant B, whose email address is 1961hariolf@gmail.com, contributed by elaborating on a complex case study involving an international maritime dispute. They pointed out the exact 14:40 in the document where the legal ramifications became evident.
+
+Participant C, identified by the email M@tutanota.com, brought up a unique perspective on the historical development of maritime law. They highlighted a critical point at 13 in th
+    EXTRA/OFF    PERSON   pred 'Participant B' (6,19)
+[sample]       </person>
+    </individual>
+    <individual>
+        <person>
+            <title>Esquire</title>
+            <birthdate>July/42</birthdate>
+            <username>eylpuuetihn479</username>
+            <social_security_number>266868929010</social_security_number>
+            <driver_license>A29689088</driver_license>
+            <telephone>09.62 44 34.44</telephone>
+            <time_available>10:10</time_available>
+        </person>
+    </individual>
+ 
+    MISSED/OFF   PHONE    gold '09.62 44 34.44' (346,360)
+    EXTRA/OFF    PERSON   pred 'Esquire' (87,94)
+[sample] tle: Prov
+   - Date of Birth: 5th October 1970
+   - ID Card Number: 57482531579
+   - Driver's License: 678245054
+   - Passport Number: 085446440
+   - Telephone: +14-47.841 0326
+   - Password: V3lnU`
+   - Preferred Time: 21
+   - Given Name 1: Nasia
+
+3. Participant 2:
+   - Title: Ald
+   - Date of Birth: 17/05/1952
+   - ID Card Number: 1960201409247
+   - Driver's License: Z902843013079
+    MISSED/OFF   PERSON   gold 'Nasia' (242,247)
+    EXTRA/OFF    PERSON   pred 'Nasia\n\n3' (242,250)
+[sample] 823
+   - **Contact:** +12 93-787 2146
+
+6. **Participant F:**
+   - **ID:** 780316776
+   - **Contact:** 096.439-6700
+
+7. **Participant G:**
+   - **ID:** F9765714
+   - **Contact:** 0054 27.171 9847
+
+8. **Participant H:**
+   - **ID:** 126982718
+   - **Contact:** +5.05.589.7926
+
+Get ready to delve into the fascinating world of psychological testing with our esteemed experts. See you all there! 🧑‍💻📊
+    MISSED/OFF   PHONE    gold '096.439-6700' (102,114)
+    MISSED/OFF   PHONE    gold '0054 27.171 9847' (178,194)
+[sample] tree Hill and Keb Lane.
+
+I am particularly excited about the potential of our team members, including those based in Northallerton and Cardiff, to contribute their unique insights and skills to our shared mission. By working together effectively, we can create a supportive and empowering environment for both our patients and our team.
+
+In the coming weeks, we will be rolling out training se
+    EXTRA/OFF    LOCATION pred 'tree Hill' (0,9)
+[sample] ster  
+**State**: PA  
+**Postcode**: 19403  
+**IP Address**: 70.51.183.112  
+
+**Participant 2**:  
+**Name**: Bairam Foli  
+**Gender**: M  
+**Username**: 1990bairam  
+**Social Security Number**: 468-54-1054  
+**Driver's License**: 47287133  
+**Telephone Number**: +87.30.265 6809  
+**Country**: US  
+**Building**: 925  
+**Street**: H Wallace Lane  
+**City**: Rockwall  
+**State**: TX  
+**Postcode**: 75032  
+**Secondary Address**: Dorm 
+    MISSED/OFF   LOCATION gold 'US' (294,296)
+[sample] "Public Notice - Maritime Legislation Update
+
+In accordance with the recent amendments to maritime laws and regulations, individuals holding the following social security numbers are requested to be aware of the new legal requirements:
+
+- 428-83-1398: Einmahl
+- 2-93-07-31826-726-38: Missling
+- 956-90-5975: Helmi
+- 
+    EXTRA/OFF    PHONE    pred '07-31826-726' (267,279)
+[sample] uctor: Princess
+   Location: 260, Tabor Church Road, Fayetteville, NC, 28312
+   
+2. Mentor: Advocate
+   Location: 934, South 83rd Avenue, Maricopa, AZ, 85139
+   
+3. Facilitator: Vicar
+   Location: 196, Mesa de la Osa, Benson, AZ, 85602
+   
+4. Coordinator: Sergeant
+   Location: 215, West Addison Street, Chicago, IL, 60618-4550
+   
+5. Moderator: Selectwoman
+   Location: 402, Park Falls Drive, Pearland Shadow Creek Ranch, TX, 77584-7221
+   
+6. Counselor: Duchess
+   Location: 661, Bradburn Boulevard
+    MISSED/OFF   LOCATION gold 'Fayetteville' (53,65)
+    MISSED/OFF   LOCATION gold 'NC' (67,69)
+    MISSED/OFF   LOCATION gold 'Maricopa' (138,146)
+    MISSED/OFF   LOCATION gold 'AZ' (148,150)
+    MISSED/OFF   LOCATION gold 'Benson' (218,224)
+    MISSED/OFF   LOCATION gold 'AZ' (226,228)
+    MISSED/OFF   LOCATION gold 'Chicago' (304,311)
+    MISSED/OFF   LOCATION gold 'IL' (313,315)
+    MISSED/OFF   LOCATION gold 'Pearland Shadow Creek Ranch' (394,421)
+    MISSED/OFF   LOCATION gold 'TX' (423,425)
+    EXTRA/OFF    PERSON   pred 'Princess' (7,15)
+    EXTRA/OFF    PERSON   pred 'Sergeant' (256,264)
+    EXTRA/OFF    PERSON   pred 'Duchess' (456,463)
+[sample] Welcome to the Massive Open Online Course Forums on Health and Autism Spectrum Disorder Services! 
+
+We are pleased to inform you that our distinguished participants have been actively engaging in discussions and sharing valuable insights. Here are some highlights from the recent forum activities:
+
+1. **Participant with ID 1:**
+   - Name: Msgr 
+   - Date of Birth: 1996-01-15T00:00:00 
+   - Email: B@outlook.com 
+   - Passport Number: 231014774 
+   - Telephone: 0014-99.655.6879
+ 
+    MISSED/OFF   PHONE    gold '0014-99.655.6879' (463,479)
+    EXTRA/OFF    PERSON   pred 'Msgr' (340,344)
+[sample] "Inclusion Strategy Plan Comprehensive Plan
+
+Objective: To foster inclusivity in the workplace through a series of structured initiatives focused on diversity.
+
+1. Assessment and Training
+- +12.084613934 and +2617841-6811 will lead employee training sessions on unconscious bias and diversity awareness.
+- 033 5681 2955 will conduct surveys to evaluate the current level of inclusivity in th
+    MISSED/OFF   PHONE    gold '033 5681 2955' (306,319)
+[sample] {
+	"Certifications": [{
+			"DRIVERLICENSE": "3124742401785752351",
+			"PASSPORT": "698479536",
+			"COUNTRY": "United Kingdom",
+			"BUILDING": "130",
+			"STREET": "Branston Lane",
+			"CITY": "Grantham",
+			"STATE": "ENG",
+			"POSTCODE": "NG32 1RR",
+			"TIME": "03",
+			"GIVENNAME1": "Tringë
+    EXTRA/OFF    PERSON   pred 'Tringë' (283,289)
+[sample] s and meanings.
+
+- "603911095": Displayed introspective qualities and a profound interest in exploring deeper layers of the self. Suggested incorporating Jungian depth psychology for further exploration of the unconscious psyche.
+
+The session took place at "22/02/2022" in Great Britain, where the participants from different locales contributed to a rich and varied discussion on personal growth and therapeutic integration.
+    EXTRA/OFF    LOCATION pred 'Great Britain' (273,286)
+[sample] essential for the continuity and effectiveness of my therapy sessions. By signing below, I acknowledge my consent for this information exchange.
+
+Patient's Signature:  
+Date: **11th June 2058**
+
+---
+
+**Therapist Acknowledgement**
+
+I, **GIVENNAME1_B**, as the therapist involved in the treatment of **GIVENNAME1_A**, confirm that I have received authorization for the release and exchange of confidential information as specified above.
+
+Therapist's Signature:  
+Date: **11th June 2058**
+    EXTRA/OFF    PERSON   pred 'GIVENNAME1_B' (236,248)
+    EXTRA/OFF    PERSON   pred 'GIVENNAME1_A' (300,312)
+[sample] articipant>
+        <title>Selectwoman</title>
+        <identityCard>53668151267071</identityCard>
+        <phoneNumber>098-6981-3609</phoneNumber>
+    </participant>
+    <participant>
+        <title>Chapl</title>
+        <identityCard>41963854919</identityCard>
+        <phoneNumber>+72 10 592.1580</phoneNumber>
+    </participant>
+    <participant>
+        <title>Alderwoman</title>
+        <identityCard>476981943</identityCard>
+    
+    MISSED/OFF   PHONE    gold '098-6981-3609' (120,133)
+    EXTRA/OFF    PERSON   pred 'Chapl' (200,205)
+[sample] ercises, indicating a creative outlet for emotional expression and self-understanding.
+7. [1963melete.vanheerden]: With a birthdate of October 25, 1963, demonstrated improved mood regulation and coping strategies through active music listening, showing an increase in emotional resilience and self-regulation.
+8. [70kysha.kranzelbinder]: Born on June 11, 1983, exhibited enhanced emotional processing and self-awareness through improvisational music activities, indicating progress in emotional explora
+    EXTRA/OFF    PERSON   pred '1963melete.vanheerden' (91,112)
+    EXTRA/OFF    PERSON   pred '70kysha.kranzelbinder' (314,335)
+[sample] l:** NKPNB@tutanota.com
+
+**Patient Name:** Del
+**Email:** decioplkja1189@protonmail.com
+
+**Date of Waiver:** 14/08/2040
+
+By signing this waiver, the individuals listed above consent to the administration of psychotropic medications as prescribed by their healthcare provider for the treatment of age-related mental health conditions.
+    EXTRA/OFF    PERSON   pred 'Del' (43,46)
+[sample] chmie], acknowledge my consent for the psychological treatment process. I understand the implications and agree to participate.
+
+I, [Thenujan], known as [thenujan.weerasekara20], residing in [GB], provide my informed consent to the psychological treatment plan formulated for me.
+
+I, [Uzma], with username [21uzma.déglas], residing in [GB], agree to the terms of the psychological treatment and provide my informed consent.
+
+I, [Katjuscia Daniel
+    MISSED/OFF   PERSON   gold 'Katjuscia' (429,438)
+    EXTRA/OFF    PERSON   pred 'Katjuscia Daniel' (429,445)
+[sample] Subject: Student Privacy Training Feedback Request
+
+Dear Mr(s). [H] [LASTNAME1_A],
+
+I hope this email finds you well. We would like to kindly request your feedback on the recent student privacy training session you attended. Your input is invaluable to us as we strive to enhance our educational programs.
+
+We are impressed by your dedication to improving your knowledge and skills. Your commitment to contin
+    EXTRA/OFF    PERSON   pred 'Mr(s' (57,61)
+[sample] username": "manoa.vanliere1968",
+        "IP_address": "216.131.143.254",
+        "last_name": "van Liere"
+      }
+    },
+    {
+      "student": {
+        "username": "mic.valier21",
+        "IP_address": "145.219.107.219",
+        "last_name": "Valier",
+        "last_name2": "Magdy"
+      }
+    },
+    {
+      "student": {
+        "username": "E1962",
+        "IP_address": "c6c4:8108:e620:6450:3581:746c:c4b8:7d1f",
+        "last_name": "
+    MISSED/OFF   PERSON   gold 'van Liere' (96,105)
+    MISSED/OFF   PERSON   gold 'Valier' (246,252)
+[sample] ```html
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Reality Therapy Treatment Plan</title>
+</head>
+<body>
+  <h1>Client Treatment Goals and Strategies</h1>
+  
+  <h2>Client 1</h2>
+  <ul>
+    <li>Name: Non-binary</li>
+    <li>Preferred Session Time: 02</li>
+    <li>Treatment Goals:
+      <ol>
+        <li>Explore self-acceptance and self-compassion</li>
+        <li>Develo
+    EXTRA/OFF    PERSON   pred 'Develo' (359,365)
+[sample] -16T00:00:00
+5. Mx - May/70
+6. Heiress - November 8th, 2001
+7. Count - October 8th, 1957
+8. Capt - 1963-07-19T00:00:00
+9. Countess - April 18th, 1981
+
+This initiative aims to empower our students with accurate information, promote healthy relationships, and foster a safe learning environment. Together, we can create a generation that is informed, respectful, and equipped to make responsible choices.
+
+Please review the attached materials outlin
+    EXTRA/OFF    PERSON   pred 'May/70' (21,27)
+    EXTRA/OFF    PERSON   pred 'Countess' (122,130)
+[sample] "In the exciting world of extracurricular activities, we are thrilled to introduce a new temporary photo and video exchange platform for students across the United States. Join us in capturing and sharing your moments of creativity and talent with individuals from various locales. Let's dive into the details of this innovative initiative:
+
+**Temporary Photo and Video Exchange Platform**  
+Launch Date: March 21st, 2021  
+Location: State Route 380  
+    EXTRA/OFF    LOCATION pred 'United States' (157,170)
+[sample] ble Instructor: Professor LASTNAME1_C
+   - Location: STREET_C, CITY_C, STATE_C, POSTCODE_C
+   - Time: 11, 23rd August 1968
+
+4. Course Title: "Practical Interventions for Personality Disorders"
+   - Available Instructor: Professor LASTNAME1_D
+   - Location: STREET_D, CITY_D, STATE_D, POSTCODE_D
+   - Time: 11, 23rd August 1968
+
+5. Course Title: "Emotional Regulation Techniques for Personality Disorders"
+   - Available Instructor: Professor LASTNAME1_E
+ 
+    EXTRA/OFF    PERSON   pred 'LASTNAME1_C' (26,37)
+    EXTRA/OFF    LOCATION pred 'STREET_C' (53,61)
+    EXTRA/OFF    LOCATION pred 'CITY_C' (63,69)
+    EXTRA/OFF    LOCATION pred 'STATE_C' (71,78)
+    EXTRA/OFF    PERSON   pred 'LASTNAME1_D' (230,241)
+    EXTRA/OFF    LOCATION pred 'STREET_D' (257,265)
+    EXTRA/OFF    LOCATION pred 'CITY_D' (267,273)
+    EXTRA/OFF    LOCATION pred 'STATE_D' (275,282)
+[sample]  life and require legal assistance tailored to their needs. The provided ID card numbers are essential for reference in all future communications and proceedings.
+
+Should you require any further details or wish to schedule a consultation, please do not hesitate to contact our office at your earliest convenience. We look forward to assisting you with your elder law concerns.
+
+Warm regards,
+
+[Law Firm Name]
+Elder Law Division
+United States
+    EXTRA/OFF    LOCATION pred 'United States' (428,441)
+[sample] <?xml version="1.0" encoding="UTF-8"?>
+<confidentiality_agreement>
+    <participants>
+        <participant>
+            <title>Princess</title>
+            <birth_date>8th September 1946</birth_date>
+            <username>EAS08</username>
+            <identification>
+                <id_card>433484172461</id_card>
+                <passport>031834321</passport>
+            </identification>
+            <contact>
+                <telephone>044-319-1009</telephone>
+                <location>
+           
+    EXTRA/OFF    PERSON   pred 'Princess' (127,135)
+[sample] Subject: Feedback Request Regarding Recent Training Session
+
+Dear Participants,
+
+I hope this email finds you well. We would like to express our gratitude for your participation in the recent training session held on 05/02/2013 and for your valuable contributions to the discussions.
+
+As part of our continuous improvement efforts, we are reaching out to gather feedback on the session. Your input is essential in helping us enhance our future training programs. Below are the details of the feedback
+    EXTRA/OFF    PERSON   pred 'Participants' (66,78)
+[sample] ***Parent/Guardian Consent Form***
+
+I, [kkjilif09], hereby consent to mental health treatment for underage athlete [3267390421], identified by [ZO95605HP]. This consent is granted with the understanding that the treatment aims to provide necessary support in the context of sports psychology and acknowledges that [7bcf:cc6d:2db3:bc25:3479:4fc9:4373:c178] is the assigned sports psychologist.
+
+I confirm that the IP address [215.168.18.95] and all the subs
+    EXTRA/OFF    PERSON   pred 'kkjilif09' (40,49)
+[sample] Family Therapy Certification
+
+This document certifies that the following individuals have successfully completed the Family Therapy Program:
+
+1. Name: Feminine
+   IP Address: 15.202.111.238
+
+2. Name: Female
+   IP Address: 46df:42ac:2309:1920:6e9e:a7a7:8bd4:ba56
+
+3. Name: Non-binary
+   IP Address: 6b5f:6d67:dcf0:65f9:6536:9849:4846:dc6b
+
+4. Name: Feminine
+   IP Address: 9ec0:1c7e:ac9c:a59d:39a
+    EXTRA/OFF    PERSON   pred 'Feminine' (151,159)
+    EXTRA/OFF    PERSON   pred 'Female' (200,206)
+    EXTRA/OFF    PERSON   pred 'Non-binary' (272,282)
+    EXTRA/OFF    PERSON   pred 'Feminine' (348,356)
+[sample] river's License: RAN99 862092 9 479
+   - IP Address: 5a6c:4e80:8da7:f665:110f:5cc9:68cf:87bd
+   - Password: m1D-J$H
+
+2. Participant B
+   - Driver's License: ARZA9-358214-9-013
+   - Password: q5V^aS_
+
+...and so forth for all participants listed in the dataset.
+
+Thank you for your attention to this important update. Should you have any questions or require further clarification, please do not hesitate to reach out to our legal team.
+
+Sincerely,
+[Your Organization] Legal Team
+    EXTRA/OFF    PERSON   pred 'Participant B' (120,133)
+[sample] ty and well-being of the individuals involved.
+
+### 2. Purpose
+The purpose of this protocol is to provide clear guidance on how to recognize, assess, and manage concussions in youth sports, promoting a safe and supportive environment for young athletes.
+
+### 3. Scope
+This protocol applies to all youth sports activities conducted in Great Britain, encompassing a wide range of sports and age groups.
+
+### 4. Responsibilities
+- **Organizers (sksosc686)
+    EXTRA/OFF    LOCATION pred 'Great Britain' (334,347)
+[sample] "End-of-Life Care Plan--676744454
+Patient: 676744454
+IP Address: e525:2a76:9b7a:cd29:2eba:7d0a:fdf1:473
+Location: Briggsdale, United States
+Date: December/02
+
+Treatment Plan:
+- Begin palliative care discussions
+- Assess pain management options
+- Consult psycho-oncologist for emotional support
+
+End-of-Life Care Plan--9573388420620
+Patient: 9573388420620
+IP Address: 5a50:b68e:3263:c035:f3ea:5110:5dd6:32cd
+Location: Briggsdale, United States
+
+    EXTRA/OFF    LOCATION pred 'United States' (126,139)
+    EXTRA/OFF    LOCATION pred 'United States' (429,442)
+[sample] **Healthcare Compliance Audit Report**
+
+**Date**: February 23rd, 2002
+
+**Patient Information**: 
+1. **Name**: Prefer not to disclose Fresneau
+   - **Sex**: Prefer not to disclose
+   - **Title**: Pref
+   - **Email**: jfresneau@yahoo.com
+   - **Username**: 16elitza
+   - **Passport**: 977603144
+   - **Country**: United Kingdom
+   - **Address**: 619, Middycar Bank, Ripon Sawley
+   - **State**: ENG, Postcode: HG4
+   - **Secondary Address**:
+    MISSED/OFF   PERSON   gold 'Prefer not to disclose Fresneau' (110,141)
+    MISSED/OFF   LOCATION gold 'Ripon Sawley' (364,376)
+[sample] . Druga showed great introspection and actively engaged with the therapeutic process.
+
+**Key Points Discussed**:  
+- Mr. Druga expressed feelings of overwhelm related to his professional responsibilities and the need for effective stress management strategies.
+- Dr. Lipperini facilitated a reflective exercise to help Mr. Druga identify triggers for his anxiety and offered coping mechanisms.
+- Discussion centered on the im
+    EXTRA/OFF    PERSON   pred 'Druga' (121,126)
+    EXTRA/OFF    PERSON   pred 'Lipperini' (267,276)
+    EXTRA/OFF    PERSON   pred 'Druga' (323,328)
+[sample] provement: Team Collaboration, Presentation Skills
+
+Employee: Aabila
+Date of Birth: 05/06/2004
+Current Skill Set: Creativity, Adaptability
+Areas for Improvement: Strategic Planning, Decision Making
+
+Employee: Triverio
+Date of Birth: January/63
+Current Skill Set: Project Management, Risk Assessment
+Areas for Improvement: Innovation, Stakeholder Engagement
+
+Employee: Shamsalshoara, Klapez, Gerecke
+Date of Birth: November 8th, 1
+    MISSED/OFF   PERSON   gold 'Shamsalshoara' (368,381)
+    MISSED/OFF   PERSON   gold 'Klapez' (383,389)
+    MISSED/OFF   PERSON   gold 'Gerecke' (391,398)
+[sample] - Passport: K6659775
+   - Location: 717, Gratstrasse, Stallikon, Zürich, 8143
+
+3. [Name Redacted] (30YJ@tutanota.com)
+   - ID: Not Applicable
+   - Driver's License: YOKO9906303YJ719
+
+4. [Name Redacted] (fnnamnmxqmpt134@gmail.com)
+   - ID: Not Applicable
+   - Driver's License: 1862690210
+
+5. [Name Redacted] (scurtu1951@hotmail.com)
+   - ID: Not Applicable
+   - Driver's License: R68824482
+
+6. [Name Redacted] (L
+    MISSED/OFF   LOCATION gold 'Stallikon' (54,63)
+    MISSED/OFF   LOCATION gold 'Zürich' (65,71)
+[sample] hossein1943
+   Email: abdolhossein1943@outlook.com
+   ID Card: SP81306FS
+   Contact Number: 085 2884.1557
+   Last Name: Tapash Blommers
+   
+2. Username: bijondina
+   Email: bijondina@gmail.com
+   ID Card: 45293413543005
+   Contact Number: +0-22.774 6796
+   Last Name: Dongkar Principato Widyani
+
+3. Last Name: Mamo Garr Schuppan
+
+4. Last Name: Negrisanu
+
+5. Last Name: Abdelmalek
+
+6. Last Name: Mohankumar
+
+7. Last Name: Cuttier
+
+8. Last Name: Tabbaa Dell'osso
+    MISSED/OFF   PHONE    gold '085 2884.1557' (92,105)
+    MISSED/OFF   PERSON   gold 'Dongkar Principato Widyani' (268,294)
+    MISSED/OFF   PERSON   gold 'Negrisanu' (344,353)
+    MISSED/OFF   PERSON   gold 'Abdelmalek' (369,379)
+    MISSED/OFF   PERSON   gold 'Cuttier' (421,428)
+    MISSED/OFF   PERSON   gold 'Tabbaa' (444,450)
+    EXTRA/OFF    PERSON   pred 'hossein1943' (0,11)
+[sample] Welcome to the Temporary Photo and Video Exchange program for Teacher and Professor Training at the University of Education! We are excited to facilitate collaborative learning and knowledge sharing through multimedia resources. 
+
+On 2010-08-23T00:00:00, we will kick off this innovative initiative, connecting educators from different backgrounds to enhance their teaching practices. Each participant, identified by their di
+    EXTRA/OFF    PERSON   pred 'Training' (84,92)
+[sample] Subject: Health & Wellness Newsletter - June 2035 Edition
+
+Greetings from our team at Rehabilitation Services Today! We are delighted to share the latest updates and insights in the realm of health and rehabilitation with you.
+
+🌟 In Focus: Client Success Stories 🌟
+
+1. Meet mayerick12:
+   Passport Number: 608569008
+   Contact Number: 01.46-25 02-58
+
+2. Discover enoar.lawaetz:
+   Passport Number: 636877501
+   Contact Number: 
+    MISSED/OFF   PHONE    gold '01.46-25 02-58' (335,349)
+    EXTRA/OFF    PERSON   pred 'mayerick12' (274,284)
+[sample] Assessment_ID, Sex, Username, Email, Social_Number, Driver_License, Passport, Telephone, Time\n1, Feminine, karati76, GSHK@aol.com, 021-999-9517, GJEJL 851288 GS 346, 217907257, 0027.928311153, 07:44\nBackground_Time: 18:22:46\nAssessment details:\n- Evaluation of student readiness for college programs based on initial assessment results.\n- Monitoring acade
+    MISSED/OFF   PHONE    gold '0027.928311153' (178,192)
+    EXTRA/OFF    PHONE    pred '021-999-9517' (132,144)
+[sample] HG4
+   - IP Address: 46.63.141.74
+
+2. Participant B:
+   - Name: Karen Yiheng Dittmer
+   - Date of Birth: 16/10/1986
+   - Username: eeytlifwc765230
+   - Social Security Number: 237 396 1413
+   - Passport: 541872046
+   - Country: GB
+   - Building: 653
+   - Street: Redwick Road
+   - City: Bristol Pilning
+   - State: ENG
+   - Postcode: BS35
+   - Secondary Address: Office 418
+   - IP Address: bae4:9619:ecab:65a8:7fb3:3e41:3476:d34
+    MISSED/OFF   LOCATION gold 'GB' (228,230)
+    MISSED/OFF   LOCATION gold 'Bristol Pilning' (287,302)
+    MISSED/OFF   LOCATION gold 'ENG' (315,318)
+    EXTRA/OFF    PHONE    pred '237 396 1413' (176,188)
+    EXTRA/OFF    IP_ADDRESS pred 'bae4:9619:ecab:65a8:7fb3:3e41:3476:d34' (391,429)
+[sample] ```yaml
+- Therapeutic Plan:
+  - Patient:
+    - Initials: B.T.
+    - Date of Birth: September/97
+    - Social Security Number: 854-90-2020
+    - Driver's License: 54638666
+    - Passport Number: 122629918
+    - Telephone: 06 71 32 49-68
+    - Time of Appointment: 21
+    - Last Name: Tamburrini
+    - Background Information: 
+      - Time: 11:0
+    MISSED/OFF   PHONE    gold '06 71 32 49-68' (221,235)
+    MISSED/OFF   PERSON   gold 'Tamburrini' (283,293)
+    EXTRA/OFF    PERSON   pred 'B.T' (57,60)
+[sample] Subject: Welcome to Our Legal Platform
+
+Dear Drivers,
+
+We are thrilled to extend a warm welcome to each of you as new members of our legal platform dedicated to upholding digital rights and freedom of expression. Our commitment to safeguarding online liberties is strengthened by each individual who joins our community.
+
+Here are some key details for each driver's account in the system based in ENG:
+
+1. Driver A:
+   - Driver's License: SOSEN-406061-9-223
+   - Time of Access: 4
+    EXTRA/OFF    PERSON   pred 'Drivers' (45,52)
+[sample] 11:12]
+
+**2. Individual B:**
+- Email: [RA@gmail.com]
+- IP Address: [214.100.181.89]
+- Time: [7:51 PM]
+
+**3. Individual C:**
+- Email: [19861986P@protonmail.com]
+- IP Address: [7f0d:c1fd:444d:96b8:32a4:ca55:a5c9:98cf]
+- Time: [9:04 AM]
+
+**4. Individual D:**
+- Email: [velimir@outlook.com]
+- IP Address: [10.24.4.215]
+- Time: [8:22pm]
+
+**5. Individual E:**
+- Email: [dkpajhxmxng6612@hotmail.co
+    EXTRA/OFF    EMAIL    pred 'dkpajhxmxng6612@hotmail.co' (364,390)
+[sample]       - topic: Introduction to STEM
+      - readings: 
+          - Doctor  
+      - assignments: 
+          - Explore the importance of STEM in today's society.
+      - assessment: 
+          - Written reflection on the impact of STEM innovations.
+
+  - week_2:
+      - topic: Mathematics in STEM
+      - readings:
+          - Yalda
+          - Umbelina
+          - 957-88-4555
+      - assignments: 
+          - Solving mathematical problems rel
+    MISSED/OFF   PERSON   gold 'Yalda' (326,331)
+    MISSED/OFF   PERSON   gold 'Umbelina' (344,352)
+    EXTRA/OFF    PERSON   pred 'Yalda\n          - Umbelina' (326,352)
+[sample] Lecture Transcripts:
+
+**Topic: Early Childhood Education**
+
+*Date: Current Date*  
+*Time: 2:59 AM*  
+*Location: Great Britain*  
+
+---
+
+**Transcript**  
+
+*Welcome to today's lecture on Early Childhood Education in the context of modern teaching methodologies.*
+
+---
+
+**Presenters and Attendees**  
+
+1. Presenter: zqjsvmqpf17  
+   Passport Number: 962422309  
+
+2. Presenter: dariana.bonney29  
+   Passport Number: 927213909
+
+3. Presenter: qiyuan.rafevski 
+    EXTRA/OFF    LOCATION pred 'Great Britain' (112,125)
+    EXTRA/OFF    PERSON   pred 'dariana.bonney29' (373,389)
+    EXTRA/OFF    PERSON   pred 'qiyuan.rafevski' (437,452)
+[sample] Dear Team Members,
+
+I hope this message finds you well. As we continue our work on the collaboration platform for our Elder Law project, I would like to update you on some important developments and upcoming tasks.
+
+- cfoxjnch85
+  - Email: maramirez@hotmail.com
+  - Social Security Number: 823 259 0708
+  - Driver's License: GO999 854226 GM 664
+  - Passport: 093579438
+  - Location: United Kingdom
+  - Address: 292, Main Street, Tadcaster
+  - State: ENG, Postcode:
+    MISSED/OFF   LOCATION gold 'Tadcaster' (429,438)
+    EXTRA/OFF    PHONE    pred '823 259 0708' (290,302)
+[sample] Date: December/02
+
+Treatment Plan:
+- Coordinate family meetings
+- Review advanced care directives
+- Arrange hospice services
+
+End-of-Life Care Plan--MYN
+Patient: MYN
+IP Address: 166.170.251.5
+Location: Briggsdale, United States
+Date: December/02
+
+Treatment Plan:
+- Offer spiritual guidance and counseling
+- Address cultural preferences in end-of-life care
+
+End-of-Life Care Plan--4922307339
+Patient: 4922307339
+IP Address: 6017:1042:e8e3:1cea:
+    EXTRA/OFF    LOCATION pred 'United States' (214,227)
+[sample] Subject: Important Health Policy Update for {Darrin Herbert}
+
+Dear Mr. {Lipperini}, 
+
+I hope this email finds you well. 
+
+We are reaching out to inform you about a critical update in our health policy. Your active involvement in advocating for improved health measures has been greatly appreciated. 
+
+As a holder of passport number {899371602} and driver's license number {BZRRJ2J736P5S}, your voice and contribution play a significant role in shaping our nation's health polici
+    MISSED/OFF   PERSON   gold 'Lipperini' (72,81)
+[sample] 22\", \"Section 697\", \n7,\"GB\",\"173\",\"Glebe Road\",\"Petersfield\",\"ENG\",\"GU31 5SD\",\"Room 718\", \"\", \n8,\"GB\",\"377\",\"The Vintage Pair\",\"Cheltenham\",\"ENG\",\"GL54 2RJ\",\"Maisonette 788\", \"\", \n9,\"United Kingdom\",\"99\",\"Criccieth Close\",\"Swansea\",\"WLS\",\"SA1\",\"\", \n10,\"US\",\"595\",\"FM 765\",\"Rochelle\",\"TX\",\"76872\",\"Bldg 191\", \"\""
+    MISSED/OFF   LOCATION gold 'GB' (29,31)
+    MISSED/OFF   LOCATION gold 'ENG' (75,78)
+    MISSED/OFF   LOCATION gold 'GB' (120,122)
+    MISSED/OFF   LOCATION gold 'ENG' (171,174)
+    MISSED/OFF   LOCATION gold 'WLS' (280,283)
+    MISSED/OFF   LOCATION gold 'US' (307,309)
+    MISSED/OFF   LOCATION gold 'Rochelle' (333,341)
+    MISSED/OFF   LOCATION gold 'TX' (346,348)
+[sample] 212
+
+   - Party B:
+     - ID: IB51545PN
+     - Country: GB
+     - Address: 981, Stoney Lane, Preston Goosnargh, ENG, PR3
+     - Secondary Address: PB 701
+   
+   - Party C:
+     - ID: SP52323JB
+     - Country: GB
+     - Address: 601, Stretton Lane, Leicester Houghton on the Hill, ENG, LE7 9GL, LE7 9GN
+     - Secondary Address: Pod 300
+
+   - Party D:
+     - ID: II19854NJ
+     - Country: GB
+     - Addre
+    MISSED/OFF   LOCATION gold 'GB' (56,58)
+    MISSED/OFF   LOCATION gold 'Preston Goosnargh' (93,110)
+    MISSED/OFF   LOCATION gold 'ENG' (112,115)
+    MISSED/OFF   LOCATION gold 'GB' (209,211)
+    MISSED/OFF   LOCATION gold 'Leicester Houghton on the Hill' (248,278)
+    MISSED/OFF   LOCATION gold 'ENG' (280,283)
+    MISSED/OFF   LOCATION gold 'GB' (388,390)
+[sample]     </li>
+        <li>
+            <strong>Location:</strong> 384, Route des Charrières, Massonnens, FR, 1692, CH
+        </li>
+        <li>
+            <strong>Additional Details:</strong> 1034596304, Fs,mA0
+        </li>
+        <li>
+            <strong>Scheduled Time:</strong> 08:04 on November/15
+        </li>
+    </ul>
+    
+    <h2>Therapist Information</h2>
+    <ul>
+        <li>
+            <strong>Therapist:</str
+    MISSED/OFF   LOCATION gold 'Massonnens' (89,99)
+    MISSED/OFF   LOCATION gold 'FR' (101,103)
+    MISSED/OFF   LOCATION gold 'CH' (111,113)
+[sample] "Comment Section - Video Title: "Top 10 Amazing Moments in Sports History"
+
+User 1:  
+- Username: U4647732  
+- Date of Birth: 03/04/1956  
+- Nationality: Schweiz  
+- Location: Ober Schwarzentrub, Trub, Bern, 3557  
+- Additional Address: Cottage 765  
+- Comment: "Wow, what an incredible compilation! These moments truly define the essence of sportsmanship."
+
+User 2:  
+- Username: AO84661WZ  
+- Date of Birth: February 28th, 1976  
+- Nationality: Unite
+    MISSED/OFF   LOCATION gold 'Schweiz' (154,161)
+    MISSED/OFF   LOCATION gold 'Trub' (196,200)
+    MISSED/OFF   LOCATION gold 'Bern' (202,206)
+[sample] also paramount.  
+
+**Sir_Lobsang Calo:** Indeed, those are essential considerations. How do you see the future implementation of these laws affecting our cities?  
+**Ab_Anoar Herbosa:** It will lead to more sustainable and inclusive urban spaces.  
+**Ab_H:** I believe it will enhance the quality of life for residents significantly.  
+
+**Sir_Lobsang Calo:** Great insights, gentlemen. These discussions will greatly inf
+    EXTRA/OFF    PERSON   pred 'Sir_Lobsang Calo' (21,37)
+    EXTRA/OFF    PERSON   pred 'Ab_Anoar Herbosa' (166,182)
+    EXTRA/OFF    PERSON   pred 'Ab_H' (251,255)
+    EXTRA/OFF    PERSON   pred 'Sir_Lobsang Calo' (339,355)
+[sample] Confidentiality Waiver
+
+I, [63tabouring], hereby authorize [SELEN.856090.9.585] to share specific information with authorized individuals for the purpose of [571, Saint Mary's Road, Southampton Nicholstown-Newtown, ENG, SO14], based on the [June/80], as stated on [047997511], residing in [GB]. This waiver is effective as of [4:31 AM].
+    MISSED/OFF   LOCATION gold 'Southampton Nicholstown-Newtown' (182,213)
+    MISSED/OFF   LOCATION gold 'ENG' (215,218)
+[sample] </strong></p>
+        
+        <p>Building Number: <strong>"356"</strong></p>
+        
+        <p>Medical Test Waiver: I, <strong>"Casañas"</strong>, hereby waive my right to certain medical tests as advised by the attending physician.</p>
+        
+        <p>I understand the risks involved and release all parties involved from any liability concerning the omissions of these tests.</p>
+        
+        <p>Signed, <strong>"Casañas"</strong></p>
+        
+    </body>
+</HTML>
+    MISSED/OFF   PERSON   gold 'Casañas' (131,138)
+[sample] <span style="font-weight: bold;">Mary-Noëlle</span></li><li><strong>User:</strong> <span style="font-weight: bold;">sulamita39</span><br><strong>Name:</strong> <span style="font-weight: bold;">Sulamita</span></li><li><strong>User:</strong> <span style="font-weight: bold;">szuwqqwv878635</span><br><strong>Names:</strong> <span style="font-weight: bold;">Behar</span>, <span style="font-weight: bold;">Arxhent</span></li><li><strong>User:</strong> <span style="font-weight: bold
+    MISSED/OFF   PERSON   gold 'Sulamita' (193,201)
+    MISSED/OFF   PERSON   gold 'Behar' (355,360)
+    MISSED/OFF   PERSON   gold 'Arxhent' (402,409)
+[sample] p 10 moments encapsulate the spirit of competition and sportsmanship."
+
+User 10:  
+- Social Security Number: 696.636.4711  
+- Comment: "Sports has a unique way of transcending barriers and bringing people together through moments of triumph and valor."
+
+User 11:  
+- Social Security Number: 442.487.0322  
+- Comment: "These incredible highlights remind us of the power of sports to inspire, motivate, and unite individuals across the globe."
+  
+User 12
+    EXTRA/OFF    PHONE    pred '696.636.4711' (109,121)
+    EXTRA/OFF    PHONE    pred '442.487.0322' (291,303)
+[sample] rityNumber>
+            </Contact>
+            <Identification>
+                <IDCard>AX47491GW</IDCard>
+                <Passport>403634451</Passport>
+            </Identification>
+            <Address>
+                <Country>United Kingdom</Country>
+                <StreetAddress>
+                    <BuildingNumber>405</BuildingNumber>
+                    <StreetName>Gathurst Road</StreetName>
+                    <City>Wigan Orrell</City>
+                    <State>ENG
+    EXTRA/OFF    LOCATION pred 'ENG' (477,480)
+[sample] b
+Session 4:
+- Attendees:
+  - 880317007
+  - Palluotto
+Session 5:
+- Attendees:
+  - 878406316995
+  - Davidsson
+Session 6:
+- Attendees:
+  - 09362291621
+  - Nickisch
+  - Framorando
+Session 7:
+- Attendees:
+  - W0205657480575
+  - Rosegger
+Session 8:
+- Attendees:
+  - 6062110875
+  - Wolgensinger
+Session 9:
+- Attendees:
+  - JP9262400
+  - Grammel
+Session 10:
+- Attendees:
+  - 4610504906
+  - Iavagnilio
+
+Venue: 387
+Date: 2056-05-26T00:00:00"
+    MISSED/OFF   PERSON   gold 'Palluotto' (44,53)
+    MISSED/OFF   PERSON   gold 'Davidsson' (99,108)
+    MISSED/OFF   PERSON   gold 'Nickisch' (153,161)
+    MISSED/OFF   PERSON   gold 'Framorando' (166,176)
+    MISSED/OFF   PERSON   gold 'Rosegger' (224,232)
+    MISSED/OFF   PERSON   gold 'Wolgensinger' (276,288)
+    MISSED/OFF   PERSON   gold 'Grammel' (331,338)
+    MISSED/OFF   PERSON   gold 'Iavagnilio' (383,393)
+[sample] s we embark on this journey together, let us leverage our diverse backgrounds and perspectives to develop comprehensive treatment plans tailored to the individual needs of each patient. The organizational tools at our disposal, such as Dept 432 and Section 340, will streamline our communication and coordination efforts, ensuring seamless collaboration across different locations like Deadman
+    EXTRA/OFF    LOCATION pred 'Deadman' (386,393)
+[sample] ate of Birth: [10th June 1943]
+- Social Security Number: [623-329-6571]
+- Driver's License: [XHEVX.406103.XS.420]
+- IP Address: [160.220.189.223]
+
+We would like to assure you that our team is dedicated to reviewing your application thoroughly to determine your eligibility for legal aid services. If any additional information is required, we will reach out to you promptly via the contact information
+    EXTRA/OFF    PHONE    pred '623-329-6571' (58,70)
+[sample] {
+  "EmergencyMedicalCertifications": [
+    {
+      "CertificationID": "rccqmaw546",
+      "Sex": "Female",
+      "Title": "Duchess",
+      "SocialNumber": "602 33 6766",
+      "DriverLicense": "M928405809466",
+      "Telephone": "00583-79661",
+      "Country": "US",
+      "Address": {
+        "Building": "120",
+        "Street": "Liss R
+    MISSED/OFF   PHONE    gold '00583-79661' (231,242)
+    EXTRA/OFF    PERSON   pred 'Duchess' (124,131)
+[sample] {
+  "Research_Misconduct_Report": {
+    "Case_1": {
+      "Investigator": {
+        "Sex": "Female",
+        "Name": "Shqiponja",
+        "Social_Number": "189-42-4263",
+        "ID_Card": "9718316394388",
+        "Telephone": "0113 27 335.0392",
+        "IP_Address": "51.195.124.123"
+      },
+      "Case_Details": {
+        "Accused": {
+          "Sex"
+    MISSED/OFF   PHONE    gold '0113 27 335.0392' (228,244)
+[sample] 0:00:00, 748622069, 213.243.28.85, L[7RGtm7, 15, Djordan, Kupferschmid, Wodiczka, - , Fetal ultrasound scan conducted, and all parameters within normal range. Mother advised on diet and exercise. Next appointment scheduled.
+3, - , - , - , 53d6:d29b:ca7:5a97:5a55:fd4a:b7c8:51ff, - , 8:25am, - , - , - , - , Routine check-up, blood pressure measured, and fetal heartbeat monitored. Mother advised on prenatal classes and relaxation techniques for a healthy p
+    MISSED/OFF   PERSON   gold 'Djordan' (49,56)
+    MISSED/OFF   PERSON   gold 'Kupferschmid' (58,70)
+    MISSED/OFF   PERSON   gold 'Wodiczka' (72,80)
+[sample] Welcome to the Gamer Strategy Forums, where gamers gather to discuss the psychology of emotional intelligence and regulation while enjoying their favorite games. Today, let's dive into the topic of how emotional intelligence impacts gaming performance and strategy.
+
+---
+
+**Date:** 27/06/2010  
+**Time:** 02:53  
+**Location:** Virtual Forum Space
+
+---
+
+**User
+    EXTRA/OFF    LOCATION pred 'Virtual Forum Space' (327,346)
+[sample] ary 2nd, 1977 - livy.çavus
+- May 8th, 1956 - uqxxojusadurdyfw841
+- 06/29/1939 - G29
+- 13/10/1979 - 1979al-mashhadani
+- 17/12/1938 - fuchsloch55
+- 2004-05-31T00:00:00 - qbuxjd72335
+- September/69 - KL56
+
+Thank you for your continued support and dedication to our shared educational journey. We look forward to celebrating our successes together and paving the way for a brighter future.
+
+Warm regards,
+[Your Institution's Name]
+    EXTRA/OFF    PERSON   pred 'çavus' (21,26)
+[sample] Subject: Welcome to Our Digital Learning Platform!
+
+Dear Learners,
+
+We are thrilled to welcome you to our innovative digital learning platform that is designed to enhance your educational experience. Our platform offers a wide range of interactive features and resources to support your learning journey. Let's explore some of the exciting interactions available to you:
+
+1. Virtual Classroom Experience:
+- Join live sessions at 13:54 to engage with instructors and fellow learners from around the world.
+
+    EXTRA/OFF    PERSON   pred 'Learners' (57,65)
+[sample] 970-651-8211 with driver license number XHESI 359306 XA 186.
+
+We also have 248.217.3237, who possesses driver license number DIODO-903159-9-928.
+
+Our participant 756.4767.5458.17 carries the driver license number 5888813324.
+
+Joining us is 435 052 7169, with driver license number RAZA9.504286.9.431.
+
+Let's extend a warm welcome to 164 051 1352 with driver license number ANTHO.455119.9.863.
+
+Coming up next is 5792824579 who holds driver license number HIBAQ-66213
+    EXTRA/OFF    PHONE    pred '970-651-8211' (0,12)
+    EXTRA/OFF    PHONE    pred '248.217.3237' (75,87)
+[sample] 
+- **Member J**
+   - Sex: M
+   - Date of Birth: 1944-11-25T00:00:00
+   - Social Security Number: 488.80.7590
+
+We encourage a respectful and collaborative discussion among our members. Your thoughts and insights on hospitality and tourism law are highly valued. Let's work towards a fruitful exchange of ideas in our community forum.
+
+Thank you for your participation, and let's make this discussion engaging and informative!
+    EXTRA/OFF    PERSON   pred 'J' (12,13)
+[sample] "ID, TITLE, USERNAME, IDCARD, TEL, IP, GIVENNAME1, LASTNAME1, LASTNAME2, SURVEY_RESULT\n1, \"Heiress\", \"GH\", \"18425896743\", \"07-4164 7149\", \"4368:10cb:c105:9982:e1b:940d:a80b:f450\", \"Lihong\", \"Gühr\", \"Hüner\", \"Leadership skills enhanced, exceptional in strategic planning and team motivation.\"\n2, \"Abbot\", \"ceyfhrzd545\", \"1982876754106\", \"09-61 53-73.61\",
+    MISSED/OFF   PHONE    gold '09-61 53-73.61' (364,378)
+    EXTRA/OFF    PERSON   pred 'GH' (106,108)
+    EXTRA/OFF    PHONE    pred '18425896743' (114,125)
+    EXTRA/OFF    PERSON   pred 'Abbot' (317,322)
+[sample] :cb1e:cbd2:61b9:fa8c:8a2b
+      password: U9dX<!>N4b
+      time: 10:11pm
+      last_name1: Pales
+      last_name2: Villain
+      last_name3: Koerner
+
+    consent_details:
+      agreement_statement: 'I, Pales Villain Koerner, give my consent for Treatment A for my child/adolescent on 24/06/2034.'"
+
+
+    MISSED/OFF   PERSON   gold 'Pales' (91,96)
+    MISSED/OFF   PERSON   gold 'Villain' (115,122)
+    MISSED/OFF   PERSON   gold 'Koerner' (141,148)
+    MISSED/OFF   PERSON   gold 'Pales Villain Koerner' (202,223)
+[sample] 56
+- Contact: +49.72 492.4796
+- **Engagement:** Participants are encouraged to ask questions and engage in discussions about program evaluation techniques.
+
+**Segment 5: Case Study Analysis**
+- Analyst: belverstone13
+- Contact: 0138 393 004.1036
+- **Focus:** Analyzing a real-life case study to understand practical application of program evaluation concepts.
+
+**Segment 6: Group Activity on Program Improvement**
+- Coordinator: gandhi.ameil
+- Contact: +213-660-283-1981
+- **Collaborat
+    MISSED/OFF   PHONE    gold '0138 393 004.1036' (228,245)
+    EXTRA/OFF    PERSON   pred 'belverstone13' (203,216)
+[sample] 8629107576\515768237\O\2000-01-08T00:00:00\Ruari\Forza\2:19pm\05/13/1980\21:29\Price\tStudent Engagement Notification\tNotice sent to students regarding upcoming engagement opportunities or events.
+    EXTRA/OFF    PERSON   pred 'Ruari' (43,48)
+[sample] **Formal Breach of Contract Notification**
+
+Subject: Immediate Attention Required - Breach of Contract
+
+Dear **Brig** **Heavenly**,
+
+This formal notification is to inform you of the breach of contract dated **13/11/2010**. According to the terms and conditions outlined in the agreement, the breach has been identified in relation to the actions mentioned in Section 4b.
+
+Please be aware that this breach may result in legal conseq
+    MISSED/OFF   PERSON   gold 'Heavenly' (120,128)
+    EXTRA/OFF    PERSON   pred 'Brig' (111,115)
+[sample] On the Video Sharing Platform, a comment regarding indigenous peoples' rights was posted by individuals from different locales. The first commenter, who goes by the username November/45, shared their thoughts under the video. Their country of origin is GB, and they reside at Manor Way, Birmingham, ENG. The insightful comment came from someone with the last name Rind and Panni.
+
+The second commenter
+    MISSED/OFF   LOCATION gold 'Birmingham' (287,297)
+    MISSED/OFF   LOCATION gold 'ENG' (299,302)
+    MISSED/OFF   PERSON   gold 'Rind' (364,368)
+    MISSED/OFF   PERSON   gold 'Panni' (373,378)
+[sample] Veteran Care Contract Agreement
+
+This Agreement is made on May/97 at 11:24am between the Veteran, Nieva Konrat (hereinafter referred to as "Client"), whose gender is M and date of birth is December 28th, 1968. The Client's username is konrat1968, email address is björn@aol.com, social
+    MISSED/OFF   EMAIL    gold 'björn@aol.com' (264,277)
+    EXTRA/OFF    EMAIL    pred 'rn@aol.com' (267,277)
+[sample] <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Online Course Registration Waiver Form</title>
+</head>
+<body>
+<h1>Waiver Form - Online Course Registration</h1>
+<p>I, <strong>Picos</strong>, <strong>Gratl</strong>, born on <strong>7th May 1992</strong>, with username <strong>willer07</strong> and email <strong>WAPG@hotmail.co
+    MISSED/OFF   PERSON   gold 'Picos' (267,272)
+    EXTRA/OFF    EMAIL    pred 'WAPG@hotmail.co' (404,419)
+[sample] 
+Topic: Explores the complexities of managing online identities and maintaining authenticity in the digital realm.
+
+Segment 10: Internet Safety for Children and Adolescents
+Speaker: 756.7262.1856.23
+Topic: Focuses on educating parents and guardians about internet safety measures for young individuals in the online environment.
+
+Join us in these informative sessions to enhance your digital citizenship knowledge and empower yourself to navigate the digital world responsibly.
+
+Location: Skykomish
+    EXTRA/OFF    LOCATION pred 'Skykomish' (489,498)
+[sample] <?xml version="1.0" encoding="UTF-8"?> 
+<SuicideRiskAssessment>
+    <AssessmentDetails>
+        <Child>
+            <PersonalDetails>
+                <Sex>M</Sex>
+                <Username>pepijn.margheriti</Username>
+                <SocialNumber>865 359 5707</SocialNumber>
+                <IDCard>BT20974DA</IDCard>
+                <DriverLicense>PEP
+    EXTRA/OFF    PHONE    pred '865 359 5707' (248,260)
+[sample] TRANSPORTATION PERMIT
+Official permit granting the right to engage in specific transportation activities or operations.
+
+Applicant Details:
+- G11@outlook.com
+- +34536-925 8134
+- ES
+- 679
+- Calle Alfoz de Bricia
+- Burgos
+- CL
+- 9006
+- Duplex 226
+- 9:29 PM 
+- 
+    MISSED/OFF   LOCATION gold 'ES' (178,180)
+    MISSED/OFF   LOCATION gold 'Burgos' (213,219)
+    MISSED/OFF   LOCATION gold 'CL' (222,224)
+[sample] Non-binary
+👩‍👩‍👧:Born on: May/98  |  Gender: Feminine
+👩‍👩‍👧:Born on: 8th April 1950  |  Gender: Feminine
+
+📍:Discussion Venue: Gangies Hill, Great Britain  |  Date: 03/04/1963  |  Time: 03:24:43
+
+Join the conversation on lactation consulting and breastfeeding support with a diverse group of individuals sharing their experiences and insights. Feel free to ask questions, provide guidance, and engage in mean
+    EXTRA/OFF    LOCATION pred 'Great Britain' (140,153)
+[sample] tes
+   Address: State Route 103, 44854-9723, 586
+   Secondary Address: Loft 21
+   IP Address: 2220:44dd:8125:a167:e628:ca07:3b6e:fc03
+
+- 1965rahul.rosi
+   Email: nlfplkovu3971@gmail.com
+   Social Security Number: RahRos28F642XYR
+   Driver's License: 4988108767
+   Phone: +39602 049-4483
+   Location: Duronia, 67, Italia
+   Address: Rione del Pozzo, 86020, 299
+   IP Address: 4c9f:f4de:ddc:1776:d779:7fa8:5632:3241
+
+Let's
+    MISSED/OFF   LOCATION gold 'Duronia' (300,307)
+    MISSED/OFF   LOCATION gold '67' (309,311)
+    MISSED/OFF   LOCATION gold 'Italia' (313,319)
+[sample] Secure Messaging Services
+Subject: Important Updates Regarding Your Psychology Appointment
+
+Dear Clients,
+
+We are pleased to inform you of an update to our secure messaging services. Please find below key information and instructions on how to securely communicate with our sports psychology team:
+
+Background Information:
+- Time: 10:22 PM
+- Location: [40.46, -74.88726]
+- Date: 06/14/2000
+
+**Client Details and Secure Access Credentials:**
+
+1. Username: abdol
+    EXTRA/OFF    PERSON   pred 'Clients' (97,104)

@@ -1,0 +1,187 @@
+# presidio-transformers-first100: every PERSON/LOCATION gold span not reproduced exactly (MISSED/OFF) and every prediction that is not an exact gold span (EXTRA/OFF), per sentence. A boundary difference shows as one of each.
+[sample] Hey Fixed Rate Bond, our next training session for Temporary is on 27th October 1961. Be prepared!
+    EXTRA/OFF    PERSON   pred 'Hey' (0,3)
+    EXTRA/OFF    PERSON   pred 'Bond' (15,19)
+[sample] Hi, compile the NE. statistics on mental health. Double-check btiugawvdgf928's 398623185. The reference article is at http://perry.biz/.
+    EXTRA/OFF    PERSON   pred 'http://perry.biz/.' (118,136)
+[sample] Hey, 63androulidakis here! Psycholinguistic question: does anyone know how 16 impacts bilingual brain functions? Working with Snyder Inc
+    EXTRA/OFF    PERSON   pred 'Hey' (0,3)
+    EXTRA/OFF    PERSON   pred '63androulidakis' (5,20)
+    EXTRA/OFF    PERSON   pred 'Snyder Inc' (126,136)
+[sample] Dear Male, join our alumni social media groups for updates. Update your contact information at 340939504962.
+    EXTRA/OFF    PHONE    pred '340939504962' (95,107)
+[sample] On November 9th, 2010, Secretary De Minicis consented to the evaluation. Data privacy aligned with ISA (Individual Savings Account), contacted via 05503 290627. Location at Basement 219.
+    MISSED/OFF   PERSON   gold 'De Minicis' (33,43)
+    EXTRA/OFF    LOCATION pred 'Basement 219' (173,185)
+[sample] <html><body><p>Attached is our formal proposal for adjusting employee salaries. Please review REF-202102-1881 via http://www.fox.org/ using OTP 26947-. For any questions, reach foqfmqg8552@yahoo.com.</p></body></html>
+    MISSED/OFF   EMAIL    gold 'foqfmqg8552@yahoo.com' (177,198)
+    EXTRA/OFF    PHONE    pred '202102-1881' (98,109)
+[sample] Hey, for the hostel booking in CA, they need your coordinates: [36.9709, -121.717].
+    EXTRA/OFF    PERSON   pred 'Hey' (0,3)
+    EXTRA/OFF    LOCATION pred 'CA' (31,33)
+    EXTRA/OFF    PHONE    pred '[36.9709' (63,71)
+    EXTRA/OFF    PHONE    pred '-121.717' (73,81)
+[sample] Request: Sex: Feminine, Job Area: Product Management, Height: 193 cm / 6' 3", MAC Address: 46:86:d7:ed:cb:28, Ethereum Address: 0x8b0c16b36818316e920acad2670d34b629bc76da, Secondary Address: Apt 463, Social Security Number: 023 49 2734
+    EXTRA/OFF    LOCATION pred 'MAC' (78,81)
+    EXTRA/OFF    PERSON   pred ', Ethereum' (108,118)
+    EXTRA/OFF    LOCATION pred 'Apt 463' (191,198)
+[sample] Hi 44jean-bastien.irawan, ensure to submit your photography entries for the contest by August/10. Send to Conrad-Lamb using your verified ID TRANS-202010-2341.
+    EXTRA/OFF    LOCATION pred 'Hi' (0,2)
+    EXTRA/OFF    PERSON   pred '44jean-bastien.irawan' (3,24)
+    EXTRA/OFF    PERSON   pred 'Conrad-Lamb' (106,117)
+    EXTRA/OFF    PHONE    pred '202010-2341' (147,158)
+[sample] Dear Miss, your public health document ORDER-201509-9935 is flagged for review. Verify it with 478-81-1894 and address 570 W. St as soon as possible.
+    EXTRA/OFF    PHONE    pred '478-81-1894' (95,106)
+[sample] Dear East, a new CBT program is available. Enroll now using your M credentials. Contact Buchanan, Parker and Rogers for info.
+    EXTRA/OFF    PERSON   pred 'East' (5,9)
+    EXTRA/OFF    PERSON   pred 'Buchanan, Parker' (88,104)
+    EXTRA/OFF    PERSON   pred 'Rogers' (109,115)
+[sample] Can someone share the coordinates of [37.0, -87.16204] for our holistic education project site visit?
+    EXTRA/OFF    PHONE    pred '-87.16204' (44,53)
+[sample] Hello, for our counseling session tomorrow, bring your school records. We also need your 669109 and LAUERER.920423.EN for verification.
+    EXTRA/OFF    PERSON   pred 'Hello' (0,5)
+    EXTRA/OFF    PERSON   pred 'LAUERER.920423.EN' (100,117)
+[sample] Hi Rulka, payment of Croatian Kuna 3500 due at LILisNOM2cjDkCennQ7yg7B66GPYYQGGGw by 2020-05-19T00:00:00. Confirm ASAP.
+    MISSED/OFF   PERSON   gold 'Rulka' (3,8)
+    EXTRA/OFF    PERSON   pred 'Hi Rulka' (0,8)
+    EXTRA/OFF    LOCATION pred 'Croatian' (21,29)
+    EXTRA/OFF    PERSON   pred 'Kuna' (30,34)
+[sample] Are all Mozilla/5.0 (iPhone; CPU iPhone OS 16_7_6 like Mac OS X) AppleWebKit/531.1 (KHTML, like Gecko) FxiOS/16.2w6745.0 Mobile/59I760 Safari/531.1 entries from Morgan, Ortega and Alexander validated? The new 06:56:f7:f3:00:d4 update is critical. Confirm 361.12.9223 compliance.
+    EXTRA/OFF    PERSON   pred 'Morgan, Ortega' (161,175)
+    EXTRA/OFF    PERSON   pred 'Alexander' (180,189)
+[sample] <html><body><p>2   Audit Report   Detailed report documenting audit findings for compliance with healthcare regulations.</p><p>Field audit in Trapper Creek, Hara’s patient file raises issues. Missing SOC: 844-11-7164. AGE: 36. URL: https://mccormick-phelps.biz/.</p></body></html>
+    MISSED/OFF   LOCATION gold 'Trapper Creek' (142,155)
+    MISSED/OFF   PERSON   gold 'Hara' (157,161)
+    EXTRA/OFF    PERSON   pred 'Trapper Creek, Hara' (142,161)
+    EXTRA/OFF    PHONE    pred '844-11-7164' (205,216)
+    EXTRA/OFF    PERSON   pred 'https://mccormick-phelps.biz/.</p></body></html' (232,279)
+[sample] 2    Support Plan    Document outlining therapeutic strategy for Netanel 66. Sessions held at Hillam Lane on October 4th, 2004. Therapist: Ruby, main contact: +4434527-7523. Emphasis on improving 181 cm.
+    MISSED/OFF   PERSON   gold 'Netanel' (65,72)
+[sample] Claimant from [45.71342, -93.7] seems recurring. Verify details.
+    EXTRA/OFF    PHONE    pred '45.71342' (15,23)
+    EXTRA/OFF    PHONE    pred '-93.7' (25,30)
+[sample] <html> <p>Notice to 41v:</p> <p>Your pet insurance policy #GBEN-HZY-2220 will automatically renew on 29/07/2026. Please make sure your payment details with Newbury Building Society are up to date.</p> </html>
+    EXTRA/OFF    LOCATION pred 'Newbury Building Society' (156,180)
+[sample] Hi plesl, your kid's next family session is on 14/05/2046. Please update the registered vehicle 8SH Z56.
+    EXTRA/OFF    PERSON   pred 'Hi plesl' (0,8)
+[sample] Patient at 7 is in immediate crisis. Can we review the case today at 14 o'clock? Ensure the details are secure with 2854.
+    EXTRA/OFF    PHONE    pred '2854' (116,120)
+[sample] Can’t reach +15-58 173.2082, policy USEN SRR 8443, need wellness tips for Non-binary.
+    MISSED/OFF   PHONE    gold '+15-58 173.2082' (12,27)
+[sample] Token: British Pound Sterling114275292505037 issued on 21/05/2016. Feminine's right protected under policy number: AAASBE 1969 7328. Driver ID: AADHY-608242-AA-547. Paid via RuPay on 114275292505037
+    EXTRA/OFF    PERSON   pred 'British Pound' (7,20)
+[sample] Your loan agreement with Jackson-Johnson requires you to provide your 353-60-7283 and maintain a 517 rating throughout the term.
+    EXTRA/OFF    PERSON   pred 'Jackson-Johnson' (25,40)
+    EXTRA/OFF    PHONE    pred '353-60-7283' (70,81)
+[sample] Participant Research Info 
+ Full Name: Gelindo Hillebrandt 
+ Age: 19 
+ City: Schererville, IN 
+ Contact Number: 506702765284427 
+ Job Area: Engineering
+    MISSED/OFF   LOCATION gold 'Schererville' (77,89)
+    EXTRA/OFF    LOCATION pred 'Schererville, IN' (77,93)
+    EXTRA/OFF    CREDIT_CARD pred '506702765284427' (112,127)
+[sample] Mike, review the anti-discrimination legal papers in US, especially REF-201708-4001.
+    EXTRA/OFF    PERSON   pred 'Mike' (0,4)
+[sample] Arvi, update the estate plan to include coordinates for the property at [38.2, -85.7802]. More details needed.
+    EXTRA/OFF    PHONE    pred '38.2, -85.7802' (73,87)
+[sample] Hey Trajche, verify the T@gmail.com and 9588487278252119327329 for accuracy. This information is required for the upcoming legal hearing.
+    MISSED/OFF   PERSON   gold 'Trajche' (4,11)
+    EXTRA/OFF    PERSON   pred 'Hey Trajche' (0,11)
+[sample] <p>The lending body (The Mansfield Building Society) has approved the loan after confirming identity with Passport Number 955866295. Please ensure compliance with all terms as listed on https://elliott.com/.</p>
+    EXTRA/OFF    LOCATION pred 'Mansfield' (25,34)
+[sample] Flexible Hours: Start flexible working hours at 9:27pm. Monitor dynamic schedules using 5526364892272.
+    EXTRA/OFF    CREDIT_CARD pred '5526364892272' (88,101)
+[sample] Hey 93mihaela-loredana.bondallaz, did you see the case updates on http://thomas.com/? They're talking about the effects of that new medical device.
+    EXTRA/OFF    PERSON   pred 'Hey 93mihaela-loredana.bondallaz' (0,32)
+[sample] Outlined in this proposal is the merger of Wilson, Dougherty and Jackson with Wilson, Dougherty and Jackson. Compliance steps are noted: 033158925295 and 7h#/q3EkL} verification necessary.
+    EXTRA/OFF    PERSON   pred 'Wilson, Dougherty and Jackson' (43,72)
+    EXTRA/OFF    PERSON   pred 'Wilson, Dougherty and Jackson' (78,107)
+    EXTRA/OFF    PHONE    pred '033158925295' (137,149)
+[sample] Morning Gracia,  Verify patient updates from Room 350. There seem to be repeated entries for the Volunteer section.
+    MISSED/OFF   PERSON   gold 'Gracia' (8,14)
+[sample] Intriguing article. How does access to 677249 mental health resources differ across United Kingdom?
+    EXTRA/OFF    LOCATION pred 'Kingdom' (91,98)
+[sample] <html><body>Plan for INV-201612-8026; confront existential dread regarding authentic expression, improve life’s 975k. Address conflicted thoughts at Wasilla meetings on 11/07/1983. Use policy reference M CAR 32526 for fiduciary transactions, remotely tracked via [IPV6_8].</body></html>
+    MISSED/OFF   LOCATION gold 'Wasilla' (149,156)
+    EXTRA/OFF    PHONE    pred 'INV-201612-8026' (21,36)
+    EXTRA/OFF    LOCATION pred 'M' (202,203)
+    EXTRA/OFF    PHONE    pred '32526' (208,213)
+[sample] Hey Premier, track activities of JT60 KKS on digital platforms for [ORG_NAME_16]. Validate the 33 and 73580317056189 reported.
+    EXTRA/OFF    PERSON   pred 'Hey Premier' (0,11)
+    EXTRA/OFF    PERSON   pred 'KKS' (38,41)
+[sample] Ensure the PIN 6026 is used for access to HR files.
+    EXTRA/OFF    PHONE    pred '6026' (15,19)
+[sample] Hi Gray, what's the pin for my policy file? The new doc number is REF-201406-2920 and substate is KS.
+    EXTRA/OFF    PERSON   pred 'Hi Gray' (0,7)
+[sample] Foreign Exchange Services Application
+
+Name: [null]
+Gender: Female
+Date of Birth: December/82
+Address: Pod 461
+Substate: ENG
+Zip Code: S45
+Policy Number: GBENKVS0160
+Visit https://burton.com/ to complete application.
+    EXTRA/OFF    PERSON   pred 'ENG' (121,124)
+[sample] Mr Wilson’s contributions to cross-cultural trust—doc DOC-201405-4601. Need you to verify passport 048595311 by 11:19 AM, françois-pierre1954.
+    EXTRA/OFF    PERSON   pred 'Mr Wilson' (0,9)
+    EXTRA/OFF    PHONE    pred 'DOC-201405-4601' (54,69)
+    EXTRA/OFF    PERSON   pred 'françois-pierre1954' (122,141)
+[sample] Hey sherihan.akhtman, did you see the latest trends in insurance? Found some interesting points regarding SHERI.407289.9.993 and 174768781. Btw, can you update my records with Other gender?
+    EXTRA/OFF    PERSON   pred 'Hey sherihan.akhtman' (0,20)
+    EXTRA/OFF    PERSON   pred 'SHERI.407289.9.993' (106,124)
+[sample] Policy adjustments required for Raviv, May/18. New address in SE. Tafarn-y-Gelyn, WLS. Transfer funds using 783351 post confirmation.
+    MISSED/OFF   PERSON   gold 'Raviv' (32,37)
+[sample] Hey, received a notification about my financial aid status. Can you check with my account name Business Account 66 and tax number 537-56-8626?
+    EXTRA/OFF    PERSON   pred 'Hey' (0,3)
+    EXTRA/OFF    PHONE    pred '537-56-8626' (130,141)
+[sample] Finalize maths revisions. Check if 9282030321 used in examples is correct. Jalldize.
+    MISSED/OFF   PERSON   gold 'Jalldize' (75,83)
+    EXTRA/OFF    PERSON   pred 'Jalldize.' (75,84)
+[sample] Hi all, I'm a male (Female) and struggling to find mental healthcare options near [34.01734, -118.4]. Any recommendations?
+    EXTRA/OFF    PHONE    pred '34.01734' (83,91)
+[sample] Hi Douraid, saw your notes on the drone incident. Could you add M details and resubmit?
+    MISSED/OFF   PERSON   gold 'Douraid' (3,10)
+    EXTRA/OFF    PERSON   pred 'Hi Douraid' (0,10)
+[sample] Counseling Date: 7<br>Patient Details: Madame Kortulu<br>Gender: Non-binary<br>Progress Notes: Showing steady progress, adapting healthy habits, improves weekly.<br>Patient's thoughts: Continues therapy openly.<br>Submit via https://green.com/ by 7.
+    MISSED/OFF   PERSON   gold 'Kortulu' (46,53)
+    EXTRA/OFF    PERSON   pred 'Madame Kortulu' (39,53)
+[sample] <form-action="/submit_claim" method="post">Name: Operations<br> Policy Number: TRANS-201411-2029<br> Claim Description: Operations error on 2082-04-08T00:00:00<br> Location: Tulsa, 1024<br> Balance: 812,829.37<br> Tax Number: 131704005<br> Contact email: mdulgboyrut791108@hotmail.com </form>
+    MISSED/OFF   LOCATION gold 'Tulsa' (174,179)
+    EXTRA/OFF    PHONE    pred '812,829.37' (199,209)
+[sample] Our strategic meeting with United Kingdom partners was successful. Please share the 3luJt9Ztu8NWKddrwTV4OTUm4k0SvYcfks for the investment transaction. Thx.
+    EXTRA/OFF    LOCATION pred 'United Kingdom' (27,41)
+    EXTRA/OFF    PERSON   pred 'Thx' (151,154)
+[sample] I’ll be out in ENG, any urgent needs please ping 294581 for it.
+    EXTRA/OFF    PHONE    pred '294581' (49,55)
+[sample] <p>Client: Male Gentilini<br>Plan Approved: 5th November 2048<br>Onboarding Advisor: Scott-Cowan<br>Approach: Dog-assisted therapy to overcome fear. Gradually expose patient to diverse settings, IA. Keep track with [IPV6_1] for geo-fencing.</p>
+    MISSED/OFF   PERSON   gold 'Gentilini' (16,25)
+    EXTRA/OFF    PERSON   pred 'Male Gentilini' (11,25)
+    EXTRA/OFF    PERSON   pred 'Scott-Cowan' (85,96)
+[sample] Customer Complaint Form | Form for customers to lodge complaints regarding products or services. | HTML | Account Holder: Certificate of Deposit Account 
+ Date of Birth: 25/03/1990 
+ Complaint Details: Service not as described.
+ Policy Number: 0KU1VF10
+ Country: United Kingdom
+    EXTRA/OFF    LOCATION pred 'United Kingdom' (263,277)
+[sample] Given Name: Lura<br>Surname: Gerszt<br>Job Title: Consulting civil engineer<br>Eye Colour: Gray<br>IBAN: GB20 J68D WBVW URVR KSOJ 25<br>Tax Number: 92175-37563<br>Feedback: Insert detailed feedback here.
+    EXTRA/OFF    PHONE    pred '92175-37563' (148,159)
+[sample] <p>Client Name: Checking Account Amico<br>Gender: Other<br>Age: 23<br>Principal Bank: Clydesdale Bank<br>IBAN: GB47 I8QS IFG5 ALLH NI24 TI<br>Ethereum Addr: 0x9ed9e95893ef2dbb34ee9575c11a14907af53933<br>Lite: L3Lu82oGUZ7djsAhd6zSjV0EeFmfMFcbRe</p>
+    MISSED/OFF   PERSON   gold 'Amico' (33,38)
+    EXTRA/OFF    LOCATION pred 'Clydesdale Bank' (86,101)
+[sample] <p>2. Patient Confidentiality Agreement <br> Safeguarding patient Tony's data: 435-73-1005, 0xa5cb2a1f3dde0d74daa197fb2fa127d342d0946a, PEHPUSM242B. Reviewed by Operations. Address: Building 798, Building: 8153.</p>
+    EXTRA/OFF    LOCATION pred 'Building 798' (182,194)
+[sample] <doc>Radiology Request Form
+<p>Certificate of Deposit Account please report to RV 636, Wetherby Wothersome at 01:22:27</p><p>Your verification code is 3 79 63</p><p>Phone: 830613155812064</p></doc>
+    MISSED/OFF   LOCATION gold 'Wetherby Wothersome' (87,106)
+    EXTRA/OFF    PERSON   pred 'RV 636, Wetherby Wothersome' (79,106)
+[sample] <p>A comprehensive assessment, dated 1972-09-13T00:00:00, reveals insights into aging and cognitive functions. Details from Reading Ruscombe, documented under REF-201301-5684 and IMEI 564580760867316.</p>
+    MISSED/OFF   LOCATION gold 'Reading Ruscombe' (124,140)
+    EXTRA/OFF    PERSON   pred 'Reading Ruscombe' (124,140)
+    EXTRA/OFF    LOCATION pred 'IMEI' (179,183)
+[sample] Could you double-check the PIN 52533 provided by Marshall Group? I think there's an error.
+    EXTRA/OFF    LOCATION pred 'Marshall' (49,57)
+    EXTRA/OFF    PERSON   pred 'Group' (58,63)

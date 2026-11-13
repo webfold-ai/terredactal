@@ -1,0 +1,117 @@
+# presidio-transformers-first2: every PERSON/LOCATION gold span not reproduced exactly (MISSED/OFF) and every prediction that is not an exact gold span (EXTRA/OFF), per sentence. A boundary difference shows as one of each.
+[sample] PROCEDURE
+
+The case was referred to the Court by the European Commission of Human Rights (“the Commission”) on 16 September 1996, within the three-month period laid down by Article 32 § 1 and Article 47 of the Convention. It originated in an application (no. 22410/93) against the United Kingdom of Great Britain and Northern Ireland lodged with the Commission under Article 25 by two British citizens, Mr Geoffrey Robins and Mrs Margaret Robins, on 14 March 1993. The Commission’s request referred to Articles 44 and 48 and to the declaration whereby the United Kingdom recognised the compulsory jurisdiction of the Court (Article 46). The object of the request was to obtain a decision as to whether the facts of the case disclosed a breach by the respondent State of its obligations under Article 6 § 1 of the Convention.
+
+In response to the enquiry made in accordance with Rule 33 § 3 (d) of Rules of Court A, the applicants stated that they wished to take part in the proceedings and sought leave to present their own case. However, the President of the Chamber, Mr R. Bernhardt, declined to grant the requested leave and the applicants subsequently designated the lawyer who would represent them (Rule 30 § 1).
+
+The Chamber to be constituted included ex officio Sir John Freeland, the elected judge of British nationality (Article 43 of the Convention), and Mr Bernhardt, the Vice-President of the Court (Rule 21 § 4 (b)). On 17 September 1996, in the presence of the Deputy Registrar, the President of the Court, Mr R. Ryssdal, drew by lot the names of the other seven members, namely Mr L.-E. Pettiti, Mr I. Foighel, Mr A.N. Loizou, Mr A.B. Baka, Mr L. Wildhaber, Mr D. Gotchev and Mr U. Lōhmus (Article 43 in fine of the Convention and Rule 21 § 5).
+
+As President of the Chamber (Rule 21 § 6), Mr Bernhardt, acting through the Deputy Registrar, consulted the Agent of the United Kingdom Government (“the Government”), the applicants’ lawyer and the Delegate of the Commission on the organisation of the proceedings (Rules 37 § 1 and 38). Pursuant to the order made in consequence and subsequent extensions of the time-limit granted at the request of the applicants’ solicitors, the Registrar received the Government’s memorial on 2 April 1997 and the applicants’ memorial on 11 April 1997.
+
+On 25 April 1997 the Chamber decided to dispense with a hearing in the case, having satisfied itself that the conditions for this derogation from its usual procedure had been met (Rules 26 and 38).
+
+In the light of this decision, the Government, applicants and Commission were invited to submit written comments on the matters raised in the memorials. The Registrar subsequently received letters from the Government’s Agent and the applicants’ solicitors on the subject, inter alia, of the applicants’ claims under Article 50 of the Convention.
+
+AS TO THE FACTS
+
+I. Circumstances of the case
+
+A. Background
+
+The applicants, Mr and Mrs Robins, born respectively in 1942 and 1943, are resident in Crediton, Devon and in London.
+
+The background to the case is a dispute between neighbours over sewerage. Initially the applicants’ neighbours, Mr and Mrs T., instituted proceedings seeking damages for problems experienced with their sewerage, allegedly caused by work carried out by the applicants. Mr and Mrs T. won their case. On 26 February 1988 the applicants then instituted proceedings against Mr and Mrs T. in the Exeter County Court in Devon, alleging that the latter’s sewage was seeping onto their land. On 1 May 1991, Judge Clarke gave judgment against the applicants. Their appeal was subsequently dismissed by the Court of Appeal.
+
+B. The costs proceedings
+
+In England and Wales it is usual that the unsuccessful party to litigation pays the costs of the successful party (see paragraph 19 below). On 31 May 1991, Mr and Mrs T., who were not in receipt of legal aid, requested a hearing to determine costs issues. The applicants had been and were legally aided throughout the litigation to appeal stage. Although this did not affect the amount of costs Mr and Mrs T. would be entitled to receive, after having made an order for costs it would be necessary for the judge to assess the applicants’ means for the purposes of section 17 of the Legal Aid Act 1988 (“the 1988 Act” – see paragraph 20 below).
+
+After hearings on 5 and 6 August 1991, the matter was adjourned until 19 September 1991, to be heard at Torquay County Court, also in Devon. As the question of costs could not be resolved because of factual disputes and conflict between the parties, on 24 September 1991 Judge Clarke made a direction that the inquiry should be adjourned and not restored until a number of points concerning the applicants’ entitlement to legal aid had been clarified. In particular, information was sought as to whether the applicants had advised the Legal Aid Board (“LAB”) of any change in their circumstances and whether revocation of their legal-aid certificate, if necessary, would have any retrospective effect.
+
+On 25 November 1991, the court received a report from the LAB outlining events from the time the applicants first applied for legal aid. This report was sent to the parties on 14 January 1992, when they were informed that the matter could be re-listed for hearing. However, on 4 February 1992, the LAB informed the court that a fresh Department of Social Security (“DSS”) assessment of the applicants’ means was required in view of the fact that they had separated. The DSS later explained, in a letter filed with the court on 10 November 1992, that a delay of nine months had been caused because of a misapprehension in this respect; in fact, the applicants had not separated.
+
+The restored hearing was held on 12–13 November 1992 before Judge Darwall-Smith, as Judge Clarke had fallen ill. Examining the criteria set out in section 17 (1) of the 1988 Act (see paragraph 20 below), the judge ordered that 4,599 pounds sterling (GBP), which had previously been retained by the LAB following an award of damages to the applicants resulting from a successful negligence action against a firm of solicitors, should be paid to Mr and Mrs T. forthwith and that the applicants should in addition pay them GBP 6,000 in instalments of GBP 100 per month.
+
+C. The appeal against the costs order
+
+The applicants sought legal aid to appeal against this decision. On 11 January 1993 they applied for an extension of time, since the time-limit for appealing the costs order had expired on 11 December 1992. Subsequently queries were raised by a lawyer in the Civil Appeals Office as to whether leave to appeal was required, and the matter was referred to the registrar.
+
+In March 1993, September 1993 and March 1994 the applicants contacted the Court of Appeal asking why there was a delay in dealing with their application.
+
+On 10 April 1994, the registrar directed that leave was not required to appeal against the costs order. With a view to avoiding the time and expense of holding two hearings, one before him for the extension of time and another before the full Court of Appeal, he referred the application to the full court to determine the question of the time extension and, if granted, immediately to hear the appeal.
+
+The applicants were requested to lodge the relevant documents by 2 May 1994. Extensions of this time-limit were granted on 25 April, 24 May, 16 June, 6 July and again on 27 July 1994 at the request of the applicants, because they were experiencing difficulty in obtaining transcripts and judge’s notes of hearings from the first-instance courts. It later transpired that Judge Clarke’s notes had been either lost or did not exist. On 6 October 1994, the registrar granted the applicants’ request that transcripts of the judgment of Judge Darwall-Smith be produced at public expense.
+
+Another extension of the time-limit for the submission of documents was granted, upon the applicants’ request, on 16 February 1995. On 6 March 1995 the documents were finally lodged with the Court of Appeal’s Office and on 29 March 1995 the application was listed for hearing. After the hearing on 19 June 1995, the Court of Appeal confirmed Judge Darwall-Smith’s judgment of 13 November 1992 and dismissed the appeal.
+    MISSED/OFF   PERSON   gold 'Mr R. Bernhardt' (1068,1083)
+    MISSED/OFF   PERSON   gold 'Mr' (3139,3141)
+    MISSED/OFF   PERSON   gold 'Mrs T' (3146,3151)
+    MISSED/OFF   PERSON   gold 'Mrs T' (3302,3307)
+    MISSED/OFF   PERSON   gold 'Mrs T' (3403,3408)
+    MISSED/OFF   PERSON   gold 'Judge Clarke' (3525,3537)
+    MISSED/OFF   LOCATION gold 'England' (3670,3677)
+    MISSED/OFF   LOCATION gold 'Wales' (3682,3687)
+    MISSED/OFF   PERSON   gold 'Mr' (3823,3825)
+    MISSED/OFF   PERSON   gold 'Mrs T' (3830,3835)
+    MISSED/OFF   PERSON   gold 'Mr' (4062,4064)
+    MISSED/OFF   PERSON   gold 'Mrs T' (4069,4074)
+    MISSED/OFF   PERSON   gold 'Mr' (6138,6140)
+    MISSED/OFF   PERSON   gold 'Mrs T' (6145,6150)
+    EXTRA/OFF    LOCATION pred 'Great' (299,304)
+    EXTRA/OFF    LOCATION pred 'Northern Ireland' (317,333)
+    EXTRA/OFF    PERSON   pred 'Mr R.' (1068,1073)
+    EXTRA/OFF    PERSON   pred 'Mr and Mrs T.' (3139,3152)
+    EXTRA/OFF    PERSON   pred 'Mrs T.' (3302,3308)
+    EXTRA/OFF    PERSON   pred 'Mrs T.' (3403,3409)
+    EXTRA/OFF    LOCATION pred 'Exeter County' (3417,3430)
+    EXTRA/OFF    PERSON   pred 'Clarke' (3531,3537)
+    EXTRA/OFF    PERSON   pred 'Mr and Mrs T.' (3823,3836)
+    EXTRA/OFF    PERSON   pred 'Mr and Mrs T.' (4062,4075)
+    EXTRA/OFF    LOCATION pred 'Torquay County Court' (4416,4436)
+[sample] PROCEDURE
+
+The case originated in an application (no. 31881/02) against the Republic of Turkey lodged with the Court under Article 34 of the Convention for the Protection of Human Rights and Fundamental Freedoms (“the Convention”) by a Turkish national, Mr Bedran Gencer (“the applicant”), on 22 July 2002.
+
+The applicant was represented by Mr H. Cangir, a lawyer practising in Mardin. The Turkish Government (“the Government”) were represented by their Agent.
+
+The applicant alleged that, as a result of unfair decisions given by the domestic courts, he had been deprived of his land which was the main source of income for his family. He relied on Articles 6, 13, 14 and 18 of the Convention and Article 1 of Protocol No. 1.
+
+On 15 January 2008 the President of the Second Section decided to give notice of the application to the Government. It was also decided to examine the merits of the application at the same time as its admissibility (Article 29 § 3).
+
+THE FACTS
+
+I. THE CIRCUMSTANCES OF THE CASE
+
+The applicant was born in 1952 and lives in Şanlıurfa.
+
+On 22 November 1984 Law no. 3083 came into force. Article 5 of this law provided the possibility of leasing State land to farmers who were in need and who fulfilled certain eligibility criteria (“right holders”). In particular, Article 24 § 1 of Law no. 3083 provided that those who had been convicted of certain offences were not entitled to benefit from this law (see paragraph 16 below).
+
+Following the promulgation of Law no. 3083, the applicant applied to the Commission which determined the eligibility of farmers to be right holders and requested to be provided with land in Ceylanpınar in the south-east of Turkey.
+
+On 1 March 1999 the applicant was identified as a right holder and leased land from the Directorate General for Agricultural Reform (Tarım Reformu Genel Müdürlüğü) (“the Directorate General”) for an indefinite period on payment of a rent. The applicant earned his living by cultivating this land.
+
+On 11 May 2000, after conducting a “security investigation”, the Directorate General annulled the right holder status of the applicant.
+
+On 31 May 2000 the applicant brought an action in the Gaziantep Administrative Court requesting the stay of execution and reversal of the Directorate General’s decision.
+
+On 8 June 2000 the Gaziantep Administrative Court decided to request the defendant administration to indicate the reasons which grounded its decision to annul the right holder status of the applicant. The court invited the defendant administration to submit their response and relevant documents within thirty days.
+
+On 2 August 2000 the Gaziantep Administrative Court dismissed the applicant’s request for a stay of execution of the decision, holding that necessary conditions were not met.
+
+On an unspecified date, the Directorate General refused to submit the information or documents requested by the Gaziantep Administrative Court. In this respect, the Directorate General relied on Article 20 § 3 of the Law on Administrative Procedure which provides that the Prime Minister or other Government Minister may refrain from submitting information or documents to an administrative court if the information or documents in question pertain to the security or vital interests of the State.
+
+On 7 December 2000 the Gaziantep Administrative Court dismissed the applicant’s case. The court held that the impugned decision of 11 May 2000 and the refusal of the Directorate General to submit the relevant information and documents had been in accordance with the domestic legislation. The applicant appealed.
+
+On 15 April 2002 the Supreme Administrative Court dismissed the applicant’s appeal. This decision was served on the applicant on 5 July 2002.
+    MISSED/OFF   PERSON   gold 'Mr H. Cangir' (341,353)
+    MISSED/OFF   LOCATION gold 'Turkey' (1678,1684)
+    EXTRA/OFF    PERSON   pred 'Mr H.' (341,346)
+    EXTRA/OFF    LOCATION pred 'of Turkey' (1675,1684)
+    EXTRA/OFF    LOCATION pred 'Tarım Reformu Genel Müdürlüğü' (1820,1849)
+    EXTRA/OFF    LOCATION pred 'Gaziantep' (2176,2185)
+    EXTRA/OFF    LOCATION pred 'Gaziantep' (2312,2321)
+    EXTRA/OFF    LOCATION pred 'Gaziantep' (2631,2640)
+    EXTRA/OFF    LOCATION pred 'Gaziantep' (2898,2907)
+    EXTRA/OFF    LOCATION pred 'Directorate' (2951,2962)
+    EXTRA/OFF    LOCATION pred 'Gaziantep' (3308,3317)

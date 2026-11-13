@@ -1,0 +1,788 @@
+# terredactal-ner-nocues: every PERSON/LOCATION gold span not reproduced exactly (MISSED/OFF) and every prediction that is not an exact gold span (EXTRA/OFF), per sentence. A boundary difference shows as one of each.
+[sample] Australia - 15 - Matthew Burke ; 14 - Joe Roff , 13 - Daniel Herbert , 12 - Tim Horan ( captain ) , 11 - David Campese ; 10 - Pat Howard , 9 - Sam Payne ; 8 - Michael Brial , 7 - David Wilson , 6 - Owen Finegan , 5 - David Giffin , 4 - Tim Gavin , 3 - Andrew Blades , 2 - Marco Caputo , 1 - Dan Crowley .
+    MISSED/OFF   LOCATION gold 'Australia' (0,9)
+    MISSED/OFF   PERSON   gold 'Tim Horan' (76,85)
+    MISSED/OFF   PERSON   gold 'David Campese' (105,118)
+    MISSED/OFF   PERSON   gold 'Sam Payne' (143,152)
+    MISSED/OFF   PERSON   gold 'Michael Brial' (159,172)
+    MISSED/OFF   PERSON   gold 'David Wilson' (179,191)
+    EXTRA/OFF    PERSON   pred 'Tim Horan ( captain ) , 11 - David Campese' (76,118)
+    EXTRA/OFF    PERSON   pred 'Sam Payne ; 8 - Michael Brial' (143,172)
+[sample] Jones , who took over as captain for the match in the absence of Australia test leg-spinner Shane Warne , added 195 runs for the third wicket with left-hander Laurie Harper .
+    MISSED/OFF   LOCATION gold 'Australia' (65,74)
+[sample] Karlsruhe 3 ( Reich 29th , Carl 44th , Dundee 69th ) Freiburg 0 .
+    MISSED/OFF   PERSON   gold 'Reich' (14,19)
+    MISSED/OFF   PERSON   gold 'Carl' (27,31)
+    EXTRA/OFF    LOCATION pred 'Dundee' (39,45)
+[sample] BANGUI 1996-12-06
+    MISSED/OFF   LOCATION gold 'BANGUI' (0,6)
+[sample] Tenerife 15 5 4 6 23 17 19
+    EXTRA/OFF    LOCATION pred 'Tenerife' (0,8)
+[sample] AMARILLO 1996-12-06
+    MISSED/OFF   LOCATION gold 'AMARILLO' (0,8)
+    EXTRA/OFF    PERSON   pred 'AMARILLO' (0,8)
+[sample] Bath 35 Harlequins 20
+    EXTRA/OFF    LOCATION pred 'Bath' (0,4)
+[sample] Havel has been recovering from surgery on Monday which removed a small malignant tumour and half of his right lung .
+    EXTRA/OFF    LOCATION pred 'right lung' (104,114)
+[sample] Plymouth 4 Exeter 1
+    EXTRA/OFF    LOCATION pred 'Plymouth' (0,8)
+[sample] The official TASR news agency said the explosion blew out all ground floor windows of Frantisek Gaulieder 's family home in Galanta , western Slovakia , and damaged the main entrance , but no-one was injured .
+    MISSED/OFF   LOCATION gold 'Slovakia' (142,150)
+    EXTRA/OFF    LOCATION pred 'western Slovakia' (134,150)
+[sample] A 39-yard interference penalty against Philadelphia 's Troy Vincent set up Faulk 's first score around left end that capped an 80-yard march 5:17 into the game and the rout was on .
+    EXTRA/OFF    LOCATION pred 'left end' (103,111)
+[sample] PITTSBURGH 10 13 3 86 94 23
+    EXTRA/OFF    LOCATION pred 'PITTSBURGH' (0,10)
+[sample] Livingston 2 Stenhousemuir 1
+    EXTRA/OFF    LOCATION pred 'Livingston' (0,10)
+[sample] Women 's 7.5 kms
+    EXTRA/OFF    LOCATION pred '7.5 kms' (9,16)
+[sample] The lanky former Leeds United defender did not make his England debut until the age of 30 but eventually won 35 caps and was a key member of the 1966 World Cup winning team with his younger brother , Bobby .
+    MISSED/OFF   LOCATION gold 'England' (56,63)
+[sample] Galley suffered a concussion and did not return to the game .
+    MISSED/OFF   PERSON   gold 'Galley' (0,6)
+[sample] The charges against Lahd were : forming a hostile army , carrying weapons on Israel 's side , helping Israel strip off a part of Lebanese territory by violence , forming an armed gang , killing or trying to kill Lebanese civilians by artillery shelling and kidnapping Lebanese citizens for long periods .
+    EXTRA/OFF    LOCATION pred 'Lebanese territory' (129,147)
+[sample] ALPINE SKIING-OFFICIALS HOPE TO SALVAGE WORLD CUP WEEKEND .
+    EXTRA/OFF    LOCATION pred 'WORLD CUP WEEKEND' (40,57)
+[sample] One of the dead was a civilian passer-by .
+    EXTRA/OFF    PERSON   pred 'civilian passer-by' (22,40)
+[sample] JACKSONVILLE AT HOUSTON
+    EXTRA/OFF    LOCATION pred 'JACKSONVILLE' (0,12)
+[sample] ST LOUIS 4 9 0 246 334
+    EXTRA/OFF    LOCATION pred 'ST LOUIS' (0,8)
+[sample] Play restarted in the first World Series limited overs match between West Indies and Australia after a rain delay of 50 minutes on Friday .
+    MISSED/OFF   LOCATION gold 'West Indies' (69,80)
+[sample] But the court heard that receipts showed much of the money went to dancers at strip clubs where he was known as a big tipper .
+    EXTRA/OFF    LOCATION pred 'strip clubs' (78,89)
+[sample] OESTERSUND , Sweden 1996-12-07
+    MISSED/OFF   LOCATION gold 'OESTERSUND' (0,10)
+[sample] Dunfermline 2 Aberdeen 3
+    EXTRA/OFF    LOCATION pred 'Dunfermline' (0,11)
+[sample] The Russian foreign ministry believes the new directions in the development of Russian-U.S. relations will be worked out there , " Ivanov told Interfax .
+    EXTRA/OFF    LOCATION pred 'Russian-U.S' (79,90)
+[sample] NEW ENGLAND 9 4 0 355 269
+    EXTRA/OFF    LOCATION pred 'NEW ENGLAND' (0,11)
+[sample] Officials say the minefields present an obstacle to the security forces , " it said .
+    EXTRA/OFF    LOCATION pred 'minefields' (18,28)
+[sample] NHL ICE HOCKEY - CANUCKS RW BURE SUSPENDED FOR ONE GAME .
+    MISSED/OFF   PERSON   gold 'BURE' (28,32)
+[sample] Name : Svetlana Gladishiva
+    MISSED/OFF   PERSON   gold 'Svetlana Gladishiva' (7,26)
+[sample] The taxidriver alerted police who arrested a 33-year-old Turkish man when he came to pick up the suitcase at a lost luggage office .
+    EXTRA/OFF    PERSON   pred 'Turkish man' (57,68)
+    EXTRA/OFF    LOCATION pred 'lost luggage office' (111,130)
+[sample] Cricket - Pakistan beat New Zealand by 46 runs .
+    MISSED/OFF   LOCATION gold 'Pakistan' (10,18)
+[sample] Former Wallaby captain Nick Farr-Jones believes Campese may yet be tempted to England .
+    MISSED/OFF   PERSON   gold 'Campese' (48,55)
+    EXTRA/OFF    LOCATION pred 'Campese' (48,55)
+[sample] United Arab Emirates 3 Kuwait 2 ( halftime 0-2 )
+    MISSED/OFF   LOCATION gold 'Kuwait' (23,29)
+[sample] Mexican daily port , shipping update for Dec 6 .
+    EXTRA/OFF    LOCATION pred 'Mexican' (0,7)
+[sample] Karlsruhe 3 Freiburg 0
+    EXTRA/OFF    LOCATION pred 'Karlsruhe' (0,9)
+    EXTRA/OFF    LOCATION pred 'Freiburg' (12,20)
+[sample] Mexican stocks were also hurt by U.S. long bond rates which had begun to rise before Greenspan 's comments and were inflated by employment data released before trade began in Mexico .
+    MISSED/OFF   LOCATION gold 'U.S.' (33,37)
+    EXTRA/OFF    LOCATION pred 'U.S' (33,36)
+[sample] Barcelona 15 10 4 1 46 19 34
+    EXTRA/OFF    LOCATION pred 'Barcelona' (0,9)
+[sample] J. Adams lbw b Moody 5
+    MISSED/OFF   PERSON   gold 'Moody' (15,20)
+[sample] APPLETON , Wis .
+    MISSED/OFF   LOCATION gold 'APPLETON' (0,8)
+    MISSED/OFF   LOCATION gold 'Wis' (11,14)
+    EXTRA/OFF    LOCATION pred 'APPLETON , Wis' (0,14)
+[sample] Lille 20 7 7 6 22 28 28
+    EXTRA/OFF    LOCATION pred 'Lille' (0,5)
+[sample] ATLANTIC DIVISION
+    MISSED/OFF   LOCATION gold 'ATLANTIC' (0,8)
+[sample] Rayo Vallecano 15 5 5 5 21 19 20
+    EXTRA/OFF    PERSON   pred 'Rayo Vallecano' (0,14)
+[sample] BUFFALO 13 12 1 77 76 27
+    EXTRA/OFF    LOCATION pred 'BUFFALO' (0,7)
+[sample] DETROIT 15 9 4 81 53 34
+    EXTRA/OFF    LOCATION pred 'DETROIT' (0,7)
+[sample] That 's when the wreckage was discovered , " Snow said .
+    EXTRA/OFF    LOCATION pred 'wreckage' (17,25)
+[sample] Haitham Haddadin
+    EXTRA/OFF    PERSON   pred 'Haitham Haddadin' (0,16)
+[sample] M. Taylor b McLean 29
+    MISSED/OFF   PERSON   gold 'McLean' (12,18)
+[sample] Buza last April said he would blow himself up outside the presidential palace unless he was allowed to speak to Berisha , who was at the time meeting Italian President Oscar Luigi Scalfaro .
+    EXTRA/OFF    LOCATION pred 'presidential palace' (58,77)
+[sample] " This was an act of terrorism and now I fear not only for my own life , but also of that of my wife and children , " he told TASR .
+    EXTRA/OFF    PERSON   pred 'wife' (96,100)
+[sample] Winds from the northeast of 10 to 15 knots ( 19 to 28 kilometers / 11 to 17 miles per hour ) .
+    EXTRA/OFF    LOCATION pred 'northeast' (15,24)
+[sample] " France cannot be involved in the domestic political debate , " President Jacques Chirac told a news conference at the end of a Franco-African summit in Burkina Faso .
+    MISSED/OFF   LOCATION gold 'France' (2,8)
+[sample] A woman was charged on Friday with terrorist offences after three Irish Republican Army mortar bombs were found in a Belfast house , police said .
+    EXTRA/OFF    PERSON   pred 'woman' (2,7)
+[sample] HOBART , Australia 1996-12-07
+    MISSED/OFF   LOCATION gold 'HOBART' (0,6)
+[sample] 4. Grunde Njos ( Norway ) 1:16.44
+    MISSED/OFF   PERSON   gold 'Grunde Njos' (3,14)
+[sample] Along with leaders Vicenza , fourth-placed Bologna represent the biggest surprise of this Italian autumn .
+    EXTRA/OFF    LOCATION pred 'Bologna' (43,50)
+    EXTRA/OFF    LOCATION pred 'Italian' (90,97)
+[sample] Utrecht 18 4 10 4 26 24 22
+    EXTRA/OFF    LOCATION pred 'Utrecht' (0,7)
+[sample] Results of Saturday 's
+    EXTRA/OFF    LOCATION pred 'Saturday' (11,19)
+[sample] Zywiec is 31.8-percent owned by Heineken while Carlsberg has the same amount in Okocim .
+    EXTRA/OFF    LOCATION pred 'Okocim' (80,86)
+[sample] 6. Saitoh 121
+    MISSED/OFF   PERSON   gold 'Saitoh' (3,9)
+[sample] Benjamin 9.4-0-43-1 ( 1nb 1w ) , Hooper 10-0-27-2 ( 1nb ) , McLean
+    MISSED/OFF   PERSON   gold 'McLean' (60,66)
+    EXTRA/OFF    LOCATION pred 'McLean' (60,66)
+[sample] On Friday , the road leading to Suu Kyi 's lakeside residence in central Rangoon remained closed by police .
+    EXTRA/OFF    LOCATION pred 'lakeside' (43,51)
+[sample] Zimbabwe Open on Saturday ( South African unless stated ) :
+    EXTRA/OFF    LOCATION pred 'Zimbabwe' (0,8)
+    EXTRA/OFF    LOCATION pred 'South African' (28,41)
+[sample] Villa ) , Les Ferdinand ( Newcastle ) , Efan Ekoku ( Wimbledon ) ,
+    EXTRA/OFF    LOCATION pred 'Newcastle' (26,35)
+[sample] Birmingham 0 Grimsby 0
+    EXTRA/OFF    LOCATION pred 'Birmingham' (0,10)
+    EXTRA/OFF    LOCATION pred 'Grimsby' (13,20)
+[sample] 6 - Marcus Gayle ( Wimbledon ) , Gary Speed ( Everton ) , Chris
+    EXTRA/OFF    LOCATION pred 'Everton' (46,53)
+[sample] Reading 0 Port Vale 1
+    EXTRA/OFF    LOCATION pred 'Reading' (0,7)
+[sample] -- Buenos Aires Newsroom +541 318-0655
+    EXTRA/OFF    LOCATION pred 'Buenos Aires' (3,15)
+[sample] The richest parts of the property to the north and south of the central region have been estimated by Bre-X to contain 57 million ounces of gold .
+    EXTRA/OFF    LOCATION pred 'north and south' (41,56)
+    EXTRA/OFF    LOCATION pred 'central region' (64,78)
+[sample] Extremadura 15 1 3 11 8 30 6
+    EXTRA/OFF    LOCATION pred 'Extremadura' (0,11)
+[sample] Royal Clipper - 77,000 tonnes coal Maracaibo / Fos 19/12-2/1 $ 9.90 fio 20,000 shinc / 25,000 shinc Coe and Clerici .
+    MISSED/OFF   LOCATION gold 'Fos' (47,50)
+    EXTRA/OFF    PERSON   pred 'Coe and Clerici' (100,115)
+[sample] Squad : Javier Pertile , Paolo Vaccari , Marcello Cuttitta , Ivan Francescato , Leandro Manteri , Diego Dominguez , Francesco Mazzariol , Alessandro Troncon , Orazio Arancio , Andrea Sgorlon , Massimo Giovanelli , Carlo Checchinato , Walter Cristofoletto , Franco Properzi Curti , Carlo Orlandi , Massimo Cuttitta , Giambatista Croci , Gianluca Guidi , Nicola Mazzucato , Alessandro Moscardi , Andrea Castellani .
+    MISSED/OFF   PERSON   gold 'Ivan Francescato' (61,77)
+    MISSED/OFF   PERSON   gold 'Leandro Manteri' (80,95)
+    MISSED/OFF   PERSON   gold 'Diego Dominguez' (98,113)
+    MISSED/OFF   PERSON   gold 'Francesco Mazzariol' (116,135)
+    MISSED/OFF   PERSON   gold 'Alessandro Troncon' (138,156)
+    MISSED/OFF   PERSON   gold 'Orazio Arancio' (159,173)
+    MISSED/OFF   PERSON   gold 'Andrea Sgorlon' (176,190)
+    MISSED/OFF   PERSON   gold 'Massimo Giovanelli' (193,211)
+    MISSED/OFF   PERSON   gold 'Walter Cristofoletto' (234,254)
+    MISSED/OFF   PERSON   gold 'Franco Properzi Curti' (257,278)
+    MISSED/OFF   PERSON   gold 'Carlo Orlandi' (281,294)
+    MISSED/OFF   PERSON   gold 'Massimo Cuttitta' (297,313)
+    MISSED/OFF   PERSON   gold 'Giambatista Croci' (316,333)
+    EXTRA/OFF    PERSON   pred 'Andrea Sgorlon , Massimo Giovanelli' (176,211)
+[sample] South Korea : 1 - Kim Byung Ji ; 2 - Kim Pan Keun ; 5 - Huh Ki Tae ; 8 - Roh Sang Rae ( 7 - Sin Tae Yong 33 ) ; 9 - Kim Do Hoon ; 11 - Ko Jeong Woon ; 17 - Ha Seok Ju ; 18 - Hwang Sun Hong ; 22 - Lee Young Jin ; 23 - Yoo Sang Chul ; 24 - Kim Joo Sung .
+    MISSED/OFF   PERSON   gold 'Sin Tae Yong' (92,104)
+[sample] Twente Enschede 18 10 4 4 28 15 34
+    EXTRA/OFF    LOCATION pred 'Twente Enschede' (0,15)
+[sample] Welsh division one
+    EXTRA/OFF    LOCATION pred 'Welsh' (0,5)
+[sample] Kuwait - Jassem Al-Huwaidi 9 , 44
+    MISSED/OFF   PERSON   gold 'Jassem Al-Huwaidi' (9,26)
+[sample] ( ( Chicago newsdesk 312-408-8720 ) )
+    MISSED/OFF   LOCATION gold 'Chicago' (4,11)
+[sample] Manitoba 's Hog Price Range : 84.00-86.00 per cwt
+    EXTRA/OFF    LOCATION pred 'Manitoba' (0,8)
+[sample] Wijaya ( Indonesia ) ; Sun Jun ( China ) v Allan Budi Kusuma
+    MISSED/OFF   PERSON   gold 'Allan Budi Kusuma' (43,60)
+[sample] Now aged 86 , Woolmer senior lives with his son in Cape Town .
+    MISSED/OFF   PERSON   gold 'Woolmer' (14,21)
+    EXTRA/OFF    PERSON   pred 'Woolmer senior' (14,28)
+[sample] Heerenveen 18 7 7 4 30 20 28
+    EXTRA/OFF    PERSON   pred 'Heerenveen' (0,10)
+[sample] Bochum 2 Bayer Leverkusen 2
+    EXTRA/OFF    LOCATION pred 'Bochum' (0,6)
+    EXTRA/OFF    LOCATION pred 'Bayer' (9,14)
+    EXTRA/OFF    LOCATION pred 'Leverkusen' (15,25)
+[sample] 4. Okabe 146
+    MISSED/OFF   PERSON   gold 'Okabe' (3,8)
+[sample] Zimbabwe hanged a convicted murderer on Friday , bringing to eight the number of executions carried out in the past year .
+    EXTRA/OFF    PERSON   pred 'convicted murderer' (18,36)
+[sample] Following their midweek Champions ' League elimination by Norwegian side Rosenborg , a morale-boosting win is badly needed .
+    EXTRA/OFF    LOCATION pred 'Norwegian' (58,67)
+[sample] Steven Silber
+    MISSED/OFF   PERSON   gold 'Steven Silber' (0,13)
+[sample] Kilmarnock 0 Dundee United 2
+    EXTRA/OFF    LOCATION pred 'Dundee' (13,19)
+[sample] MEDITERRANEAN -
+    EXTRA/OFF    LOCATION pred 'MEDITERRANEAN' (0,13)
+[sample] He said 14 people were arrested in Belgium and 16 others in other European nations after an investigation lasting nearly a year .
+    EXTRA/OFF    LOCATION pred 'European nations' (66,82)
+[sample] WESTERN DIVISION
+    EXTRA/OFF    LOCATION pred 'WESTERN DIVISION' (0,16)
+[sample] William Hill betting on Saturday 's
+    MISSED/OFF   PERSON   gold 'William Hill' (0,12)
+[sample] The Thai Commerce Ministry detailed rice loading at Thai ports as follows ( in tonnes ) :
+    EXTRA/OFF    LOCATION pred 'Thai ports' (52,62)
+[sample] Liverpool 0 Sheffield Wednesday 1
+    EXTRA/OFF    LOCATION pred 'Liverpool' (0,9)
+    EXTRA/OFF    LOCATION pred 'Sheffield' (12,21)
+[sample] 3. Goldberger 160
+    MISSED/OFF   PERSON   gold 'Goldberger' (3,13)
+[sample] ( ( Chicago newsdesk 312 408 8720 ) )
+    MISSED/OFF   LOCATION gold 'Chicago' (4,11)
+[sample] DETROIT 93 Cleveland 81
+    EXTRA/OFF    LOCATION pred 'DETROIT' (0,7)
+[sample] MONTREAL AT CHICAGO
+    EXTRA/OFF    LOCATION pred 'MONTREAL' (0,8)
+[sample] Glenavon 10 3 4 3 15 14 13
+    EXTRA/OFF    PERSON   pred 'Glenavon' (0,8)
+[sample] Port Loading Waiting
+    EXTRA/OFF    LOCATION pred 'Port' (0,4)
+[sample] Results of German first division
+    EXTRA/OFF    LOCATION pred 'German' (11,17)
+[sample] Villeurbanne ( France ) 9 6 3 15
+    EXTRA/OFF    LOCATION pred 'Villeurbanne' (0,12)
+[sample] The loss by Philadelphia allowed the idle Green Bay Packers ( 10-3 ) to clinch the first NFC playoff berth .
+    EXTRA/OFF    LOCATION pred 'Philadelphia' (12,24)
+[sample] They can come in and out easily as the minefields are not an obstacle , " it said .
+    EXTRA/OFF    LOCATION pred 'minefields' (39,49)
+[sample] South Korea - Kim Do Hoon 5 , Hwang Sun Hong 7 and 15 , Koo
+    MISSED/OFF   PERSON   gold 'Hwang Sun Hong' (30,44)
+    MISSED/OFF   PERSON   gold 'Koo' (56,59)
+[sample] Huddersfield 2 Norwich 0
+    EXTRA/OFF    LOCATION pred 'Huddersfield' (0,12)
+[sample] Physical prices at Waha for the weekend lost more than 15 cents to the low-to-mid $ 3.50s as milder weather moved into the Southwest .
+    EXTRA/OFF    LOCATION pred 'Southwest' (123,132)
+[sample] COAL - Lantau Peak - 120,000 tones coal Hay Point or Newcastle / Kaohsiung 20-30/1 $ 5.25 and $ 5.85 fio respectively 40,000-35,000 / 28,000 shinc China Steel .
+    MISSED/OFF   LOCATION gold 'Newcastle' (53,62)
+    MISSED/OFF   LOCATION gold 'Kaohsiung' (65,74)
+    EXTRA/OFF    LOCATION pred 'Newcastle / Kaohsiung' (53,74)
+[sample] Pontypridd 53 Bridgend 9
+    EXTRA/OFF    LOCATION pred 'Pontypridd' (0,10)
+[sample] Split ( Croatia ) 9 4 5 13
+    EXTRA/OFF    LOCATION pred 'Split' (0,5)
+[sample] SAN ANTONIO 3 13 .188 12
+    EXTRA/OFF    LOCATION pred 'SAN ANTONIO' (0,11)
+[sample] VAIL , Colorado 1996-12-07
+    MISSED/OFF   LOCATION gold 'VAIL' (0,4)
+[sample] South Korean won closes down on import settlements .
+    EXTRA/OFF    LOCATION pred 'South Korean' (0,12)
+[sample] If approached by a stray dog , children should be taught to stand still with fists folded underneath the neck , elbows in , and gaze forward until the dog goes away .
+    EXTRA/OFF    PERSON   pred 'children' (31,39)
+[sample] OAKLAND , N.J. 1996-12-06
+    MISSED/OFF   LOCATION gold 'OAKLAND' (0,7)
+    MISSED/OFF   LOCATION gold 'N.J.' (10,14)
+    EXTRA/OFF    LOCATION pred 'OAKLAND , N.J' (0,13)
+[sample] Hartlepool 21 6 4 11 23 28 22
+    EXTRA/OFF    LOCATION pred 'Hartlepool' (0,10)
+[sample] " Tomorrow I 'm going into Rwanda and my intention is to go across into eastern Zaire and try to find out for the second time what the situation is on the ground , " he said .
+    MISSED/OFF   LOCATION gold 'Zaire' (80,85)
+    EXTRA/OFF    LOCATION pred 'eastern Zaire' (72,85)
+[sample] EDMONTON 14 14 1 99 90 29
+    EXTRA/OFF    LOCATION pred 'EDMONTON' (0,8)
+[sample] BOSTON 4 13 .235 9
+    EXTRA/OFF    LOCATION pred 'BOSTON' (0,6)
+[sample] Glentoran 10 3 3 4 18 18 12
+    EXTRA/OFF    PERSON   pred 'Glentoran' (0,9)
+[sample] 21. Shannon Nobis ( U.S. ) 1:19.08
+    MISSED/OFF   LOCATION gold 'U.S.' (20,24)
+    EXTRA/OFF    LOCATION pred 'U.S' (20,23)
+[sample] CAROLINA AT SAN FRANCISCO
+    EXTRA/OFF    PERSON   pred 'CAROLINA' (0,8)
+[sample] The West Indies vice-captain struggled for timing during his 36-minute stay at the crease before chipping a ball from medium pacer Tom Moody straight to Shane Warne at mid-wicket .
+    MISSED/OFF   LOCATION gold 'West Indies' (4,15)
+    EXTRA/OFF    LOCATION pred 'mid-wicket' (168,178)
+[sample] Cannes 20 5 7 8 13 22 22
+    EXTRA/OFF    LOCATION pred 'Cannes' (0,6)
+[sample] He was jeered and whistled at by a small group of League supporters when he arrived for a visit marked by heavy security .
+    MISSED/OFF   LOCATION gold 'League' (50,56)
+    EXTRA/OFF    PERSON   pred 'He' (0,2)
+[sample] United States I ( Jim Herberich , Garrett
+    EXTRA/OFF    LOCATION pred 'United States' (0,13)
+[sample] East Stirling 16 2 5 9 14 25 11
+    EXTRA/OFF    LOCATION pred 'East Stirling' (0,13)
+[sample] TALLINN 1996-12-06
+    MISSED/OFF   LOCATION gold 'TALLINN' (0,7)
+[sample] Middlesbrough 0 Leeds 0 .
+    EXTRA/OFF    LOCATION pred 'Middlesbrough' (0,13)
+    EXTRA/OFF    LOCATION pred 'Leeds' (16,21)
+[sample] I think that this fidelity to our beers is a factor which can limit the Czech beers , " he said .
+    MISSED/OFF   LOCATION gold 'Czech' (72,77)
+[sample] OTTAWA 7 11 6 62 72 20
+    EXTRA/OFF    LOCATION pred 'OTTAWA' (0,6)
+[sample] The protest was the second major one in five days in the capital .
+    EXTRA/OFF    LOCATION pred 'capital' (57,64)
+[sample] CHICAGO 5 8 0 202 248
+    EXTRA/OFF    LOCATION pred 'CHICAGO' (0,7)
+[sample] HOUSTON 1996-12-05
+    MISSED/OFF   LOCATION gold 'HOUSTON' (0,7)
+[sample] Iowa-S Minn fed cattle market quiet , no sales-USDA .
+    MISSED/OFF   LOCATION gold 'Iowa-S' (0,6)
+    MISSED/OFF   LOCATION gold 'Minn' (7,11)
+    EXTRA/OFF    LOCATION pred 'Iowa-S Minn' (0,11)
+[sample] Dunfermline 2 ( Millar 43 , 46 penalty ) Aberdeen 3 ( Miller 10 , Rowson 55 , Windass 78 ) .
+    MISSED/OFF   PERSON   gold 'Miller' (54,60)
+    MISSED/OFF   PERSON   gold 'Rowson' (66,72)
+    EXTRA/OFF    LOCATION pred 'Dunfermline' (0,11)
+    EXTRA/OFF    LOCATION pred 'Aberdeen' (41,49)
+[sample] At least four people have been shot dead in two suspected political attacks in South Africa 's volatile Zulu heartland , police said on Friday .
+    EXTRA/OFF    LOCATION pred 'Zulu' (104,108)
+[sample] The longest wait to load on the West Coast was 13 days .
+    EXTRA/OFF    LOCATION pred 'West Coast' (32,42)
+[sample] UK-US open skies talks end , no date to restart .
+    EXTRA/OFF    LOCATION pred 'UK-US' (0,5)
+[sample] ZAANDAM , Netherlands 1996-12-06
+    MISSED/OFF   LOCATION gold 'ZAANDAM' (0,7)
+[sample] OMAHA 1996-12-06
+    MISSED/OFF   LOCATION gold 'OMAHA' (0,5)
+[sample] A quick survey at the conference centre found few officials who had actually surfed the Internet .
+    EXTRA/OFF    LOCATION pred 'conference centre' (22,39)
+[sample] In sentencing Darrel Voeks , 38 , to a 10-year prison term on Thursday , Outagmie County Circuit Court Judge Dennis Luebke said he was " a thief by habit . "
+    MISSED/OFF   LOCATION gold 'Outagmie County' (73,88)
+[sample] BELFAST 1996-12-06
+    MISSED/OFF   LOCATION gold 'BELFAST' (0,7)
+[sample] Although there are no known precedents in the country , the action is envisaged in Spanish legislation governing sports events .
+    EXTRA/OFF    LOCATION pred 'Spanish' (83,90)
+[sample] 13= Picabo Street ( U.S. ) 50
+    MISSED/OFF   PERSON   gold 'Picabo Street' (4,17)
+    MISSED/OFF   LOCATION gold 'U.S.' (20,24)
+    EXTRA/OFF    LOCATION pred 'Picabo Street' (4,17)
+    EXTRA/OFF    LOCATION pred 'U.S' (20,23)
+[sample] Metz 20 8 7 5 21 16 31
+    EXTRA/OFF    PERSON   pred 'Metz' (0,4)
+[sample] Alba Berlin ( Germany ) 9 5 4 14
+    EXTRA/OFF    PERSON   pred 'Alba Berlin' (0,11)
+[sample] Real Madrid 2 Barcelona 0
+    EXTRA/OFF    LOCATION pred 'Barcelona' (14,23)
+[sample] He was the most dominant offensive lineman in the country and also played defensive line in goal-line situations .
+    EXTRA/OFF    LOCATION pred 'goal-line' (92,101)
+[sample] -- Prague Newsroom 42-2-2423-0003
+    EXTRA/OFF    LOCATION pred 'Prague' (3,9)
+[sample] Gaulieder 's family was sleeping in a bedroom at the back of the house and were unharmed by the blast .
+    EXTRA/OFF    LOCATION pred 'bedroom' (38,45)
+    EXTRA/OFF    LOCATION pred 'back of the house' (53,70)
+[sample] Watford 21 9 9 3 24 18 36
+    EXTRA/OFF    LOCATION pred 'Watford' (0,7)
+[sample] Ijaz Ahmad c Spearman b Vaughan 59
+    MISSED/OFF   PERSON   gold 'Spearman' (13,21)
+    MISSED/OFF   PERSON   gold 'Vaughan' (24,31)
+[sample] Japan : 19 - Kenichi Shimokawa , 2 - Hiroshige Yanagimoto , 3 - Naoki Soma , 4 - Masami Ihara , 5 - Norio Omura , 6 - Motohiro Yamaguchi , 8 - Masakiyo Maezono ( 7 - Yasuto Honda 71 ) , 9 - Takuya Takagi , 10 - Hiroshi Nanami , 11 - Kazuyoshi Miura , 15 - Hiroaki Morishima ( 14 - Masayuki Okano 75 ) .
+    MISSED/OFF   LOCATION gold 'Japan' (0,5)
+    MISSED/OFF   PERSON   gold 'Naoki Soma' (64,74)
+    MISSED/OFF   PERSON   gold 'Norio Omura' (100,111)
+    MISSED/OFF   PERSON   gold 'Motohiro Yamaguchi' (118,136)
+    MISSED/OFF   PERSON   gold 'Masakiyo Maezono' (143,159)
+    MISSED/OFF   PERSON   gold 'Yasuto Honda' (166,178)
+    EXTRA/OFF    PERSON   pred 'Norio Omura , 6 - Motohiro Yamaguchi , 8 - Masakiyo Maezono' (100,159)
+[sample] MUNICH , Germany 1996-12-06
+    MISSED/OFF   LOCATION gold 'MUNICH' (0,6)
+    MISSED/OFF   LOCATION gold 'Germany' (9,16)
+    EXTRA/OFF    LOCATION pred 'MUNICH , Germany' (0,16)
+[sample] Lula I 85 25/12 Sidi Kreir / Augusta W100 Exxon .
+    MISSED/OFF   LOCATION gold 'Sidi Kreir' (16,26)
+    MISSED/OFF   LOCATION gold 'Augusta' (29,36)
+    EXTRA/OFF    PERSON   pred 'Lula I' (0,6)
+[sample] The uprising began over pay demands but has turned into a campaign to topple Patasse , sparking ethnic violence and dividing the capital .
+    MISSED/OFF   PERSON   gold 'Patasse' (77,84)
+    EXTRA/OFF    LOCATION pred 'capital' (129,136)
+[sample] WASHINGTON AT NY ISLANDERS
+    MISSED/OFF   LOCATION gold 'NY ISLANDERS' (14,26)
+[sample] PORTLAND 11 8 .579 3 1/2
+    EXTRA/OFF    LOCATION pred 'PORTLAND' (0,8)
+[sample] Coventry 1 Tottenham 2
+    EXTRA/OFF    LOCATION pred 'Coventry' (0,8)
+[sample] President Robert Mugabe 's government has resisted pressure from local and international human rights groups to abolish the death sentence .
+    EXTRA/OFF    LOCATION pred 'local' (65,70)
+[sample] Boroughmuir 31 Watsonians 35
+    EXTRA/OFF    LOCATION pred 'Boroughmuir' (0,11)
+[sample] One would have to outbid by at least 15 percent , but there is going to be a ( Santa Fe ) deal with someone , " he said .
+    EXTRA/OFF    LOCATION pred 'Santa Fe' (79,87)
+[sample] I came here on zero and left at three ( aged three ) when my father was transferred to Calcutta where I spent another four and half years .
+    EXTRA/OFF    PERSON   pred 'father' (61,67)
+[sample] Regular defender Artur Lekbello , who is injured , was missing from Hafizi 's squad named on Saturday for the Belfast match .
+    MISSED/OFF   PERSON   gold 'Hafizi' (68,74)
+[sample] COPENHAGEN 1996-12-06
+    MISSED/OFF   LOCATION gold 'COPENHAGEN' (0,10)
+[sample] 16-1 Manolo Sanchis 14-1 Gheorghe
+    MISSED/OFF   PERSON   gold 'Gheorghe' (25,33)
+[sample] VIENNA 1996-12-07
+    MISSED/OFF   LOCATION gold 'VIENNA' (0,6)
+[sample] Witnesses said the protesters were outnumbered by other Italians who waved tricolour flags in the national red , white and green or shouted " Viva Italia " .
+    MISSED/OFF   LOCATION gold 'Italia' (147,153)
+[sample] Xinhua did not say when Qinglan port in Wenchang city would be opened to foreign vessels .
+    MISSED/OFF   LOCATION gold 'Qinglan' (24,31)
+    EXTRA/OFF    LOCATION pred 'Qinglan port' (24,36)
+[sample] PITTSBURGH 9 13 3 81 91 21
+    EXTRA/OFF    LOCATION pred 'PITTSBURGH' (0,10)
+[sample] -- Rosemary Bennett , London Newsroom 44 171 542 2774
+    EXTRA/OFF    LOCATION pred 'London' (22,28)
+[sample] Betar Jerusalem 12 10 2 0 28 7 32
+    EXTRA/OFF    LOCATION pred 'Jerusalem' (6,15)
+[sample] TIGNES , France 1996-12-07
+    MISSED/OFF   LOCATION gold 'TIGNES' (0,6)
+[sample] Bure , who is struggling with only nine goals and 12 assists in 26 games , will miss Saturday 's home game against Ottawa .
+    EXTRA/OFF    LOCATION pred 'Ottawa' (115,121)
+[sample] L. Germon lbw b Afridi 2
+    MISSED/OFF   PERSON   gold 'Afridi' (16,22)
+[sample] It all culminated in the fact that I now have lots of great , great friends in Ireland .
+    EXTRA/OFF    PERSON   pred 'I' (35,36)
+[sample] TORONTO 6 11 .353 10 1/2
+    EXTRA/OFF    LOCATION pred 'TORONTO' (0,7)
+[sample] Spanish police will breathalyse fans at the gates of the Santiago Bernabeu stadium and ban drunk supporters from Saturday 's big Real Madrid-Barcelona game , the Madrid daily El Mundo said on Friday .
+    MISSED/OFF   LOCATION gold 'Santiago Bernabeu stadium' (57,82)
+    EXTRA/OFF    LOCATION pred 'Santiago Bernabeu' (57,74)
+[sample] Supple said any political gains the Singapore government would get from the WTO meeting -- ahead of a general election due by April 1997 -- would depend on how successful it was in pushing its economic agenda .
+    MISSED/OFF   LOCATION gold 'Singapore' (36,45)
+[sample] Iran Sabr 19/11/96 9,000 Iran
+    EXTRA/OFF    LOCATION pred 'Iran' (0,4)
+[sample] -- Canberra Bureau 61-6 273-2730
+    MISSED/OFF   LOCATION gold 'Canberra' (3,11)
+[sample] Turkey hindered by own landmines on Syrian border .
+    EXTRA/OFF    LOCATION pred 'Syrian border' (36,49)
+[sample] NEW JERSEY 14 10 1 61 61 29
+    EXTRA/OFF    LOCATION pred 'NEW JERSEY' (0,10)
+[sample] TORONTO AT NY RANGERS
+    EXTRA/OFF    LOCATION pred 'TORONTO' (0,7)
+[sample] Brian Shimer piloted USA III to a surprise victory in a World Cup two-man bobsleigh race on Saturday .
+    EXTRA/OFF    LOCATION pred 'World Cup' (56,65)
+[sample] VAIL , Colorado 1996-12-07
+    MISSED/OFF   LOCATION gold 'VAIL' (0,4)
+[sample] Swansea 22 9 5 8 25 25 32
+    EXTRA/OFF    LOCATION pred 'Swansea' (0,7)
+[sample] The violence was spurred by Israel 's opening an entrance to a tunnel near Moslem sites in Jerusalem .
+    MISSED/OFF   LOCATION gold 'Israel' (28,34)
+[sample] Both West Indies and Australia team management have played down the incident , stressing that relations between the two sides have not been adversely affected .
+    MISSED/OFF   LOCATION gold 'West Indies' (5,16)
+[sample] Bristol City 21 9 6 6 36 23 33
+    EXTRA/OFF    LOCATION pred 'Bristol City' (0,12)
+[sample] Forwards - Antonio Folha ( Porto ) , Joao Vieira Pinto ( Benfica ) , Paulo Alves ( Sporting ) , Rui Costa ( Fiorentina , Italy ) , Jorge Cadete ( Celtic Glasgow , Scotland ) .
+    MISSED/OFF   LOCATION gold 'Italy' (121,126)
+[sample] " You will not win the war of the Polish beer market with imported international brands , " van Boxmeer said , adding that Heineken would remain an up-market import in Poland .
+    MISSED/OFF   PERSON   gold 'Boxmeer' (96,103)
+    EXTRA/OFF    LOCATION pred 'Polish beer market' (34,52)
+    EXTRA/OFF    PERSON   pred 'van Boxmeer' (92,103)
+[sample] The official Itar-Tass news agency quoted Livshits as telling parliamentary deputies that RAO Norilsky Nikel 0#NKEL.RUO had to pay its tax arrears and that bankruptcy procedures applied to the metals group .
+    MISSED/OFF   PERSON   gold 'Livshits' (42,50)
+    EXTRA/OFF    PERSON   pred 'RAO Norilsky Nikel' (90,108)
+[sample] Cliftonville 1 Portadown 1
+    EXTRA/OFF    LOCATION pred 'Cliftonville' (0,12)
+[sample] Man stole pigs , tipped strippers , gets 10 years .
+    EXTRA/OFF    PERSON   pred 'Man' (0,3)
+[sample] 5-1 Pedrag Mijatovic 7-1 Luis Figo
+    MISSED/OFF   PERSON   gold 'Luis Figo' (25,34)
+[sample] NEW YORK 11 6 .647 2
+    EXTRA/OFF    LOCATION pred 'NEW YORK' (0,8)
+[sample] Aberdeen 15 7 4 4 28 19 25
+    EXTRA/OFF    LOCATION pred 'Aberdeen' (0,8)
+[sample] OTTAWA 7 12 6 64 77 20
+    EXTRA/OFF    LOCATION pred 'OTTAWA' (0,6)
+[sample] NAIROBI 1996-12-06
+    MISSED/OFF   LOCATION gold 'NAIROBI' (0,7)
+[sample] 7 - Robbie Earle ( Wimbledon ) , Les Ferdinand ( Newcastle )
+    EXTRA/OFF    LOCATION pred 'Newcastle' (49,58)
+[sample] The Palestine Liberation Organisation ( PLO ) negotiators said the last two weeks of talks with Israel on implementing the long-delayed handover of most of Hebron to PLO rule had been " meaningless " , necessitating an Arafat-Netanyahu meeting .
+    MISSED/OFF   LOCATION gold 'Israel' (96,102)
+    EXTRA/OFF    PERSON   pred 'Arafat-Netanyahu' (219,235)
+[sample] In a statement carried on the official Algerian news agency APS , the security forces said the 19 had been killed by " a group of terrorists " .
+    EXTRA/OFF    LOCATION pred 'Algerian' (39,47)
+[sample] Southend 22 5 9 8 23 36 24
+    EXTRA/OFF    LOCATION pred 'Southend' (0,8)
+[sample] You are narcissitic , " Luebke said at the sentencing , adding Voeks should pay restitution of more than $ 100,000 to the farming family who had hired him .
+    EXTRA/OFF    PERSON   pred 'Luebke' (24,30)
+[sample] German Santa in bank nearly gets arrested .
+    MISSED/OFF   PERSON   gold 'Santa' (7,12)
+    EXTRA/OFF    PERSON   pred 'German Santa' (0,12)
+[sample] Barnsley 21 10 8 3 38 26 38
+    EXTRA/OFF    LOCATION pred 'Barnsley' (0,8)
+[sample] He said a 24-year-old Belgian woman left a suitcase containing 13 kg ( 29 lb ) of heroin in a taxi in Barcelona .
+    EXTRA/OFF    PERSON   pred 'Belgian woman' (22,35)
+[sample] Brechin 16 3 6 7 14 20 15
+    EXTRA/OFF    PERSON   pred 'Brechin' (0,7)
+[sample] AMARILLO 1996-12-06
+    MISSED/OFF   LOCATION gold 'AMARILLO' (0,8)
+    EXTRA/OFF    PERSON   pred 'AMARILLO' (0,8)
+[sample] NYMEX Henry Hub natgas futures settled significantly lower Friday , pressured early by profit taking and driven even lower late by the National Weather Service 's bearish six to 10 day forecast , sources said .
+    MISSED/OFF   LOCATION gold 'Henry Hub' (6,15)
+[sample] U.S. barges lightly quoted on call session .
+    MISSED/OFF   LOCATION gold 'U.S.' (0,4)
+    EXTRA/OFF    LOCATION pred 'U.S' (0,3)
+[sample] Scottish division one
+    EXTRA/OFF    LOCATION pred 'Scottish' (0,8)
+[sample] MINNESOTA AT UTAH
+    EXTRA/OFF    LOCATION pred 'MINNESOTA' (0,9)
+[sample] Paris St Germain 1 Nancy 2
+    EXTRA/OFF    LOCATION pred 'Paris St Germain' (0,16)
+[sample] 9. Xu Nannan ( China ) 152.08
+    MISSED/OFF   PERSON   gold 'Xu Nannan' (3,12)
+[sample] Adding to the comments by " Mr Yen " , as Sakakibara is known for his prominence in the currency market , was BOJ governor Matsushita 's remark .
+    MISSED/OFF   PERSON   gold 'Mr Yen' (28,34)
+    EXTRA/OFF    PERSON   pred 'Yen' (31,34)
+[sample] MINNESOTA 7 11 .389 9
+    EXTRA/OFF    LOCATION pred 'MINNESOTA' (0,9)
+[sample] SQUASH - EYLES WITHIN SIGHT OF FIFTH TITLE OF YEAR .
+    MISSED/OFF   PERSON   gold 'EYLES' (9,14)
+[sample] TAMPA BAY 8 15 2 69 81 18
+    EXTRA/OFF    LOCATION pred 'TAMPA BAY' (0,9)
+[sample] 14-1 Barcelona Draw
+    EXTRA/OFF    LOCATION pred 'Barcelona' (5,14)
+[sample] Coleraine 10 7 1 2 18 11 22
+    EXTRA/OFF    LOCATION pred 'Coleraine' (0,9)
+[sample] After these steps , the president 's condition signigicantly improved . "
+    EXTRA/OFF    PERSON   pred 'president' (24,33)
+[sample] Name : Renate Goetschl
+    MISSED/OFF   PERSON   gold 'Renate Goetschl' (7,22)
+[sample] BOMBAY , India 1996-12-06
+    MISSED/OFF   LOCATION gold 'India' (9,14)
+[sample] Mills then fired two shots that killed Lawhon as the victim tried to run away .
+    MISSED/OFF   PERSON   gold 'Mills' (0,5)
+[sample] OTTAWA AT EDMONTON
+    EXTRA/OFF    LOCATION pred 'OTTAWA' (0,6)
+[sample] AL-AIN , United Arab Emirates 1996-12-06
+    MISSED/OFF   LOCATION gold 'AL-AIN' (0,6)
+[sample] Ahold launches Asian food discount stores .
+    EXTRA/OFF    LOCATION pred 'Asian' (15,20)
+[sample] The city-state met U.S. opposition two years ago in its bid to host the meeting , expected to gather 4,000 officials from 160 countries from December 9 to 13 .
+    MISSED/OFF   LOCATION gold 'U.S.' (19,23)
+    EXTRA/OFF    LOCATION pred 'city-state' (4,14)
+[sample] The weather services office said the centre of the intense tropical cyclone Daniella was 570 km ( 310 miles ) north by northwest of the island on Friday afternoon and was moving south by southwest at eight km an hour ( four knots ) .
+    EXTRA/OFF    LOCATION pred 'Daniella' (76,84)
+    EXTRA/OFF    LOCATION pred 'island' (136,142)
+[sample] The protests culminated at dawn on Tuesday with several hundred of the student protesters being detained briefly by police near the central Shwe Dagon pagoda in Rangoon .
+    MISSED/OFF   LOCATION gold 'Shwe Dagon' (140,150)
+    EXTRA/OFF    LOCATION pred 'Shwe Dagon pagoda' (140,157)
+[sample] She and the Turkish man smuggled heroin from Turkey to Antwerp from where it was taken to Spain , France and Germany by others , the spokesman said .
+    EXTRA/OFF    PERSON   pred 'Turkish man' (12,23)
+    EXTRA/OFF    LOCATION pred 'Antwerp' (55,62)
+[sample] " The market 's very healthy , we 're buying , " said another trader .
+    EXTRA/OFF    LOCATION pred 'market' (6,12)
+[sample] Philadelphia , which fell from an NFC East tie with the Dallas Cowboys and Washington Redskins , go on the road against the New York Jets and then entertain Arizona .
+    EXTRA/OFF    LOCATION pred 'Arizona' (157,164)
+[sample] EDMONTON 5 Ottawa 2
+    MISSED/OFF   LOCATION gold 'EDMONTON' (0,8)
+    MISSED/OFF   LOCATION gold 'Ottawa' (11,17)
+[sample] PHILADELPHIA 15 12 2 81 78 32
+    EXTRA/OFF    LOCATION pred 'PHILADELPHIA' (0,12)
+[sample] Leeds 16 6 2 8 15 20 20
+    EXTRA/OFF    LOCATION pred 'Leeds' (0,5)
+[sample] Enfield 1 Peterborough 1
+    EXTRA/OFF    LOCATION pred 'Enfield' (0,7)
+[sample] SEATTLE 5 8 0 250 317
+    EXTRA/OFF    LOCATION pred 'SEATTLE' (0,7)
+[sample] Volendam 18 5 6 7 20 23 21
+    EXTRA/OFF    PERSON   pred 'Volendam' (0,8)
+[sample] Snow said the plane last reported to air traffic control at about 3 A.M. local time / 1:30 A.M. EST ( 0630 GMT ) when it began its final approach about 10 miles ( 16 km ) from the airport in this east coast Canadian province .
+    EXTRA/OFF    LOCATION pred 'east coast Canadian province' (196,224)
+[sample] Motherwell 2 ( Davies 39 , Ross 89 ) Celtic 1 ( Hay 83 ) .
+    MISSED/OFF   PERSON   gold 'Hay' (48,51)
+[sample] NEW JERSEY AT BOSTON
+    EXTRA/OFF    LOCATION pred 'NEW JERSEY' (0,10)
+[sample] NEW JERSEY 14 10 1 61 61 29
+    EXTRA/OFF    LOCATION pred 'NEW JERSEY' (0,10)
+[sample] LISBON 1996-12-06
+    MISSED/OFF   LOCATION gold 'LISBON' (0,6)
+[sample] The basket comprises Algeria 's Saharan Blend , Indonesia 's Minas , Nigeria 's Bonny Light , Saudi Arabia 's Arabian Light , Dubai of the UAE , Venezuela 's Tia Juana and Mexico 's Isthmus .
+    MISSED/OFF   LOCATION gold 'UAE' (139,142)
+    EXTRA/OFF    LOCATION pred 'Dubai of the UAE' (126,142)
+    EXTRA/OFF    LOCATION pred 'Isthmus' (182,189)
+[sample] BUENOS AIRES 1996-12-06
+    MISSED/OFF   LOCATION gold 'BUENOS AIRES' (0,12)
+[sample] DETROIT AT NEW JERSEY
+    EXTRA/OFF    LOCATION pred 'DETROIT' (0,7)
+[sample] He ( Lara ) had told Australia coach Geoff Marsh that wicketkeeper Ian Healy was unwelcome in the visitors ' dressing room .
+    MISSED/OFF   LOCATION gold 'Australia' (21,30)
+[sample] MADRID 1996-12-07
+    MISSED/OFF   LOCATION gold 'MADRID' (0,6)
+[sample] TAMPA BAY 8 15 2 69 81 18
+    EXTRA/OFF    LOCATION pred 'TAMPA BAY' (0,9)
+[sample] VANCOUVER 3 16 .158 13 1/2
+    EXTRA/OFF    LOCATION pred 'VANCOUVER' (0,9)
+[sample] -- New York Commodities Desk , 212-859-1640
+    EXTRA/OFF    LOCATION pred 'New York' (3,11)
+[sample] Result of National Football
+    MISSED/OFF   LOCATION gold 'Football' (19,27)
+[sample] Poor man 's Roman derby in what has been a miserable season for both Rome teams , already eliminated from the Italian and UEFA Cups .
+    EXTRA/OFF    LOCATION pred 'Roman' (12,17)
+[sample] Little has opted not to risk aggravating the knee injury which ruled him out of a large chunk of the tour and is replaced by fellow Queenslander Daniel Herbert .
+    EXTRA/OFF    LOCATION pred 'Queenslander' (132,144)
+[sample] 3. Greiner-Petter-Memm 78
+    MISSED/OFF   PERSON   gold 'Greiner-Petter-Memm' (3,22)
+[sample] Three people were killed on Friday in a gun battle between rival groups of anti-guerrilla militiamen on the streets of this southeastern Turkish city , police said .
+    EXTRA/OFF    LOCATION pred 'southeastern Turkish city' (124,149)
+[sample] Diplomats said General Joseph Garba of Nigeria , a U.N. General Assembly president in 1989-90 , was putting forth his own candidacy without being nominated by his country .
+    MISSED/OFF   PERSON   gold 'Joseph Garba' (23,35)
+    EXTRA/OFF    PERSON   pred 'General Joseph Garba' (15,35)
+[sample] NEW JERSEY 3 10 .231 8 1/2
+    EXTRA/OFF    LOCATION pred 'NEW JERSEY' (0,10)
+[sample] Winters ( Dundee United ) , Paolo Di Canio ( Celtic ) .
+    MISSED/OFF   PERSON   gold 'Winters' (0,7)
+[sample] Cardiff 0 Gillingham 2
+    EXTRA/OFF    LOCATION pred 'Cardiff' (0,7)
+[sample] MADRID 1996-12-06
+    MISSED/OFF   LOCATION gold 'MADRID' (0,6)
+[sample] S. Fleming c and b Afridi 88
+    MISSED/OFF   PERSON   gold 'Afridi' (19,25)
+[sample] Charlton 21 9 2 10 23 29 29
+    EXTRA/OFF    PERSON   pred 'Charlton' (0,8)
+[sample] WELLINGTON 1996-12-06
+    MISSED/OFF   LOCATION gold 'WELLINGTON' (0,10)
+[sample] The contract involved upgrading the flight data processing system at the Oceanic Control Centre in Prestwick in south west Scotland for National Air Traffic Services Ltd ( NATS ) , subsidiary of the Civil Aviation Authority .
+    MISSED/OFF   LOCATION gold 'Scotland' (123,131)
+    EXTRA/OFF    LOCATION pred 'south west Scotland' (112,131)
+[sample] Yeltsin has been shown a few times on television since his quintuple bypass on November 5 but has yet to deliver any major television or radio address to the nation .
+    EXTRA/OFF    LOCATION pred 'nation' (158,164)
+[sample] 5. Megan Gerety ( U.S. ) 1:49.26
+    MISSED/OFF   LOCATION gold 'U.S.' (18,22)
+    EXTRA/OFF    LOCATION pred 'U.S' (18,21)
+[sample] Werder Bremen 1 ( Bode 85th ) 1860 Munich 1 ( Bormirow 8th ) .
+    EXTRA/OFF    LOCATION pred '1860 Munich 1' (30,43)
+[sample] ORLANDO 8 6 .571 4
+    EXTRA/OFF    LOCATION pred 'ORLANDO' (0,7)
+[sample] " I realise there are negative views in the markets about the impact of the consumption tax hike and drop in public spending , but the markets appear to be exaggerating the magnitude of the negative impact , " a senior BOJ official told Reuters on Friday .
+    EXTRA/OFF    LOCATION pred 'markets' (44,51)
+    EXTRA/OFF    LOCATION pred 'markets' (135,142)
+[sample] He too had never browsed the Net .
+    EXTRA/OFF    PERSON   pred 'He' (0,2)
+[sample] 20-1 Luis Milla 25-1 Luis
+    MISSED/OFF   PERSON   gold 'Luis Milla' (5,15)
+    MISSED/OFF   PERSON   gold 'Luis' (21,25)
+[sample] Spanish first division match between Real Madrid and Barcelona :
+    EXTRA/OFF    LOCATION pred 'Barcelona' (53,62)
+[sample] AMSTERDAM 1996-12-06
+    MISSED/OFF   LOCATION gold 'AMSTERDAM' (0,9)
+[sample] Kinder - Zoran Savic 18
+    MISSED/OFF   PERSON   gold 'Zoran Savic' (9,20)
+[sample] MILWAUKEE AT WASHINGTON
+    EXTRA/OFF    LOCATION pred 'MILWAUKEE' (0,9)
+[sample] West Indies batsman Brian Lara suffered another blow to his Australian tour , after already being disciplined for misconduct , when he was dismissed cheaply in the first limited overs match against Australia on Friday .
+    MISSED/OFF   LOCATION gold 'West Indies' (0,11)
+    EXTRA/OFF    LOCATION pred 'Australian' (60,70)
+[sample] B. Lara c Warne b Moody 5
+    MISSED/OFF   PERSON   gold 'Warne' (10,15)
+    MISSED/OFF   PERSON   gold 'Moody' (18,23)
+[sample] 70 , Brett Liddle 75 65 , Hugh Baiocchi 73 67 141 Adilson da Silva ( Brazil ) 72 69 , Sammy Daniels 73
+    MISSED/OFF   LOCATION gold 'Brazil' (69,75)
+[sample] 5. Becky Sundstrom ( U.S. ) 1:25.39
+    MISSED/OFF   LOCATION gold 'U.S.' (21,25)
+    EXTRA/OFF    LOCATION pred 'U.S' (21,24)
+[sample] 8 - Matthew Le Tissier ( Southampton ) , Dwight Yorke ( Aston
+    EXTRA/OFF    LOCATION pred 'Southampton' (25,36)
+    EXTRA/OFF    LOCATION pred 'Aston' (56,61)
+[sample] Three FBI agents who testified against Rashid during the trial , held at Korydallos prison , said they had ample evidence against Rashid for a bomb planted on a Pan American plane in Brazil in 1982 and a mid-air bomb blast on a TWA airliner approaching Athens in 1986 which killed four U.S. citizens .
+    MISSED/OFF   LOCATION gold 'U.S.' (286,290)
+[sample] The head of the region 's main pro-state militia is at the centre of a security scandal that has shaken the government .
+    EXTRA/OFF    LOCATION pred 'region' (16,22)
+[sample] I coordinate with those who are holding ground and that 's a wise thing to do .
+    EXTRA/OFF    LOCATION pred 'ground' (40,46)
+[sample] PORTLAND 97 Charlotte 93
+    EXTRA/OFF    LOCATION pred 'PORTLAND' (0,8)
+[sample] ALPINE SKIING-GOETCHL WINS WORLD CUP DOWNHILL .
+    EXTRA/OFF    LOCATION pred 'DOWNHILL' (37,45)
+[sample] In November , New York City said it became the first U.S. municipality to offer bonds for sale in European markets by competitive bidding as it listed taxable bonds on the London Stock Exchange .
+    MISSED/OFF   LOCATION gold 'U.S.' (53,57)
+    EXTRA/OFF    LOCATION pred 'European' (98,106)
+[sample] -- New York Commodities Desk +1 212 859 1640
+    EXTRA/OFF    LOCATION pred 'New York' (3,11)
+[sample] BOSTON 10 11 4 74 84 24
+    EXTRA/OFF    LOCATION pred 'BOSTON' (0,6)
+[sample] Scunthorpe 22 9 4 9 28 30 31
+    EXTRA/OFF    LOCATION pred 'Scunthorpe' (0,10)
+[sample] Lieutenant-General Maurice Baril told a news conference in Nairobi his main concern was for a large group of about 150,000 refugees living off the land in a valley about 65 km ( 40 miles ) west of the eastern city of Goma .
+    EXTRA/OFF    LOCATION pred 'valley' (157,163)
+[sample] 210 Brett Liddle 75 65 70
+    MISSED/OFF   PERSON   gold 'Brett Liddle' (4,16)
+[sample] Shrewsbury 22 7 6 9 26 33 27
+    EXTRA/OFF    LOCATION pred 'Shrewsbury' (0,10)
+[sample] Tambang Timah at $ 15.575 in London .
+    EXTRA/OFF    PERSON   pred 'Tambang Timah' (0,13)
+[sample] Czech diplomats , seeking to have their country included in the expected expansion of NATO , praised the selection of Albright , known to be a strong supporter of alliance 's integration of former Soveit-bloc countries .
+    MISSED/OFF   LOCATION gold 'Czech' (0,5)
+    EXTRA/OFF    LOCATION pred 'Soveit-bloc' (197,208)
+[sample] West Indies resumed their innings on 53 for two with opener Sherwin Campbell on 25 and Shivnarine Chanderpaul 10 .
+    MISSED/OFF   LOCATION gold 'West Indies' (0,11)
+[sample] CAN / U.S. DOLLAR EXCHANGE RATE : 1.3570
+    MISSED/OFF   LOCATION gold 'CAN' (0,3)
+    MISSED/OFF   LOCATION gold 'U.S.' (6,10)
+[sample] " It was the joy that we all had over the period , that I shared with people that I grew to love , that I treasure most , " he added .
+    EXTRA/OFF    PERSON   pred 'I' (56,57)
+    EXTRA/OFF    PERSON   pred 'I' (82,83)
+    EXTRA/OFF    PERSON   pred 'I' (104,105)
+    EXTRA/OFF    PERSON   pred 'he' (124,126)
+[sample] A newly-married Canadian woman and a man from New Caledonia died instantly in the bomb that injured 90 others in the rush-hour train .
+    EXTRA/OFF    PERSON   pred 'Canadian woman' (16,30)
+    EXTRA/OFF    PERSON   pred 'man' (37,40)
+[sample] " A group of four skinheads attacked the rabbi , one kicked him in the hand but caused no injury , " the spokesman said .
+    EXTRA/OFF    PERSON   pred 'rabbi' (41,46)
+[sample] MIAMI 14 4 .778 -
+    EXTRA/OFF    LOCATION pred 'MIAMI' (0,5)
+[sample] Leeds had already fined Bowyer 4,000 pounds ( $ 6,600 ) and warned him a repeat of his criminal behaviour could cost him his place in the side .
+    EXTRA/OFF    LOCATION pred 'Leeds' (0,5)
+[sample] As an academic , Albright studied and lectured on Europe 's 20th century problems before becoming U.S. ambassador to the United Nations .
+    MISSED/OFF   LOCATION gold 'U.S.' (98,102)
+    EXTRA/OFF    LOCATION pred 'U.S' (98,101)
+[sample] Zieleniec in the summer led calls for the party and its leadership to listen to more diverse opinions , a thinly-veiled criticism of Klaus who has spearheaded the country 's post-Communist economic reforms .
+    MISSED/OFF   PERSON   gold 'Zieleniec' (0,9)
+[sample] CENTRAL DIVISION
+    EXTRA/OFF    LOCATION pred 'CENTRAL DIVISION' (0,16)
+[sample] The Clinton administration 's strong views on this subject have been conveyed to the Greek government , Burns said .
+    MISSED/OFF   PERSON   gold 'Clinton' (4,11)
+[sample] CRICKET - PAKISTAN V NEW ZEALAND ONE-DAY SCOREBOARD .
+    MISSED/OFF   LOCATION gold 'PAKISTAN' (10,18)
+[sample] Alloa 16 7 4 5 24 21 25
+    EXTRA/OFF    PERSON   pred 'Alloa' (0,5)
+[sample] 3. Jan Bos ( Netherlands ) 1:16.38
+    MISSED/OFF   PERSON   gold 'Jan Bos' (3,10)
+    EXTRA/OFF    PERSON   pred '3. Jan Bos' (0,10)
+[sample] A minute later , Bitar produced a good double save , first from Kazuyoshi Miura 's header and then blocked a Takagi follow-up shot .
+    MISSED/OFF   PERSON   gold 'Bitar' (17,22)
+[sample] Australia went on to win the match at the Sydney Cricket Ground by 124 runs to take a two-nil lead in the five-test series after Lara failed in both innings .
+    MISSED/OFF   LOCATION gold 'Australia' (0,9)
+[sample] Alexander Bavykin , deputy legal chief at Russia 's foreign ministry , said Moscow had yet to formulate a policy on copyright in cybersppace .
+    MISSED/OFF   LOCATION gold 'Russia' (42,48)
+[sample] Prince Rupert 1 3
+    MISSED/OFF   LOCATION gold 'Prince Rupert' (0,13)
+    EXTRA/OFF    PERSON   pred 'Prince Rupert' (0,13)
+[sample] BRATISLAVA 1996-12-06
+    MISSED/OFF   LOCATION gold 'BRATISLAVA' (0,10)
+[sample] VANCOUVER AT DALLAS
+    EXTRA/OFF    LOCATION pred 'VANCOUVER' (0,9)
+[sample] " Norilsk really is a big debtor , both to the federal and regional budgets , " said Konstantin Chernyshev , equities analyst at Moscow brokerage Rinaco Plus and a Norilsk watcher . "
+    EXTRA/OFF    LOCATION pred 'Norilsk' (2,9)
+[sample] Murless 71 67 73
+    MISSED/OFF   PERSON   gold 'Murless' (0,7)
+[sample] Budisuryana 22/11/96 3,800 Malaysia
+    MISSED/OFF   LOCATION gold 'Malaysia' (27,35)
+    EXTRA/OFF    PERSON   pred 'Budisuryana' (0,11)
+[sample] Addressing a convention on Italian unity in Mantua , where the party has set up its own " parliament of the north " , Scalfaro made a direct appeal to what he called " my friends from the League " to work instead for federal reform .
+    EXTRA/OFF    LOCATION pred 'Mantua' (44,50)
+[sample] Chinese girl nearly dies from cigarette smoke .
+    EXTRA/OFF    PERSON   pred 'Chinese girl' (0,12)
+[sample] Analysts and arbitrageurs immediately ruled out Barrick Gold Corp and Bre-X Minerals Ltd as Santa Fe saviors because they are locked in negotiations over their splitting Indonesia 's Busang vast gold deposit .
+    EXTRA/OFF    LOCATION pred 'Santa Fe' (92,100)
+    EXTRA/OFF    LOCATION pred 'Busang' (183,189)
+[sample] Let 's respect their territories , " he said .
+    EXTRA/OFF    LOCATION pred 'territories' (21,32)
+[sample] Mansfield 0 Stockport 3
+    EXTRA/OFF    LOCATION pred 'Mansfield' (0,9)
+[sample] Chelsea 2 ( Zola 12 , Vialli 55 ) Everton 2 ( Branch 17 ,
+    MISSED/OFF   PERSON   gold 'Vialli' (22,28)
+    MISSED/OFF   PERSON   gold 'Branch' (46,52)
+    EXTRA/OFF    LOCATION pred 'Branch 17' (46,55)
+[sample] 211 Hugh Baiocchi 73 67 71 , Greg Reid 72 68 71 , Mark
+    MISSED/OFF   PERSON   gold 'Hugh Baiocchi' (4,17)
+[sample] Zafririm Holon 1 Hapoel Petah Tikva 1
+    EXTRA/OFF    PERSON   pred 'Zafririm Holon' (0,14)
+[sample] Santa Fe is so far mum on the more than $ 2 billion stock swap takeover proposal from Newmont , announced Thursday .
+    EXTRA/OFF    LOCATION pred 'Santa Fe' (0,8)
+[sample] Valladolid 15 7 3 5 19 18 24
+    EXTRA/OFF    LOCATION pred 'Valladolid' (0,10)
+[sample] Mussolini , who sits in the Chamber , told La Stampa newspaper last month after quitting AN 's parliamentary party that she was considering joining the neo-fascist Social Movement ( MS-Fiamma ) formed by some of the Duce 's World War Two followers .
+    EXTRA/OFF    PERSON   pred 'Duce' (216,220)
+    EXTRA/OFF    LOCATION pred 'World War Two' (224,237)
+[sample] The newspaper said the girl was rushed to hospital and found to be having extreme difficulty breathing .
+    EXTRA/OFF    PERSON   pred 'girl' (23,27)
+[sample] Bre-X , Barrick said to continue Busang talks .
+    MISSED/OFF   LOCATION gold 'Busang' (33,39)
+    EXTRA/OFF    PERSON   pred 'Busang' (33,39)
+[sample] Summary of Dutch first division
+    EXTRA/OFF    LOCATION pred 'Dutch' (11,16)
+[sample] Strasbourg 20 11 1 8 27 27 34
+    EXTRA/OFF    LOCATION pred 'Strasbourg' (0,10)
