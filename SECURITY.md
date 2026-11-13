@@ -11,7 +11,7 @@ downstream LLM, log pipeline, or analytics store. We take reports seriously.
 1. **GitHub private vulnerability reporting**:
    <https://github.com/sanguinehost/pii-svc/security/advisories/new> — the
    preferred path. It gives us a private fork to coordinate the fix in.
-2. **Email**: `security@sanguinehost.com` (PGP key on request).
+2. **Email**: `security@webfold.ai` (PGP key on request).
 
 Please include:
 
