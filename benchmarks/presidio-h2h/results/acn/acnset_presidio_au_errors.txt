@@ -1,0 +1,65 @@
+# presidio-au: every PERSON/LOCATION gold span not reproduced exactly (MISSED/OFF) and every prediction that is not an exact gold span (EXTRA/OFF), per sentence. A boundary difference shows as one of each.
+[canonical] Please quote our ACN 383 639 138 on the purchase order.
+    MISSED/OFF   AU_ACN   gold '383 639 138' (21,32)
+[canonical] Harbourside Logistics Pty Ltd (ACN 652 783 376) has been engaged as the carrier.
+    MISSED/OFF   AU_ACN   gold '652 783 376' (35,46)
+[canonical] Supplier details: ABN 51 824 753 556, ACN 660 841 832.
+    MISSED/OFF   AU_ACN   gold '660 841 832' (42,53)
+[canonical] Bluegum Consulting Pty Limited, ACN 839-777-061, trading as Bluegum.
+    MISSED/OFF   AU_ACN   gold '839-777-061' (36,47)
+[canonical] Tenant: Redfern Bakehouse Pty Ltd (ACN 241 816 277) of 12 Cleveland Street.
+    MISSED/OFF   AU_ACN   gold '241 816 277' (39,50)
+[canonical] A.C.N. 713 369 709 Pty Ltd is the former name.
+    MISSED/OFF   AU_ACN   gold '713 369 709' (7,18)
+[suffix] Cobalt Mining Proprietary Limited 641 540 212
+    MISSED/OFF   AU_ACN   gold '641 540 212' (34,45)
+[bare] Your order number is 057 739 027 and it ships on Monday.
+    EXTRA/OFF    AU_ACN   pred '057 739 027' (21,32)
+[bare] Tracking reference 570331118 was delivered to the front desk.
+    EXTRA/OFF    AU_ACN   pred '570331118' (19,28)
+[bare] Invoice 301 335 115 was paid on 12 June.
+    EXTRA/OFF    AU_ACN   pred '301 335 115' (8,19)
+[bare] Case ID: 313112284
+    EXTRA/OFF    AU_ACN   pred '313112284' (9,18)
+[bare] Customer number 043 660 608 has two open tickets.
+    EXTRA/OFF    AU_ACN   pred '043 660 608' (16,27)
+[bare] Employee ID 161814795 starts on Monday.
+    EXTRA/OFF    AU_ACN   pred '161814795' (12,21)
+[bare] Ref 646 189 255
+    EXTRA/OFF    AU_ACN   pred '646 189 255' (4,15)
+[bare] Quote #488778936 expires on the 30th.
+    EXTRA/OFF    AU_ACN   pred '488778936' (7,16)
+[bare] Serial 129658304 was recalled.
+    EXTRA/OFF    AU_ACN   pred '129658304' (7,16)
+[bare] The reservation code 285 644 555 is valid until Sunday.
+    EXTRA/OFF    AU_ACN   pred '285 644 555' (21,32)
+[bare] Account number: 045037483
+    EXTRA/OFF    AU_ACN   pred '045037483' (16,25)
+[bare] Docket 608927591
+    EXTRA/OFF    AU_ACN   pred '608927591' (7,16)
+[bare] Certificate 259 541 396 was reissued in May.
+    EXTRA/OFF    AU_ACN   pred '259 541 396' (12,23)
+[bare] Lot 648062837 sold for $4,200.
+    EXTRA/OFF    AU_ACN   pred '648062837' (4,13)
+[bare] Voucher code 217 625 020 cannot be combined with other offers.
+    EXTRA/OFF    AU_ACN   pred '217 625 020' (13,24)
+[otherid] TFN 154 603 817 was supplied on the withholding declaration.
+    EXTRA/OFF    AU_ACN   pred '154 603 817' (4,15)
+[otherid] Tax file number: 382378565
+    EXTRA/OFF    AU_ACN   pred '382378565' (17,26)
+[otherid] Medicare card holder ID 863867154 is on file.
+    EXTRA/OFF    AU_ACN   pred '863867154' (24,33)
+[otherid] Student ID 495657399 enrolled in 2022.
+    EXTRA/OFF    AU_ACN   pred '495657399' (11,20)
+[otherid] The licence number is 470076147.
+    EXTRA/OFF    AU_ACN   pred '470076147' (22,31)
+[otherid] His TFN is 572 914 160; please do not share it.
+    EXTRA/OFF    AU_ACN   pred '572 914 160' (11,22)
+[otherid] Passport 380890282 expires in 2030.
+    EXTRA/OFF    AU_ACN   pred '380890282' (9,18)
+[otherid] DUNS 587981815 is the Dun & Bradstreet number.
+    EXTRA/OFF    AU_ACN   pred '587981815' (5,14)
+[otherid] Employer TFN 391 653 311
+    EXTRA/OFF    AU_ACN   pred '391 653 311' (13,24)
+[nonnine] ACN 004 085 616 5 is not a valid layout.
+    EXTRA/OFF    AU_ACN   pred '004 085 616' (4,15)

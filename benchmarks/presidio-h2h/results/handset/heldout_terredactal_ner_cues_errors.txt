@@ -1,0 +1,47 @@
+# terredactal-ner-cues: every PERSON/LOCATION gold span not reproduced exactly (MISSED/OFF) and every prediction that is not an exact gold span (EXTRA/OFF), per sentence. A boundary difference shows as one of each.
+[anglo] The parcel for Thomas Ellis was delivered to a neighbour.
+    EXTRA/OFF    LOCATION pred 'neighbour' (47,56)
+[anglo] Jack Thompson grew up on a farm outside Ballarat.
+    EXTRA/OFF    LOCATION pred 'farm' (27,31)
+[anglo] We met Benjamin Cooper at the airport in Dublin.
+    EXTRA/OFF    LOCATION pred 'airport' (30,37)
+[arabic] Sheikh Rashid Al Maktoum opened the exhibition in Abu Dhabi.
+    MISSED/OFF   PERSON   gold 'Rashid Al Maktoum' (7,24)
+    EXTRA/OFF    PERSON   pred 'Sheikh Rashid Al Maktoum' (0,24)
+[aboriginal] She grew up in Wagga Wagga beside the Murrumbidgee River.
+    EXTRA/OFF    PERSON   pred 'She' (0,3)
+[aboriginal] They hiked in Wilsons Promontory and swam at Coogee.
+    MISSED/OFF   LOCATION gold 'Wilsons Promontory' (14,32)
+[world] She holidayed in Bali and Lombok.
+    EXTRA/OFF    PERSON   pred 'She' (0,3)
+[world] The river Danube flows through Vienna.
+    MISSED/OFF   LOCATION gold 'Danube' (10,16)
+[trap] The garden has a red rose and a white lily.
+    EXTRA/OFF    LOCATION pred 'garden' (4,10)
+[trap] Chase Morgan works in compliance.
+    MISSED/OFF   PERSON   gold 'Chase Morgan' (0,12)
+[trap] At dawn the crew left for the airport.
+    EXTRA/OFF    LOCATION pred 'airport' (30,37)
+[trap] Victoria Park signed the lease on behalf of the tenant.
+    MISSED/OFF   PERSON   gold 'Victoria Park' (0,13)
+[trap] Paris Hilton was in the news.
+    MISSED/OFF   PERSON   gold 'Paris Hilton' (0,12)
+[trap] Mercury Williams runs the night shift.
+    MISSED/OFF   PERSON   gold 'Mercury Williams' (0,16)
+[mixed] The employee Nguyen Thi Hoa reports to Daniel Park in Sydney.
+    MISSED/OFF   PERSON   gold 'Daniel Park' (39,50)
+[script] 张伟住在北京。
+    MISSED/OFF   PERSON   gold '张伟' (0,2)
+    MISSED/OFF   LOCATION gold '北京' (4,6)
+    EXTRA/OFF    PERSON   pred '张伟住在北京' (0,6)
+[script] 请联系李娜，她在上海工作。
+    MISSED/OFF   PERSON   gold '李娜' (3,5)
+    MISSED/OFF   LOCATION gold '上海' (8,10)
+[script] 田中太郎は東京に住んでいます。
+    MISSED/OFF   PERSON   gold '田中太郎' (0,4)
+    MISSED/OFF   LOCATION gold '東京' (5,7)
+    EXTRA/OFF    PERSON   pred '田中太郎は東京に住んでいます' (0,14)
+[script] प्रिया शर्मा मुंबई में रहती हैं।
+    MISSED/OFF   PERSON   gold 'प्रिया शर्मा' (0,12)
+[nonentity] The meeting has been moved to the large conference room.
+    EXTRA/OFF    LOCATION pred 'conference room' (40,55)

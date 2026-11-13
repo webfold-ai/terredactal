@@ -1,0 +1,36 @@
+# Hand-written HELD-OUT set of short e-mail, ticket and form layouts (multi-line; \n = line break). Format and annotation
+# convention as in handset/sentences.txt. Written after the layout-cue rules were committed (see git log), never used to
+# tune them; names are disjoint from maildev/ (checked by check_devset.py --mail).
+greeting	Hi [P:Keira],\n\nThe samples are ready for collection from [L:Dubbo].
+greeting	Dear [P:Alasdair Munro],\n\nPlease confirm your attendance.
+greeting	Hello [P:Noor Haddad]!\n\nYour order has shipped.
+greeting	Hey [P:Fergus],\nlunch at one?
+greeting	Hi [P:Oluwaseun Adeyemi],\nthe contract is attached.
+greeting	Hi everyone,\n\nPlease read the notes before Monday.
+greeting	Hello Customer Care,\n\nI would like a refund.
+greeting	Hi team,\nQuick update below.
+signoff	The parts arrive next week.\n\nKind regards,\n[P:Philippa Strachan]\nStrachan Hardware\n(02) 5550 7788
+signoff	Invoice attached, due in 14 days.\n\nBest regards,\n[P:Gustavo Almeida]\nSouthern Cross Freight\ngustavo@example.com
+signoff	See you there.\n\nCheers,\n[P:Hattie]
+signoff	Thanks for the quick turnaround.\n\nWarm regards,\n[P:Minh Anh Tran]\nProject Lead
+signoff	Speak soon.\nBest,\n[P:Rory Callaghan]\n+61 411 555 073
+signoff	Thank you,\n[P:Sofia Marchetti]\nFinance, Harbour Bakery
+signoff	Regards,\nCustomer Service\nHarbour Bakery
+signoff	Thanks,\nIT Helpdesk
+signoff	Cheers,\nThe Wattle Creek team
+signoff	Many thanks,\nGlobex Pty Ltd\n[L:Melbourne]
+field	Ticket 9902\nAssignee: [P:Ottoline Grey]\nStatus: pending\nSite: [L:Launceston]
+field	Reporter: [P:Dimitri Volkov]\nPriority: low
+field	Resolution: duplicate of 9811. Closed by [P:Saoirse].
+field	Approved by [P:Lars Eriksen] on 9 June.
+field	Authorised by [P:Beatrix Cho]
+field	From: [P:Aroha Ngata] <aroha.n@example.com>\nTo: [P:Wendell Frost], Procurement\nSubject: Order
+field	Bill to: [P:Maeve O'Sullivan]\nShip to: [P:Maeve O'Sullivan], 4 Elm Court, [L:Ballarat]
+field	Patient: [P:Idris Bello]\nDOB: 04/11/1972
+field	Assignee: unassigned\nOwner: Operations Team
+field	Contact: 0402 555 118\nName: Holdings Ltd
+field	On-call: [P:Chidi], +61491550123
+neg	Please send the figures to Marketing and Legal by Wednesday.\nBest,\nthe Operations team
+neg	Thanks to all who travelled to [L:Wollongong] for the open day.
+neg	From [L:Brisbane] to [L:Cairns] in two hours.
+neg	Closed by the scheduler after 14 days.

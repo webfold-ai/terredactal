@@ -1,0 +1,87 @@
+# presidio-transformers: every PERSON/LOCATION gold span not reproduced exactly (MISSED/OFF) and every prediction that is not an exact gold span (EXTRA/OFF), per sentence. A boundary difference shows as one of each.
+[greeting] Hi Priya,
+
+Could you send me the revised quote?
+
+Thanks,
+Dev
+    MISSED/OFF   PERSON   gold 'Priya' (3,8)
+    MISSED/OFF   PERSON   gold 'Dev' (57,60)
+    EXTRA/OFF    PERSON   pred 'Hi Priya' (0,8)
+[greeting] Dear Margaret Oakes,
+
+Your booking is confirmed for Hobart.
+    MISSED/OFF   LOCATION gold 'Hobart' (52,58)
+    EXTRA/OFF    PERSON   pred 'Hobart' (52,58)
+[greeting] Hello Callista!
+The parcel arrived in Cairns this morning.
+    MISSED/OFF   PERSON   gold 'Callista' (6,14)
+    EXTRA/OFF    PERSON   pred 'Hello Callista' (0,14)
+[greeting] Hey Declan,
+are you free tomorrow?
+    MISSED/OFF   PERSON   gold 'Declan' (4,10)
+    EXTRA/OFF    PERSON   pred 'Hey Declan' (0,10)
+[greeting] Hi Mohammed Rahman,
+Welcome to the team.
+    MISSED/OFF   PERSON   gold 'Mohammed Rahman' (3,18)
+    EXTRA/OFF    PERSON   pred 'Hi Mohammed Rahman,' (0,19)
+[greeting] Hello Support Team,
+
+My account is locked.
+    EXTRA/OFF    PERSON   pred 'Hello' (0,5)
+[signoff] We will see you on Friday.
+
+Kind regards,
+Lucinda Hartnett
+Hartnett Legal
+(03) 5550 1234
+    MISSED/OFF   PERSON   gold 'Lucinda Hartnett' (42,58)
+    EXTRA/OFF    PERSON   pred 'Lucinda Hartnett\nHartnett' (42,67)
+[signoff] Please find the invoice attached.
+
+Best regards,
+Anil Deshmukh
+Prairie Wind Energy
+anil@example.com
+    MISSED/OFF   PERSON   gold 'Anil Deshmukh' (49,62)
+    EXTRA/OFF    PERSON   pred 'Anil Deshmukh\nPrairie' (49,70)
+    EXTRA/OFF    LOCATION pred 'Wind' (71,75)
+    EXTRA/OFF    PERSON   pred 'Energy\nanil@example.com' (76,99)
+[signoff] Looking forward to it.
+
+Cheers,
+Bridget
+    MISSED/OFF   PERSON   gold 'Bridget' (32,39)
+    EXTRA/OFF    PERSON   pred 'Cheers,\nBridget' (24,39)
+[signoff] Talk soon.
+Best,
+Ravi Menon
++61 400 555 019
+    MISSED/OFF   PERSON   gold 'Ravi Menon' (17,27)
+    EXTRA/OFF    PERSON   pred 'Ravi' (17,21)
+[signoff] Thank you,
+Eleni Papadakis
+Accounts, Marlin Marine
+    EXTRA/OFF    PERSON   pred 'Marlin Marine' (37,50)
+[signoff] Regards,
+Accounts Team
+Marlin Marine
+    EXTRA/OFF    PERSON   pred 'Marlin Marine' (23,36)
+[signoff] Thanks,
+HR Department
+    EXTRA/OFF    LOCATION pred 'HR' (8,10)
+[signoff] Cheers,
+The Reef Cafe crew
+    EXTRA/OFF    PERSON   pred 'Cheers,' (0,7)
+    EXTRA/OFF    LOCATION pred 'Reef' (12,16)
+[signoff] Many thanks,
+Acme Pty Ltd
+Sydney
+    MISSED/OFF   LOCATION gold 'Sydney' (26,32)
+[field] Bill to: Fiona McAllister
+Ship to: Fiona McAllister, 12 Ash Street, Geelong
+    MISSED/OFF   LOCATION gold 'Geelong' (68,75)
+    EXTRA/OFF    LOCATION pred '12 Ash Street, Geelong' (53,75)
+[neg] Thanks to everyone who came to Fremantle last weekend.
+    MISSED/OFF   LOCATION gold 'Fremantle' (31,40)
+    EXTRA/OFF    PERSON   pred 'Fremantle' (31,40)

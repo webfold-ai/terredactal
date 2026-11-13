@@ -1,0 +1,54 @@
+# terredactal-frozen-4a82678: every PERSON/LOCATION gold span not reproduced exactly (MISSED/OFF) and every prediction that is not an exact gold span (EXTRA/OFF), per sentence. A boundary difference shows as one of each.
+[canonical] Our ACN is 202 507 186, please put it on the remittance advice.
+    MISSED/OFF   AU_ACN   gold '202 507 186' (11,22)
+[otherlabel] Company registration number 811 465 120
+    MISSED/OFF   AU_ACN   gold '811 465 120' (28,39)
+[otherlabel] Company reg no: 907 970 727
+    MISSED/OFF   AU_ACN   gold '907 970 727' (16,27)
+[otherlabel] Co. no 912 426 165
+    MISSED/OFF   AU_ACN   gold '912 426 165' (7,18)
+[otherlabel] ASIC registration number 825 908 110
+    MISSED/OFF   AU_ACN   gold '825 908 110' (25,36)
+[otherlabel] ASIC number: 839 269 420
+    MISSED/OFF   AU_ACN   gold '839 269 420' (13,24)
+[otherlabel] ACN/ARBN 969 641 932
+    MISSED/OFF   AU_ACN   gold '969 641 932' (9,20)
+[otherlabel] Corporations Act registration (ACN): 420 191 260
+    MISSED/OFF   AU_ACN   gold '420 191 260' (37,48)
+[otherlabel] Australian Co. No. 205 998 429
+    MISSED/OFF   AU_ACN   gold '205 998 429' (19,30)
+[after] The entity 966 539 060 (ACN) lodged its annual return late.
+    MISSED/OFF   AU_ACN   gold '966 539 060' (11,22)
+[after] 095 905 230 ACN
+    MISSED/OFF   AU_ACN   gold '095 905 230' (0,11)
+[after] Lodged by 911 035 759 ACN on behalf of the trustee.
+    MISSED/OFF   AU_ACN   gold '911 035 759' (10,21)
+[after] The ACN is 225 015 752.
+    MISSED/OFF   AU_ACN   gold '225 015 752' (11,22)
+[after] Our ACN is 829 131 437.
+    MISSED/OFF   AU_ACN   gold '829 131 437' (11,22)
+[after] You can use 629 257 898 as the ACN.
+    MISSED/OFF   AU_ACN   gold '629 257 898' (12,23)
+[after] 434 482 550 is our ACN
+    MISSED/OFF   AU_ACN   gold '434 482 550' (0,11)
+[after] 662 697 136, ACN of the head lessee
+    MISSED/OFF   AU_ACN   gold '662 697 136' (0,11)
+[format] Name	ACN
+Marlin Dive	080881054
+    MISSED/OFF   AU_ACN   gold '080881054' (21,30)
+[format] <tr><td>ACN:</td><td>098 064 594</td></tr>
+    MISSED/OFF   AU_ACN   gold '098 064 594' (21,32)
+[format] ACN
+438 553 372
+    MISSED/OFF   AU_ACN   gold '438 553 372' (5,16)
+[format] Seller ACN
+800157420
+    MISSED/OFF   AU_ACN   gold '800157420' (11,20)
+[format] **ACN:** 685 792 741
+    MISSED/OFF   AU_ACN   gold '685 792 741' (9,20)
+[format] ACN | 016 978 402 | active
+    MISSED/OFF   AU_ACN   gold '016 978 402' (6,17)
+[format] ACN
+
+555 487 655
+    MISSED/OFF   AU_ACN   gold '555 487 655' (5,16)

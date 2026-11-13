@@ -1,0 +1,88 @@
+# Hand-written AU_ACN DEV set: the only ACN set the rule may be tuned on. Same format and convention as
+# acnset/sentences.txt (see its header). Different sentences and a different number pool (seed 20261113).
+canonical	Our ACN is [[{a:0}]], please put it on the remittance advice.
+canonical	Vendor: Kestrel Print Pty Ltd, ACN [[{a:1}]], ABN 12 345 678 901.
+canonical	Pty Ltd (ACN [[{a:2}]]) of Level 4, 120 Collins Street.
+canonical	acn: [[{c:3}]]
+canonical	A.C.N. [[{a:4}]]
+canonical	Please add ACN [[{h:5}]] to the contract schedule.
+canonical	The Australian Company Number [[{a:6}]] has been verified against the ASIC register.
+canonical	Borrower (ACN [[{a:7}]]) and guarantor (ACN [[{a:8}]]) are related bodies corporate.
+canonical	ACN no [[{a:9}]] was struck off.
+canonical	Billing entity ACN # [[{c:10}]]
+canonical	The ACN, [[{a:11}]], is printed at the foot of each page.
+canonical	Company number: [[{a:12}]]
+canonical	Company No. [[{c:13}]] is the lessor.
+canonical	Bondi Surf School Pty Ltd - ACN - [[{a:14}]]
+canonical	{ "acn": "[[{c:15}]]", "state": "NSW" }
+suffix	Willow Creek Estates Pty Ltd [[{a:16}]]
+suffix	Granite Works Pty. Limited ([[{a:17}]]) was wound up.
+suffix	Fairway Holdings Proprietary Limited, [[{a:18}]]
+otherlabel	Company registration number [[{a:19}]]
+otherlabel	Company reg no: [[{a:20}]]
+otherlabel	Co. no [[{a:21}]]
+otherlabel	ASIC registration number [[{a:22}]]
+otherlabel	ASIC company number [[{a:23}]]
+otherlabel	ASIC number: [[{a:24}]]
+otherlabel	Registered company number [[{a:25}]] (VIC)
+otherlabel	ACN/ARBN [[{a:26}]]
+otherlabel	Corporations Act registration (ACN): [[{a:27}]]
+otherlabel	Australian company no. [[{a:28}]]
+otherlabel	Australian Co. No. [[{a:29}]]
+after	The entity [[{a:30}]] (ACN) lodged its annual return late.
+after	[[{a:31}]] ACN
+after	Lodged by [[{a:32}]] ACN on behalf of the trustee.
+after	The ACN is [[{a:33}]].
+after	Our ACN is [[{a:34}]].
+after	You can use [[{a:35}]] as the ACN.
+after	[[{a:36}]] is our ACN
+after	[[{a:37}]], ACN of the head lessee
+format	Name\tACN\nMarlin Dive\t[[{c:38}]]
+format	<tr><td>ACN:</td><td>[[{a:39}]]</td></tr>
+format	ACN\r\n[[{a:40}]]
+format	Seller ACN\n[[{c:41}]]
+format	**ACN:** [[{a:42}]]
+format	ACN | [[{a:43}]] | active
+format	ACN\n\n[[{a:44}]]
+bare	Parcel {c:45} left the depot.
+bare	Please call back on {a:46}.
+bare	Order no. {c:47} is delayed.
+bare	Ticket {a:48} was closed.
+bare	Policy {c:49} renews in March.
+bare	Reference: {a:50}
+bare	Barcode {c:51}
+bare	User ID {a:52} logged in at 09:12.
+bare	Pallet {c:53} is in bay 7.
+bare	File no. {a:54}
+bare	Request {c:55} has been approved.
+bare	Transaction id {a:56}
+otherid	TFN {a:57}
+otherid	Tax file number {c:58} was redacted.
+otherid	Medicare number {c:59}
+otherid	Customer reference no. {a:60}
+otherid	Passport no. {c:61}
+otherid	Client ID {c:62} was merged into another record.
+otherid	Phone {a:63}
+badsum	ACN {i:0}
+badsum	Our ACN is {i:1}.
+badsum	Pty Ltd (ACN {i:2})
+badsum	Company number {i:3}
+badsum	{i:4} ACN
+badsum	Co. No. {i:5}
+nonnine	ACN 004 085 616 2 is too long.
+nonnine	The ACN is the nine digits after the ABN prefix.
+nonnine	Send the ACN by return email.
+nonnine	ACN {c:64}7 was a typo.
+nonnine	We need an ACN or an ABN.
+nonnine	ABN 51 824 753 556
+otherlabel	ASIC registration no. [[{a:65}]]
+otherlabel	Company reg no. [[{a:66}]] (Tas)
+otherlabel	Company reg. no: [[{c:67}]]
+otherlabel	Company identifier [[{a:68}]]
+format	[ACN] [[{a:69}]]
+format	[ACN: [[{c:70}]]]
+after	It is listed as [[{a:71}]], which is our ACN.
+after	Filed as [[{a:72}]] that is the ACN.
+badsum	Company identifier {i:8}
+badsum	ASIC registration no. {i:9}
+bare	Company identifier unknown, see {a:73}

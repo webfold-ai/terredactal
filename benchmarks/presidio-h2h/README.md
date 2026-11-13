@@ -1,7 +1,12 @@
-# terredactal vs Microsoft Presidio: head-to-head on a synthetic corpus
+# terredactal vs Microsoft Presidio: head-to-head on a synthetic corpus, hand-written sets and public corpora
 
-Date of run: 2026-11-11. Measured on terredactal detector commit `f7a5ee3` (the fix commit on top of
-`20f75a6`; the harness is in `e7dcf63`). Everything below was produced by `reproduce.sh`.
+First run 2026-11-11 on terredactal detector commit `f7a5ee3` (the fix commit on top of `20f75a6`; the harness is in `e7dcf63`),
+produced by `reproduce.sh`. Updated 2026-11-13: the tables below are regenerated from `results/results.md` with the detector and NER
+tier built from `99ba617` (AU_ACN recogniser, PERSON layout cues; the 11 November AU-pair figures, 10 types, 6,307 gold, relaxed F1
+0.997 against 0.921, 549 false alarms, are in `35d6506`). The speed table keeps its 11 November whole-corpus rows and adds the
+13 November subset rows. Presidio's findings are unchanged from 11 November. The files under `results/` were produced by
+`reproduce.sh`, `reproduce_ner.sh` and `score_public.sh`, and by the commands quoted next to each table; the scratch file names
+of some intermediate runs differ from those scripts' defaults.
 
 ## What the corpus is, and what it is not
 
@@ -14,11 +19,11 @@ numbers have valid check digits but are not taken from any person.
 So these numbers measure **these recognizers on these patterns**. They say nothing about real-world text.
 Names (PERSON) and addresses (LOCATION) are the hard class and are the least representative here: the
 gold names are drawn from a short list, and neither tool's name recognition is tested on the variety of
-real names. PERSON and LOCATION are reported separately and are not in the headline.
+real names. PERSON and LOCATION are reported separately from the pattern headline (see "Names, places and the NER tier").
 
 Corpus facts (`corpus/manifest.json`): 2000 documents, 681,518 UTF-8 bytes, 490 documents with non-ASCII
-text, 6 genres, 13 gold entity types (6,307 gold spans in total over the AU-enabled headline,
-5,146 in the default headline), 9 hard-negative categories (lookalike TFN, ABN, card and Medicare
+text, 6 genres, 13 gold entity types (10,398 gold spans in all: 6,686 over the 11 pattern types of the AU headline, 5,146 over the 7 of the
+default headline, plus 2,773 PERSON and 939 LOCATION), 9 hard-negative categories (lookalike TFN, ABN, card and Medicare
 numbers that fail their checksum; UUIDs; git SHAs; version strings; timestamps; order numbers).
 Gold offsets are code points; terredactal emits byte offsets, converted by the scorer.
 
@@ -43,7 +48,8 @@ runs recorded `network_attempts: 0`.
 - **presidio-default**: `AnalyzerEngine()` with no arguments (Presidio's shipped configuration; spaCy NER for PERSON and LOCATION; no AU recognizers).
 - **presidio-au**: default plus the four AU recognizers Presidio ships disabled (AU_ABN, AU_ACN, AU_TFN, AU_MEDICARE) and AU added to the phone region list. Strongest stock configuration.
 - **presidio-patterns**: the AU set with the spaCy NER removed (blank tokenizer). Pattern recognizers only.
-- **terredactal-det**: the deterministic tier (regex, checksum, credential and international ID patterns). **No NER** in this run.
+- **terredactal-det**: the deterministic tier (regex, checksum, credential and international ID patterns, AU_ACN). No NER.
+- **terredactal-ner**: the deterministic tier plus the optional NER tier (GLiNER-PII, ONNX) and the PERSON layout cues; **terredactal-ner-before-cues** is the same without the cues. Also Presidio's `transformers` arm for names and places (hand-written and public sets only).
 
 ## Reproduce
 
@@ -95,32 +101,31 @@ Micro-averaged over the scored set of each pair. Exact = identical span; relaxed
 |---|---|---|---|---|---|---|---|---|---|---|
 | vs presidio-default | presidio-default | 7 | 0.723 | 0.842 | 0.778 | 0.805 | 0.938 | 0.867 | 5146 | 525 |
 | vs presidio-default | terredactal-det | 7 | 0.997 | 1.000 | 0.998 | 0.997 | 1.000 | 0.998 | 5146 | 17 |
-| vs presidio-au | presidio-au | 10 | 0.821 | 0.869 | 0.844 | 0.896 | 0.947 | 0.921 | 6307 | 549 |
-| vs presidio-au | terredactal-det | 10 | 0.994 | 1.000 | 0.997 | 0.994 | 1.000 | 0.997 | 6307 | 35 |
-| vs presidio-patterns | presidio-patterns | 10 | 0.801 | 0.901 | 0.848 | 0.871 | 0.980 | 0.922 | 6307 | 771 |
-| vs presidio-patterns | terredactal-det | 10 | 0.994 | 1.000 | 0.997 | 0.994 | 1.000 | 0.997 | 6307 | 35 |
+| vs presidio-au | presidio-au | 11 | 0.830 | 0.876 | 0.852 | 0.900 | 0.950 | 0.924 | 6686 | 561 |
+| vs presidio-au | terredactal-det | 11 | 0.995 | 1.000 | 0.997 | 0.995 | 1.000 | 0.997 | 6686 | 35 |
+| vs presidio-patterns | presidio-patterns | 11 | 0.809 | 0.907 | 0.855 | 0.876 | 0.981 | 0.925 | 6686 | 783 |
+| vs presidio-patterns | terredactal-det | 11 | 0.995 | 1.000 | 0.997 | 0.995 | 1.000 | 0.997 | 6686 | 35 |
 
-Scored types: default pair = CREDIT_CARD, EMAIL, IBAN, IP_ADDRESS, PHONE, URL, US_SSN; AU pairs add AU_ABN, AU_MEDICARE, AU_TFN.
+Scored types: default pair = CREDIT_CARD, EMAIL, IBAN, IP_ADDRESS, PHONE, URL, US_SSN; AU pairs add AU_ABN, AU_ACN, AU_MEDICARE, AU_TFN.
 
 **Supported by one tool only** (not counted against the other):
-- Presidio only (default and AU pairs): PERSON (2773 gold), LOCATION (939 gold); exact F1 0.788 and 0.753 for presidio-default.
-- Presidio AU only: AU_ACN (379 gold), exact F1 0.984 for presidio-au.
-- terredactal only (default pair): AU_ABN, AU_MEDICARE, AU_TFN. Exact F1 1.000, 0.973, 1.000.
+- Presidio only in these tables: PERSON (2773 gold), LOCATION (939 gold); exact F1 0.788 and 0.753 for presidio-default. terredactal's NER tier is compared on them in "Names, places and the NER tier".
+- terredactal only (default pair): AU_ABN, AU_ACN, AU_MEDICARE, AU_TFN. Exact F1 1.000, 1.000, 0.973, 1.000.
 
 ### Per type (exact match, P / R / F1)
 
-| type | gold | presidio-default | presidio-au | presidio-patterns | terredactal-det |
-|---|---|---|---|---|---|
+| type | gold | presidio-default P / R / F1 | presidio-au P / R / F1 | presidio-patterns P / R / F1 | terredactal-det P / R / F1 |
+| --- | --- | --- | --- | --- | --- |
 | AU_ABN | 481 | n/a | 1.000 / 1.000 / 1.000 | 1.000 / 1.000 / 1.000 | 1.000 / 1.000 / 1.000 |
-| AU_ACN | 379 | n/a | 0.969 / 1.000 / 0.984 | 0.969 / 1.000 / 0.984 | n/a (not detected by terredactal) |
+| AU_ACN | 379 | n/a | 0.969 / 1.000 / 0.984 | 0.969 / 1.000 / 0.984 | 1.000 / 1.000 / 1.000 |
 | AU_MEDICARE | 328 | n/a | 1.000 / 0.957 / 0.978 | 1.000 / 0.960 / 0.980 | 0.948 / 1.000 / 0.973 |
 | AU_TFN | 352 | n/a | 0.962 / 0.997 / 0.979 | 0.962 / 1.000 / 0.981 | 1.000 / 1.000 / 1.000 |
 | CREDIT_CARD | 462 | 1.000 / 1.000 / 1.000 | 1.000 / 1.000 / 1.000 | 1.000 / 1.000 / 1.000 | 1.000 / 1.000 / 1.000 |
 | EMAIL | 1573 | 0.885 / 0.862 / 0.873 | 0.885 / 0.862 / 0.873 | 0.887 / 0.887 / 0.887 | 1.000 / 1.000 / 1.000 |
 | IBAN | 389 | 0.997 / 0.900 / 0.946 | 0.997 / 0.900 / 0.946 | 0.997 / 0.910 / 0.952 | 1.000 / 1.000 / 1.000 |
 | IP_ADDRESS | 893 | 1.000 / 0.966 / 0.983 | 1.000 / 0.966 / 0.983 | 1.000 / 0.982 / 0.991 | 1.000 / 1.000 / 1.000 |
-| LOCATION | 939 | 0.699 / 0.816 / 0.753 | 0.701 / 0.816 / 0.754 | n/a | n/a (no NER) |
-| PERSON | 2773 | 0.794 / 0.782 / 0.788 | 0.794 / 0.782 / 0.788 | n/a | n/a (no NER) |
+| LOCATION | 939 | 0.699 / 0.816 / 0.753 | 0.701 / 0.816 / 0.754 | n/a | n/a |
+| PERSON | 2773 | 0.794 / 0.782 / 0.788 | 0.794 / 0.782 / 0.788 | n/a | n/a |
 | PHONE | 1044 | 0.519 / 0.815 / 0.634 | 0.630 / 0.815 / 0.711 | 0.605 / 0.946 / 0.738 | 0.984 / 1.000 / 0.992 |
 | URL | 519 | 0.314 / 0.356 / 0.334 | 0.314 / 0.356 / 0.334 | 0.318 / 0.368 / 0.341 | 1.000 / 1.000 / 1.000 |
 | US_SSN | 266 | 0.477 / 0.996 / 0.645 | 0.736 / 0.996 / 0.847 | 0.613 / 1.000 / 0.760 | 1.000 / 1.000 / 1.000 |
@@ -140,6 +145,27 @@ output), so the two are not identical operations. MB/s uses UTF-8 bytes.
 | Presidio, defaults + AU | 77 | 0.03 | 781 MB | 2.11 s |
 | Presidio, pattern recognizers only | 235 | 0.08 | 135 MB | 1.18 s |
 | terredactal, det arm (no NER) | 110,200 | 37.6 | 13 MB | 0.016 s |
+
+**With the language-model tier on, and the same 300 documents for every row** (the first 300 of the corpus, 102,777 bytes;
+`results/perf.md` has the full table; `perf_subset.sh` is the script). Measured on 13 November on the same
+shared 4-core VM, with other jobs running (load average 8 to 15 on 4 cores), so wall-clock figures are pessimistic for every
+row; "per CPU-second" divides by the CPU time the process used, which does not depend on the other jobs.
+
+| tool | docs/s (wall) | docs per CPU-second | peak RSS | cold start (median of 3) |
+|---|---|---|---|---|
+| terredactal, NER on (patterns + GLiNER-PII `knowledgator/gliner-pii-base-v1.0`, 2 threads) | 1.9 | 2.1 | 1,167 MB | 3.0 s |
+| terredactal, NER off (same binary, `--arm det`) | 111,989 | n/a | 22 MB | 0.039 s |
+| terredactal, NER off (binary built without the `ner` feature, whole corpus) | 110,200 | n/a | 13 MB | 0.016 s |
+| Presidio, defaults + AU (spaCy) | 52.4 | 59.2 | 1,043 MB | 7.7 s |
+| Presidio, AU + transformers NER (`stanford-deidentifier-base`, 1 thread) | 3.4 | 4.1 | 1,487 MB | 7.9 s |
+
+The whole-corpus Presidio rows above were measured on 11 November (77 docs/s, 781 MB, 2.1 s for the same arm); the subset row
+(52 docs/s, 1,043 MB, 7.7 s) came from a loaded machine and a different virtual environment (the one that also holds torch). I did not
+isolate which of the two moved the memory and cold-start figures, so compare the two Presidio rows with caution. The transformers arm runs with
+`OMP_NUM_THREADS=1`: a first attempt with torch's default threads on the loaded machine used 28 CPU-minutes on a 300-document
+sweep without finishing, so it was stopped and rerun. **The language-model tier is the slowest and one of the heaviest rows**: about
+2 documents a second and 1.2 GB, which is slower per CPU-second than Presidio's transformers arm (4.1) and far slower than its spaCy arm.
+The 110,000 documents a second is the patterns-only tier; the two tiers are separate builds or arms, and the NER tier is optional.
 
 Cold start is spawn to first result, measured by `rss_run.py` around a fresh process (includes imports and
 analyzer or engine construction). Peak RSS is `ru_maxrss` of the child process (`getrusage`); `/usr/bin/time`
@@ -172,11 +198,121 @@ The four detector fixes (commit `f7a5ee3`, each with unit tests in `crates/pii-c
 Hard-negative FP on the default pair went **up** from 15 to 17. All of it is PHONE predictions over 11-digit
 ABN-lookalike negatives (15 before, 17 after). I did not isolate the mechanism, and I did not tune it away.
 
+## Names, places and the NER tier
+
+Added after the first run. The first run could not load terredactal's language-model tier; it has since been run
+(`--arm ner`: the pattern tier plus `knowledgator/gliner-pii-base-v1.0` through ONNX Runtime, from the Hugging Face cache).
+Presidio is run two ways for these types: `au` (spaCy `en_core_web_lg`, Presidio's default) and `transformers`
+(Presidio's shipped `transformers.yaml`: `StanfordAIMI/stanford-deidentifier-base`, in the same session, offline).
+
+Provenance of each set (every set is in the repository; the commit that added it is older than the first run that used it):
+
+| set | what | written | used for |
+|---|---|---|---|
+| `devset/` | 241 hand-written sentences | by us, before the NER configuration was fitted | fitting the NER configuration (score threshold 0.4, label handling). Not evidence. |
+| `handset/` | 244 hand-written sentences, 192 PERSON, 211 LOCATION | `638e62b`, before any NER run on it | held-out: scored with the NER configuration frozen |
+| `maildev/` | 33 hand-written e-mail / ticket / form layouts | by us | tuning the PERSON layout cues (greeting, sign-off line, `Assignee:` field) |
+| `mailset/` | 33 documents of the same kinds, 22 PERSON, 7 LOCATION | `90f5bce`, after the cues were committed | held-out for the cues; three unannotated place names were fixed in its gold before any run (`0b8c5a2`) |
+
+### PERSON and LOCATION, held-out sentences (`handset/`)
+
+Exact match; P / R / F1. Annotation convention (titles are not part of a name, organisations are not places) is at the top of `handset/sentences.txt`.
+The NER configuration was frozen before this run. The PERSON layout cues (below) did not exist yet; run afterwards, they change no span on `handset/` or on `devset/` (`results/handset/heldout_terredactal_ner_cues.md`).
+
+| type | gold | terredactal NER | Presidio, spaCy | Presidio, transformers |
+|---|---|---|---|---|
+| PERSON | 192 | 0.973 / 0.948 / 0.960 | 0.855 / 0.859 / 0.857 | 0.830 / 0.812 / 0.821 |
+| LOCATION | 211 | 0.972 / 0.976 / 0.974 | 0.946 / 0.829 / 0.884 | 0.878 / 0.782 / 0.827 |
+
+Relaxed PERSON F1: 0.976, 0.914, 0.942 (the transformers model finds the names but its spans are off more often).
+The set is short sentences in the style of a person writing test cases, by the author of the tool being tested. It is a
+check on short prose, not a sample of real documents.
+
+### PERSON and LOCATION, e-mail and ticket layouts (`mailset/`), with and without the layout cues
+
+Where the model leaves out the name in a greeting, a sign-off line or an `Assignee:` field, three rules in `crates/pii-core/src/ner.rs`
+add it. They were written from `maildev/` and from the PERSON misses on the synthetic corpus below (which is why that corpus is not
+evidence for them), then run once on `mailset/`.
+
+| type | gold | terredactal NER, before cues | terredactal NER, with cues | Presidio, spaCy | Presidio, transformers |
+|---|---|---|---|---|---|
+| PERSON | 22 | 0.950 / 0.864 / 0.905 | 0.957 / 1.000 / 0.978 | 0.727 / 0.727 / 0.727 | 0.536 / 0.682 / 0.600 |
+| LOCATION | 7 | 1.000 / 0.857 / 0.923 | 1.000 / 0.857 / 0.923 | 0.857 / 0.857 / 0.857 | 0.600 / 0.857 / 0.706 |
+
+Twenty-two names is a small sample: one name is 4.5 points of recall. On the cue-tuning set `maildev/` (not held out) the
+same change moved PERSON F1 from 0.884 to 0.979. The cues add false positives on some public text, see below.
+
+### Synthetic corpus, PERSON and LOCATION
+
+Exact P / R / F1 over the 2,000 documents (2,773 PERSON, 939 LOCATION gold). The names come from a short list and the templates are ours.
+
+| type | Presidio, spaCy | terredactal NER, before cues | terredactal NER, with cues |
+|---|---|---|---|
+| PERSON | 0.794 / 0.782 / 0.788 | 0.999 / 0.901 / 0.948 | 0.999 / 0.974 / 0.986 |
+| LOCATION | 0.701 / 0.816 / 0.754 | 0.939 / 0.836 / 0.885 | 0.939 / 0.836 / 0.885 |
+
+On the nine types terredactal-ner and Presidio's defaults share, exact F1 is 0.983 against 0.778 (hard-negative false alarms 17 against 583);
+on the 13 types shared with the AU configuration, 0.985 against 0.826 (35 against 619). The full tables are in `results/results.md`.
+
+### AU_ACN (Australian Company Number)
+
+terredactal had no ACN recogniser in the first run (379 gold, 0 recall). It now has one: nine digits with the ASIC check digit,
+reported only with a keyword (ACN, A.C.N., "company number", registration labels and their table-header and snake_case forms) in context.
+Three hand-written sets (`acndev/`, `acnset/`, `acnset2/`; `build_acnset.py` regenerates the corpora from the sentence files):
+
+| set | role | gold | terredactal P / R / F1 | Presidio-au P / R / F1 |
+|---|---|---|---|---|
+| `acnset2/`, rule `3f70d03`, frozen before the set was written | held-out, run once | 50 | 1.000 / 0.860 / 0.925 | 0.634 / 0.900 / 0.744 |
+| `acnset/`, rule `3f70d03` | contaminated: its error list was read while tuning | 55 | 1.000 / 0.964 / 0.981 | 0.658 / 0.873 / 0.750 |
+| `acnset2/`, current rule | contaminated: its error list was read before the second tuning round | 50 | 1.000 / 0.960 / 0.980 | (same) |
+| `acndev/`, current rule | tuning | 53 | 1.000 / 1.000 / 1.000 | see `results/acn/` |
+
+The only clean number is the first row. Before any tuning the first rule (`4a82678`) had recall 0.655 on `acnset/`. Presidio's ACN
+recogniser needs no keyword, so it finds more of the bare numbers and flags many more that are not ACNs (precision 0.63 to 0.66).
+On the synthetic corpus terredactal now scores 1.000 / 1.000 / 1.000 on AU_ACN against Presidio-au's 0.969 / 1.000 / 0.984; there the
+ACN always has a keyword, so that is the easy case.
+
+### Public corpora (report-only, never tuned on)
+
+CoNLL-2003 (PER/LOC), ai4privacy `pii-masking-300k` and `-400k`, Gretel `gretel-pii-masking-en-v1`, SPY, and TAB, converted by
+`public_bench.py` with the label mapping written down in its docstring before any tool ran on them. Seeded samples; the data is not
+committed (licences), and so are the per-document error lists (they print the corpora's text; `score_public.sh` writes them to the ignored `work/public_errors/`). `score_public.sh` scores every arm with the same scorer; it takes the directory holding `pub/sets/` and `pub/runs/` in `SETS_PARENT`. Full tables, per type, in `results/public/`.
+Exact F1, PERSON / LOCATION, terredactal NER (with cues) against Presidio spaCy, on the whole sample:
+
+| corpus (documents) | PERSON, terredactal | PERSON, Presidio | LOCATION, terredactal | LOCATION, Presidio |
+|---|---|---|---|---|
+| CoNLL-2003 (1,000) | 0.854 | 0.762 | 0.701 | 0.775 |
+| Gretel (400) | 0.727 | 0.579 | 0.462 | 0.273 |
+| ai4privacy 400k (400) | 0.667 | 0.404 | 0.373 | 0.252 |
+| ai4privacy 300k (250) | 0.510 | 0.217 | 0.567 | 0.531 |
+| TAB (4, long court documents) | 0.000 (relaxed 0.857) | 0.098 (relaxed 0.829) | 0.625 | 0.450 |
+
+Read these with care:
+
+- **Terredactal is behind on CoNLL LOCATION** (precision 0.63 against 0.71) and the layout cues cost PERSON precision on the ai4privacy
+  sets (ai300 PERSON F1 0.527 before cues, 0.510 with; ai400 0.673, 0.667). On Gretel and CoNLL the cues change nothing or one span.
+- On TAB the gold name spans include the title (`Mr` before a surname), which the other sets' convention excludes, so exact match is near
+  zero for both tools; use the relaxed column. Four documents are not a sample.
+- On SPY the gold marks only some of the e-mails, phone numbers and URLs in each document, so precision there is not interpretable
+  (both tools raise about 100 e-mail predictions against 39 labelled); recall is. PERSON recall is 0.915 against 0.872.
+- In `ai400` six of the seven labelled card numbers I checked fail the Luhn test, so the pattern tier does not report them, and
+  it reports other long digit runs that do pass (IMEI-like numbers): CREDIT_CARD exact F1 0.087 for terredactal, 0.105 for Presidio, on 8 gold spans.
+- The other types the corpora label (phone, e-mail, IP, SSN, card) are in the same files. On Gretel, terredactal's PHONE and US_SSN recall
+  is 0.527 and 0.574 (Presidio-au: 0.689 and 0.574): it misses some formatted phone numbers (AU and UK layouts), and the corpus's `ssn`
+  label includes UK National Insurance style values that no US SSN pattern accepts.
+- Presidio's `transformers` arm is slow, so it was run on the first N documents of each sample only (CoNLL 200, Gretel 100, ai400 100,
+  ai300 60, TAB 2, SPY 8); `results/public/*_first*` score all three arms on the same prefix. Do not compare those rows with the
+  whole-sample rows. On those prefixes Presidio's transformers model has the higher PERSON recall on Gretel (0.902 against 0.756) and ai300 (0.538 against 0.487), and on the Gretel prefix also the higher exact F1 (0.712 against terredactal's 0.689); on the CoNLL, ai400, ai300 and SPY prefixes terredactal's exact PERSON F1 is higher (the TAB prefix is two documents, and exact match is meaningless there). The whole-sample table above compares terredactal with Presidio's spaCy arm only.
+
 ## What terredactal loses on
 
-- **PERSON and LOCATION**: terredactal's deterministic tier has no NER, so it cannot find names or places. Presidio's
-  spaCy NER gets PERSON relaxed F1 0.937 and LOCATION 0.763. This run does not measure terredactal's NER tier (see Not run).
-- **AU_ACN**: terredactal does not detect ACN at all (379 gold, 0 recall). Presidio-au gets F1 0.984.
+- **Speed and memory with the language-model tier on**: see the NER row in "Speed and memory". The patterns-only tier is the fast one.
+- **LOCATION on news text**: on CoNLL-2003 terredactal's LOCATION precision is 0.628 against Presidio's 0.708 (F1 0.701 against 0.775).
+  On the ai4privacy 300k sample its LOCATION recall is 0.462.
+- **PERSON precision from the layout cues** on the ai4privacy samples (F1 down 0.017 and 0.006 against the same model without them).
+- **Phone and SSN layouts on Gretel** (recall 0.527 and 0.574); on SPY the PHONE F1 is 0.219 against Presidio-au's 0.521.
+- **AU_ACN needs a keyword**: held-out recall for the frozen rule was 0.860 (0.960 after a second round tuned on a set whose
+  errors had been read, so not a clean figure). Presidio finds more of the bare numbers, at precision 0.63.
 - **Medicare false positives**: the 18 AU_MEDICARE false positives are all 11-digit ABN-lookalike numbers that pass
   the Medicare check digit by chance (the 11-digit bare-run Medicare form is a detector design choice; left unchanged).
 - **Ambiguity between 10-digit validators**: a bare 10-digit number that passes both the NHS and Medicare checks is
@@ -186,19 +322,21 @@ ABN-lookalike negatives (15 before, 17 after). I did not isolate the mechanism, 
 
 ## Not run
 
-- **terredactal with NER (GLiNER)**: not run. The example's `ner` arm exits with "pii-core built without the `ner`
-  feature"; the build needs the feature and the model, the Hugging Face cache under the scratchpad was empty, and there
-  is no network access to download it. The NER row is absent for that reason.
-- **Real-text evaluation**: not run and not possible here.
+- **Presidio's `transformers` arm on the whole public samples**: too slow (see the speed table); run on prefixes only.
+- **Presidio configured per use case** (score thresholds, deny-lists, custom recognizers): defaults only.
+- **Real-text evaluation of the layout cues**: the cues were checked on two small hand-written sets of e-mail layouts and on public corpora, not on a sample of real mail.
+- **Batched or multi-process Presidio**: one document per call, one process.
 
 ## Files
 
 - `gen_corpus.py`: generator (`--self-test` checks the checksum and PRNG vectors).
 - `corpus/corpus.jsonl`, `corpus/gold.jsonl`, `corpus/manifest.json`, `CHECKSUMS`: the generated corpus (about 2 MB, under the 5 MB limit).
-- `run_presidio.py`: Presidio runner (arms `default`, `au`, `patterns`).
+- `run_presidio.py`: Presidio runner (arms `default`, `au`, `patterns`, `transformers`).
 - `crates/pii-svc/examples/presidio_h2h.rs`: terredactal runner (arms `det`, `ner`).
 - `inventory.py`, `inventory.json`: supported types per system.
 - `score.py`: the single scorer.
 - `perf.py`, `rss_run.py`: timing summary and RSS wrapper.
-- `reproduce.sh`: end-to-end run.
+- `reproduce.sh`: end-to-end run. `reproduce_ner.sh`: the NER, ACN and public-corpus runs. `score_public.sh`: scoring of the public corpora.
+- `handset/`, `devset/`, `maildev/`, `mailset/`, `acndev/`, `acnset/`, `acnset2/`: the hand-written sets (sentence files, generated corpora, gold). `public_bench.py`: converter for the public corpora.
+- `results/handset/`, `results/acn/`, `results/public/`, `results/findings/`: per-set reports (with error lists for the hand-written sets only) and the findings behind them.
 - `results/results.md`, `results/results.json`, `results/perf.md`, `results/before_detector_fixes.md`, `results/raw/`: outputs.

@@ -1,7 +1,7 @@
 //! Australian-identifier checksums — the per-domain `/` for the deterministic [`crate::detect`]
 //! sweep. The scanning (email/IP/phone/card/AU-ID candidate-finding) lives in [`crate::detect`]; this
 //! module is just the structural validators it dispatches to: Luhn (cards), the TFN weighted mod-11,
-//! the ABN subtract-1 mod-89, and the Medicare weighted mod-10.
+//! the ABN subtract-1 mod-89, the ACN weighted mod-10, and the Medicare weighted mod-10.
 
 fn to_digits(s: &str) -> Vec<u32> {
     s.bytes()
@@ -57,6 +57,20 @@ pub fn abn_ok(s: &str) -> bool {
     sum % 89 == 0
 }
 
+/// 9-digit Australian Company Number (ASIC) — weights 8,7,6,5,4,3,2,1 on the first eight digits;
+/// the ninth digit is `(10 - sum % 10) % 10`. Any nine-digit number passes about one time in ten,
+/// so [`crate::detect`] only reports one next to an ACN / company keyword.
+#[must_use]
+pub fn acn_ok(s: &str) -> bool {
+    const W: [u32; 8] = [8, 7, 6, 5, 4, 3, 2, 1];
+    let d = to_digits(s);
+    if d.len() != 9 {
+        return false;
+    }
+    let sum: u32 = d[..8].iter().zip(W).map(|(v, w)| v * w).sum();
+    (10 - sum % 10) % 10 == d[8]
+}
+
 /// 10–11-digit Medicare card — 8 base digits; the 9th is the check digit
 /// (weights 1,3,7,9,1,3,7,9 on d[..8], sum % 10 == d[8]).
 #[must_use]
@@ -95,6 +109,20 @@ mod tests {
     fn abn_checksum() {
         assert!(abn_ok("51824753556")); // the ATO algorithm's canonical example
         assert!(!abn_ok("51824753557"));
+    }
+
+    #[test]
+    fn acn_checksum() {
+        // 004 085 616 is ASIC's published example; the check digit is (10 - 144 % 10) % 10 = 6
+        assert!(acn_ok("004085616"));
+        assert!(acn_ok("010499966"));
+        assert!(acn_ok("004 085 616"));
+        assert!(!acn_ok("004085617"));
+        // weighted sum 40 is a multiple of ten: the check digit is (10 - 0) % 10 = 0, not 10
+        assert!(acn_ok("500000000"));
+        assert!(!acn_ok("500000001"));
+        assert!(!acn_ok("0040856160")); // ten digits
+        assert!(!acn_ok("00408561")); // eight digits
     }
 
     #[test]

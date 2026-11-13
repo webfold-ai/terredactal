@@ -1,0 +1,72 @@
+# presidio-transformers: every PERSON/LOCATION gold span not reproduced exactly (MISSED/OFF) and every prediction that is not an exact gold span (EXTRA/OFF), per sentence. A boundary difference shows as one of each.
+[greeting] Hi Keira,
+
+The samples are ready for collection from Dubbo.
+    MISSED/OFF   PERSON   gold 'Keira' (3,8)
+    EXTRA/OFF    PERSON   pred 'Hi Keira' (0,8)
+[greeting] Hello Noor Haddad!
+
+Your order has shipped.
+    MISSED/OFF   PERSON   gold 'Noor Haddad' (6,17)
+    EXTRA/OFF    PERSON   pred 'Hello Noor Haddad' (0,17)
+[greeting] Hey Fergus,
+lunch at one?
+    MISSED/OFF   PERSON   gold 'Fergus' (4,10)
+    EXTRA/OFF    PERSON   pred 'Hey Fergus' (0,10)
+[greeting] Hi Oluwaseun Adeyemi,
+the contract is attached.
+    MISSED/OFF   PERSON   gold 'Oluwaseun Adeyemi' (3,20)
+    EXTRA/OFF    PERSON   pred 'Hi Oluwaseun Adeyemi' (0,20)
+[signoff] The parts arrive next week.
+
+Kind regards,
+Philippa Strachan
+Strachan Hardware
+(02) 5550 7788
+    MISSED/OFF   PERSON   gold 'Philippa Strachan' (43,60)
+    EXTRA/OFF    PERSON   pred 'Philippa Strachan\nStrachan' (43,69)
+[signoff] Invoice attached, due in 14 days.
+
+Best regards,
+Gustavo Almeida
+Southern Cross Freight
+gustavo@example.com
+    EXTRA/OFF    LOCATION pred 'Southern Cross' (65,79)
+    EXTRA/OFF    PERSON   pred 'Freight\ngustavo@example.com' (80,107)
+[signoff] See you there.
+
+Cheers,
+Hattie
+    MISSED/OFF   PERSON   gold 'Hattie' (24,30)
+    EXTRA/OFF    PERSON   pred 'Cheers,\nHattie' (16,30)
+[signoff] Speak soon.
+Best,
+Rory Callaghan
++61 411 555 073
+    EXTRA/OFF    PERSON   pred 'Best' (12,16)
+[signoff] Thank you,
+Sofia Marchetti
+Finance, Harbour Bakery
+    EXTRA/OFF    LOCATION pred 'Harbour Bakery' (36,50)
+[signoff] Regards,
+Customer Service
+Harbour Bakery
+    EXTRA/OFF    LOCATION pred 'Harbour' (26,33)
+    EXTRA/OFF    PERSON   pred 'Bakery' (34,40)
+[signoff] Thanks,
+IT Helpdesk
+    EXTRA/OFF    PERSON   pred 'Helpdesk' (11,19)
+[signoff] Cheers,
+The Wattle Creek team
+    EXTRA/OFF    PERSON   pred 'Cheers,' (0,7)
+    EXTRA/OFF    PERSON   pred 'Wattle Creek team' (12,29)
+[field] Ticket 9902
+Assignee: Ottoline Grey
+Status: pending
+Site: Launceston
+    MISSED/OFF   PERSON   gold 'Ottoline Grey' (22,35)
+    EXTRA/OFF    PERSON   pred 'Ottoline' (22,30)
+[field] Bill to: Maeve O'Sullivan
+Ship to: Maeve O'Sullivan, 4 Elm Court, Ballarat
+    MISSED/OFF   LOCATION gold 'Ballarat' (66,74)
+    EXTRA/OFF    LOCATION pred '4 Elm Court, Ballarat' (53,74)

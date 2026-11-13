@@ -1,0 +1,209 @@
+# presidio-transformers: every PERSON/LOCATION gold span not reproduced exactly (MISSED/OFF) and every prediction that is not an exact gold span (EXTRA/OFF), per sentence. A boundary difference shows as one of each.
+[anglo] Dr Emily Carter will see you on Tuesday at the clinic.
+    MISSED/OFF   PERSON   gold 'Emily Carter' (3,15)
+    EXTRA/OFF    PERSON   pred 'Dr Emily Carter' (0,15)
+[anglo] Charlotte and Henry Clarke attended the meeting from Hobart.
+    MISSED/OFF   PERSON   gold 'Charlotte' (0,9)
+    MISSED/OFF   PERSON   gold 'Henry Clarke' (14,26)
+    EXTRA/OFF    PERSON   pred 'Charlotte and Henry Clarke' (0,26)
+[anglo] Ms Rebecca Hughes flew from London to Singapore overnight.
+    MISSED/OFF   PERSON   gold 'Rebecca Hughes' (3,17)
+    EXTRA/OFF    PERSON   pred 'Ms Rebecca Hughes' (0,17)
+[anglo] Sir Winston Churchill was born in Oxfordshire.
+    MISSED/OFF   PERSON   gold 'Winston Churchill' (4,21)
+    EXTRA/OFF    PERSON   pred 'Sir Winston Churchill' (0,21)
+[anglo] Mr Patrick Sullivan has asked us to update his postal details.
+    MISSED/OFF   PERSON   gold 'Patrick Sullivan' (3,19)
+    EXTRA/OFF    PERSON   pred 'Mr Patrick Sullivan' (0,19)
+[anglo] Grace Hamilton is the new account manager for the Queensland region.
+    MISSED/OFF   LOCATION gold 'Queensland' (50,60)
+    EXTRA/OFF    LOCATION pred 'Queensland region' (50,67)
+[anglo] Professor Alan Turing was educated in Cambridge.
+    MISSED/OFF   PERSON   gold 'Alan Turing' (10,21)
+    EXTRA/OFF    PERSON   pred 'Professor Alan Turing' (0,21)
+[anglo] Dear Mrs Patterson, your claim has been approved.
+    MISSED/OFF   PERSON   gold 'Patterson' (9,18)
+    EXTRA/OFF    PERSON   pred 'Mrs Patterson' (5,18)
+[chinese] Wei Zhang works at a hospital in Beijing.
+    EXTRA/OFF    LOCATION pred 'hospital' (21,29)
+[chinese] Mr Wang Jun will arrive in Guangzhou on Monday.
+    MISSED/OFF   PERSON   gold 'Wang Jun' (3,11)
+    EXTRA/OFF    PERSON   pred 'Mr Wang Jun' (0,11)
+[chinese] Dr Yu Jie reviewed the scan this morning.
+    MISSED/OFF   PERSON   gold 'Yu Jie' (3,9)
+    EXTRA/OFF    PERSON   pred 'Dr Yu Jie' (0,9)
+[chinese] Guo Qiang flew to Xi'an to meet the factory team.
+    MISSED/OFF   LOCATION gold "Xi'an" (18,23)
+[chinese] We invited Deng Yan to speak in Macau.
+    MISSED/OFF   LOCATION gold 'Macau' (32,37)
+[indian] Please call Rajesh Kumar about the order from Chennai.
+    MISSED/OFF   LOCATION gold 'Chennai' (46,53)
+    EXTRA/OFF    PERSON   pred 'Chennai' (46,53)
+[indian] Mr Venkatesh Iyer will travel to Bengaluru next week.
+    MISSED/OFF   PERSON   gold 'Venkatesh Iyer' (3,17)
+    EXTRA/OFF    PERSON   pred 'Mr Venkatesh Iyer' (0,17)
+[indian] Ms Deepika Reddy is based in Hyderabad.
+    MISSED/OFF   PERSON   gold 'Deepika Reddy' (3,16)
+    EXTRA/OFF    PERSON   pred 'Ms Deepika Reddy' (0,16)
+[indian] Dr Sanjay Gupta retired to Goa.
+    MISSED/OFF   PERSON   gold 'Sanjay Gupta' (3,15)
+    EXTRA/OFF    PERSON   pred 'Dr Sanjay Gupta' (0,15)
+[arabic] Ms Layla Haddad lives in Beirut.
+    MISSED/OFF   PERSON   gold 'Layla Haddad' (3,15)
+    EXTRA/OFF    PERSON   pred 'Ms Layla Haddad' (0,15)
+[arabic] Nour Abdallah studies in Amman.
+    MISSED/OFF   PERSON   gold 'Nour Abdallah' (0,13)
+    EXTRA/OFF    PERSON   pred 'Nour Abdallah studies' (0,21)
+[arabic] Dr Samira Benali will visit Marrakech in May.
+    MISSED/OFF   PERSON   gold 'Samira Benali' (3,16)
+    EXTRA/OFF    PERSON   pred 'Dr Samira Benali' (0,16)
+[arabic] Please ask Tariq Aziz to confirm the booking in Muscat.
+    MISSED/OFF   LOCATION gold 'Muscat' (48,54)
+[arabic] Sheikh Rashid Al Maktoum opened the exhibition in Abu Dhabi.
+    MISSED/OFF   PERSON   gold 'Rashid Al Maktoum' (7,24)
+    EXTRA/OFF    PERSON   pred 'Sheikh Rashid Al Maktoum' (0,24)
+[greek] Nikos Dimitriou was born on Crete.
+    MISSED/OFF   LOCATION gold 'Crete' (28,33)
+[greek] Mrs Maria Vlachou runs a cafe in Lonsdale Street.
+    MISSED/OFF   PERSON   gold 'Maria Vlachou' (4,17)
+    EXTRA/OFF    PERSON   pred 'Mrs Maria Vlachou' (0,17)
+[greek] Dr Ioannis Theodorou practises in Larissa.
+    MISSED/OFF   PERSON   gold 'Ioannis Theodorou' (3,20)
+    EXTRA/OFF    PERSON   pred 'Dr Ioannis Theodorou' (0,20)
+[vietnamese] Ms Pham Thi Lan works in Da Nang.
+    MISSED/OFF   PERSON   gold 'Pham Thi Lan' (3,15)
+    MISSED/OFF   LOCATION gold 'Da Nang' (25,32)
+    EXTRA/OFF    PERSON   pred 'Ms Pham Thi Lan' (0,15)
+    EXTRA/OFF    LOCATION pred 'Da' (25,27)
+[vietnamese] Hoang Quoc Bao and Vo Thanh Hai moved to Springvale.
+    MISSED/OFF   LOCATION gold 'Springvale' (41,51)
+[vietnamese] Nguyễn Văn Hùng sống ở Hà Nội.
+    MISSED/OFF   PERSON   gold 'Nguyễn Văn Hùng' (0,15)
+    MISSED/OFF   LOCATION gold 'Hà Nội' (23,29)
+    EXTRA/OFF    PERSON   pred 'Nguyễn Văn Hùng sống ở Hà Nội' (0,29)
+[vietnamese] Dr Bui Anh Tuan flew from Can Tho to Nha Trang.
+    MISSED/OFF   PERSON   gold 'Bui Anh Tuan' (3,15)
+    EXTRA/OFF    PERSON   pred 'Dr Bui Anh Tuan' (0,15)
+[vietnamese] Ly Hong Nhung is the contact for Cabramatta.
+    MISSED/OFF   LOCATION gold 'Cabramatta' (33,43)
+    EXTRA/OFF    PERSON   pred 'Cabramatta' (33,43)
+[aboriginal] We camped near Uluru and Kata Tjuta for two nights.
+    MISSED/OFF   LOCATION gold 'Kata Tjuta' (25,35)
+    EXTRA/OFF    PERSON   pred 'Kata' (25,29)
+    EXTRA/OFF    LOCATION pred 'Tjuta' (30,35)
+[aboriginal] The delegation travelled to Mparntwe and Alice Springs by road.
+    MISSED/OFF   LOCATION gold 'Mparntwe' (28,36)
+    MISSED/OFF   LOCATION gold 'Alice Springs' (41,54)
+    EXTRA/OFF    LOCATION pred 'Mparntwe and Alice Springs' (28,54)
+[aboriginal] Fishing is allowed on the Yarra River downstream of Warrandyte.
+    MISSED/OFF   LOCATION gold 'Yarra River' (26,37)
+    EXTRA/OFF    LOCATION pred 'Yarra' (26,31)
+[aboriginal] The warehouse in Mildura ships to Bundaberg and Toowoomba.
+    MISSED/OFF   LOCATION gold 'Bundaberg' (34,43)
+    MISSED/OFF   LOCATION gold 'Toowoomba' (48,57)
+    EXTRA/OFF    LOCATION pred 'Bundaberg and Toowoomba' (34,57)
+[aboriginal] Jedda Walker works for the council in Goolwa.
+    EXTRA/OFF    LOCATION pred 'council' (27,34)
+[world] The earthquake struck near Christchurch, New Zealand.
+    MISSED/OFF   LOCATION gold 'Christchurch' (27,39)
+    MISSED/OFF   LOCATION gold 'New Zealand' (41,52)
+    EXTRA/OFF    LOCATION pred 'Christchurch, New Zealand' (27,52)
+[world] She holidayed in Bali and Lombok.
+    MISSED/OFF   LOCATION gold 'Bali' (17,21)
+    MISSED/OFF   LOCATION gold 'Lombok' (26,32)
+    EXTRA/OFF    LOCATION pred 'Bali and Lombok' (17,32)
+[world] The river Danube flows through Vienna.
+    MISSED/OFF   LOCATION gold 'Danube' (10,16)
+    EXTRA/OFF    PERSON   pred 'Danube' (10,16)
+[world] They moved to Reykjavik after university.
+    EXTRA/OFF    LOCATION pred 'university' (30,40)
+[world] Mount Everest straddles Nepal and Tibet.
+    MISSED/OFF   LOCATION gold 'Mount Everest' (0,13)
+    MISSED/OFF   LOCATION gold 'Nepal' (24,29)
+    MISSED/OFF   LOCATION gold 'Tibet' (34,39)
+    EXTRA/OFF    PERSON   pred 'Mount Everest' (0,13)
+[world] Prices in Zurich are among the highest in Europe.
+    MISSED/OFF   LOCATION gold 'Europe' (42,48)
+[trap] The film is about a young woman called Hope.
+    MISSED/OFF   PERSON   gold 'Hope' (39,43)
+[trap] Frank answered every question honestly.
+    MISSED/OFF   PERSON   gold 'Frank' (0,5)
+[trap] The tram runs along Sydney Road to the city.
+    MISSED/OFF   LOCATION gold 'Sydney Road' (20,31)
+    EXTRA/OFF    LOCATION pred 'Sydney' (20,26)
+    EXTRA/OFF    LOCATION pred 'city' (39,43)
+[trap] Traffic was heavy on Sydney Road and Hoddle Street.
+    MISSED/OFF   LOCATION gold 'Sydney Road' (21,32)
+    EXTRA/OFF    LOCATION pred 'Sydney' (21,27)
+[trap] Her cousin Georgia lives in Georgia.
+    MISSED/OFF   PERSON   gold 'Georgia' (11,18)
+    EXTRA/OFF    LOCATION pred 'Georgia' (11,18)
+[trap] Brooklyn Beckham posted a photo from Brooklyn.
+    MISSED/OFF   LOCATION gold 'Brooklyn' (37,45)
+    EXTRA/OFF    PERSON   pred 'Brooklyn' (37,45)
+[trap] Lincoln Ward drove to Lincoln.
+    MISSED/OFF   PERSON   gold 'Lincoln Ward' (0,12)
+    EXTRA/OFF    LOCATION pred 'Lincoln' (0,7)
+    EXTRA/OFF    PERSON   pred 'Ward' (8,12)
+[trap] The Murray River floods almost every decade.
+    MISSED/OFF   LOCATION gold 'Murray River' (4,16)
+[trap] Murray Rose swam for Australia.
+    MISSED/OFF   LOCATION gold 'Australia' (21,30)
+[trap] The Bank of Melbourne branch in Richmond is closed.
+    EXTRA/OFF    LOCATION pred 'Bank of Melbourne' (4,21)
+[trap] The University of Sydney will host the event.
+    EXTRA/OFF    LOCATION pred 'University of Sydney' (4,24)
+[mixed] Customer Aisha Ali (ABN 51 824 753 556) lives in Sydney.
+    EXTRA/OFF    LOCATION pred 'ABN' (20,23)
+[mixed] Shipping to Yuki Tanaka, Osaka, Japan.
+    MISSED/OFF   LOCATION gold 'Osaka' (25,30)
+    EXTRA/OFF    LOCATION pred ', Osaka' (23,30)
+[mixed] Site visit in Launceston with Mia Walker on 2026-03-04.
+    MISSED/OFF   LOCATION gold 'Launceston' (14,24)
+[mixed] Company ACN 004 085 616; director Rosa Fernandez; registered in Queensland.
+    EXTRA/OFF    LOCATION pred 'Company ACN' (0,11)
+[mixed] Please CC Liam Murphy and Sophie Lambert on the thread about Darwin.
+    MISSED/OFF   LOCATION gold 'Darwin' (61,67)
+    EXTRA/OFF    PERSON   pred 'Darwin' (61,67)
+[mixed] Refund approved for Hassan Ali of Dubai.
+    MISSED/OFF   LOCATION gold 'Dubai' (34,39)
+    EXTRA/OFF    LOCATION pred 'of Dubai' (31,39)
+[mixed] See the attachment from Dr Chloe Adams about the clinic in Cairns.
+    MISSED/OFF   PERSON   gold 'Chloe Adams' (27,38)
+    EXTRA/OFF    PERSON   pred 'Dr Chloe Adams' (24,38)
+[mixed] username: kchen; full name: Kevin Chen; city: Adelaide
+    EXTRA/OFF    PERSON   pred 'kchen' (10,15)
+[mixed] Passport holder Katarzyna Nowak travelled via Warsaw and Doha.
+    MISSED/OFF   LOCATION gold 'Warsaw' (46,52)
+    MISSED/OFF   LOCATION gold 'Doha' (57,61)
+[mixed] Ms Aoife Ní Bhriain teaches in Galway.
+    MISSED/OFF   PERSON   gold 'Aoife Ní Bhriain' (3,19)
+    EXTRA/OFF    PERSON   pred 'Ms Aoife Ní Bhriain' (0,19)
+[mixed] Tane Williams lives in Rotorua, New Zealand.
+    MISSED/OFF   LOCATION gold 'Rotorua' (23,30)
+    MISSED/OFF   LOCATION gold 'New Zealand' (32,43)
+    EXTRA/OFF    LOCATION pred 'Rotorua, New Zealand' (23,43)
+[script] 张伟住在北京。
+    MISSED/OFF   PERSON   gold '张伟' (0,2)
+    MISSED/OFF   LOCATION gold '北京' (4,6)
+[script] 请联系李娜，她在上海工作。
+    MISSED/OFF   PERSON   gold '李娜' (3,5)
+    MISSED/OFF   LOCATION gold '上海' (8,10)
+[script] Γιώργος Παπαδόπουλος ζει στην Αθήνα.
+    MISSED/OFF   PERSON   gold 'Γιώργος Παπαδόπουλος' (0,20)
+    MISSED/OFF   LOCATION gold 'Αθήνα' (30,35)
+[script] Η Ελένη Κωνσταντίνου γεννήθηκε στη Θεσσαλονίκη.
+    MISSED/OFF   PERSON   gold 'Ελένη Κωνσταντίνου' (2,20)
+    MISSED/OFF   LOCATION gold 'Θεσσαλονίκη' (35,46)
+[script] يعيش محمد الفارسي في القاهرة.
+    MISSED/OFF   PERSON   gold 'محمد الفارسي' (5,17)
+    MISSED/OFF   LOCATION gold 'القاهرة' (21,28)
+[script] Алексей Иванов живёт в Москве.
+    MISSED/OFF   PERSON   gold 'Алексей Иванов' (0,14)
+    MISSED/OFF   LOCATION gold 'Москве' (23,29)
+[script] 田中太郎は東京に住んでいます。
+    MISSED/OFF   PERSON   gold '田中太郎' (0,4)
+    MISSED/OFF   LOCATION gold '東京' (5,7)
+[script] प्रिया शर्मा मुंबई में रहती हैं।
+    MISSED/OFF   PERSON   gold 'प्रिया शर्मा' (0,12)
+    MISSED/OFF   LOCATION gold 'मुंबई' (13,18)

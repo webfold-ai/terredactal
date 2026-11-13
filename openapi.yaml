@@ -144,12 +144,14 @@ components:
             Label of the detected entity. Stable identifiers from the
             deterministic passes — `EMAIL_ADDRESS`, `IP_ADDRESS` (IPv4/IPv6),
             `PHONE_NUMBER`, `CREDIT_CARD`, the Australian IDs `AU_TFN` /
-            `AU_ABN` / `AU_MEDICARE`, the international IDs from `pii-core::intl`
+            `AU_ABN` / `AU_ACN` / `AU_MEDICARE` (`AU_ACN` only next to an ACN
+            or company keyword), the international IDs from `pii-core::intl`
             (`US_SSN`, `IBAN`, `UK_NHS`, `FR_NIR`, `DE_STEUER_ID`, `IN_AADHAAR`,
             `JP_MYNUMBER`, … see `crates/pii-core/src/intl.rs` for the full set),
             the credential labels `PRIVATE_KEY` / `API_KEY` / `JWT` / `SECRET`,
             and the identity labels `PERSON` / `USERNAME` / `HOST` — or any
-            label emitted by the GLiNER-PII model.
+            label emitted by the GLiNER-PII model (`PERSON`, `LOCATION` for a
+            named place, `ADDRESS` for a street address, `ORGANIZATION`, …).
           examples: [EMAIL_ADDRESS, AU_TFN, US_SSN, IBAN, PERSON, API_KEY]
         start:
           type: integer

@@ -1,0 +1,252 @@
+# DEV set. Format: <group><TAB><sentence>. Markup: [P:...] = PERSON, [L:...] = LOCATION. Same annotation convention as handset/sentences.txt.
+# Written by hand AFTER the held-out set (handset/) was committed, with names, places and sentences different from it
+# (check_devset.py enforces that). This is the only set the NER configuration (labels, threshold, post-processing) is tuned on.
+# Annotation convention (identical to handset/):
+#   PERSON   a person's name: given name, family name, full name, nickname. Titles and honorifics (Dr, Mr, Mrs, Ms, Prof,
+#            Sir, Dame, Judge) are NOT part of the span. Company, product and brand names are not PERSON.
+#   LOCATION a named geographic place: suburb, city, state, country, region, river, mountain, park, island, and a
+#            named road or street on its own ("Sydney Road", "Victoria Park"). House numbers are not part of it.
+#            Organisations named after a place ("Bank of Melbourne", "University of Sydney") are not LOCATION.
+#   Common words that are also names ("bill", "rose", "mark", "hope", "will", "grace") are annotated only when the
+#   sentence uses them as a person's name.
+anglo	[P:Hannah Pritchard] has relocated to [L:Fremantle] for the new role.
+anglo	Please send the contract to [P:Nathan Ashworth] by Monday.
+anglo	[P:George Fairbairn] was raised in [L:Bendigo] and studied in [L:Melbourne].
+anglo	Dr [P:Olivia Neville] is on leave until the end of the month.
+anglo	Thanks again, [P:Lachlan Murray], for the quick turnaround.
+anglo	The courier left a package for [P:Samuel Gregory] at the front desk.
+anglo	[P:Imogen] and [P:Rhys Pemberton] flew in from [L:Cardiff] last night.
+anglo	Mr [P:Stuart Mackenzie] travelled from [L:Edinburgh] to [L:Wellington] for the conference.
+anglo	I rang [P:Philippa Gale] about the lease renewal.
+anglo	Kind regards, [P:Andrew Kerridge]
+anglo	[P:Max Holloway] grew up near [L:Toowoomba] before moving to [L:Sydney].
+anglo	Dame [P:Judith Hartnell] was born in [L:Yorkshire].
+anglo	The claimant, [P:Ruth Calloway], lodged her form on Thursday.
+anglo	Mrs [P:Dorothy Ainsley] has asked for a copy of her statement.
+anglo	[P:Victoria Penhall] is the regional director for [L:Western Australia].
+anglo	His brother [P:Callan Drummond] works in [L:Christchurch].
+anglo	We collected [P:Elliot Granger] from the station in [L:Dunedin].
+anglo	Would [P:Bridget Nolan] kindly verify the postal address?
+anglo	[P:Harrison Voss] stepped down from the board in [L:Victoria] in June.
+anglo	Professor [P:Marie Curie] was educated in [L:Warsaw] and [L:Paris].
+anglo	The social worker is [P:Tamsin Ridley]; her office is in [L:Launceston].
+anglo	Ask [P:Peter Wolfe] for the building access code.
+anglo	[P:Ned] drove from [L:Alice Springs] to [L:Katherine] overnight.
+anglo	Dear Mr [P:Hargreaves], your application was successful.
+anglo	[P:Ingrid Sorensen] signed the rental agreement for the tenant.
+anglo	The memo was written by [P:Declan Whitaker] at lunchtime.
+anglo	[P:Sinead Brennan] lectures at a college in [L:Wollongong].
+anglo	Is [P:Marcus Delaney] still based in [L:Darwin]?
+anglo	[P:Keira Joyce] has reserved a seat to [L:Los Angeles].
+anglo	Sister [P:Beatrice Lang] runs the clinic at [L:Mount Isa].
+chinese	[P:Wang Fang] moved to [L:Shenzhen] after graduating.
+chinese	Please introduce me to [P:Gao Xin] when she arrives.
+chinese	[P:Zhang Wei] was born in [L:Chengdu] and works in [L:Sydney].
+chinese	Dr [P:Chen Mei] will join the panel from [L:Hong Kong].
+chinese	Thank you, [P:Peng Cheng], for the translation.
+chinese	[P:Xiao Ming] and [P:Zhou Lin] met in [L:Guangzhou].
+chinese	Ms [P:Huang Jing] flew from [L:Beijing] to [L:Melbourne].
+chinese	The invoice is addressed to [P:Yang Hao] in [L:Taipei].
+chinese	[P:Wu Qiang] grew up in [L:Wuhan].
+chinese	Please call [P:Sun Yue] about the shipment to [L:Shanghai].
+chinese	[P:Tang Rui] teaches mathematics in [L:Nanjing].
+chinese	Mr [P:Guo Peng] confirmed the booking for [L:Hangzhou].
+chinese	[P:Lin Xia] has lived in [L:Perth] since 2015.
+chinese	We were met by [P:Qin Bo] at the hotel in [L:Xiamen].
+chinese	Ask [P:Ma Tao] to forward the form.
+chinese	[P:Hu Jun] emigrated from [L:Tianjin] to [L:Auckland].
+chinese	The report was filed by [P:He Ying] last week.
+chinese	[P:Zheng Hui] is the new manager in [L:Chongqing].
+aboriginal	[P:Kirra Walker] lives in [L:Alice Springs] and works for the council.
+aboriginal	Please welcome [P:Tjapaltjarri] to the meeting.
+aboriginal	[P:Yindi Thomas] travelled from [L:Arnhem Land] to [L:Darwin].
+aboriginal	Elder [P:Jarrah Wilson] spoke about [L:Kakadu] at the ceremony.
+aboriginal	Thank you, [P:Mirrin Cooper], for the welcome to country.
+aboriginal	[P:Bindi Roberts] was born in [L:Broome].
+aboriginal	We drove from [L:Uluru] to [L:Kings Canyon] with [P:Dakota Hill].
+aboriginal	[P:Warrick Nelson] is a ranger at [L:Kata Tjuta].
+aboriginal	Ask [P:Narelle Simpson] about the cultural tour of the [L:Kimberley].
+aboriginal	[P:Tarni Williams] has moved to [L:Cairns] for school.
+aboriginal	The artwork by [P:Eubie Johnson] is on show in [L:Adelaide].
+aboriginal	[P:Kurt Daniels] grew up beside the [L:Murray River].
+aboriginal	Please email [P:Allira Brown] about the community grant.
+aboriginal	[P:Gunnar Clarke] runs workshops at [L:Mutawintji].
+aboriginal	Aunty [P:Maisie Turner] was raised on [L:Palm Island].
+aboriginal	The ranger [P:Jedda Morgan] patrols [L:Fraser Island].
+aboriginal	[P:Koa Sampson] flew to [L:Cooktown] on Friday.
+aboriginal	[P:Dhani Ross] studied in [L:Townsville].
+indian	[P:Priya Nair] moved to [L:Bengaluru] last spring.
+indian	Please forward the file to [P:Rohan Deshpande] today.
+indian	[P:Arjun Malhotra] was born in [L:Jaipur] and lives in [L:Melbourne].
+indian	Dr [P:Sunita Rao] will attend the seminar in [L:Chennai].
+indian	Thank you, [P:Vikram Joshi], for the update.
+indian	[P:Meera Kapoor] and [P:Sanjay Gill] travelled to [L:Kerala].
+indian	Mrs [P:Lakshmi Iyer] flew from [L:Mumbai] to [L:Dubai].
+indian	The cheque is payable to [P:Anil Choudhury] of [L:Kolkata].
+indian	[P:Divya Menon] grew up in [L:Pune].
+indian	Please call [P:Harpreet Sidhu] about the visit to [L:Amritsar].
+indian	[P:Nikhil Bhatt] teaches physics in [L:Hyderabad].
+indian	Mr [P:Ramesh Pillai] confirmed the stay in [L:Goa].
+indian	[P:Kavita Reddy] has lived in [L:Brisbane] since 2012.
+indian	We were welcomed by [P:Suresh Naidu] in [L:Lucknow].
+indian	Ask [P:Tanvi Shah] to send the receipt.
+indian	[P:Gaurav Sinha] moved from [L:Delhi] to [L:Sydney].
+world	[P:Ingrid Larsen] was born in [L:Oslo] and works in [L:Stockholm].
+world	Please greet [P:Mateo Fernandez] when he arrives from [L:Buenos Aires].
+world	[P:Anya Petrova] grew up in [L:Kyiv].
+world	Mr [P:Hans Becker] flew from [L:Berlin] to [L:Vienna].
+world	Thank you, [P:Chiara Romano], for the photos from [L:Naples].
+world	[P:Kenji Watanabe] lives in [L:Osaka].
+world	Dr [P:Amara Okafor] will speak in [L:Lagos].
+world	[P:Joao Silva] and [P:Ana Costa] moved to [L:Lisbon].
+world	The package for [P:Sven Eriksson] was sent to [L:Gothenburg].
+world	Ask [P:Lucia Moreno] about the trip to [L:Santiago].
+world	[P:Tomasz Kowalski] studied in [L:Krakow].
+world	[P:Seo-yeon Park] works in [L:Seoul].
+world	[P:Aisha Mwangi] travelled from [L:Nairobi] to [L:Mombasa].
+world	[P:Pierre Dubois] retired to [L:Lyon].
+world	We stayed with [P:Elena Popescu] in [L:Bucharest].
+world	[P:Dmitri Volkov] is from [L:Novosibirsk].
+arabic	[P:Omar Haddad] was born in [L:Beirut] and lives in [L:Sydney].
+arabic	Please give this to [P:Layla Mansour] at the front desk.
+arabic	[P:Yusuf Karim] travelled from [L:Amman] to [L:Cairo].
+arabic	Dr [P:Samira Nasser] will present in [L:Doha].
+arabic	Thank you, [P:Khalid Aziz], for the introduction.
+arabic	[P:Noor Saleh] and [P:Hassan Farouk] met in [L:Casablanca].
+arabic	Mrs [P:Mariam Qureshi] flew from [L:Riyadh] to [L:Melbourne].
+arabic	The parcel for [P:Tariq Rahman] was delivered in [L:Damascus].
+arabic	[P:Rania Sabbagh] grew up in [L:Tunis].
+arabic	Please call [P:Ibrahim Zaman] about the trip to [L:Muscat].
+arabic	[P:Hanan Dabbas] teaches Arabic in [L:Perth].
+arabic	Mr [P:Faisal Hamdan] confirmed the hotel in [L:Abu Dhabi].
+arabic	[P:Zainab Idris] has lived in [L:Alexandria] for years.
+arabic	We were greeted by [P:Mustafa Barakat] in [L:Baghdad].
+greek	[P:Nikos Papadakis] moved to [L:Thessaloniki] in spring.
+greek	Please pass this to [P:Eleni Karras] before noon.
+greek	[P:Dimitra Vlachos] was born in [L:Patras] and lives in [L:Melbourne].
+greek	Dr [P:Giorgos Antoniou] will attend the meeting in [L:Athens].
+greek	Thank you, [P:Katerina Stavros], for the help.
+greek	[P:Yiannis Alexiou] and [P:Sofia Manos] flew to [L:Crete].
+greek	Mrs [P:Anna Georgiou] travelled from [L:Corfu] to [L:Rhodes].
+greek	The letter for [P:Stelios Mavros] went to [L:Heraklion].
+greek	[P:Maria Dimitriou] grew up in [L:Larissa].
+greek	Ask [P:Kostas Louizos] about the ferry to [L:Santorini].
+vietnamese	[P:Nguyen Hoai Nam] moved to [L:Hanoi] last year.
+vietnamese	Please call [P:Tran Thi Hanh] about the invoice.
+vietnamese	[P:Le Minh Duc] was born in [L:Hue] and lives in [L:Sydney].
+vietnamese	Dr [P:Pham Quoc Bao] will join us from [L:Da Nang].
+vietnamese	Thank you, [P:Hoang Thu Ha], for the advice.
+vietnamese	[P:Vo Thanh Tam] and [P:Dang Kim Lien] travelled to [L:Hai Phong].
+vietnamese	Mrs [P:Bui Ngoc Lan] flew from [L:Saigon] to [L:Melbourne].
+vietnamese	The parcel for [P:Do Hai Yen] is in [L:Can Tho].
+vietnamese	[P:Ngo Duc Thang] teaches in [L:Brisbane].
+vietnamese	Ask [P:Duong Bich Ngoc] to confirm the booking in [L:Nha Trang].
+trap	[P:Bill] paid the bill before leaving.
+trap	Will you send the file? [P:Will] asked me to chase it.
+trap	[P:Rose] picked a rose from the garden in [L:Adelaide].
+trap	The hotel is on [L:Victoria Road] near the river.
+trap	She works at the University of Tasmania.
+trap	[P:Mark] will mark the exam papers tomorrow.
+trap	Our bank, Bank of Brisbane, has a branch in [L:Brisbane].
+trap	Please wait for [P:Faith]; we all have faith she will arrive soon.
+trap	[P:Grace] showed great grace under pressure in [L:Perth].
+trap	The Sydney Opera House is closed on Monday.
+trap	[P:Miles] covered miles on foot every day.
+trap	Ask [P:Penny] for a penny jar donation.
+trap	[P:Jack] will jack up the car outside the [L:Gold Coast] depot.
+trap	Mercedes-Benz sold more cars in [L:Germany] this year.
+trap	Apple released a phone; [P:Eve Appleton] bought two.
+trap	[P:Kim Kardashian] visited [L:Paris] in June.
+trap	[P:Chelsea] watched Chelsea play at home.
+trap	The Melbourne Cup is held in [L:Victoria].
+trap	[P:Ray] stood in a ray of light on [L:Bondi Beach].
+trap	The Brisbane Broncos play on Friday.
+trap	[P:Sandy] walked along the sandy shore at [L:Manly].
+trap	Shell Australia has an office in [L:Perth].
+trap	[P:Lily] and [P:Daisy] planted lilies and daisies in [L:Canberra].
+trap	We rented a Jaguar in [L:Hobart].
+trap	[P:Autumn] arrives in [L:Auckland] this autumn.
+trap	Bank of Queensland announced new fees.
+trap	The [L:Brisbane River] flooded after the storm.
+trap	Please ask [P:Hunter] to gather the supplies.
+trap	[P:Dean] was named dean of the faculty at the University of Newcastle.
+trap	We took the [L:Pacific Highway] to [L:Coffs Harbour].
+trap	[P:Georgia Banks] lives in [L:Georgia].
+trap	[P:Jordan] flew to [L:Jordan] for the summer.
+trap	Westpac and ANZ both have branches in [L:Townsville].
+trap	Mr [P:Cook] visited the [L:Cook Islands].
+trap	The ferry to [L:Rottnest Island] leaves from [L:Fremantle].
+trap	[P:April] starts her new job in April.
+trap	Qantas flies from [L:Sydney] to [L:Johannesburg] daily.
+trap	[P:Holly] lives on [L:Holly Street] in [L:Hobart].
+trap	[P:Heath] hiked across the heath near [L:Dartmoor].
+trap	The University of Wollongong opened a campus in [L:Dubai].
+trap	[P:Ash] swept the ash off the porch in [L:Ballarat].
+trap	Orange juice from [L:Orange] was delivered to [P:Bryce].
+trap	[P:Sky] booked a Sky TV subscription in [L:Darwin].
+trap	Please contact [P:Robin Lowe] if the robin returns.
+trap	[P:Liam] returned the DVD to a shop in [L:Dublin].
+trap	Toyota recalled cars in [L:Japan] and [L:Australia].
+trap	[P:Sage] used sage in the stew at a cafe in [L:Byron Bay].
+trap	The Gold Coast Suns beat the Giants.
+trap	[P:Brook] fished in a brook near [L:Katoomba].
+trap	Commonwealth Bank customers in [L:Tasmania] were notified.
+trap	[P:Terry] visited a terry cloth factory in [L:Geelong].
+trap	[P:Joy] felt joy on arriving in [L:Cairns].
+mixed	Contact [P:Isla Gordon] on 0412 345 678 or at isla.gordon@example.com.
+mixed	Invoice for [P:Callum Reid] of [L:Footscray], ABN 51 824 753 556.
+mixed	Patient: [P:Aaliyah Khan], DOB 12/03/1984, of [L:Parramatta].
+mixed	From: [P:Brendan Fox] <brendan.fox@example.org> sent from [L:Hobart].
+mixed	Please ship to [P:Yasmin Hassan] in [L:Mildura] before the 9th.
+mixed	Meeting with Dr [P:Taylor] and Mr [P:Singh] in [L:Canberra] at 10:30.
+mixed	Employee [P:Joanne Fisher], TFN 123 456 782, based in [L:Gladstone].
+mixed	Supplier: Acme Pty Ltd, ACN 004 085 616, contact [P:Brett Oliver] in [L:Geraldton].
+mixed	Ticket 4471 raised by [P:Chloe Fitzgerald] from the [L:Newcastle] office.
+mixed	Dear Ms [P:Okonkwo], your parcel to [L:Gold Coast] has shipped.
+mixed	Reference 99221, applicant [P:Mohammed Yousef], currently in [L:Auckland].
+mixed	Card ending 4242, holder [P:Rebecca Tran], billing city [L:Adelaide].
+mixed	The server in [L:Frankfurt] was rebooted by [P:Jasper Klein].
+mixed	Notes from [P:Wendy Lau]: client moved from [L:Cairns] to [L:Darwin].
+mixed	Passport N1234567 belongs to [P:Tobias Bergmann] of [L:Zurich].
+mixed	Call [P:Greta Lindholm] on +61 2 5550 1234 about the [L:Tasmania] shipment.
+mixed	Re: delivery to [P:Colin Burrows] in [L:Bunbury].
+mixed	Signed, [P:Amelia Cross], Managing Director, [L:Sydney].
+mixed	Customer [P:Hussein Jaber] visited the [L:Penrith] store on 3 May.
+mixed	[P:Cathy Wong] (cathy.wong@example.net) is travelling to [L:Singapore].
+mixed	Order placed by [P:Ivan Petrov] for delivery to [L:Wagga Wagga].
+mixed	Checked by [P:Nadia Rahim] at the [L:Dandenong] depot on Tuesday.
+mixed	Application from [P:Fergus McLeod] of [L:Inverness], [L:Scotland].
+mixed	Reviewed by [P:Anh Tuan Le], clinic at [L:Footscray].
+mixed	Account holder [P:Priscilla Okoro], IP 203.0.113.7, logged in from [L:Lagos].
+mixed	Visitors: [P:Eamon Duffy], [P:Siobhan Quinn] and [P:Oisin Byrne] from [L:Cork].
+mixed	Her GP, Dr [P:Alvarez], works in [L:Rockhampton].
+mixed	Booking for [P:Takeshi Mori] in [L:Kyoto], confirmation 88-1142.
+mixed	Dispatched to [P:Leila Ahmadi] at [L:Hurstville] on 5 July.
+mixed	Mr [P:Barnaby Finch] of [L:Margaret River] called yesterday.
+mixed	Dear [P:Rosalind], thanks for the note about [L:Kalgoorlie].
+mixed	Transfer of $2,400 to [P:Quentin Marsh], account 062-000 1234 5678.
+mixed	New starter: [P:Esther Nkomo], desk 12, relocating from [L:Harare].
+mixed	Visit [P:Gus Kelly] in [L:Port Macquarie] before the 12th.
+mixed	Patient [P:Jun Tanaka] was transferred from [L:Brisbane] to [L:Sydney].
+mixed	Refund to [P:Madeleine Roux], paris@example.com, address in [L:Lyon].
+mixed	Dr [P:Vance] and Nurse [P:Patel] reviewed the chart at the [L:Ipswich] hospital.
+mixed	The tenant [P:Orla Hendry] of [L:Armidale] lodged a complaint.
+mixed	Phone [P:Seamus Kerr] on 0433 987 654 in [L:Shepparton].
+nonentity	The quarterly report is due on Friday afternoon.
+nonentity	Please choose a password with at least twelve characters.
+nonentity	The server returned status 503 after the third retry.
+nonentity	Total payable is 1,250.00 including GST.
+nonentity	Meeting moved to Thursday, room 4, level 2.
+nonentity	Remember to back up the database before the upgrade.
+nonentity	The new policy applies from the first of July.
+nonentity	We ordered twelve chairs and two desks for the office.
+nonentity	Thank you for your prompt reply to our enquiry.
+nonentity	Version 2.4.1 fixes the memory leak in the parser.
+script	[P:王磊] lives in [L:上海].
+script	[P:佐藤健] は [L:東京] に住んでいます。
+script	[P:Мария Иванова] родилась в [L:Москве].
+script	[P:محمد علي] يعيش في [L:القاهرة].
+script	[P:김민수] 는 [L:서울] 에 산다.
+script	[P:Νίκος Παπαδόπουλος] μένει στην [L:Αθήνα].
+script	[P:Ahmet Yılmaz] [L:İstanbul]'da yaşıyor.
+script	[P:Zoë Müller] wohnt in [L:Köln].

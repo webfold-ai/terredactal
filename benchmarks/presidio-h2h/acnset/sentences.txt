@@ -1,0 +1,119 @@
+# Hand-written AU_ACN evaluation set. One sentence per line: GROUP<TAB>text.
+# Written AFTER the AU_ACN rule in crates/pii-core/src/detect.rs, by the person who wrote the rule, so the
+# `canonical` group is not independent evidence; `otherlabel`, `after`, `bare` and the negatives are the groups that
+# can disagree with the rule. It was written before either tool was run on it and is not edited to fit results.
+# Placeholders (build_acnset.py fills them from fixed seeded pools of numbers; every number is synthetic):
+#   {a:K} / {c:K} / {h:K}   the K-th pool ACN as `NNN NNN NNN` / `NNNNNNNNN` / `NNN-NNN-NNN` (checksum valid)
+#   {i:K}                   the K-th pool number whose ACN check fails
+# [[ ... ]] marks the gold AU_ACN span (a nine-digit number the text itself presents as the company's ACN, by an
+# explicit label before or after it). Nine-digit numbers that are not presented as an ACN carry no mark: they are
+# the negatives, whatever their checksum says.
+#
+# canonical: ACN keyword directly before the number
+canonical	Please quote our ACN [[{a:0}]] on the purchase order.
+canonical	Harbourside Logistics Pty Ltd (ACN [[{a:1}]]) has been engaged as the carrier.
+canonical	Supplier details: ABN 51 824 753 556, ACN [[{a:2}]].
+canonical	ACN: [[{c:3}]]
+canonical	The trustee company, Northgate Holdings Pty Ltd ACN [[{a:4}]], signed the deed on Friday.
+canonical	Australian Company Number [[{a:5}]] appears on every invoice we issue.
+canonical	Our A.C.N. is [[{a:6}]] if the form asks for it.
+canonical	Bluegum Consulting Pty Limited, ACN [[{h:7}]], trading as Bluegum.
+canonical	Tenant: Redfern Bakehouse Pty Ltd (ACN [[{a:8}]]) of 12 Cleveland Street.
+canonical	acn=[[{c:9}]]
+canonical	Company: Tasman Freight Pty Ltd; ACN: [[{a:10}]]; State: VIC
+canonical	Guarantor ACN [[{c:11}]] has not yet signed.
+canonical	Please confirm that ACN [[{a:12}]] is still registered.
+canonical	The lender is Ironbark Capital Pty Ltd ACN [[{a:13}]] and the borrower is Wattle Foods Pty Ltd ACN [[{a:14}]].
+canonical	Registered under the Corporations Act 2001 (Cth) as ACN [[{a:15}]].
+canonical	Invoice from Coastal Roofing Pty Ltd, ACN No. [[{a:16}]], due in 14 days.
+canonical	ACN number [[{c:17}]] belongs to the head contractor.
+canonical	Dear Sir, we act for Summit Plumbing Pty Ltd (ACN [[{a:18}]]) in this matter.
+canonical	Please update the director's address for ACN [[{a:19}]].
+canonical	A.C.N. [[{a:20}]] Pty Ltd is the former name.
+canonical	Contact: accounts@lakeside.example.com, ACN [[{a:21}]], phone 03 5550 4411.
+canonical	"acn": "[[{c:22}]]"
+canonical	Entity,ACN,State\nMoreton Cranes,[[{c:23}]],QLD
+canonical	Sold to Kookaburra Cafe Pty Ltd ACN [[{a:24}]] on 3 March 2024.
+canonical	The Australian Company Number [[{a:25}]] was cancelled in 2019.
+# suffix: company suffix directly before the number, no keyword
+suffix	Orchard Street Developments Pty Ltd [[{a:26}]]
+suffix	Signed for and on behalf of Pearl Bay Holdings Pty Limited ([[{a:27}]]).
+suffix	Delta Marine Services Pty. Ltd. [[{a:28}]] has lodged the notice.
+suffix	Cobalt Mining Proprietary Limited [[{a:29}]]
+suffix	The seller is Elm Grove Ltd [[{a:30}]].
+# otherlabel: labelled as the company number in words the rule does not list
+otherlabel	Company registration number: [[{a:31}]]
+otherlabel	ASIC company no. [[{a:32}]] for the applicant.
+otherlabel	Co. No. [[{a:33}]]
+otherlabel	Registered company ID [[{a:34}]] (Australia).
+otherlabel	The applicant's ASIC registration number is [[{a:35}]].
+otherlabel	Australian Business Register lists company [[{a:36}]] as active.
+otherlabel	ACN/ARBN [[{a:37}]]
+otherlabel	Corporate identifier (ACN): [[{a:38}]]
+otherlabel	Company Reg. No. [[{a:39}]], incorporated in Victoria.
+otherlabel	ASIC extract for company [[{a:40}]] attached.
+# after: the label follows the number
+after	The company, [[{a:41}]] (ACN), has been deregistered.
+after	Directors of [[{a:42}]] ACN are listed below.
+after	[[{a:43}]] is the ACN of the trustee.
+after	Please check company number: the ACN is [[{a:44}]].
+after	Use [[{a:45}]] as the ACN on the form.
+# format: ACN in machine-readable layouts, runs of text, line breaks
+format	Seller ACN\n[[{a:46}]]\nBuyer ACN\n[[{a:47}]]
+format	<td>ACN</td><td>[[{a:48}]]</td>
+format	ACN\t[[{c:49}]]\tCurrent
+format	Our ACN ([[{a:50}]]) and ABN (51 824 753 556) are on the letterhead.
+format	ACN-[[{c:51}]]
+format	Re: Wombat Imports Pty Ltd - ACN - [[{a:52}]]
+format	(ACN [[{a:53}]]); (ABN 53 004 085 616)
+format	ACN:[[{c:54}]],ABN:51824753556
+# bare: a valid-checksum nine-digit number with no ACN wording anywhere near: not gold
+bare	Your order number is {a:55} and it ships on Monday.
+bare	Tracking reference {c:56} was delivered to the front desk.
+bare	Invoice {a:57} was paid on 12 June.
+bare	Case ID: {c:58}
+bare	Call me on {a:59} after lunch.
+bare	The part code is {h:60}; please reorder.
+bare	Customer number {a:61} has two open tickets.
+bare	Employee ID {c:62} starts on Monday.
+bare	Ref {a:63}
+bare	Quote #{c:64} expires on the 30th.
+bare	Serial {c:65} was recalled.
+bare	The reservation code {a:66} is valid until Sunday.
+bare	Account number: {c:67}
+bare	Patient file {a:68} was transferred to the clinic.
+bare	Member no. {c:69}
+bare	Booking {a:70} confirmed.
+bare	Docket {c:71}
+bare	Certificate {a:72} was reissued in May.
+bare	Lot {c:73} sold for $4,200.
+bare	Voucher code {a:74} cannot be combined with other offers.
+# otherid: nine-digit numbers labelled as something else
+otherid	TFN {a:75} was supplied on the withholding declaration.
+otherid	Tax file number: {c:76}
+otherid	Medicare card holder ID {c:77} is on file.
+otherid	Student ID {c:78} enrolled in 2022.
+otherid	The licence number is {c:79}.
+otherid	His TFN is {a:80}; please do not share it.
+otherid	Passport {c:81} expires in 2030.
+otherid	DUNS {c:82} is the Dun & Bradstreet number.
+otherid	Employer TFN {a:83}
+otherid	Phone: 02 {c:84}
+# badsum: ACN keyword followed by a nine-digit number whose check digit is wrong: not an ACN
+badsum	Please quote our ACN {i:0} on the purchase order.
+badsum	Acme Pty Ltd (ACN {i:1}) was named in the claim.
+badsum	ACN: {i:2}
+badsum	Our A.C.N. is {i:3}.
+badsum	Australian Company Number {i:4}
+badsum	Company number {i:5}
+badsum	Supplier ACN {i:6}, ABN 51 824 753 556.
+badsum	Guarantor ACN {i:7}
+# nonnine: ACN keyword followed by something that is not a nine-digit run on its own
+nonnine	ACN 004 085 616 5 is not a valid layout.
+nonnine	ACN 12 345 678 is too short.
+nonnine	Our ABN is 51 824 753 556 and the ACN is the last nine digits.
+nonnine	ACN stands for Australian Company Number.
+nonnine	Please send your ACN and ABN by Friday.
+nonnine	The ACN field is mandatory for companies.
+nonnine	ABN 53 004 085 616
+nonnine	ACN {c:85}0 was a typing slip.
