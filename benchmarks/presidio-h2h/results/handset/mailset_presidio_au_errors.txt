@@ -1,0 +1,44 @@
+# presidio-au: every PERSON/LOCATION gold span not reproduced exactly (MISSED/OFF) and every prediction that is not an exact gold span (EXTRA/OFF), per sentence. A boundary difference shows as one of each.
+[greeting] Hi Keira,
+
+The samples are ready for collection from Dubbo.
+    MISSED/OFF   PERSON   gold 'Keira' (3,8)
+[greeting] Dear Alasdair Munro,
+
+Please confirm your attendance.
+    MISSED/OFF   PERSON   gold 'Alasdair Munro' (5,19)
+[signoff] The parts arrive next week.
+
+Kind regards,
+Philippa Strachan
+Strachan Hardware
+(02) 5550 7788
+    MISSED/OFF   PERSON   gold 'Philippa Strachan' (43,60)
+    EXTRA/OFF    PERSON   pred 'Philippa Strachan\nStrachan Hardware' (43,78)
+[signoff] Invoice attached, due in 14 days.
+
+Best regards,
+Gustavo Almeida
+Southern Cross Freight
+gustavo@example.com
+    MISSED/OFF   PERSON   gold 'Gustavo Almeida' (49,64)
+    EXTRA/OFF    PERSON   pred 'Gustavo Almeida\nSouthern Cross' (49,79)
+[signoff] Speak soon.
+Best,
+Rory Callaghan
++61 411 555 073
+    MISSED/OFF   PERSON   gold 'Rory Callaghan' (18,32)
+    EXTRA/OFF    PERSON   pred 'Rory Callaghan\n+61' (18,36)
+[signoff] Cheers,
+The Wattle Creek team
+    EXTRA/OFF    LOCATION pred 'Wattle Creek' (12,24)
+[field] Bill to: Maeve O'Sullivan
+Ship to: Maeve O'Sullivan, 4 Elm Court, Ballarat
+    EXTRA/OFF    PERSON   pred 'Bill' (0,4)
+[field] Patient: Idris Bello
+DOB: 04/11/1972
+    MISSED/OFF   PERSON   gold 'Idris Bello' (9,20)
+    EXTRA/OFF    PERSON   pred 'Idris Bello\nDOB' (9,24)
+[neg] From Brisbane to Cairns in two hours.
+    MISSED/OFF   LOCATION gold 'Cairns' (17,23)
+    EXTRA/OFF    PERSON   pred 'Cairns' (17,23)
