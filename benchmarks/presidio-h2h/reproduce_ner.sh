@@ -13,7 +13,7 @@ PY="${PRESIDIO_PY:?set PRESIDIO_PY}"
 NER_BIN="${NER_BIN:?set NER_BIN}"
 DET_BIN="${DET_BIN:?set DET_BIN}"
 F="${FINDINGS:-$HERE/work/findings}"
-mkdir -p "$F" results/handset results/acn results/public
+mkdir -p "$F" results/handset results/acn results/public work/public_errors
 export PII_NER_THREADS="${PII_NER_THREADS:-2}"
 
 # the sets are generated from their sentence files; the committed copies must be identical
@@ -58,12 +58,12 @@ if [ -n "${PUBLIC_DATA:-}" ]; then
     "$NER_BIN" --corpus $SETS/$s/corpus.jsonl --arm ner --sweeps 0 --out "$F/pub_${s}_terredactal_ner.jsonl" >/dev/null
     python3 handset_report.py --set $SETS/$s --types ${TYPES[$s]} --findings "$F/pub_${s}_terredactal_ner.jsonl" --label terredactal-ner \
       --note "public corpus sample (public_bench.py)" --max-errors 100 \
-      --out-md results/public/${s}_terredactal_ner.md --out-errors results/public/${s}_terredactal_ner_errors.txt >/dev/null
+      --out-md results/public/${s}_terredactal_ner.md --out-errors work/public_errors/${s}_terredactal_ner_errors.txt >/dev/null
     for arm in au transformers; do
       "$PY" -I run_presidio.py --corpus $SETS/$s/corpus.jsonl --arm $arm --sweeps 1 --out "$F/pub_${s}_presidio_$arm.findings.gz" >/dev/null
       python3 handset_report.py --set $SETS/$s --types ${TYPES[$s]} --presidio "$F/pub_${s}_presidio_$arm.findings.gz" --label presidio-$arm \
         --note "public corpus sample (public_bench.py)" --max-errors 100 \
-        --out-md results/public/${s}_presidio_$arm.md --out-errors results/public/${s}_presidio_${arm}_errors.txt >/dev/null
+        --out-md results/public/${s}_presidio_$arm.md --out-errors work/public_errors/${s}_presidio_${arm}_errors.txt >/dev/null
     done
   done
 fi
