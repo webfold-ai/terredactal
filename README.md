@@ -266,7 +266,7 @@ self-hosted-Rust one for sovereign deployments.
 The same `pii-core` engine also ships as a **client app** and an **edge
 Worker** — one Rust core, reused on every surface:
 
-- **[`Ptyktos/pii-redactor`](https://github.com/Ptyktos/pii-redactor) — a
+- **[`pii-redactor`](https://github.com/Ptyktos/pii-redactor) — a
   [Dioxus](https://dioxuslabs.com) app (web · desktop · Android · iOS, no
   auth), split out to its own repo (2026-09-27) so it can version and release
   independently.** Paste text, get it redacted, copy/download the result.
