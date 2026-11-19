@@ -1,12 +1,12 @@
-# pii-svc — sovereign PII detection & redaction (Rust)
+# terredactal — sovereign PII detection & redaction (Rust)
 
 ![pii-svc social preview](assets/social-card.png)
 
-[![tests](https://github.com/sanguinehost/pii-svc/actions/workflows/tests.yml/badge.svg)](https://github.com/sanguinehost/pii-svc/actions/workflows/tests.yml)
-[![codeql](https://github.com/sanguinehost/pii-svc/actions/workflows/codeql.yml/badge.svg)](https://github.com/sanguinehost/pii-svc/actions/workflows/codeql.yml)
+[![tests](https://github.com/webfold-ai/terredactal/actions/workflows/tests.yml/badge.svg)](https://github.com/webfold-ai/terredactal/actions/workflows/tests.yml)
+[![codeql](https://github.com/webfold-ai/terredactal/actions/workflows/codeql.yml/badge.svg)](https://github.com/webfold-ai/terredactal/actions/workflows/codeql.yml)
 [![licence](https://img.shields.io/badge/licence-Apache--2.0-blue.svg)](LICENSE)
 
-`pii-svc` is a self-hosted HTTP service (and a workspace of Rust crates) for
+`terredactal` is a self-hosted HTTP service (and a workspace of Rust crates) for
 detecting and redacting personally-identifiable information in free-form text.
 It is designed for **sovereign deployments** — no managed cloud, no data egress,
 permissive-only dependencies, single static binary.
