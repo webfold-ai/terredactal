@@ -3,15 +3,12 @@
 # every PR.
 
 [advisories]
-# RustSec advisory DB. `vulnerability = deny` is the security floor; unsound
-# crates and unmaintained crates are warnings so a single transitive
-# unmaintained crate doesn't block a routine PR — promote to deny in
-# follow-up cleanups.
+# RustSec advisory DB. Vulnerabilities are always errors (cargo-deny >= 0.18 dropped the
+# `vulnerability`/`notice` keys). Unsound/unmaintained are checked for workspace crates only, so a single
+# transitive unmaintained crate (number_prefix, paste) doesn't block a routine PR.
 yanked = "deny"
-vulnerability = "deny"
-unsound = "warn"
-unmaintained = "warn"
-notice = "warn"
+unsound = "workspace"
+unmaintained = "workspace"
 ignore = []
 
 [licenses]
