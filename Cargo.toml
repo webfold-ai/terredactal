@@ -14,6 +14,7 @@ exclude = ["worker"]
 #              the gline-rs / GLiNER-PII contextual NER wrapper, span-merge, and the wire types
 #              (RedactRequest / RedactResponse / Finding) shared with the pademelon contract.
 #   pii-svc  — the axum HTTP server binary: GET /healthz, POST /redact, optional bearer auth.
+#   sentryfold — prompt-injection rules + in-process PII/secret scan over LLM request text (absorbed from Ptyktos/sentryfold, 2026-11-22).
 
 [workspace.package]
 version = "0.1.0"
