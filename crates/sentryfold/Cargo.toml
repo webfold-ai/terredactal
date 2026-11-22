@@ -1,0 +1,31 @@
+[package]
+name = "sentryfold"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+homepage.workspace = true
+description = "Heuristic prompt-injection detection plus deterministic PII/secret detection over LLM request text: in-process, or deployable as a relayfold-agents Agent"
+keywords = ["prompt-injection", "pii", "llm", "security", "gateway"]
+categories = ["text-processing"]
+readme = "README.md"
+
+[features]
+default = []
+# `SentryAgent`: a relayfold_agents::Agent wrapping `scan`, deployable over relayfold-agents' UDS
+# protocol. Off by default so the detection engine stays dependency-free apart from pii-core.
+agent = ["dep:relayfold-agents"]
+
+[dependencies]
+# The deterministic regex + checksum + secrets pass, called in-process. Replaces the old HTTP
+# consult with a pii-svc instance: no network hop, no fail-open timeout, no second deployment.
+pii-core = { workspace = true }
+relayfold-agents = { git = "https://github.com/Ptyktos/relayfold", rev = "afed0355a5b51777b085473a29720d35ecdf671d", package = "relayfold-agents", optional = true }
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["full"] }
+
+[lints]
+workspace = true
