@@ -20,7 +20,7 @@ exclude = ["worker"]
 version = "0.1.0"
 edition = "2021"
 license = "Apache-2.0"
-authors = ["TWN Systems / Tasmanian Cloud"]
+authors = ["TWN Group Pty Ltd"]
 # The lowest toolchain that builds the locked dependency graph: idna_adapter / icu_* 2.2 (via
 # url) declare rust-version 1.86, and nothing reachable from a `cargo build` of any feature set
 # declares more (`cargo tree` per feature set; 1.85 is refused, 1.86 builds). Dev-dependencies are

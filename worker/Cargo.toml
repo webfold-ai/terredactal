@@ -12,7 +12,7 @@ name = "pii-worker"
 version = "0.1.0"
 edition = "2021"
 license = "Apache-2.0"
-authors = ["TWN Systems / Tasmanian Cloud"]
+authors = ["TWN Group Pty Ltd"]
 publish = false
 
 [lib]
