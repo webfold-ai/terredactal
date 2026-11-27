@@ -12,5 +12,5 @@ Prompt-injection detection plus deterministic PII and secret detection over LLM 
 Scope is signature and pattern matching, English only. It catches known phrasings and known-shaped
 PII; it does not understand intent. The rule tables are in `src/rules.rs`.
 
-Absorbed from `Ptyktos/sentryfold` into terredactal. The old `pii-consult` feature called a
+Absorbed from the former `sentryfold` repository into terredactal. The old `pii-consult` feature called a
 deployed `pii-svc` over HTTP and failed open; it is gone, replaced by a direct `pii-core` call.

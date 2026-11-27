@@ -3,7 +3,7 @@ name: apps
 # Build the Cloudflare Worker. Its own cargo workspace (excluded from the
 # root one), targets wasm32, so it's built here separately from the service
 # `tests` workflow. The Dioxus client app that used to build here too moved
-# to its own repo, Ptyktos/pii-redactor (2026-09-27), with its own CI.
+# out of this repository (2026-09-27).
 on:
   push:
     branches: [main]

@@ -42,7 +42,12 @@ jobs:
 
       - name: kubeconform (k8s schema validation; CRDs skipped)
         run: |
-          curl -fsSL https://github.com/yannh/kubeconform/releases/download/v0.6.7/kubeconform-linux-amd64.tar.gz | tar xz
+          KUBECONFORM_VERSION=v0.6.7
+          KUBECONFORM_SHA256=95f14e87aa28c09d5941f11bd024c1d02fdc0303ccaa23f61cef67bc92619d73
+          ARCHIVE="kubeconform-${KUBECONFORM_VERSION}-linux-amd64.tar.gz"
+          curl -fsSL -o "$ARCHIVE" "https://github.com/yannh/kubeconform/releases/download/${KUBECONFORM_VERSION}/kubeconform-linux-amd64.tar.gz"
+          echo "${KUBECONFORM_SHA256}  ${ARCHIVE}" | sha256sum -c -
+          tar xzf "$ARCHIVE"
           for f in charts/pii-svc/ci/*-values.yaml; do
             echo "== kubeconform $f =="
             helm template pii-svc charts/pii-svc -f "$f" \

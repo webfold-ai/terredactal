@@ -7,6 +7,10 @@ release.
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-11-27
+
+First tagged release. Everything below is part of it.
+
 ### Added
 
 - **`AU_ACN` recogniser** (`pii-core::detect`): nine digits with the ASIC check digit, reported only next to an ACN or
