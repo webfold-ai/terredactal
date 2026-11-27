@@ -267,9 +267,9 @@ The same `pii-core` engine also ships as a **client app** and an **edge
 Worker** — one Rust core, reused on every surface:
 
 - **The Dioxus client app** (web · desktop · Android · iOS) that ran `pii-core` on the device was split out of this
-  repository on 2026-09-27 and is **not published from here**: no repository for it is linked from this project
-  today. It used `pii-core` as a git dependency with `--no-default-features` (the pure-Rust passes, no model), so
-  redaction ran entirely on the device.
+  repository on 2026-09-27 and now lives outside it; this project links to no repository for it. It used `pii-core`
+  as a git dependency with `--no-default-features` (the pure-Rust passes, no model), so redaction ran entirely on the
+  device.
 
 - **[`worker/`](worker) — a [workers-rs](https://github.com/cloudflare/workers-rs)
   Cloudflare Worker.** It serves the static web app from the edge (so the public
