@@ -6,15 +6,15 @@ members = ["crates/*"]
 # toolchain (`worker-build`). Excluding it keeps the service workspace's
 # native build/clippy/deny CI fast and unperturbed; it path-depends on
 # `pii-core`. The Dioxus client app that used to live at app/ was split out
-# to Ptyktos/pii-redactor (2026-09-27) -- it depends on this repo's pii-core
-# as a git dependency now, not a path dependency.
+# out of this repository (2026-09-27); it depended on this repo's pii-core as a git
+# dependency, not a path dependency.
 exclude = ["worker"]
 # crates:
 #   pii-core — the detection library: deterministic regex+checksum pass (AU IDs, Luhn, ...),
 #              the gline-rs / GLiNER-PII contextual NER wrapper, span-merge, and the wire types
 #              (RedactRequest / RedactResponse / Finding) shared with the pademelon contract.
 #   pii-svc  — the axum HTTP server binary: GET /healthz, POST /redact, optional bearer auth.
-#   sentryfold — prompt-injection rules + in-process PII/secret scan over LLM request text (absorbed from Ptyktos/sentryfold, 2026-11-22).
+#   sentryfold — prompt-injection rules + in-process PII/secret scan over LLM request text (absorbed from the former sentryfold repository, 2026-11-22).
 
 [workspace.package]
 version = "0.1.0"
