@@ -746,6 +746,25 @@ pub fn probe_corpus(bytes: &[u8]) -> CorpusQuality {
 mod tests {
     use super::*;
 
+    #[test]
+    fn corpus_algorithm_numeric_contracts() {
+        assert_eq!(repair(b"abababab", 16),
+            (vec![257, 257], vec![(256, 97, 98), (257, 256, 256)]));
+        assert_eq!(repair(b"aaaaa", 16), (vec![256, 256, 97], vec![(256, 97, 97)]));
+        assert_eq!(repair(b"abxyabxy", 1),
+            (vec![97, 98, 256, 97, 98, 256], vec![(256, 120, 121)]));
+        assert_eq!(repair(b"", 1), (vec![], vec![]));
+        let empty = build_kn(b"");
+        assert_eq!(prob_mkn(&empty, b"context", 0), 1.0 / 256.0);
+        let model = build_kn(b"abababa");
+        assert!((prob_mkn(&model, b"a", b'b') - (0.25 + 0.75 * 2.0 / 258.0)).abs() < 1e-14);
+        assert!((prob_mkn(&model, b"a", b'z') - 0.75 / 258.0).abs() < 1e-14);
+        for context in [b"".as_slice(), b"a", b"ab", b"abababab", b"unseen"] {
+            let sum: f64 = (0..=255).map(|w| prob_mkn(&model, context, w)).sum();
+            assert!((sum - 1.0).abs() < 1e-12);
+        }
+    }
+
     fn prose_model() -> Model {
         Model::build(ENGLISH_PROSE.as_bytes())
     }
