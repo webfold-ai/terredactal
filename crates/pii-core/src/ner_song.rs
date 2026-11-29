@@ -197,7 +197,9 @@ mod inner {
                     break;
                 } // SmolLM2 ChatML end-of-message token.
                 generated.push(u32::try_from(next).context("token id exceeds tokenizer range")?);
-                if index % 16 == 15 {
+                // Preserve the existing cadence: first check after the initial token
+                // plus sixteen decoding steps, then after each sixteen further steps.
+                if index > 0 && index % 16 == 0 {
                     let partial = self
                         .tokenizer
                         .decode(&generated, true)
