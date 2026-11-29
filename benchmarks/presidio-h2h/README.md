@@ -1,5 +1,7 @@
 # terredactal vs Microsoft Presidio: head-to-head on a synthetic corpus, hand-written sets and public corpora
 
+
+> **Synthetic data.** The corpora generated or hand-written for this comparison are SYNTHETIC. The numbers below are not a claim-register result (no receipt, control and same-data baseline are linked from this repository), say nothing about real-world text, and must not be cited as results.
 First run 2026-11-11 on terredactal detector commit `f7a5ee3` (the fix commit on top of `20f75a6`; the harness is in `e7dcf63`),
 produced by `reproduce.sh`. Updated 2026-11-13: the tables below are regenerated from `results/results.md` with the detector and NER
 tier built from `99ba617` (AU_ACN recogniser, PERSON layout cues; the 11 November AU-pair figures, 10 types, 6,307 gold, relaxed F1

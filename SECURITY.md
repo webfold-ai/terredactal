@@ -9,7 +9,7 @@ downstream LLM, log pipeline, or analytics store. We take reports seriously.
 **Do not open a public GitHub issue.** Use either:
 
 1. **GitHub private vulnerability reporting**:
-   <https://github.com/sanguinehost/pii-svc/security/advisories/new> — the
+   <https://github.com/webfold-ai/terredactal/security/advisories/new> — the
    preferred path. It gives us a private fork to coordinate the fix in.
 2. **Email**: `security@webfold.ai` (PGP key on request).
 
@@ -68,3 +68,5 @@ We follow coordinated disclosure. Once a fix is available we'll:
 3. Update `CHANGELOG.md` with the advisory link.
 
 Thank you for helping keep `pii-svc` trustworthy.
+
+Note: this is a preview build; the response times above are targets for a best-effort process, not a commitment. There are no supported versions.

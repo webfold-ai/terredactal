@@ -28,7 +28,7 @@
 //! With the `blocking` feature, the same API is mirrored under
 //! [`blocking::Client`].
 //!
-//! [`pii-svc`]: https://github.com/sanguinehost/pii-svc
+//! [`pii-svc`]: https://github.com/webfold-ai/terredactal
 
 #![cfg_attr(docsrs, feature(doc_cfg))]
 

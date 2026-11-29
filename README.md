@@ -2,6 +2,8 @@
 
 ![pii-svc social preview](assets/social-card.png)
 
+> **Preview build.** Research code, not published to crates.io (`publish = false`), no stability, compatibility or support guarantee, results not peer reviewed.
+
 [![tests](https://github.com/webfold-ai/terredactal/actions/workflows/tests.yml/badge.svg)](https://github.com/webfold-ai/terredactal/actions/workflows/tests.yml)
 [![codeql](https://github.com/webfold-ai/terredactal/actions/workflows/codeql.yml/badge.svg)](https://github.com/webfold-ai/terredactal/actions/workflows/codeql.yml)
 [![licence](https://img.shields.io/badge/licence-Apache--2.0-blue.svg)](LICENSE)
@@ -58,7 +60,7 @@ Five passes (the fifth opt-in), then merge — on overlap the **earlier start wi
    OpenAI, GitHub, GitLab, AWS, Google, Slack, Stripe, Shopify, SendGrid,
    Twilio, Mailgun, Mailchimp; `API_KEY`), JWTs (`JWT`), and `keyword=VALUE`
    credential assignments (`SECRET`). Shape-only detection — no live
-   verification. This is the sovereign trufflehog/gitleaks replacement; the
+   verification. This has a similar purpose to trufflehog/gitleaks (no equivalence is claimed); the
    same detectors back the `pii-svc scan` subcommand for CI gating.
 
 3. **Identity denylist** (`pii-core::identity`, score `1.0`):
@@ -87,25 +89,21 @@ Five passes (the fifth opt-in), then merge — on overlap the **earlier start wi
    8-byte windows, a hashmap) and flags every span the prose model has never
    produced. PII is "not prose," so one pass catches structured IDs, random
    secrets (including formats nobody has invented yet), **and** names/addresses
-   at **284 MB/s** with no model to ship. One register-hash + one memory load
-   per byte — see **[`docs/RESONANCE.md`](docs/RESONANCE.md)** for why this is
-   10–28× faster than every competitor from first principles. Point
+   with no model to ship. One register-hash + one memory load
+   per byte — see **[`docs/RESONANCE.md`](docs/RESONANCE.md)** for the design
+   (its throughput figures are unaudited; see "Performance" below). Point
    `PII_RESONANCE_PROSE` at a representative corpus to tune precision; with
    `PII_RESONANCE` off, behaviour is byte-identical to the prior release.
 
-### Performance (same machine, same 2000-doc corpus, scored vs gold)
+### Performance
 
-| detector | MB/s | recall | precision | mechanism |
-|---|---:|---:|---:|---|
-| cloakrs | 10.1 | 77.7% | 100.0% | regex + checksums |
-| worka | 16.2 | 80.8% | 68.9% | regex |
-| pii-svc (default tier) | 21.7 | 88.2% | 98.8% | regex + checksum + secrets |
-| **pii-svc — resonance web** | **284.4** | **97.2%** | 99.9% | one hashmap, one load/byte |
-
-The detection cost is **constant per byte and data-independent** (no search to
-vary with content) — ~5.5 cycles/byte; producing the redacted copy is a further
-`O(text)` rewrite at ~280 MB/s. The full rationale is in
-[`docs/RESONANCE.md`](docs/RESONANCE.md).
+This README makes no performance or accuracy claim. A throughput and recall comparison against other detectors,
+and a head-to-head against Microsoft Presidio, were measured on a **SYNTHETIC** generated corpus (templates and
+small name lists) and are written up with their commands and commit hashes in
+[`benchmarks/presidio-h2h/README.md`](benchmarks/presidio-h2h/README.md) and
+[`docs/RESONANCE.md`](docs/RESONANCE.md). Those figures are not in a claim register with a receipt, a control and a
+same-data baseline, say nothing about real-world text, and must not be cited as results. The earlier table of
+MB/s, recall and precision (including two unnamed-in-source competitors) was removed from this README for that reason.
 
 [gline-rs]: https://crates.io/crates/gline-rs
 [gliner-pii]: https://huggingface.co/knowledgator/gliner-pii-base-v1.0
@@ -153,16 +151,10 @@ TLS before exposing it. The model cache lives in the `pii-model-cache` volume.
 
 ### Pre-built image (GHCR)
 
-Once a release is tagged, the image is published to
-`ghcr.io/sanguinehost/pii-svc:<tag>` (multi-arch: `linux/amd64`, `linux/arm64`)
-with a cosign keyless signature and an attached SBOM:
-
-```bash
-docker pull ghcr.io/sanguinehost/pii-svc:latest
-cosign verify ghcr.io/sanguinehost/pii-svc:latest \
-  --certificate-identity-regexp 'https://github.com/sanguinehost/pii-svc/' \
-  --certificate-oidc-issuer https://token.actions.githubusercontent.com
-```
+No pre-built image is published for this preview build. The release workflow
+(`.github/workflows/release.yml`) is written to publish a signed multi-arch image to GHCR when a release is tagged;
+the image name and signing identity in it still point at the repository's former location and must be updated before
+the first tagged release. Build from source (above) instead.
 
 ### Kubernetes (Helm)
 
@@ -221,7 +213,7 @@ pii-svc scan .
 # FAIL: 1 credential finding(s)
 ```
 
-The `scan` mode is the sovereign trufflehog/gitleaks replacement — same
+The `scan` mode has a similar purpose to trufflehog/gitleaks (no equivalence is claimed) — same
 detectors as the redact API; the workspace itself runs `pii-svc scan` in CI.
 
 ## Integrations
@@ -244,22 +236,6 @@ for f in &resp.findings {
 ```
 
 See `crates/pii-client/` for the full API.
-
-### Pademelon
-
-`pii-svc` speaks the same `{text} -> {redacted_text, findings}` contract as the
-[`pademelon-pii-worker`](https://github.com/sanguinehost/pademelon)
-Cloudflare Worker, so pademelon (and anything else built against that contract)
-can swap between the two:
-
-```bash
-PADEMELON_PII_BACKEND=pii-svc
-PADEMELON_PII_ENDPOINT=http://pii-svc:7780/redact     # or http://127.0.0.1:7780/redact
-# PADEMELON_PII_TOKEN=<the PII_SVC_TOKEN you set>     # if auth is on
-```
-
-The Cloudflare Worker is the edge / interim backend; `pii-svc` is the
-self-hosted-Rust one for sovereign deployments.
 
 ## Apps — local GUI + edge Worker
 
@@ -298,7 +274,7 @@ Dockerfile                      multi-stage: rust:1.86 builder -> debian-bookwor
 docker-compose.yml              the pii-svc service + pii-model-cache volume; 127.0.0.1:7780
 .env.example                    env for compose
 deny.toml                       cargo-deny — permissive licences only, vulnerabilities denied
-deploy/                         OpenTofu (Proxmox VM) + Ansible (deploy the compose stack)
+deploy/                         example OpenTofu + Ansible for a single-VM deploy (placeholders only; see deploy/README.md)
 charts/pii-svc/                 Helm chart — HA Kubernetes deploy via Gateway API (HTTPRoute), HPA, PDB
 .github/workflows/              ci (fmt/clippy/test/deny), codeql, semgrep, release, scan, helm
 ```
@@ -311,7 +287,7 @@ charts/pii-svc/                 Helm chart — HA Kubernetes deploy via Gateway 
 | `PII_SVC_TOKEN` | *(unset)* | if set, `POST /redact` requires `Authorization: Bearer <token>` |
 | `PII_REGEX` | `true` | run the deterministic regex+checksum pass |
 | `PII_NER` | `true` | run the GLiNER-PII contextual NER pass (fail-soft if the model won't load) |
-| `PII_RESONANCE` | `false` | run the resonance web ([`docs/RESONANCE.md`](docs/RESONANCE.md)) — the prose-membership detector (284 MB/s, no model) |
+| `PII_RESONANCE` | `false` | run the resonance web ([`docs/RESONANCE.md`](docs/RESONANCE.md)) — the prose-membership detector (no model) |
 | `PII_RESONANCE_PROSE` | *(bundled English)* | path to a representative prose corpus for the resonance model (the larger/closer to your traffic, the higher the precision) |
 | `PII_IDENTITY` | `true` | run the identity-denylist pass (idle until `PII_IDENTITY_FILE` / `PII_IDENTITY_TERMS` is set) |
 | `PII_IDENTITY_FILE` | *(unset)* | path to a newline-delimited identity-denylist file |
@@ -330,9 +306,11 @@ charts/pii-svc/                 Helm chart — HA Kubernetes deploy via Gateway 
 See [`CONTRIBUTING.md`](CONTRIBUTING.md). Security issues: see
 [`SECURITY.md`](SECURITY.md) — please don't open a public issue.
 
-## Licence
+## Licence and attribution
 
-Apache-2.0 ([`LICENSE`](LICENSE)). Permissive-only dependency posture — see
-[`deny.toml`](deny.toml). `gline-rs` and the default GLiNER-PII models are
-Apache-2.0; Presidio (the documented fallback) is MIT. No AGPL / BUSL / SSPL /
-Elastic-licence code anywhere in here.
+Apache-2.0, see [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE). Permissive-only dependency posture, enforced by
+[`deny.toml`](deny.toml); the full list with licences is in [`THIRD-PARTY-LICENSES.md`](THIRD-PARTY-LICENSES.md)
+(it flags one MPL-2.0 crate, `option-ext`, which is weak file-level copyleft). `gline-rs` and the default GLiNER-PII
+model are Apache-2.0; Presidio (used only as a benchmark comparator) is MIT. Code that was vendored or ported from
+other projects, and what is unverified, is in [`ATTRIBUTION.md`](ATTRIBUTION.md). Security reports:
+[`SECURITY.md`](SECURITY.md). Contributing: [`CONTRIBUTING.md`](CONTRIBUTING.md).

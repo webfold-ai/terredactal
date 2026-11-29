@@ -1,6 +1,6 @@
 # pii-svc Helm chart
 
-Highly-available Kubernetes deployment of [`pii-svc`](https://github.com/sanguinehost/pii-svc) —
+Highly-available Kubernetes deployment of [`pii-svc`](https://github.com/webfold-ai/terredactal) —
 the sovereign Rust PII detection & redaction service — exposed through the
 **Kubernetes Gateway API** (an `HTTPRoute`), with horizontal autoscaling, a
 PodDisruptionBudget, soft pod-anti-affinity, and hardened pod-security defaults.

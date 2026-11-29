@@ -20,8 +20,8 @@ vm_memory_mb = 8192
 vm_disk_gb   = 40
 
 ci_user      = "debian"
-ipv4_address = "dhcp" # or "10.0.20.30/24"
-# ipv4_gateway = "10.0.20.1"
+ipv4_address = "dhcp" # or "192.0.2.30/24"
+# ipv4_gateway = "192.0.2.1"
 ssh_public_keys = ["ssh-ed25519 AAAA...your-key... you@host"]
 
 # ── optional: also create an R2 bucket (not needed — pii-svc is stateless) ──

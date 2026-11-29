@@ -1,5 +1,7 @@
 # The Resonance Web — why pii-svc is 10–28× faster than every competitor
 
+> **Unaudited figures, SYNTHETIC corpus.** The throughput, recall and precision figures in this document were measured on a generated synthetic corpus, are not in a claim register (no receipt, control and same-data baseline linked from this repository), and must not be cited as results. Preview build; see the README.
+
 `pii-svc` ships an optional detector (`PII_RESONANCE=1`) that, on the same machine and
 corpus, runs at **284 MB/s while finding 97% of all PII** — more than an order of magnitude
 faster than the next Rust scanner, and with higher recall. This document explains *why*, from

@@ -27,10 +27,10 @@ tofu init && tofu apply
 tofu output ansible_inventory_line               # -> "pii-svc ansible_host=<ip> ansible_user=debian"
 ```
 
-Caveats are the same as in `databend-deploy/deploy/README.md`: the `bpg/proxmox` resource schema
+Caveats: the `bpg/proxmox` resource schema
 (cpu/disk/`initialization` blocks, the "Snippets"-content datastore needed for the cloud-init
 user-data) shifts between provider minor versions and may differ from your
-`tascloud-infra/_template/` conventions — pin the provider version (`bpg/proxmox ~> 0.66`,
+own conventions — pin the provider version (`bpg/proxmox ~> 0.66`,
 `cloudflare ~> 4.40`) and `tofu plan` before `apply`. The VM needs outbound internet (cloud-init
 pulls Docker; the build pulls crates; first run pulls the GLiNER model). `qemu-guest-agent` must be
 in the template for the IP outputs to populate. The R2 bucket is purely for parity with the sibling
@@ -63,8 +63,8 @@ What it does on the host (default `/opt/pii-svc`):
 Changes to the compose file / Dockerfile / sources / `.env` trigger a `docker compose restart` via
 the `bounce pii-svc` handler.
 
-Then point pademelon at it (`PADEMELON_PII_ENDPOINT=http://<host>:7780/redact`, plus
-`PADEMELON_PII_TOKEN` if you set one) — see `../README.md`. Note the compose binds to `127.0.0.1`
+Then point your client at it (`http://<host>:7780/redact`, plus an
+`Authorization: Bearer` token if you set one) — see `../README.md`. Note the compose binds to `127.0.0.1`
 on the VM, so reach it from the VM itself or via an SSH tunnel / a reverse proxy you add (widen the
 port binding + put TLS in front before exposing).
 

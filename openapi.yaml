@@ -13,7 +13,7 @@ info:
     identifier: Apache-2.0
   contact:
     name: pii-svc maintainers
-    url: https://github.com/sanguinehost/pii-svc
+    url: https://github.com/webfold-ai/terredactal
 
 servers:
   - url: http://127.0.0.1:7780

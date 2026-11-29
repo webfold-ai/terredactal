@@ -4,7 +4,7 @@
 
 One CLI for the corpus-governance pipeline: **extract → scan/redact → ontology → corpus → AIBOM**.
 
-`scan` and `redact` are native and offline — they link [`pii-core`](https://github.com/sanguinehost/pii-svc)
+`scan` and `redact` are native and offline — they link [`pii-core`](https://github.com/webfold-ai/terredactal)
 (deterministic regex/checksum PII, the trufflehog/rusty-hog-class secret detectors, and the operator
 identity denylist; NER off). The extraction / ontology / corpus / AIBOM steps orchestrate the existing
 tools, so this is the single entry point.
@@ -25,7 +25,7 @@ line) or `PII_IDENTITY_TERMS` (see `pii-core::identity`).
 ## Build
 
 `pii-core` is a **path dependency** (`../pii-svc/crates/pii-core`); check out
-[`sanguinehost/pii-svc`](https://github.com/sanguinehost/pii-svc) beside this repo:
+[`webfold-ai/terredactal`](https://github.com/webfold-ai/terredactal) beside this repo:
 
 ```text
 <workspace>/
