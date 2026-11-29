@@ -8,7 +8,7 @@ members = ["crates/*"]
 # `pii-core`. The Dioxus client app that used to live at app/ was split out
 # out of this repository (2026-09-27); it depended on this repo's pii-core as a git
 # dependency, not a path dependency.
-exclude = ["worker"]
+exclude = ["worker", "vendor/dirs-sys"]
 # crates:
 #   pii-core — the detection library: deterministic regex+checksum pass (AU IDs, Luhn, ...),
 #              the gline-rs / GLiNER-PII contextual NER wrapper, span-merge, and the wire types
@@ -63,6 +63,12 @@ orp = "1.0"
 # Blocking (`ureq`) Hugging Face Hub client — `hf_hub::api::sync::Api`. The `ureq` feature drops
 # the tokio/reqwest machinery the async client would pull in; ureq 2 brings its own (rustls) TLS.
 hf-hub = { version = "0.5", default-features = false, features = ["ureq"] }
+
+# dirs-sys 0.5.0 is MIT OR Apache-2.0. Its single option-ext call is replaced
+# by standard Option equality in this copy so the NER graph stays permissive.
+# See vendor/dirs-sys/WEBFOLD-CHANGES.md; upstream licence texts are retained.
+[patch.crates-io]
+dirs-sys = { path = "vendor/dirs-sys" }
 
 [workspace.lints.rust]
 unsafe_code = "deny"
