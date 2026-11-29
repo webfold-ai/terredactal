@@ -12,3 +12,9 @@ crates/pii-core/src/resonance.rs (from song's Adapt.lean and Predict.lean). The 
 (knowledgator/gliner-pii-base-v1.0) and gline-rs are Apache-2.0 and are downloaded or linked, not vendored.
 Presidio (MIT) is used only as a benchmark comparator. Dependencies are fetched by Cargo under their own
 licences; see THIRD-PARTY-LICENSES.md.
+
+dirs-dev/dirs-sys-rs (MIT OR Apache-2.0, Simon Ochsenreither and contributors):
+vendor/dirs-sys contains the source and tests of published dirs-sys 0.5.0, with
+its option-ext call replaced by standard Option equality and that dependency
+removed. Both upstream licence texts and the original authorship metadata are
+retained; see vendor/dirs-sys/WEBFOLD-CHANGES.md for the source revision and checksum.

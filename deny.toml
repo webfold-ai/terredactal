@@ -24,7 +24,6 @@ allow = [
     "ISC",
     "Unicode-3.0",
     "Zlib",
-    "MPL-2.0",
     "CDLA-Permissive-2.0",
 ]
 confidence-threshold = 0.9
@@ -37,5 +36,9 @@ deny = []
 [sources]
 unknown-registry = "deny"
 unknown-git = "deny"
-# sentryfold's optional `agent` feature: relayfold-agents, pinned by rev.
-allow-git = ["https://github.com/webfold-ai/relayfold"]
+# sentryfold's optional `agent` feature and its pinned transitive sources.
+allow-git = [
+    "https://github.com/webfold-ai/relayfold",
+    "https://github.com/webfold-ai/apeiron",
+    "https://github.com/webfold-ai/wirefold",
+]
