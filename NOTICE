@@ -1,0 +1,14 @@
+terredactal
+Copyright 2026 TWN Group Pty Ltd (per `authors` in Cargo.toml; owner to confirm).
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This is a preview build of research code. It is not published to crates.io.
+
+Portions were vendored or ported from other projects of the same owner (see ATTRIBUTION.md):
+crates/pii-core/src/hash.rs (from the "Sanguine framework"), crates/sentryfold/src/regex_lite.rs
+(from sangsec::regex_lite), crates/pii-core/src/merge.rs (from pademelon-pii-worker) and algorithms in
+crates/pii-core/src/resonance.rs (from song's Adapt.lean and Predict.lean). The default NER model
+(knowledgator/gliner-pii-base-v1.0) and gline-rs are Apache-2.0 and are downloaded or linked, not vendored.
+Presidio (MIT) is used only as a benchmark comparator. Dependencies are fetched by Cargo under their own
+licences; see THIRD-PARTY-LICENSES.md.

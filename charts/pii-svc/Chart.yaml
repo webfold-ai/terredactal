@@ -9,9 +9,9 @@ type: application
 version: 0.1.0
 # The pii-svc release this chart tracks (the default image tag).
 appVersion: "0.1.0"
-home: https://github.com/sanguinehost/pii-svc
+home: https://github.com/webfold-ai/terredactal
 sources:
-  - https://github.com/sanguinehost/pii-svc
+  - https://github.com/webfold-ai/terredactal
 keywords:
   - pii
   - redaction
@@ -21,6 +21,6 @@ keywords:
   - gateway-api
 maintainers:
   - name: pii-svc maintainers
-    url: https://github.com/sanguinehost/pii-svc
+    url: https://github.com/webfold-ai/terredactal
 annotations:
   category: Security

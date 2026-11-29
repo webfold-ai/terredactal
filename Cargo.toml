@@ -26,8 +26,8 @@ authors = ["TWN Group Pty Ltd"]
 # declares more (`cargo tree` per feature set; 1.85 is refused, 1.86 builds). Dev-dependencies are
 # not covered: wiremock 0.6.5 uses let-chains, so the test targets need 1.88.
 rust-version = "1.86"
-repository = "https://github.com/sanguinehost/pii-svc"
-homepage = "https://github.com/sanguinehost/pii-svc"
+repository = "https://github.com/webfold-ai/terredactal"
+homepage = "https://github.com/webfold-ai/terredactal"
 
 [workspace.dependencies]
 # `version` alongside `path` so `cargo publish` resolves the dep against

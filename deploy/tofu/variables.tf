@@ -71,7 +71,7 @@ variable "vlan_id" {
 variable "ipv4_address" {
   type        = string
   default     = "dhcp"
-  description = "'dhcp' or a CIDR like '10.0.20.30/24'."
+  description = "'dhcp' or a CIDR like '192.0.2.30/24'."
 }
 variable "ipv4_gateway" {
   type    = string

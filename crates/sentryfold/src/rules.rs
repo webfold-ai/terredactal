@@ -168,7 +168,7 @@ pub fn injection_rules() -> Vec<Rule> {
 // PII detection is NOT done here anymore. It used to be six hand-rolled, weaker-than-necessary
 // regexes (no Luhn/mod-11/mod-97/Verhoeff checksum validation, six entity types total, no
 // secrets/JWT/PEM detection) — duplicating work a real, already-existing, already-tested service
-// does properly: `pii-svc` (github.com/sanguinehost/pii-svc, 30+ checksum-validated international
+// does properly: `pii-svc` (github.com/webfold-ai/terredactal, 30+ checksum-validated international
 // ID types plus a real secrets pass). See `crate::pii_consult` (behind the `pii-consult` feature)
 // for the real integration — an HTTP consult with a running `pii-svc` instance, not a Cargo
 // dependency on it (that repo's `pii-core` hard-depends on a sibling `tregex` crate via a local
