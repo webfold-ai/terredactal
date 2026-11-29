@@ -21,7 +21,10 @@ fn insert_passes_new_before_old_and_calls_merge_only_for_existing_keys() {
 fn all_public_merge_faces_preserve_their_order_and_values() {
     assert!(set_merge(false, &true));
     assert!(!set_merge(false, &false));
-    assert_eq!(first_merge(String::from("new"), &String::from("old")), "old");
+    assert_eq!(
+        first_merge(String::from("new"), &String::from("old")),
+        "old"
+    );
     assert_eq!(map_merge(3, &7), 3);
     assert_eq!(acc_merge_add(3, &7), 10);
     assert_eq!(acc_merge_max(3, &7), 7);
@@ -34,12 +37,16 @@ fn all_public_merge_faces_preserve_their_order_and_values() {
 #[test]
 fn detector_still_emits_ordered_checksum_and_email_spans() {
     let text = "Contact synthetic@example.invalid using card 4111 1111 1111 1111.";
-    let engine = pii_core::Engine::new(pii_core::PassConfig {
-        regex: true,
-        ner: false,
-        identity: false,
-        resonance: false,
-    }, None, None);
+    let engine = pii_core::Engine::new(
+        pii_core::PassConfig {
+            regex: true,
+            ner: false,
+            identity: false,
+            resonance: false,
+        },
+        None,
+        None,
+    );
     let result = engine.redact(text);
     assert!(!result.redacted_text.contains("synthetic@example.invalid"));
     assert!(!result.redacted_text.contains("4111 1111 1111 1111"));

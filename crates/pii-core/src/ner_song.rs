@@ -1,7 +1,7 @@
 //! Song Transformer NER backend (`PII_NER_BACKEND=song`).
 //!
-//! When the `song-ner` feature is compiled, this module exposes a real `SongNerEngine` that calls
-//! the emitted-C song Transformer via FFI, tokenizes input with a `HuggingFace` `tokenizer.json`,
+//! When the `song-ner` feature is compiled, this module exposes a `SongNerEngine` using
+//! an original native Rust Transformer decoder, tokenizes input with a `HuggingFace` `tokenizer.json`,
 //! and parses JSON output from the generative NER prompt. Without the feature, the type is a
 //! zero-cost stub — `from_env` always returns `None` and `scan` always returns an empty vec.
 //!
@@ -9,20 +9,18 @@
 //!
 //! ```text
 //! PII_NER_BACKEND=song
-//! PII_SONG_MODEL=/path/to/blob        # bf16 model blob (from `song adapt` / `song emit`)
+//! PII_SONG_MODEL=/path/to/blob        # existing BF16/custom-quantized model blob
 //! PII_SONG_LAYOUT=/path/to/layout     # layout file written alongside the blob
 //! PII_SONG_TOKENIZER=/path/to/tokenizer.json  # HF tokenizer.json for the model
-//! PII_SONG_THREADS=8                  # optional; defaults to 1
+//! PII_SONG_THREADS=1                  # native implementation is serial
 //! ```
-
-#![allow(unsafe_code)] // FFI entry points
 
 use crate::merge::Span;
 #[cfg(any(test, feature = "song-ner"))]
 use crate::ner::normalize_entity;
 use anyhow::Result;
 
-// ── Shared helpers (no FFI; compiled for the `song-ner` backend and for the unit tests) ───────────
+// ── Shared helpers (compiled for the backend and for unit tests) ───────────
 
 /// Build the `ChatML` instruction prompt for generative NER (SmolLM2-Instruct format).
 #[cfg(any(test, feature = "song-ner"))]
@@ -133,177 +131,132 @@ fn find_span_in_text(haystack: &str, needle: &str, hint: usize) -> Option<(usize
 #[cfg(feature = "song-ner")]
 mod inner {
     use super::{build_ner_prompt, parse_ner_json, Span};
-    use anyhow::{bail, Context, Result};
-    use std::ffi::CString;
-    use std::os::raw::{c_double, c_int};
+    use crate::decoder::{greedy, Decoder};
+    use anyhow::{ensure, Context, Result};
     use std::path::PathBuf;
     use tokenizers::Tokenizer;
-
-    // ── FFI ──────────────────────────────────────────────────────────────────────────────────────
-
-    extern "C" {
-        fn song_init(layout_path: *const i8, blob_path: *const i8, n_threads: c_int);
-        /// Prime the KV cache with prompt tokens; returns the first generated token
-        /// (argmax of the logits from the last prime step).
-        fn song_prime(token_ids: *const c_int, n: c_int) -> c_int;
-        /// One autoregressive step at `pos`. Returns the greedy next token.
-        fn song_decode_one(
-            tok: c_int,
-            pos: c_int,
-            vocab_size: c_int,
-            logits_out: *mut c_double,
-        ) -> c_int;
-        fn song_free();
-    }
-
-    // ── Engine ────────────────────────────────────────────────────────────────────────────────────
 
     const MAX_DECODE: usize = 512;
 
     pub struct SongNerEngine {
-        vocab_size: c_int,
+        decoder: Decoder,
         tokenizer: Tokenizer,
     }
 
     impl SongNerEngine {
         pub fn from_env() -> Option<Result<Self>> {
-            let blob = match std::env::var("PII_SONG_MODEL") {
-                Ok(v) => v,
-                Err(e) => {
-                    eprintln!("[NER] PII_SONG_MODEL missing: {e}");
-                    return None;
-                }
-            };
-            let layout = match std::env::var("PII_SONG_LAYOUT") {
-                Ok(v) => v,
-                Err(e) => {
-                    eprintln!("[NER] PII_SONG_LAYOUT missing: {e}");
-                    return None;
-                }
-            };
-            eprintln!("[NER] loading blob={blob:?} layout={layout:?}");
-            let result = Self::load(&blob, &layout);
-            if let Err(ref e) = result {
-                eprintln!("[NER] load failed: {e}");
-            }
-            Some(result)
+            let blob = std::env::var("PII_SONG_MODEL").ok()?;
+            let layout = std::env::var("PII_SONG_LAYOUT").ok()?;
+            Some(Self::load(blob, layout))
         }
 
         pub fn load(blob: impl Into<PathBuf>, layout: impl Into<PathBuf>) -> Result<Self> {
             let blob = blob.into();
             let layout = layout.into();
-            if !blob.exists() {
-                bail!("PII_SONG_MODEL path not found: {blob:?}");
-            }
-            if !layout.exists() {
-                bail!("PII_SONG_LAYOUT path not found: {layout:?}");
-            }
-
-            let tok_path = std::env::var("PII_SONG_TOKENIZER").context(
-                "PII_SONG_TOKENIZER must point to tokenizer.json when PII_NER_BACKEND=song",
-            )?;
+            let threads: usize = std::env::var("PII_SONG_THREADS")
+                .unwrap_or_else(|_| "1".into())
+                .parse()
+                .context("invalid PII_SONG_THREADS")?;
+            ensure!(
+                threads == 1,
+                "native decoder is serial; PII_SONG_THREADS must be 1"
+            );
+            let tok_path = std::env::var("PII_SONG_TOKENIZER")
+                .context("PII_SONG_TOKENIZER must point to tokenizer.json")?;
             let tokenizer = Tokenizer::from_file(&tok_path)
-                .map_err(|e| anyhow::anyhow!("load tokenizer from {tok_path:?}: {e}"))?;
+                .map_err(|e| anyhow::anyhow!("load tokenizer: {e}"))?;
+            let layout_text = std::fs::read_to_string(layout).context("read decoder layout")?;
+            let bytes = std::fs::read(blob).context("read decoder weights")?;
+            let decoder = Decoder::load(&layout_text, bytes)?;
+            Self::from_parts(decoder, tokenizer)
+        }
 
-            let threads: c_int = std::env::var("PII_SONG_THREADS")
-                .ok()
-                .and_then(|s| s.trim().parse().ok())
-                .unwrap_or(8); // 8 = P-core count on i9-14900KF; peaks at ~195 t/s BF16.
-
-            // Layout first line (from writeLayout): "H L NH NKV HD DFF VOC theta eps"
-            // No "cfg" prefix — field indices: [0]=H [1]=L [2]=NH [3]=NKV [4]=HD [5]=DFF [6]=VOC
-            let layout_text = std::fs::read_to_string(&layout)
-                .with_context(|| format!("read layout {layout:?}"))?;
-            let voc: c_int = layout_text
-                .split_ascii_whitespace()
-                .nth(6)
-                .and_then(|s| s.parse().ok())
-                .context("could not parse VOC from layout file (whitespace field 6)")?;
-
-            let c_layout = CString::new(layout.to_string_lossy().as_bytes())
-                .context("layout path contains null byte")?;
-            let c_blob = CString::new(blob.to_string_lossy().as_bytes())
-                .context("blob path contains null byte")?;
-            eprintln!("[song_init] layout={layout:?} blob={blob:?} threads={threads}");
-            unsafe { song_init(c_layout.as_ptr(), c_blob.as_ptr(), threads) };
-            eprintln!("[song_init] done");
-
-            Ok(SongNerEngine {
-                vocab_size: voc,
-                tokenizer,
-            })
+        fn from_parts(decoder: Decoder, tokenizer: Tokenizer) -> Result<Self> {
+            ensure!(
+                tokenizer.get_vocab_size(true) == decoder.vocab,
+                "tokenizer/model vocabulary mismatch"
+            );
+            Ok(Self { decoder, tokenizer })
         }
 
         pub fn scan(&self, text: &str) -> Result<Vec<Span>> {
             let prompt = build_ner_prompt(text);
-            let enc = self
+            let encoded = self
                 .tokenizer
-                .encode(prompt.as_str(), false) // false: BOS already in ChatML template
+                .encode(prompt.as_str(), false)
                 .map_err(|e| anyhow::anyhow!("tokenize: {e}"))?;
-            let ids: Vec<c_int> = enc.get_ids().iter().map(|&id| id as c_int).collect();
-            let n_prompt = ids.len() as c_int;
-
-            let generated_ids = unsafe {
-                // song_prime returns the first generated token (argmax after the last prime step).
-                eprintln!("[song_prime] n_prompt={n_prompt}");
-                let first_tok = song_prime(ids.as_ptr(), n_prompt);
-                eprintln!("[song_prime] → {first_tok}");
-                let mut tok = first_tok;
-                let mut gen: Vec<u32> = vec![first_tok as u32];
-
-                // EOS token for SmolLM2-Instruct: <|im_end|> = token 2.
-                const EOS: c_int = 2;
-                if first_tok == EOS {
-                    gen.clear();
-                } else {
-                    for step_idx in 0..MAX_DECODE - 1 {
-                        tok = song_decode_one(
-                            tok,
-                            n_prompt + step_idx as c_int,
-                            self.vocab_size,
-                            std::ptr::null_mut(),
-                        );
-                        if tok == EOS {
-                            break;
-                        }
-                        gen.push(tok as u32);
-                        // Check for JSON completion every 16 tokens.
-                        if step_idx % 16 == 15 {
-                            if let Ok(partial) = self.tokenizer.decode(&gen, true) {
-                                if partial.contains("]}") {
-                                    break;
-                                }
-                            }
-                        }
+            ensure!(!encoded.get_ids().is_empty(), "empty decoder prompt");
+            let mut state = self.decoder.state();
+            let mut next = 0;
+            for &token in encoded.get_ids() {
+                next = greedy(&self.decoder.step(token as usize, &mut state)?)?;
+            }
+            let mut generated = Vec::new();
+            for index in 0..MAX_DECODE {
+                if next == 2 {
+                    break;
+                } // SmolLM2 ChatML end-of-message token.
+                generated.push(u32::try_from(next).context("token id exceeds tokenizer range")?);
+                if index % 16 == 15 {
+                    let partial = self
+                        .tokenizer
+                        .decode(&generated, true)
+                        .map_err(|e| anyhow::anyhow!("decode partial response: {e}"))?;
+                    if partial.contains("]}") {
+                        break;
                     }
                 }
-                gen
-            };
-
-            let generated_text = self
-                .tokenizer
-                .decode(&generated_ids, true)
-                .map_err(|e| anyhow::anyhow!("detokenize: {e}"))?;
-            if std::env::var("PII_NER_DEBUG").is_ok() {
-                eprintln!("[NER DEBUG] input: {:?}", &text[..text.len().min(80)]);
-                eprintln!(
-                    "[NER DEBUG] generated ({} tokens): {:?}",
-                    generated_ids.len(),
-                    &generated_text[..generated_text.len().min(200)]
-                );
+                if index + 1 < MAX_DECODE {
+                    next = greedy(&self.decoder.step(next, &mut state)?)?;
+                }
             }
-            parse_ner_json(&generated_text, text)
+            let response = self
+                .tokenizer
+                .decode(&generated, true)
+                .map_err(|e| anyhow::anyhow!("decode response: {e}"))?;
+            parse_ner_json(&response, text)
         }
     }
 
-    impl Drop for SongNerEngine {
-        fn drop(&mut self) {
-            unsafe { song_free() };
+    #[cfg(test)]
+    mod contracts {
+        use super::*;
+
+        #[test]
+        fn synthetic_native_model_tokenizes_decodes_and_locates_an_entity() -> Result<()> {
+            let response =
+                r#"{"entities":[{"text":"Ada","entity_type":"PERSON","start":0,"end":3}]}"#;
+            let vocabulary = [("[UNK]", 0), ("[START]", 1), ("[END]", 2), (response, 3)]
+                .into_iter()
+                .map(|(word, id)| (word.to_string(), id))
+                .collect();
+            let words = tokenizers::models::wordlevel::WordLevel::builder()
+                .vocab(vocabulary)
+                .unk_token("[UNK]".into())
+                .build()
+                .map_err(|e| anyhow::anyhow!("synthetic tokenizer: {e}"))?;
+            let tokenizer = Tokenizer::new(words);
+            // Prompt -> token3 (complete JSON response) -> token2 (EOS).
+            let weights = [
+                1.0_f32, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0,
+                1.0, 0.0,
+            ];
+            let bytes = weights
+                .iter()
+                .flat_map(|w| ((w.to_bits() >> 16) as u16).to_le_bytes())
+                .collect();
+            let decoder = Decoder::load("2 0 1 1 2 2 4 10000 0.00001\n0 16 20\nNQ 0", bytes)?;
+            let engine = SongNerEngine::from_parts(decoder, tokenizer)?;
+            let spans = engine.scan("Ada")?;
+            assert_eq!(spans.len(), 1);
+            assert_eq!(
+                (spans[0].start, spans[0].end, spans[0].entity_type.as_ref()),
+                (0, 3, "PERSON")
+            );
+            Ok(())
         }
     }
 }
-
-// ── Public type (stub or real) ────────────────────────────────────────────────────────────────────
 
 /// The song Transformer NER engine. A zero-cost stub when the `song-ner` feature is off;
 /// the real engine when it is on. Always construct via `from_env`.

@@ -22,6 +22,11 @@
 //!
 //! The catch-all entry point is [`redact`].
 
+#[cfg(feature = "song-ner")]
+mod decoder;
+
+mod corpus;
+
 pub mod detect;
 pub mod eval;
 pub mod hash;

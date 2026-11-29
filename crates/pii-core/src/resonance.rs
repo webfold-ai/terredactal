@@ -18,10 +18,9 @@
 //! - Calibrated span scores: `scan_with` now returns `f32` scores derived from span length
 //!   (longer unseen runs = higher confidence), replacing the previous constant 0.8.
 //!
-//! Algorithms ported from song's `Adapt.lean` (RE-PAIR) and `Predict.lean` (MKN).
+//! Corpus compression and calibration are implemented in the native `corpus` module.
 
 use crate::merge::Span;
-use std::collections::HashMap;
 
 /// The context key is a `KGRAM`-byte window — long enough that a specific PII value's window is
 /// unseen in prose, hashed whole to one load (the hashmap, independent of key length).
@@ -238,63 +237,8 @@ pub fn scan(text: &str) -> Vec<Span> {
         .collect()
 }
 
-// ── RE-PAIR ──────────────────────────────────────────────────────────────────────────────────────
-//
-// Ported from song's `Adapt.lean:pairCounts / topPair / replacePair / repair / dragOf`.
-// RE-PAIR (Larsson & Moffat 1999): iteratively replace the most frequent adjacent pair with a fresh
-// symbol. Measures corpus compressibility — how much structure a corpus has beyond pure entropy.
-// Used here to compute one of the two faces of `probe_corpus`.
-
-/// Count all adjacent pairs in the symbol stream.
-fn pair_counts(syms: &[u16]) -> HashMap<(u16, u16), u32> {
-    let mut counts = HashMap::new();
-    for w in syms.windows(2) {
-        *counts.entry((w[0], w[1])).or_insert(0) += 1;
-    }
-    counts
-}
-
-/// Replace all non-overlapping occurrences of `(a, b)` with `id` (left-to-right, non-overlapping).
-fn replace_pair(syms: &[u16], a: u16, b: u16, id: u16) -> Vec<u16> {
-    let mut out = Vec::with_capacity(syms.len());
-    let mut i = 0;
-    while i < syms.len() {
-        if i + 1 < syms.len() && syms[i] == a && syms[i + 1] == b {
-            out.push(id);
-            i += 2;
-        } else {
-            out.push(syms[i]);
-            i += 1;
-        }
-    }
-    out
-}
-
-/// RE-PAIR compression: iteratively merge the most frequent pair until no pair recurs (or `rounds`
-/// exhausted). Returns `(reduced_symbols, rules)` where each rule is `(id, left, right)`.
-/// Symbol values 0..255 are original bytes; 256+ are rule ids.
-pub(crate) fn repair(bytes: &[u8], rounds: usize) -> (Vec<u16>, Vec<(u16, u16, u16)>) {
-    let mut syms: Vec<u16> = bytes.iter().map(|&b| u16::from(b)).collect();
-    let mut rules: Vec<(u16, u16, u16)> = Vec::new();
-    let mut next_id: u16 = 256;
-    for _ in 0..rounds {
-        let counts = pair_counts(&syms);
-        match counts.into_iter().max_by(|((a1, b1), c1), ((a2, b2), c2)| {
-            c1.cmp(c2).then_with(|| a1.cmp(a2)).then_with(|| b1.cmp(b2))
-        }) {
-            Some(((a, b), count)) if count >= 2 => {
-                if next_id == u16::MAX {
-                    break;
-                }
-                rules.push((next_id, a, b));
-                syms = replace_pair(&syms, a, b, next_id);
-                next_id += 1;
-            }
-            _ => break,
-        }
-    }
-    (syms, rules)
-}
+// Corpus compression and calibrated probabilities use the native corpus module.
+use crate::corpus::{build_kn, prob_mkn, repair, KnModel};
 
 fn drag_pct(original_len: usize, syms: &[u16], rules: &[(u16, u16, u16)]) -> u32 {
     if original_len == 0 {
@@ -424,202 +368,6 @@ fn scan_with_repair(
     out
 }
 
-// ── Modified Kneser-Ney Language Model ───────────────────────────────────────────────────────────
-//
-// Ported from song's `Predict.lean:KN / buildKN / probMKN / scoreMKN / knDiscounts / floorProb`.
-// Full three-discount interpolated MKN over bytes (alphabet 0..255, context order KGRAM=8).
-// Used to compute bits/byte for `probe_corpus` — the "how predictable is this corpus?" metric.
-
-/// `ctx_bytes` → {`next_byte` → count}
-type CountMap = HashMap<Vec<u8>, HashMap<u8, u32>>;
-
-/// Modified Kneser-Ney language model over bytes.
-pub(crate) struct KnModel {
-    /// Raw occurrence counts at ALL context lengths 1..=KGRAM.
-    raw: CountMap,
-    /// Continuation counts at context lengths 1..KGRAM.
-    /// `cont[(ctx, w)]` = number of distinct 1-step left-extensions of (ctx, w) in the corpus.
-    cont: CountMap,
-    /// Order-0 continuation unigram: `uni[w]` = # distinct length-1 contexts preceding w.
-    uni: [u32; 256],
-    uni_tot: u32,
-    d1: f64,
-    d2: f64,
-    d3: f64,
-}
-
-/// Compute three absolute discounts from count-of-counts (n1..n4).
-/// Ported from song's `Predict.lean:knDiscounts`.
-fn kn_discounts(n1: u32, n2: u32, n3: u32, n4: u32) -> (f64, f64, f64) {
-    if n1 == 0 || n2 == 0 {
-        return (0.75, 0.75, 0.75);
-    }
-    let (f1, f2, f3, f4) = (f64::from(n1), f64::from(n2), f64::from(n3), f64::from(n4));
-    let y = f1 / (f1 + 2.0 * f2);
-    let d1 = (1.0 - 2.0 * y * f2 / f1).clamp(0.0, 0.95);
-    let d2 = if n3 == 0 {
-        d1
-    } else {
-        (2.0 - 3.0 * y * f3 / f2).clamp(0.0, 1.95)
-    };
-    let d3 = if n4 == 0 {
-        d2
-    } else {
-        (3.0 - 4.0 * y * f4 / f3).clamp(0.0, 2.95)
-    };
-    (d1, d2, d3)
-}
-
-/// Compute `(total, N1, N2, N3+)` for a single context's next-byte distribution.
-#[inline]
-fn lane_stats(map: &HashMap<u8, u32>) -> (u32, u32, u32, u32) {
-    let mut total = 0u32;
-    let mut n1 = 0u32;
-    let mut n2 = 0u32;
-    let mut n3 = 0u32;
-    for &c in map.values() {
-        total += c;
-        match c {
-            1 => n1 += 1,
-            2 => n2 += 1,
-            _ => n3 += 1,
-        }
-    }
-    (total, n1, n2, n3)
-}
-
-/// Add-one smoothed floor probability (order-0 continuation unigram).
-/// Ported from song's `Predict.lean:floorProb`.
-#[inline]
-fn floor_prob(uni: &[u32; 256], uni_tot: u32, w: u8) -> f64 {
-    (f64::from(uni[w as usize]) + 1.0) / (f64::from(uni_tot) + 256.0)
-}
-
-/// Build the MKN model from a byte corpus.
-/// Ported from song's `Predict.lean:buildKN`.
-pub(crate) fn build_kn(bytes: &[u8]) -> KnModel {
-    // Phase 1: raw occurrence counts at ALL context lengths 1..=KGRAM.
-    let mut raw: CountMap = HashMap::new();
-    for i in 0..bytes.len() {
-        let w = bytes[i];
-        let max_ctx_len = i.min(KGRAM);
-        for j in 1..=max_ctx_len {
-            // j-byte context ending at position i (exclusive)
-            let ctx = bytes[i - j..i].to_vec();
-            *raw.entry(ctx).or_default().entry(w).or_default() += 1;
-        }
-    }
-
-    // Phase 2: continuation counts and order-0 unigram from raw.
-    // For (ctx, w) in raw where len >= 2: cont[ctx[1..]][w] += 1 (one more left-extension).
-    // For (ctx, w) in raw where len == 1: uni[w] += 1.
-    let mut cont: CountMap = HashMap::new();
-    let mut uni = [0u32; 256];
-    for (ctx, next_map) in &raw {
-        if ctx.len() >= 2 {
-            let shorter = ctx[1..].to_vec(); // drop oldest (first) context byte
-            for &w in next_map.keys() {
-                *cont
-                    .entry(shorter.clone())
-                    .or_default()
-                    .entry(w)
-                    .or_default() += 1;
-            }
-        }
-        if ctx.len() == 1 {
-            for &w in next_map.keys() {
-                uni[w as usize] += 1;
-            }
-        }
-    }
-    let uni_tot: u32 = uni.iter().sum();
-
-    // Phase 3: count-of-counts at highest order (KGRAM) for discount computation.
-    let mut n1 = 0u32;
-    let mut n2 = 0u32;
-    let mut n3 = 0u32;
-    let mut n4 = 0u32;
-    for (ctx, next_map) in &raw {
-        if ctx.len() == KGRAM {
-            for &count in next_map.values() {
-                match count {
-                    1 => n1 += 1,
-                    2 => n2 += 1,
-                    3 => n3 += 1,
-                    4 => n4 += 1,
-                    _ => {}
-                }
-            }
-        }
-    }
-    let (d1, d2, d3) = kn_discounts(n1, n2, n3, n4);
-
-    KnModel {
-        raw,
-        cont,
-        uni,
-        uni_tot,
-        d1,
-        d2,
-        d3,
-    }
-}
-
-/// Interpolated MKN probability of byte `w` given `ctx`.
-/// Orders 1..KGRAM are folded bottom-up: `p = gamma * p_lower + disc / total`.
-/// Ported from song's `Predict.lean:probMKN`.
-fn prob_mkn(model: &KnModel, ctx: &[u8], w: u8) -> f64 {
-    let mut p = floor_prob(&model.uni, model.uni_tot, w);
-    for i in 1..=KGRAM {
-        if ctx.len() < i {
-            continue; // not enough context for order i
-        }
-        let ctx_i = &ctx[ctx.len() - i..];
-        let tbl = if i == KGRAM { &model.raw } else { &model.cont };
-        let Some(next_map) = tbl.get(ctx_i) else {
-            continue;
-        };
-        let (total, n1, n2, n3p) = lane_stats(next_map);
-        if total == 0 {
-            continue;
-        }
-        let gamma =
-            (model.d1 * f64::from(n1) + model.d2 * f64::from(n2) + model.d3 * f64::from(n3p))
-                / f64::from(total);
-        let cw = next_map.get(&w).copied().unwrap_or(0);
-        let dc = match cw {
-            0 => 0.0,
-            1 => model.d1,
-            2 => model.d2,
-            _ => model.d3,
-        };
-        let disc = (f64::from(cw) - dc).max(0.0);
-        p = gamma * p + disc / f64::from(total);
-    }
-    p
-}
-
-/// Score `bytes` through the MKN model, returning bits per byte.
-/// Ported from song's `Predict.lean:bitsMKN / scoreMKN`.
-/// Used by Finding 2 Tier B (`PII_RESONANCE_CALIBRATE`): train on prose, score on input text.
-#[allow(dead_code)]
-fn score_mkn(model: &KnModel, bytes: &[u8]) -> f64 {
-    if bytes.is_empty() {
-        return 8.0;
-    }
-    let mut total_bits = 0.0f64;
-    let mut ctx: Vec<u8> = Vec::with_capacity(KGRAM + 1);
-    for &w in bytes {
-        let p = prob_mkn(model, &ctx, w);
-        total_bits -= p.max(f64::MIN_POSITIVE).log2();
-        ctx.push(w);
-        if ctx.len() > KGRAM {
-            ctx.remove(0);
-        }
-    }
-    total_bits / bytes.len() as f64
-}
-
 // ── Corpus Quality ────────────────────────────────────────────────────────────────────────────────
 
 /// Corpus quality measurement from `probe_corpus`.
@@ -706,7 +454,7 @@ fn bigram_stats(bytes: &[u8]) -> (f64, f64, f32) {
 /// Measure whether a corpus is a good prose model for the resonance pass.
 ///
 /// Uses two independent metrics:
-/// 1. RE-PAIR drag ratio (song's `dragOf`): how much repetitive structure the corpus has
+/// 1. RE-PAIR drag ratio: how much repetitive structure the corpus has
 /// 2. Bigram conditional entropy fold: how much knowing the previous byte reduces uncertainty
 ///    (avoids the training-set overfitting of scored KN models)
 ///
@@ -748,11 +496,18 @@ mod tests {
 
     #[test]
     fn corpus_algorithm_numeric_contracts() {
-        assert_eq!(repair(b"abababab", 16),
-            (vec![257, 257], vec![(256, 97, 98), (257, 256, 256)]));
-        assert_eq!(repair(b"aaaaa", 16), (vec![256, 256, 97], vec![(256, 97, 97)]));
-        assert_eq!(repair(b"abxyabxy", 1),
-            (vec![97, 98, 256, 97, 98, 256], vec![(256, 120, 121)]));
+        assert_eq!(
+            repair(b"abababab", 16),
+            (vec![257, 257], vec![(256, 97, 98), (257, 256, 256)])
+        );
+        assert_eq!(
+            repair(b"aaaaa", 16),
+            (vec![256, 256, 97], vec![(256, 97, 97)])
+        );
+        assert_eq!(
+            repair(b"abxyabxy", 1),
+            (vec![97, 98, 256, 97, 98, 256], vec![(256, 120, 121)])
+        );
         assert_eq!(repair(b"", 1), (vec![], vec![]));
         let empty = build_kn(b"");
         assert_eq!(prob_mkn(&empty, b"context", 0), 1.0 / 256.0);

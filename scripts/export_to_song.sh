@@ -19,8 +19,9 @@
 #   5. Copies layout to crates/pii-core/csrc/song/qfwd.layout
 #   6. Rebuilds pii-svc with song-ner feature
 #
-# The qfwd_lib.c static C template is MODEL-AGNOSTIC; no need to regenerate it.
-# At 8 P-cores, quantized blob runs at ~247 t/s vs ~195 t/s for BF16.
+# This optional legacy exporter produces compatible data, not decoder source.
+# The native serial Rust backend does not require this tool for existing model blobs.
+# Its throughput is not established by historical emitted-C benchmark figures.
 
 set -euo pipefail
 
