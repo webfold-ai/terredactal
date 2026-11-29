@@ -28,14 +28,14 @@ jobs:
     name: worker (build wasm + wrangler dry-run)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: dtolnay/rust-toolchain@89b12181fb390509a0842a86cc55eeb8eb928c1d # stable
         with:
           targets: wasm32-unknown-unknown
-      - uses: Swatinem/rust-cache@v2
+      - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2
         with:
           workspaces: worker
-      - uses: cargo-bins/cargo-binstall@main
+      - uses: cargo-bins/cargo-binstall@22a1e7c9cdb4f6a35c90d17b0fe59ed12813fd47 # main
       - name: install worker-build
         run: cargo binstall -y worker-build@0.8.5
       - name: bundle (runs build.sh + validates wrangler.toml)
