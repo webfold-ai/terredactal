@@ -35,7 +35,7 @@ jobs:
       - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2
         with:
           workspaces: worker
-      - uses: cargo-bins/cargo-binstall@22a1e7c9cdb4f6a35c90d17b0fe59ed12813fd47 # main
+      - uses: cargo-bins/cargo-binstall@11de20feb250629c733cffdd9e0c08f9c044bdb9 # main
       - name: install worker-build
         run: cargo binstall -y worker-build@0.8.5
       - name: bundle (runs build.sh + validates wrangler.toml)
