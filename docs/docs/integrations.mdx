@@ -3,9 +3,9 @@ title: Integrations
 description: Where log and data pipelines can call the redaction service.
 ---
 
-The service speaks plain HTTP with a JSON body, so anything that can make a request can redact through it. The repository's `integrations/` directory holds the pipeline configurations the project ships or tests.
+The service speaks plain HTTP with a JSON body, so anything that can make a request can redact through it. The repository's `integrations/` directory holds the pipeline configurations the project ships or tests, under one contract: [`integrations/README.md`](https://github.com/webfold-ai/terredactal/blob/main/integrations/README.md).
 
-At the time this site was written, the integrations work was still in review and not on `main`, so there is nothing to link here yet. This page will list Vector, Fluent Bit, Cribl and Logstash configurations once they land. Until then, the contract to integrate against is the [API reference](/api-reference): one `POST /redact` with `{"text": "..."}`, returning `redacted_text` and `findings`.
+Of the four shippers there, [Vector](https://github.com/webfold-ai/terredactal/tree/main/integrations/vector) is TESTED: the committed config was run against the service, the sink's output was diffed against a committed `expected.out`, and the fail-closed path and the bearer check were exercised by [`run-proof.sh`](https://github.com/webfold-ai/terredactal/blob/main/integrations/vector/run-proof.sh). [Fluent Bit](https://github.com/webfold-ai/terredactal/tree/main/integrations/fluent-bit), [Cribl](https://github.com/webfold-ai/terredactal/tree/main/integrations/cribl) and [Logstash](https://github.com/webfold-ai/terredactal/tree/main/integrations/logstash) are UNTESTED: their option names were read from the vendors' documentation and nothing was run. An UNTESTED note is a place to start verifying, not a working integration.
 
 ## The shape of an integration
 

@@ -5,39 +5,57 @@ description: Every PII_* environment variable the service reads, with its defaul
 
 The service is configured entirely through the environment. Booleans accept `true`/`false`, `1`/`0`, `yes`/`no` and `on`/`off`, case-insensitive.
 
+Each table below lists every `PII_*` variable the code reads, its default, and the file and line that reads it. `HF_TOKEN`, `HF_HOME`, `RUST_LOG` and the `OTEL_*` variables are not `PII_*` but are read by the service or its dependencies, so they are listed too.
+
 ## Service
 
-| var | default | meaning |
-|---|---|---|
-| `PII_SVC_PORT` | `7780` | Listen port. The bind address is `0.0.0.0`. |
-| `PII_SVC_TOKEN` | *(unset)* | If set, `POST /redact` requires `Authorization: Bearer <token>`. `/healthz` stays open. |
-| `RUST_LOG` | `info` | `tracing` EnvFilter. |
-| `OTEL_EXPORTER_OTLP_ENDPOINT` | *(unset)* | OTLP/HTTP collector endpoint for span export. |
-| `OTEL_SERVICE_NAME` | `pii-svc` | Resource `service.name` for exported spans. |
+| var | default | meaning | read in |
+|---|---|---|---|
+| `PII_SVC_PORT` | `7780` | Listen port. The bind address is `0.0.0.0`; publish it on loopback (`-p 127.0.0.1:7780:7780`) and front it with a reverse proxy. | `crates/pii-svc/src/main.rs:69` |
+| `PII_SVC_TOKEN` | *(unset)* | If set and non-empty, `POST /redact` requires `Authorization: Bearer <token>`. `/healthz` stays open. | `crates/pii-svc/src/main.rs:76` |
+| `RUST_LOG` | `info` | `tracing` EnvFilter. | `crates/pii-svc/src/main.rs:115` |
+| `OTEL_EXPORTER_OTLP_ENDPOINT` | *(unset)* | OTLP/HTTP collector endpoint for span export. | `crates/pii-svc/src/main.rs:122` |
+| `OTEL_SERVICE_NAME` | `pii-svc` | Resource `service.name` for exported spans. | `crates/pii-svc/src/main.rs:126` |
 
 ## Passes
 
-| var | default | meaning |
-|---|---|---|
-| `PII_REGEX` | `true` | Run the deterministic regex plus checksum pass. |
-| `PII_NER` | `true` | Run the GLiNER-PII contextual NER pass. Fail-soft: if the model cannot load, the service logs a warning and continues with the deterministic passes. |
-| `PII_RESONANCE` | `false` | Run the resonance web, the prose-membership detector. It replaces all other passes when enabled. See `docs/RESONANCE.md`. |
-| `PII_RESONANCE_PROSE` | *(bundled English)* | Path to a representative prose corpus for the resonance model. The larger and closer it is to your traffic, the higher the precision. |
-| `PII_IDENTITY` | `true` | Run the identity-denylist pass. It is idle until `PII_IDENTITY_FILE` or `PII_IDENTITY_TERMS` is set. |
-| `PII_IDENTITY_FILE` | *(unset)* | Newline-delimited identity-denylist file. |
-| `PII_IDENTITY_TERMS` | *(unset)* | Inline `;`-separated identity-denylist terms. |
+| var | default | meaning | read in |
+|---|---|---|---|
+| `PII_REGEX` | `true` | Run the deterministic regex plus checksum pass. | `crates/pii-core/src/lib.rs:106` |
+| `PII_NER` | `true` | Run the contextual NER pass (GLiNER by default, or the song backend). Fail-soft: if the model cannot load, the service logs a warning and continues with the deterministic passes. | `crates/pii-core/src/lib.rs:107` |
+| `PII_RESONANCE` | `false` | Run the resonance web, the prose-membership detector. It replaces all other passes when enabled. See `docs/RESONANCE.md`. | `crates/pii-core/src/lib.rs:109` |
+| `PII_RESONANCE_PROSE` | *(bundled English)* | Path to a representative prose corpus for the resonance model. The larger and closer it is to your traffic, the higher the precision. | `crates/pii-core/src/resonance.rs:87` |
+| `PII_RESONANCE_CALIBRATE` | `false` | Score unseen spans by bits/byte (an order-8 KN model) instead of span length alone. | `crates/pii-core/src/resonance.rs:91` |
+| `PII_RESONANCE_REPAIR` | `false` | Build the resonance model in symbol space, with repair rules, instead of byte space. | `crates/pii-core/src/resonance.rs:103` |
+| `PII_IDENTITY` | `true` | Run the identity-denylist pass. It is idle until `PII_IDENTITY_FILE` or `PII_IDENTITY_TERMS` is set. | `crates/pii-core/src/lib.rs:108` |
+| `PII_IDENTITY_FILE` | *(unset)* | Newline-delimited identity-denylist file; `term<TAB>entity_type`, defaulting to `PERSON`. | `crates/pii-core/src/identity.rs:62` |
+| `PII_IDENTITY_TERMS` | *(unset)* | Inline `;`-separated identity-denylist terms; `term=entity_type`, defaulting to `PERSON`. | `crates/pii-core/src/identity.rs:81` |
 
 ## NER model
 
-| var | default | meaning |
-|---|---|---|
-| `PII_MODEL_ID` | `knowledgator/gliner-pii-base-v1.0` | Hugging Face Hub repo for the GLiNER-PII model. `urchade/gliner_multi_pii-v1` is an alternative. |
-| `PII_LABELS` | *(built-in PII set)* | Comma-separated override of the NER entity labels. |
-| `PII_NER_THREADS` | *(`gline-rs` default, 4)* | ONNX Runtime threads for the NER pass. |
-| `HF_TOKEN` | *(unset)* | Hugging Face token, for gated repos or rate limits. |
-| `HF_HOME` | *(`hf-hub` default)* | Model cache directory. The compose volume mounts `/var/cache/pii-model`. |
+| var | default | meaning | read in |
+|---|---|---|---|
+| `PII_NER_BACKEND` | `gliner` | NER backend: `song` selects the song Transformer backend, any other value (or unset) uses GLiNER. `song` is also read at build time to compile that backend in. | `crates/pii-core/src/lib.rs:133`, `crates/pii-core/build.rs:18` |
+| `PII_MODEL_ID` | `knowledgator/gliner-pii-base-v1.0` | Hugging Face Hub repo for the GLiNER-PII model. `urchade/gliner_multi_pii-v1` is an alternative. | `crates/pii-core/src/ner.rs:88` |
+| `PII_LABELS` | *(built-in PII set)* | Comma-separated override of the NER entity labels. | `crates/pii-core/src/ner.rs:94` |
+| `PII_NER_THRESHOLD` | `0.4` | The model's probability cut-off for a span (`0 < t < 1`; other values are ignored). | `crates/pii-core/src/ner.rs:104` |
+| `PII_NER_THREADS` | *(`gline-rs` default, 4)* | ONNX Runtime threads for the NER pass. | `crates/pii-core/src/ner.rs:845` |
+| `HF_TOKEN` | *(unset)* | Hugging Face token, for gated repos or rate limits (read by `hf-hub`/`gline-rs`). | *(dependency)* |
+| `HF_HOME` | *(`hf-hub` default)* | Model cache directory. The compose volume mounts `/var/cache/pii-model` (read by `hf-hub`). | *(dependency)* |
 
 The model is downloaded from the Hugging Face Hub on first run into the cache, or you can pre-mount it. Set `PII_NER=false` to skip the download entirely.
+
+## Song backend
+
+Read only when `PII_NER_BACKEND=song`.
+
+| var | default | meaning | read in |
+|---|---|---|---|
+| `PII_SONG_MODEL` | *(unset, required)* | Path to the song Transformer weights blob. Without it the backend does not start and the NER pass is idle. | `crates/pii-core/src/ner_song.rs:170` |
+| `PII_SONG_LAYOUT` | *(unset, required)* | Path to the model's layout file. | `crates/pii-core/src/ner_song.rs:177` |
+| `PII_SONG_TOKENIZER` | *(unset, required)* | Path to `tokenizer.json`. | `crates/pii-core/src/ner_song.rs:202` |
+| `PII_SONG_THREADS` | `8` | Threads for the song backend. | `crates/pii-core/src/ner_song.rs:208` |
+| `PII_NER_DEBUG` | *(unset)* | Any value prints the song backend's input and generated text to stderr. | `crates/pii-core/src/ner_song.rs:287` |
 
 ## Example
 

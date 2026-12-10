@@ -104,7 +104,7 @@ reproduced under [Proof](#proof).
 cd integrations/vector
 export PII_SVC_TOKEN="$(od -An -N16 -tx1 /dev/urandom | tr -d ' \n')"   # any throwaway value
 docker compose up
-docker compose logs -f vector | grep '^{'     # redacted events, one JSON object per line
+docker compose logs --no-log-prefix -f vector | grep '^{'   # redacted events, one JSON object per line
 ```
 
 `docker compose build` compiles `pii-svc` from the checkout. To use an image you already
@@ -112,7 +112,9 @@ have: `TERREDACTAL_IMAGE=<image> docker compose up --no-build`. Compose refuses 
 without `PII_SVC_TOKEN`, and Vector waits for `pii-svc`'s healthcheck before it starts.
 
 Vector reads `fixture.log` and prints the redacted events on stdout; its own log is on
-stderr, and `docker compose logs` shows both streams, hence the `grep`. The compose file
+stderr, and `docker compose logs` shows both streams with a `vector-1  | ` prefix on every
+line. `--no-log-prefix` drops that prefix so the JSON starts the line and the `grep` matches;
+the `grep` then keeps only the redacted events. The compose file
 writes the working copy of `fixture.log` with the key-shaped value assembled at start time
 (the committed file carries the placeholder `__RUNTIME_KEY_ID__`), so the demo prints the
 proof's output. `docker compose down -v` also drops Vector's file checkpoints; without that,
@@ -143,7 +145,6 @@ been re-pointed to a different image between two earlier runs, so the tag is not
 the digest is.
 
 ```text
-ADMISSION 04:57:27Z compile_procs=0 available_mb=20750 free_mb=36425 load=7.63
 box: 8 cpus, 72760 MB RAM, 20761 MB available, load 7.63 8.41 9.59
 pii-svc image: webfold/terredactal@sha256:a80afa5f71b62f49ee0ebc13b3e50759d751af477c817d135bf120b6e967e745
 vector  image: timberio/vector@sha256:66a72f7c2ba5e0a8a188cf8d5ea50eb7f9802b24150190fed33e577eb60bba54
@@ -183,9 +184,8 @@ identical: 9 lines match expected.out
 wall time: 68745ms; failures: 0
 ```
 
-The first two lines are the script's own reading of the machine before it starts: `box:` and
-`ADMISSION` are what was running at the time (`compile_procs` counts other `rustc`/`cargo`
-processes; the load is a CPU benchmark that was running throughout).
+The first line is the script's own reading of the machine before it starts: `box:` is what
+was running at the time (the load is a CPU benchmark that was running throughout).
 
 What each step establishes:
 
