@@ -15,16 +15,21 @@ permissive-only dependencies, single static binary.
 
 ## Try it
 
-Two lines to a first redaction:
+Two lines to a first redaction, against an image that is `linux/amd64` only:
+the release workflow publishes it to Docker Hub on a version tag and it is not
+there at the time of this merge, so until it is, build it locally with
+`docker build -t webfold/terredactal:v0.2.0 .` (image id `a80afa5f71b6`) and
+run that tag; the GLiNER-PII model loads on first start, so the second line
+waits for `/healthz` first (cold start measured at 37 s on the build
+box).
 
 ```bash
-docker run -d -p 127.0.0.1:7780:7780 docker.io/webfold/terredactal:v0.2.0
-curl -s http://127.0.0.1:7780/redact -H 'content-type: application/json' -d '{"text":"email jane.doe@example.com, TFN 123456782, call 0412 345 678"}' | jq
+docker run -d -p 127.0.0.1:7780:7780 webfold/terredactal:v0.2.0
+for i in $(seq 1 60); do curl -sf http://127.0.0.1:7780/healthz >/dev/null && break; sleep 1; done; curl -s http://127.0.0.1:7780/redact -H 'content-type: application/json' -d '{"text":"email jane.doe@example.com, TFN 123456782, call 0412 345 678"}' | jq
 ```
 
-The second line's real output from a fresh container on the build host (the
-first run downloads the GLiNER-PII model before the port opens: 24 s measured
-here; a container reusing the model cache starts in seconds):
+The second line's real output after the wait, from a fresh container on the
+build box:
 
 ```json
 {
