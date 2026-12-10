@@ -1,0 +1,9 @@
+2026-12-10T03:00:00Z INFO  auth login ok user=jane.doe@example.com via=web
+2026-12-10T03:00:01Z INFO  payroll new employee tax_file_number=123 456 782 start=2027-01-04
+2026-12-10T03:00:02Z INFO  billing supplier abn=51 824 753 556 paid=10450.75 ref=INV-20931
+2026-12-10T03:00:03Z INFO  claims card medicare=2123 45670 1 item=23 benefit=42.60
+2026-12-10T03:00:04Z ERROR storage could not read object: aws_access_key_id=__RUNTIME_KEY_ID__ region=ap-southeast-2 bucket=reports
+2026-12-10T03:00:05Z INFO  request done method=GET path=/v1/orders/123456789 status=200 ms=12
+2026-12-10T03:00:06Z WARN  order 987654321 rejected: reference number checksum mismatch
+2026-12-10T03:00:07Z INFO  support ticket created customer_id=C-8841 subject="report export"
+2026-12-10T03:00:08Z INFO  refund issued to card 4111 1111 1111 1111 amount=42.60
