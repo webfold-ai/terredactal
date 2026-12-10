@@ -16,12 +16,10 @@ permissive-only dependencies, single static binary.
 ## Try it
 
 Two lines to a first redaction, against an image that is `linux/amd64` only:
-the release workflow publishes it to Docker Hub on a version tag and it is not
-there at the time of this merge, so until it is, build it locally with
-`docker build -t webfold/terredactal:v0.2.0 .` (image id `a80afa5f71b6`) and
-run that tag; the GLiNER-PII model loads on first start, so the second line
-waits for `/healthz` first (cold start measured at 37 s on the build
-box).
+the release workflow publishes it to Docker Hub on a version tag, and
+`webfold/terredactal:v0.2.0` is there now. The GLiNER-PII model loads on
+first start, so the second line waits for `/healthz` first (cold start
+measured at 37 s on the build box; 22–39 s across re-measurements).
 
 ```bash
 docker run -d -p 127.0.0.1:7780:7780 webfold/terredactal:v0.2.0
