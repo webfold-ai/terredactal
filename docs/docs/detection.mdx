@@ -1,0 +1,42 @@
+---
+title: What it detects
+description: The entity types terredactal emits, grouped by the pass that produces them.
+---
+
+Each finding's `entity_type` comes from one of the passes below. Scores are the pass's own: a checksum-validated identifier is `1.0`, a shape-only one `0.9`, and an NER hit around `0.6`.
+
+## Deterministic regex plus checksum
+
+`pii-core::regex_pass` and `pii-core::intl`, score `1.0` (IPs and shape-only IDs `0.9`):
+
+- `EMAIL_ADDRESS`, `IP_ADDRESS` (IPv4 and IPv6), `PHONE_NUMBER` (AU, US/NANP, and international E.164), `CREDIT_CARD` (Luhn-validated), `URL`.
+- Australian identifiers: `AU_TFN` (9 digits, weighted mod-11), `AU_ABN` (11 digits, weighted mod-89), `AU_MEDICARE`, `AU_ACN` (only reported directly after an ACN or company keyword, because one nine-digit number in ten passes the check by chance).
+- International identifiers, checksum-validated where a public algorithm exists: `US_SSN`, `IBAN`, `UK_NHS`, `UK_NINO`, `ES_DNI`, `ES_NIE`, `FR_NIR`, `PL_PESEL`, `PL_NIP`, `NL_BSN`, `DE_STEUER_ID`, `IT_CF`, `KR_RRN`, `SG_NRIC`, `CN_RIC`, `IN_PAN`, `IN_AADHAAR`, `JP_MYNUMBER`, `JP_CORP`, `TR_TCKN`, `TH_NID`, `TW_NID`, `NZ_IRD`, `IL_ID`, `AE_EID`, `SA_ID`.
+- Locales with no public checksum (`ID_NIK`, `MY_NRIC`, `VN_CCCD`, `PH_TIN`) and collision-prone bare-digit IDs are context-gated: emitted only near a matching keyword, to hold precision.
+
+## Secrets and credentials
+
+`pii-core::secrets`, score `1.0`:
+
+- `PRIVATE_KEY` for PEM private-key blocks.
+- `API_KEY` for provider key prefixes (Anthropic, OpenAI, GitHub, GitLab, AWS, Google, Slack, Stripe, Shopify, SendGrid, Twilio, Mailgun, Mailchimp).
+- `JWT`.
+- `SECRET` for `keyword=VALUE` credential assignments.
+
+This is shape-only detection: no key is verified against a live service. The same detectors back `pii-svc scan` for CI gating, in the spirit of trufflehog and gitleaks, with no equivalence claimed.
+
+## Identity denylist
+
+`pii-core::identity`, score `1.0`: literal names and handles loaded from `PII_IDENTITY_FILE` / `PII_IDENTITY_TERMS`, emitted as `PERSON`, `USERNAME` or `HOST`. Empty by default, so the service stays generic until you opt in.
+
+## Contextual NER
+
+`pii-core::ner`, score around `0.6`: a GLiNER-PII ONNX model run through `gline-rs`. GLiNER is zero-shot: it is given the text plus a fixed PII label set (person name, location, street address, organization, date of birth, passport / driver-licence / bank-account numbers, username, password) and returns spans for the contextual things regex cannot catch.
+
+## The resonance web
+
+`pii-core::resonance`, opt-in via `PII_RESONANCE`, score `0.8`: a single detector that replaces all of the above when enabled. It models ordinary prose (the seen 8-byte windows) and flags every span the prose model has never produced. PII is "not prose", so one pass catches structured IDs, random secrets including formats nobody has invented yet, and names or addresses with no model to ship. It is emitted as `SECRET`. See `docs/RESONANCE.md` in the repository for the design.
+
+## Merging
+
+The passes produce spans independently, then merge. On overlap the earlier start wins, then the higher score, so a checksum-validated hit beats a looser one at the same place. NER hits always yield to deterministic ones.

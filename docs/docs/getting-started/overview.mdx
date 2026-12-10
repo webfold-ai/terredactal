@@ -1,0 +1,38 @@
+---
+title: Overview
+description: What terredactal is, the two surfaces it exposes, and the passes behind a finding.
+---
+
+terredactal is a Rust workspace with three relevant crates:
+
+- `pii-core` - the detection engine and wire types, as a library.
+- `pii-svc` - the HTTP server and CLI around it (`GET /healthz`, `POST /redact`, `--stdin`, `scan`).
+- `pii-client` - an async Rust client for the HTTP API.
+
+## The two surfaces
+
+The HTTP service is the long-running surface. It listens on `0.0.0.0:${PII_SVC_PORT:-7780}` and exposes a liveness probe and a redaction endpoint. The same binary is a CLI when given a subcommand: `pii-svc --stdin` redacts a stream, and `pii-svc scan <path>` walks a tree and exits non-zero when it finds a credential, so it can gate CI.
+
+## What a request does
+
+`POST /redact` runs up to five passes over the text and merges the spans:
+
+1. Deterministic regex plus checksum (email, IP, phone, cards, Australian and international identifiers).
+2. Secrets and credentials (private keys, provider API keys, JWTs, `keyword=value` assignments).
+3. An operator identity denylist, empty unless you configure it.
+4. Contextual NER with a GLiNER-PII model, fail-soft.
+5. The opt-in resonance web, which replaces the other four when enabled.
+
+On overlap, the earlier start wins and then the higher score; NER hits always yield to deterministic ones. The [detection page](/detection) lists the entity types, and [configuration](/configuration) covers the flags that turn each pass on or off.
+
+## Wire shape
+
+```text
+GET  /healthz                       -> 200  ok
+POST /redact   { "text": "..." }    -> 200  { "redacted_text": "...",
+                                              "findings": [
+                                                { "entity_type", "start", "end", "score" }, ...
+                                              ] }
+```
+
+The OpenAPI spec is the contract: see the [API reference](/api-reference) or the [explorer](/api-explorer).

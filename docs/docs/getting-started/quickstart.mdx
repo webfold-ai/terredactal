@@ -1,0 +1,62 @@
+---
+title: Quickstart
+description: Start the service, check it is up, and redact a block of text over HTTP.
+---
+
+These commands assume the service is running on its default loopback address, `http://127.0.0.1:7780`. See [install](/getting-started/install) for the ways to start it.
+
+## 1. Check it is up
+
+```sh
+curl http://127.0.0.1:7780/healthz
+```
+
+```text
+ok
+```
+
+`/healthz` returns `200 OK` with the literal body `ok` if the process is up. It does not verify that the GLiNER model loaded; the startup log says `PII NER pass enabled` or `PII NER pass disabled`.
+
+## 2. Redact a block of text
+
+```sh
+curl -s http://127.0.0.1:7780/redact -H 'content-type: application/json' \
+  -d '{"text":"email jane.doe@example.com, TFN 123456782, call 0412 345 678"}' | jq
+```
+
+```json
+{"redacted_text":"email [EMAIL_ADDRESS], TFN [AU_TFN], call [PHONE_NUMBER]","findings":[{"entity_type":"EMAIL_ADDRESS","start":6,"end":26,"score":1.0},{"entity_type":"AU_TFN","start":32,"end":41,"score":1.0},{"entity_type":"PHONE_NUMBER","start":48,"end":60,"score":0.9}]}
+```
+
+`findings` carry byte offsets into the original `text` (`end` exclusive), and `redacted_text` is the input with every detected span replaced by `[ENTITY_TYPE]`.
+
+## 3. With a bearer token
+
+If the server was started with `PII_SVC_TOKEN` set, `/redact` requires the header; `/healthz` stays open.
+
+```sh
+curl -s http://127.0.0.1:7780/redact \
+  -H "authorization: Bearer $PII_SVC_TOKEN" \
+  -H 'content-type: application/json' \
+  -d '{"text":"contact me at jane@example.com"}'
+```
+
+## 4. Batch and scan from the CLI
+
+The same binary is a CLI when invoked with a subcommand:
+
+```bash
+# redact a corpus through stdin (no HTTP round-trip)
+cat notes.md | pii-svc --stdin > notes.redacted.md
+
+# recursive scan - exits non-zero if any credential is found (CI gate)
+pii-svc scan .
+```
+
+`scan` prints one line per finding and a per-entity summary, and fails when it finds a credential.
+
+## Next
+
+- [Configuration](/configuration) for every `PII_*` variable.
+- [What it detects](/detection) for the entity types.
+- The [API reference](/api-reference) for the full contract.

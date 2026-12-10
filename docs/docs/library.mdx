@@ -1,0 +1,57 @@
+---
+title: Use as a library
+description: Call the pii-core engine directly from Rust instead of running the HTTP service.
+---
+
+`pii-core` is the engine the service wraps. It is `publish = false`, so you consume it as a path or git dependency rather than from crates.io.
+
+```toml
+[dependencies]
+pii-core = { path = "../terredactal/crates/pii-core" }
+# or: pii-core = { git = "https://github.com/webfold-ai/terredactal" }
+```
+
+## Build an engine
+
+`Engine::from_env()` reads the same `PII_*` variables as the service. `Engine::new(passes, ner, identity)` takes the pieces explicitly, which is what tests do.
+
+```rust
+use pii_core::Engine;
+
+let engine = Engine::from_env();
+let response = engine.redact("email jane.doe@example.com");
+println!("{}", response.redacted_text);
+for f in &response.findings {
+    println!("{} [{}..{}] ({:.2})", f.entity_type, f.start, f.end, f.score);
+}
+```
+
+`redact` never errors: if NER fails, it logs and returns what the deterministic passes found. `RedactResponse` has `redacted_text: String` and `findings: Vec<Finding>`, and `Finding` has `entity_type`, `start`, `end` and `score` - the same types the HTTP service serialises.
+
+There is also a one-shot convenience:
+
+```rust
+let response = pii_core::redact("TFN 123456782");
+```
+
+It builds an engine on every call, which is fine for a CLI or a test but not for a server hot path. In a server, build the engine once and share it (`Arc<Engine>`).
+
+## Compile the NER pass out
+
+`pii-core`'s default feature is `ner`. For a regex/checksum-only build with no ONNX dependency:
+
+```toml
+pii-core = { path = "../terredactal/crates/pii-core", default-features = false }
+```
+
+## The HTTP client
+
+If you want the service rather than the engine, `pii-client` is an async Rust client for the `/redact` contract:
+
+```rust
+let client = pii_client::Client::new("http://127.0.0.1:7780")?
+    .with_token(std::env::var("PII_SVC_TOKEN").ok());
+let resp = client.redact("email jane.doe@example.com").await?;
+```
+
+See `crates/pii-client/` for the full API.

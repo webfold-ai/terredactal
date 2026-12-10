@@ -1,0 +1,57 @@
+---
+title: terredactal
+description: Self-hosted PII detection and redaction for free-form text, with a deterministic pass, a GLiNER NER pass, and an opt-in prose-membership detector.
+---
+
+terredactal finds personally-identifiable information and credentials in free-form text and replaces each detected span with `[ENTITY_TYPE]`. It runs as a self-hosted HTTP service, a CLI, or a Rust library (`pii-core`), with no managed cloud and no data leaving the host.
+
+The deterministic pass is regex plus checksum validation. A contextual NER pass (GLiNER-PII through ONNX) adds names and addresses, and is fail-soft. An opt-in "resonance" pass flags anything a model of ordinary prose has never produced.
+
+<CardGroup cols={2}>
+  <Card title="Get started" href="/getting-started/overview" icon="rocket">
+    What it does, and the two-line quickstart against the HTTP API.
+  </Card>
+  <Card title="Install" href="/getting-started/install" icon="download">
+    Docker Compose, Helm, or `cargo run`.
+  </Card>
+  <Card title="Configuration" href="/configuration" icon="settings">
+    Every `PII_*` environment variable and its default.
+  </Card>
+  <Card title="What it detects" href="/detection" icon="scan">
+    The entity types, and which pass produces each one.
+  </Card>
+  <Card title="API reference" href="/api-reference" icon="folder">
+    `GET /healthz` and `POST /redact`, from the OpenAPI spec.
+  </Card>
+  <Card title="Limits" href="/limits" icon="alert-triangle">
+    What it does not catch, and what has not been measured.
+  </Card>
+  <Card title="Use as a library" href="/library" icon="code">
+    Call `pii-core` from Rust instead of the HTTP service.
+  </Card>
+  <Card title="Integrations" href="/integrations" icon="plug">
+    Log and data pipelines that can call the redaction service.
+  </Card>
+</CardGroup>
+
+## Two-line quickstart
+
+With the service running on its default loopback port:
+
+```sh
+curl http://127.0.0.1:7780/healthz
+curl -s http://127.0.0.1:7780/redact -H 'content-type: application/json' \
+     -d '{"text":"email jane.doe@example.com, TFN 123456782, call 0412 345 678"}' | jq
+```
+
+The second command returns:
+
+```json
+{"redacted_text":"email [EMAIL_ADDRESS], TFN [AU_TFN], call [PHONE_NUMBER]","findings":[{"entity_type":"EMAIL_ADDRESS","start":6,"end":26,"score":1.0},{"entity_type":"AU_TFN","start":32,"end":41,"score":1.0},{"entity_type":"PHONE_NUMBER","start":48,"end":60,"score":0.9}]}
+```
+
+That output is from a local build of the service. Byte offsets in `findings` index the original `text`; `end` is exclusive.
+
+## Licence
+
+Apache-2.0. The service is `publish = false`: it is distributed as source and as a container image, not as a crate.
