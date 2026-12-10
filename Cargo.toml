@@ -17,7 +17,7 @@ exclude = ["worker", "vendor/dirs-sys"]
 #   sentryfold — prompt-injection rules + in-process PII/secret scan over LLM request text (absorbed from the former sentryfold repository, 2026-11-22).
 
 [workspace.package]
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 license = "Apache-2.0"
 authors = ["TWN Group Pty Ltd"]
