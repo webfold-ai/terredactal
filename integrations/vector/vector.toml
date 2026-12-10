@@ -1,0 +1,81 @@
+# Vector -> pii-svc: redact `.message` in flight, then ship.
+#
+#   sources.app (file) --> transforms.redact (remap: POST /redact, one request per event)
+#                             |-- ok   --> sinks.out (console here; replace with your shipper sink)
+#                             `-- fail --> NOT sent to `out`; a copy goes to sinks.dead_letter (file)
+#
+# Environment, read at run time by the VRL program (not interpolated into this file):
+#   PII_SVC_URL    required  e.g. http://pii-svc:7780
+#   PII_SVC_TOKEN  optional  sent as `Authorization: Bearer <token>` only when set and non-empty
+#
+# Fail-closed: Vector's default for a failed remap is to send the ORIGINAL, unredacted event
+# downstream (drop_on_error = false). Both drop_* switches are forced on below, so an event
+# whose redaction did not come back as pii-svc's RedactResponse never reaches `out`.
+#
+# Run and measured with Vector 0.63.0 only. See README.md ("Proof" and "Limits").
+
+data_dir = "/vector/data" # file-source checkpoints persist here across restarts
+
+[sources.app]
+type = "file"
+include = ["/vector/in/*.log"]
+read_from = "beginning"
+
+[transforms.redact]
+type = "remap"
+inputs = ["app"]
+drop_on_error = true
+drop_on_abort = true
+reroute_dropped = true
+source = '''
+# pii-svc takes one `text` per request (openapi.yaml: RedactRequest has no batch form), so this
+# is one synchronous HTTP request per event. Vector's docs flag http_request as blocking and
+# unsuitable for hot paths; see "Limits" in README.md.
+if !exists(.message) || !is_string(.message) {
+  abort "no string .message to redact"
+}
+base, err = get_env_var("PII_SVC_URL")
+if err != null {
+  abort "PII_SVC_URL is not set"
+}
+headers = { "Content-Type": "application/json" }
+token, terr = get_env_var("PII_SVC_TOKEN")
+if terr == null && token != "" {
+  headers.Authorization = "Bearer " + token
+}
+# http_request fails on a refused connection (after its own retries) but does NOT fail on
+# a non-2xx status: that arrives here as body text, with no status code to inspect. So the
+# answer is checked against pii-svc's RedactResponse shape (openapi.yaml) before it is used.
+# The Authorization header is redacted from any error text (redact_headers defaults to true).
+answer, herr = http_request(
+  url: replace(base, r'/+$', "") + "/redact",
+  method: "post",
+  headers: headers,
+  body: encode_json({"text": .message})
+)
+if herr != null {
+  abort "pii-svc call failed: " + to_string(herr)
+}
+resp, rerr = parse_json(answer)
+if rerr != null {
+  abort "pii-svc answer was not JSON: " + to_string(rerr)
+}
+if !is_object(resp) || !is_string(resp.redacted_text) || !is_array(resp.findings) {
+  abort "pii-svc answer is not a RedactResponse (redacted_text string + findings array)"
+}
+.message = resp.redacted_text
+'''
+
+[sinks.out]
+type = "console" # swap for your shipper sink; see "Shipping onward" in README.md
+inputs = ["redact"]
+encoding.codec = "json"
+
+# Everything the remap dropped, with the reason attached. The copy is UNREDACTED: keep this
+# file on the same host and permissions as the log it came from. Delete this sink to drop
+# events with only an error line in Vector's log instead.
+[sinks.dead_letter]
+type = "file"
+inputs = ["redact.dropped"]
+path = "/vector/data/dead-letter.log"
+encoding.codec = "json"

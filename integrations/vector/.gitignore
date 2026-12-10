@@ -1,0 +1,3 @@
+.proof/
+# the fixture is a log by name and by design; the root *.log rule must not hide it
+!fixture.log

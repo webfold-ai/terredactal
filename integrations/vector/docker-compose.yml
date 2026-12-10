@@ -1,0 +1,64 @@
+# One command: pii-svc + Vector. fixture.log goes in; redacted JSON comes out in `docker compose logs`.
+#
+#   cd integrations/vector
+#   export PII_SVC_TOKEN="$(od -An -N16 -tx1 /dev/urandom | tr -d ' \n')"   # any throwaway value
+#   docker compose up
+#   docker compose logs -f vector        # redacted events, one JSON object per line, on stdout
+#   docker compose down -v               # -v drops Vector's file checkpoints, so the next `up` re-reads the fixture
+#
+# Nothing is published to the host: the two containers talk on the `redact` network only.
+# `docker compose build` compiles pii-svc from this checkout; to skip it, point
+# TERREDACTAL_IMAGE at an image you already have and pass --no-build.
+
+name: terredactal-vector
+
+services:
+  pii-svc:
+    build:
+      context: ../..
+      dockerfile: Dockerfile
+    # The tag `docker compose build` gives the image it builds. To use a published or
+    # pre-built image instead: TERREDACTAL_IMAGE=docker.io/webfold/terredactal:v0.2.0 docker compose up --no-build
+    image: ${TERREDACTAL_IMAGE:-terredactal-pii-svc:local}
+    environment:
+      PII_SVC_TOKEN: ${PII_SVC_TOKEN:?set PII_SVC_TOKEN to a throwaway value first}
+      # regex + checksum passes only: no model download on first start, and output that does
+      # not depend on a model. Set PII_NER=true for the NER pass (downloads the GLiNER model).
+      PII_NER: ${PII_NER:-false}
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://127.0.0.1:7780/healthz || exit 1"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+      start_period: 5s
+    networks: [redact]
+
+  vector:
+    image: timberio/vector@sha256:66a72f7c2ba5e0a8a188cf8d5ea50eb7f9802b24150190fed33e577eb60bba54 # 0.63.0-debian
+    depends_on:
+      pii-svc:
+        condition: service_healthy
+    environment:
+      PII_SVC_URL: http://pii-svc:7780
+      PII_SVC_TOKEN: ${PII_SVC_TOKEN:?set PII_SVC_TOKEN to a throwaway value first}
+    # Before handing over to Vector, write the working copy of fixture.log with the
+    # key-shaped value assembled at start time; the committed file carries the placeholder, so
+    # no credential-shaped literal is ever committed. `$$` escapes `$` from Compose interpolation.
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        sed "s/__RUNTIME_KEY_ID__/AKIA$$(od -An -N16 -tx1 /dev/urandom | tr -d ' \n' | cut -c1-16 | tr 'a-f' 'A-F')/" /fixture/fixture.log > /vector/in/app.log
+        exec vector --config /vector/vector.toml
+    volumes:
+      - ./vector.toml:/vector/vector.toml:ro
+      - ./fixture.log:/fixture/fixture.log:ro
+      - app-log:/vector/in
+      - vector-data:/vector/data
+    networks: [redact]
+
+volumes:
+  app-log:
+  vector-data:
+
+networks:
+  redact:
