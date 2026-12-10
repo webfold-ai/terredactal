@@ -10,19 +10,30 @@ on:
         required: true
 
 permissions:
-  contents: write
-  packages: write
-  id-token: write   # cosign keyless OIDC
-  attestations: write
+  contents: read
 
 env:
-  REGISTRY: ghcr.io
-  IMAGE_NAME: ${{ github.repository }}
+  # The registry is a deployment choice, not a code fact. Docker Hub is the
+  # owner's registry for this project; set REGISTRY=ghcr.io and
+  # IMAGE_NAME=webfold-ai/terredactal to publish to GHCR instead.
+  REGISTRY: docker.io
+  IMAGE_NAME: webfold/terredactal
 
 jobs:
   docker:
-    name: docker image (multi-arch -> ghcr)
+    name: docker image (multi-arch -> registry)
     runs-on: ubuntu-latest
+    # A human approves a publish; the registry-side publisher can be pinned to this
+    # environment name, so a workflow edit alone is not enough to publish.
+    environment: release
+    # Publish authority lives on this job only, never at workflow level: a
+    # workflow-level grant gives every job in the file (including tests) a
+    # token that can push packages or mint an OIDC identity.
+    permissions:
+      contents: read
+      packages: write
+      id-token: write   # cosign keyless OIDC
+      attestations: write
     outputs:
       digest: ${{ steps.build.outputs.digest }}
       tags: ${{ steps.meta.outputs.tags }}
@@ -39,19 +50,24 @@ jobs:
             type=semver,pattern={{version}}
             type=semver,pattern={{major}}.{{minor}}
             type=semver,pattern={{major}}
-            type=raw,value=latest,enable={{is_default_branch}}
+            # `enable={{is_default_branch}}` is FALSE on a tag push, so `latest` would never
+            # publish on a release. A v* tag is the release, so attach latest explicitly.
+            type=raw,value=latest,enable=${{ startsWith(github.ref, 'refs/tags/v') }}
 
     
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4
       - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4
    
 
-      - name: log in to ghcr
+      # DOCKERHUB_TOKEN is the repository secret the owner created (Docker Hub PAT,
+      # repo-scoped; the account is `webfold`). It is referenced, never read here.
+      # For REGISTRY=ghcr.io the workflow's own short-lived GITHUB_TOKEN is used.
+      - name: log in to the registry
         uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4
         with:
           registry: ${{ env.REGISTRY }}
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
+          username: ${{ env.REGISTRY == 'ghcr.io' && github.actor || 'webfold' }}
+          password: ${{ env.REGISTRY == 'ghcr.io' && secrets.GITHUB_TOKEN || secrets.DOCKERHUB_TOKEN }}
 
       - name: build & push (linux/amd64, linux/arm64)
         id: build
@@ -99,6 +115,8 @@ jobs:
     name: github release notes
     needs: docker
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -125,18 +143,3 @@ jobs:
           generate_release_notes: true
           draft: false
           prerelease: ${{ contains(github.ref_name, '-') }}
-
-  crates-io:
-    name: publish pii-client to crates.io
-    needs: docker
-    runs-on: ubuntu-latest
-    # Only publish on real version tags, not workflow_dispatch dry runs.
-    if: startsWith(github.ref, 'refs/tags/v')
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: dtolnay/rust-toolchain@89b12181fb390509a0842a86cc55eeb8eb928c1d # stable
-      - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2
-      - name: publish pii-core
-        run: cargo publish -p pii-core --token ${{ secrets.CARGO_REGISTRY_TOKEN }} || echo "pii-core publish skipped (already published or non-publish crate)"
-      - name: publish pii-client
-        run: cargo publish -p pii-client --token ${{ secrets.CARGO_REGISTRY_TOKEN }}

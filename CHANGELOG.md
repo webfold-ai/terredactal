@@ -7,6 +7,35 @@ release.
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-10
+
+The release whose image is built on the project's own build host, not by hosted CI.
+
+### Added
+
+- **A two-line quickstart** at the top of the README: `docker run` of the image, then one `curl`,
+  with the response pasted from a real run.
+- **The container image** `docker.io/webfold/terredactal` (`v0.2.0`, and `latest`), built from
+  this repository's `Dockerfile` on the project's own build host. Registry publication is an
+  owner-held step, so the image is built and tested before it is pushed.
+
+### Changed
+
+- **The release workflow scopes publish authority to the job that publishes.** `packages: write`,
+  `id-token: write` and `attestations: write` moved from the workflow-level `permissions` block
+  onto the `docker` job, which also carries `environment: release` so a human approves a publish.
+  The workflow-level grant is `contents: read`; the release-notes job asks for
+  `contents: write` itself.
+- **The README's Docker Hub section** describes the image that exists, and the image name and
+  signing identity now point at this repository rather than its former location.
+
+### Removed
+
+- **The crates.io publish job** from the release workflow. Every crate here sets
+  `publish = false`; the job pushed with a long-lived `CARGO_REGISTRY_TOKEN` and hid a failed
+  publish behind `|| echo skipped`. If a crate is ever published it returns as crates.io trusted
+  publishing, not a stored token.
+
 ## [0.1.0] - 2026-11-27
 
 First tagged release. Everything below is part of it.

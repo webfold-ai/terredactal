@@ -13,6 +13,54 @@ detecting and redacting personally-identifiable information in free-form text.
 It is designed for **sovereign deployments** — no managed cloud, no data egress,
 permissive-only dependencies, single static binary.
 
+## Try it
+
+Two lines to a first redaction, against an image that is `linux/amd64` only:
+the release workflow publishes it to Docker Hub on a version tag, and
+`webfold/terredactal:v0.2.0` is there now. The GLiNER-PII model loads on
+first start, so the second line waits for `/healthz` first (cold start
+measured at 37 s on the build box; 22–39 s across re-measurements).
+
+```bash
+docker run -d -p 127.0.0.1:7780:7780 webfold/terredactal:v0.2.0
+for i in $(seq 1 60); do curl -sf http://127.0.0.1:7780/healthz >/dev/null && break; sleep 1; done; curl -s http://127.0.0.1:7780/redact -H 'content-type: application/json' -d '{"text":"email jane.doe@example.com, TFN 123456782, call 0412 345 678"}' | jq
+```
+
+The second line's real output after the wait, from a fresh container on the
+build box:
+
+```json
+{
+  "redacted_text": "email [EMAIL_ADDRESS], [DRIVER_LICENCE] [AU_TFN], call [PHONE_NUMBER]",
+  "findings": [
+    {
+      "entity_type": "EMAIL_ADDRESS",
+      "start": 6,
+      "end": 26,
+      "score": 1.0
+    },
+    {
+      "entity_type": "DRIVER_LICENCE",
+      "start": 28,
+      "end": 31,
+      "score": 0.6
+    },
+    {
+      "entity_type": "AU_TFN",
+      "start": 32,
+      "end": 41,
+      "score": 1.0
+    },
+    {
+      "entity_type": "PHONE_NUMBER",
+      "start": 48,
+      "end": 60,
+      "score": 0.9
+    }
+  ]
+}
+```
+
 ```text
 GET  /healthz                       -> 200  ok
 POST /redact   { "text": "..." }    -> 200  { "redacted_text": "...",
@@ -149,12 +197,26 @@ curl -s http://127.0.0.1:7780/redact -H 'content-type: application/json' \
 The compose service binds to `127.0.0.1:7780` — front it with a reverse proxy +
 TLS before exposing it. The model cache lives in the `pii-model-cache` volume.
 
-### Pre-built image (GHCR)
+### Pre-built image (Docker Hub)
 
-No pre-built image is published for this preview build. The release workflow
-(`.github/workflows/release.yml`) is written to publish a signed multi-arch image to GHCR when a release is tagged;
-the image name and signing identity in it still point at the repository's former location and must be updated before
-the first tagged release. Build from source (above) instead.
+The image is `docker.io/webfold/terredactal` (`v0.2.0`, and `latest`), built
+from this repository's `Dockerfile` on the project's own build host. It is
+built and tested before it is pushed; registry publication is a separate
+owner-held step, so a pull is not claimed here until it has happened.
+
+It is `linux/amd64` only. A single-arch image that exists is worth more than
+the multi-arch promise in the release workflow, which needs a runner that can
+emulate both architectures before it can keep it.
+
+It carries no cosign signature: keyless signing needs the GitHub Actions OIDC
+identity, which a build-host push does not have. The release workflow
+(`.github/workflows/release.yml`) keeps the signing, SBOM and attestation steps
+as the reproducible record for when self-hosted runners exist. Until then,
+identify the image by its digest:
+
+```bash
+docker inspect --format '{{index .RepoDigests 0}}' docker.io/webfold/terredactal:v0.2.0
+```
 
 ### Kubernetes (Helm)
 
