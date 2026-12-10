@@ -1,0 +1,55 @@
+---
+title: Install
+description: Run terredactal from source with Docker Compose, deploy it with the Helm chart, or run it with cargo.
+---
+
+## Docker Compose (from source)
+
+The repository ships a `Dockerfile` and a `docker-compose.yml` that builds the service and mounts a model cache volume.
+
+```bash
+cp .env.example .env          # set PII_SVC_TOKEN; optionally PII_MODEL_ID / HF_TOKEN / PII_NER
+docker compose up -d --build  # rust:1.86 builder -> debian-bookworm-slim runtime
+docker compose logs -f pii-svc
+```
+
+The compose service binds to `127.0.0.1:7780`. Front it with a reverse proxy and TLS before exposing it. The GLiNER model cache lives in the `pii-model-cache` volume.
+
+No pre-built image is published for this preview build. The release workflow is written to publish a signed multi-arch image when a release is tagged; until then, build from source. If you already have an image reference, it is a `docker pull` followed by the same `docker run -p 7780:7780` and the environment variables in [configuration](/configuration).
+
+## Helm (Kubernetes)
+
+A chart lives in `charts/pii-svc/`: a highly-available deployment exposed through the Gateway API (an `HTTPRoute`), with an HPA, a PodDisruptionBudget, soft pod anti-affinity, and hardened pod-security defaults (non-root, read-only root filesystem, dropped capabilities).
+
+```bash
+# deterministic tier (no model) - fast, offline, trivially HA
+helm install pii-svc charts/pii-svc -n pii --create-namespace \
+  --set auth.token="$(openssl rand -hex 32)"
+
+# expose it through your cluster Gateway
+helm upgrade pii-svc charts/pii-svc -n pii \
+  --set gateway.enabled=true \
+  --set gateway.parentRefs[0].name=public-gateway \
+  --set gateway.parentRefs[0].namespace=gateway-system \
+  --set 'gateway.hostnames[0]=pii.example.com'
+```
+
+NER is off by default in the chart: the deterministic tier needs no model and cold-starts fast. Enable it with `--set config.ner.enabled=true` and budget the startup probe for the first-boot model download.
+
+## Without Docker
+
+```bash
+cargo run -p pii-svc            # reads the PII_* env vars; listens on 0.0.0.0:${PII_SVC_PORT:-7780}
+
+# regex/checksum only, no ONNX, no model download:
+PII_NER=false cargo run -p pii-svc
+# ...or compile the NER pass out entirely:
+cargo run -p pii-svc --no-default-features
+```
+
+The `ner` feature pulls in ONNX Runtime through `gline-rs`. By default a prebuilt ONNX Runtime shared library is downloaded at build time; set `ORT_LIB_LOCATION` / `ORT_DYLIB_PATH` to vendor it instead. A `--no-default-features` build has no ONNX dependency at all.
+
+## Requirements
+
+- Rust 1.86 or newer for a source build (the Docker builder image is `rust:1.86`).
+- A writable model cache (`HF_HOME`, mounted at `/var/cache/pii-model` in the compose setup) if the NER pass is enabled.

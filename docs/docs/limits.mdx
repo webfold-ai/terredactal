@@ -1,0 +1,31 @@
+---
+title: Limits
+description: What terredactal does not catch, what has not been measured, and where it should not be the only check.
+---
+
+## Preview build
+
+This is research code, `publish = false`, with no stability, compatibility or support guarantee. Results have not been peer reviewed. Treat the output as a first pass, not a guarantee.
+
+## What it cannot catch
+
+- **NER bias.** The GLiNER pass inherits the model's training distribution. It misses novel, domain-specific and cross-lingual entities: Aboriginal names and place names, unusual address forms, non-English text, niche identifiers. Health, justice and Aboriginal-heritage data needs a human in the loop.
+- **Secrets are shape-only.** A key is recognised by its shape, never verified against a provider, so a revoked key is still reported and a key in an unknown format is missed by the deterministic pass (the resonance pass is the opt-in answer to the latter).
+- **The identity denylist is literal.** It matches the terms you configure, not variants, transliterations or nicknames.
+- **Context-gated identifiers.** Some bare-digit IDs are only emitted near a matching keyword, so a number without its keyword is not reported.
+
+## What has not been measured
+
+The README makes no performance or accuracy claim. Throughput and recall comparisons were measured on a synthetic generated corpus, not real-world text, and must not be cited as results. The resonance design note's throughput figures are unaudited.
+
+## Microsoft Presidio is the documented breadth fallback
+
+Presidio (Python, MIT) ships a much wider recognizer set (spaCy/transformers NER plus dozens of pattern recognizers and context enhancement). Where the GLiNER model's coverage is not enough, run Presidio alongside or instead. The wire contract is endpoint-shaped, so a thin Presidio adapter emitting `{redacted_text, findings}` plugs in the same way.
+
+The `pii`, `redact` and `presidio` crates on crates.io are not alternatives: they are single-regex demos, abandoned, or wrappers around nothing. `gline-rs` plus a real GLiNER-PII model is the Rust-native option.
+
+## Operational limits
+
+- The compose service binds to loopback only. Put a reverse proxy and TLS in front of it before exposing it.
+- `/healthz` does not prove the NER model loaded; read the startup log for that.
+- `gline-rs` is young and its API has moved between releases. Everything `gline-rs`-specific is isolated in `crates/pii-core/src/ner.rs` behind the `ner` feature and the `PII_NER` flag.

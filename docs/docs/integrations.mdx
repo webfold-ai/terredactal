@@ -1,0 +1,18 @@
+---
+title: Integrations
+description: Where log and data pipelines can call the redaction service.
+---
+
+The service speaks plain HTTP with a JSON body, so anything that can make a request can redact through it. The repository's `integrations/` directory holds the pipeline configurations the project ships or tests.
+
+At the time this site was written, the integrations work was still in review and not on `main`, so there is nothing to link here yet. This page will list Vector, Fluent Bit, Cribl and Logstash configurations once they land. Until then, the contract to integrate against is the [API reference](/api-reference): one `POST /redact` with `{"text": "..."}`, returning `redacted_text` and `findings`.
+
+## The shape of an integration
+
+Any pipeline stage needs to do three things:
+
+1. Send the text field as `{"text": "<the field>"}` to `POST /redact`.
+2. Read `redacted_text` back into the record, and optionally keep `findings` for auditing.
+3. Add `Authorization: Bearer <token>` when the server has `PII_SVC_TOKEN` set.
+
+For batch jobs, the CLI is simpler than wiring HTTP: `pii-svc --stdin` reads text and writes the redacted text, and `pii-svc scan <path>` exits non-zero on a credential finding so it can gate a build.

@@ -1,0 +1,48 @@
+---
+title: Configuration
+description: Every PII_* environment variable the service reads, with its default and what it changes.
+---
+
+The service is configured entirely through the environment. Booleans accept `true`/`false`, `1`/`0`, `yes`/`no` and `on`/`off`, case-insensitive.
+
+## Service
+
+| var | default | meaning |
+|---|---|---|
+| `PII_SVC_PORT` | `7780` | Listen port. The bind address is `0.0.0.0`. |
+| `PII_SVC_TOKEN` | *(unset)* | If set, `POST /redact` requires `Authorization: Bearer <token>`. `/healthz` stays open. |
+| `RUST_LOG` | `info` | `tracing` EnvFilter. |
+| `OTEL_EXPORTER_OTLP_ENDPOINT` | *(unset)* | OTLP/HTTP collector endpoint for span export. |
+| `OTEL_SERVICE_NAME` | `pii-svc` | Resource `service.name` for exported spans. |
+
+## Passes
+
+| var | default | meaning |
+|---|---|---|
+| `PII_REGEX` | `true` | Run the deterministic regex plus checksum pass. |
+| `PII_NER` | `true` | Run the GLiNER-PII contextual NER pass. Fail-soft: if the model cannot load, the service logs a warning and continues with the deterministic passes. |
+| `PII_RESONANCE` | `false` | Run the resonance web, the prose-membership detector. It replaces all other passes when enabled. See `docs/RESONANCE.md`. |
+| `PII_RESONANCE_PROSE` | *(bundled English)* | Path to a representative prose corpus for the resonance model. The larger and closer it is to your traffic, the higher the precision. |
+| `PII_IDENTITY` | `true` | Run the identity-denylist pass. It is idle until `PII_IDENTITY_FILE` or `PII_IDENTITY_TERMS` is set. |
+| `PII_IDENTITY_FILE` | *(unset)* | Newline-delimited identity-denylist file. |
+| `PII_IDENTITY_TERMS` | *(unset)* | Inline `;`-separated identity-denylist terms. |
+
+## NER model
+
+| var | default | meaning |
+|---|---|---|
+| `PII_MODEL_ID` | `knowledgator/gliner-pii-base-v1.0` | Hugging Face Hub repo for the GLiNER-PII model. `urchade/gliner_multi_pii-v1` is an alternative. |
+| `PII_LABELS` | *(built-in PII set)* | Comma-separated override of the NER entity labels. |
+| `PII_NER_THREADS` | *(`gline-rs` default, 4)* | ONNX Runtime threads for the NER pass. |
+| `HF_TOKEN` | *(unset)* | Hugging Face token, for gated repos or rate limits. |
+| `HF_HOME` | *(`hf-hub` default)* | Model cache directory. The compose volume mounts `/var/cache/pii-model`. |
+
+The model is downloaded from the Hugging Face Hub on first run into the cache, or you can pre-mount it. Set `PII_NER=false` to skip the download entirely.
+
+## Example
+
+```bash
+PII_SVC_TOKEN="$(openssl rand -hex 32)" \
+PII_NER=false \
+cargo run -p pii-svc
+```
