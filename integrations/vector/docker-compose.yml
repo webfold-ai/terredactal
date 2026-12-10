@@ -18,7 +18,7 @@ services:
       context: ../..
       dockerfile: Dockerfile
     # The tag `docker compose build` gives the image it builds. To use a published or
-    # pre-built image instead: TERREDACTAL_IMAGE=docker.io/webfold/terredactal:v0.2.0 docker compose up --no-build
+    # pre-built image instead: TERREDACTAL_IMAGE=docker.io/webfold/terredactal:v0.1.1 docker compose up --no-build
     image: ${TERREDACTAL_IMAGE:-terredactal-pii-svc:local}
     environment:
       PII_SVC_TOKEN: ${PII_SVC_TOKEN:?set PII_SVC_TOKEN to a throwaway value first}

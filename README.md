@@ -17,12 +17,12 @@ permissive-only dependencies, single static binary.
 
 Two lines to a first redaction, against an image that is `linux/amd64` only:
 the release workflow publishes it to Docker Hub on a version tag, and
-`webfold/terredactal:v0.2.0` is there now. The GLiNER-PII model loads on
+`webfold/terredactal:v0.1.1` is there now. The GLiNER-PII model loads on
 first start, so the second line waits for `/healthz` first (cold start
 measured at 37 s on the build box; 22–39 s across re-measurements).
 
 ```bash
-docker run -d -p 127.0.0.1:7780:7780 webfold/terredactal:v0.2.0
+docker run -d -p 127.0.0.1:7780:7780 webfold/terredactal:v0.1.1
 for i in $(seq 1 60); do curl -sf http://127.0.0.1:7780/healthz >/dev/null && break; sleep 1; done; curl -s http://127.0.0.1:7780/redact -H 'content-type: application/json' -d '{"text":"email jane.doe@example.com, TFN 123456782, call 0412 345 678"}' | jq
 ```
 
@@ -199,10 +199,12 @@ TLS before exposing it. The model cache lives in the `pii-model-cache` volume.
 
 ### Pre-built image (Docker Hub)
 
-The image is `docker.io/webfold/terredactal` (`v0.2.0`, and `latest`), built
+The image is `docker.io/webfold/terredactal` (`v0.1.1`, and `latest`), built
 from this repository's `Dockerfile` on the project's own build host. It is
 built and tested before it is pushed; registry publication is a separate
-owner-held step, so a pull is not claimed here until it has happened.
+owner-held step, so a pull is not claimed here until it has happened. The
+first publication was tagged `v0.2.0`; that tag remains as an alias for the
+same image.
 
 It is `linux/amd64` only. A single-arch image that exists is worth more than
 the multi-arch promise in the release workflow, which needs a runner that can
@@ -215,7 +217,7 @@ as the reproducible record for when self-hosted runners exist. Until then,
 identify the image by its digest:
 
 ```bash
-docker inspect --format '{{index .RepoDigests 0}}' docker.io/webfold/terredactal:v0.2.0
+docker inspect --format '{{index .RepoDigests 0}}' docker.io/webfold/terredactal:v0.1.1
 ```
 
 ### Kubernetes (Helm)
