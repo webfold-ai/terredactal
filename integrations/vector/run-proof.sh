@@ -11,8 +11,8 @@
 # Exit 0 only if every check passes. Needs docker, jq, sed, od, tr, grep, wc. Writes only under
 # PROOF_DIR. Nothing is published to a host port; the two containers talk on a private network.
 #
-#   PII_SVC_IMAGE  default docker.io/webfold/terredactal:v0.2.0. If that is not pullable yet,
-#                  build it from the repo root: docker build -t docker.io/webfold/terredactal:v0.2.0 .
+#   PII_SVC_IMAGE  default docker.io/webfold/terredactal:v0.1.1. If that is not pullable yet,
+#                  build it from the repo root: docker build -t docker.io/webfold/terredactal:v0.1.1 .
 #   VECTOR_IMAGE   default timberio/vector at the digest recorded in README.md (0.63.0-debian)
 #   PROOF_DIR      default ./.proof (must not exist)
 
@@ -20,7 +20,7 @@ set -eu
 
 cd "$(dirname "$0")"
 
-PII_SVC_IMAGE="${PII_SVC_IMAGE:-docker.io/webfold/terredactal:v0.2.0}"
+PII_SVC_IMAGE="${PII_SVC_IMAGE:-docker.io/webfold/terredactal:v0.1.1}"
 VECTOR_IMAGE="${VECTOR_IMAGE:-timberio/vector@sha256:66a72f7c2ba5e0a8a188cf8d5ea50eb7f9802b24150190fed33e577eb60bba54}" # 0.63.0-debian
 PROOF_DIR="${PROOF_DIR:-./.proof}"
 

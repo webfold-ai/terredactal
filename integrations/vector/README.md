@@ -4,8 +4,8 @@ A Vector configuration that redacts every log event's `message` through `pii-svc
 event is shipped, and the script that proves it does what it says.
 
 **Tested with:** Vector 0.63.0 (`timberio/vector:0.63.0-debian`, digest below) against the
-`pii-svc` image built from this repository's `Dockerfile` (tag `v0.2.0` where the proof ran;
-digest below), running its regex and checksum passes only (`PII_NER=false`). Not tested with
+`pii-svc` image built from this repository's `Dockerfile` (tag `v0.2.0` where the proof ran,
+now also `v0.1.1`; digest below), running its regex and checksum passes only (`PII_NER=false`). Not tested with
 any other Vector version, source, transform or sink.
 
 This is not a Vector plugin and there is nothing to compile. Vector's way to "call an HTTP
@@ -123,7 +123,7 @@ a second `up` re-reads nothing.
 ```sh
 docker network create redact
 docker run -d --name pii-svc --network redact \
-  -e PII_SVC_TOKEN="$PII_SVC_TOKEN" -e PII_NER=false docker.io/webfold/terredactal:v0.2.0
+  -e PII_SVC_TOKEN="$PII_SVC_TOKEN" -e PII_NER=false docker.io/webfold/terredactal:v0.1.1
 docker run --rm --network redact \
   -e PII_SVC_URL=http://pii-svc:7780 -e PII_SVC_TOKEN="$PII_SVC_TOKEN" \
   -v "$PWD/vector.toml:/vector/vector.toml:ro" -v /path/to/logs:/vector/in \

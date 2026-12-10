@@ -7,7 +7,9 @@ release.
 
 ## [Unreleased]
 
-## [0.2.0] - 2026-12-10
+## [0.1.1] - 2026-12-10
+
+The first published image was tagged `v0.2.0` on Docker Hub before the release tool read the history; the release tool plans `0.1.1` and the repository follows the tool, so the Docker Hub tags `v0.1.1` and `latest` point at the same image and `v0.2.0` remains as an alias for what was already pulled.
 
 The release whose image is built on the project's own build host, not by hosted CI.
 
