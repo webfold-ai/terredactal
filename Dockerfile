@@ -13,6 +13,9 @@ ARG FEATURES=""
 WORKDIR /src
 COPY Cargo.toml Cargo.lock ./
 COPY crates ./crates
+# Cargo loads every [patch.crates-io] entry, including the path-based dirs-sys
+# patch in Cargo.toml, even when the build does not use it.
+COPY vendor ./vendor
 # `--locked`: build exactly the committed Cargo.lock, so the image gets the dependency versions CI
 # tested and RUST_VERSION above is the toolchain those versions need. (No dependency-cache
 # pre-build layer — keep it small; add a cargo-chef layer if build time bites.)
