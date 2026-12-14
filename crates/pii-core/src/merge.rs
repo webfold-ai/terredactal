@@ -59,15 +59,28 @@ pub fn merge_spans(mut spans: Vec<Span>, text_len: usize) -> Vec<Span> {
     kept
 }
 
+/// Contextual NER entity types that represent structured identifier numbers rather than prose
+/// spans (`PERSON`, `LOCATION`, `ADDRESS`, `ORGANIZATION`). When one of these overlaps a
+/// deterministic span, both passes are classifying the same identifier; the deterministic hit
+/// wins and the whole weak identifier span yields instead of leaving a field-label prefix behind.
+fn is_identifier_entity(entity_type: &str) -> bool {
+    matches!(
+        entity_type,
+        "DRIVER_LICENCE" | "PASSPORT_NUMBER" | "BANK_ACCOUNT"
+    )
+}
+
 /// The parts of the `weak` spans (contextual NER hits) that no `strong` span (a deterministic or
 /// denylist hit) covers.
 ///
 /// [`merge_spans`] alone lets the earlier start win before the score, so a 0.6 NER span that starts
 /// a word before an IBAN, e-mail or phone number would silently delete that checksum-validated
 /// hit. Here a strong span always survives and the weak one gives way: a weak span wholly inside a
-/// strong one (a name inside an e-mail address or URL) is dropped, one that only overlaps keeps the
-/// uncovered part(s), trimmed to their first and last alphanumeric character. A part with no
-/// alphanumeric character is dropped.
+/// strong one (a name inside an e-mail address or URL) is dropped; a weak identifier span
+/// (`DRIVER_LICENCE`, `PASSPORT_NUMBER`, `BANK_ACCOUNT`) that overlaps a strong span is dropped
+/// wholesale so a preceding label token (`"TFN"`, `"ACN"`) is not redacted under the wrong type;
+/// any other partially overlapping weak span keeps the uncovered part(s), trimmed to their first
+/// and last alphanumeric character. A part with no alphanumeric character is dropped.
 #[must_use]
 pub fn without_covered(weak: Vec<Span>, strong: &[Span], text: &str) -> Vec<Span> {
     let mut cover: Vec<(usize, usize)> = strong
@@ -78,6 +91,11 @@ pub fn without_covered(weak: Vec<Span>, strong: &[Span], text: &str) -> Vec<Span
     cover.sort_unstable();
     let mut out = Vec::with_capacity(weak.len());
     for w in weak {
+        if is_identifier_entity(w.entity_type.as_ref())
+            && cover.iter().any(|&(cs, ce)| cs < w.end && ce > w.start)
+        {
+            continue;
+        }
         let mut pieces = vec![(w.start, w.end)];
         for &(cs, ce) in &cover {
             if ce <= w.start || cs >= w.end {
@@ -219,6 +237,24 @@ mod tests {
         let weak = vec![Span::owned("PERSON".to_owned(), 0, 8, 0.6)];
         let out = without_covered(weak, &strong, text);
         assert_eq!((out[0].start, out[0].end), (0, 8));
+    }
+
+    #[test]
+    fn weak_identifier_overlapping_strong_span_is_dropped_wholesale() {
+        let text = "TFN 123456782, passport P1234567";
+        let strong = vec![Span::at("AU_TFN", 4, 13, 1.0)];
+        let weak = vec![
+            Span::owned("DRIVER_LICENCE".to_owned(), 0, 13, 0.6),
+            Span::owned("PASSPORT_NUMBER".to_owned(), 0, 13, 0.6),
+            Span::owned("BANK_ACCOUNT".to_owned(), 0, 13, 0.6),
+            Span::owned("PASSPORT_NUMBER".to_owned(), 24, 32, 0.6),
+        ];
+        let out = without_covered(weak, &strong, text);
+        let got: Vec<(&str, usize, usize)> = out
+            .iter()
+            .map(|s| (s.entity_type.as_ref(), s.start, s.end))
+            .collect();
+        assert_eq!(got, [("PASSPORT_NUMBER", 24, 32)]);
     }
 
     #[test]

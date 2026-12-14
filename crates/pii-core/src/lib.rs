@@ -357,6 +357,84 @@ mod ner_merge_tests {
         let resp = combine(text, detect::scan(text), ner);
         assert!(resp.findings.iter().any(|f| f.entity_type == "AU_ACN"));
     }
+
+    #[test]
+    fn au_tfn_wins_over_overlapping_ner_driver_licence_and_keeps_label_unredacted() {
+        // Exact README input and the real GLiNER span ("TFN 123456782", 28..41, score 0.6).
+        let text = "email jane.doe@example.com, TFN 123456782, call 0412 345 678";
+        let ner = vec![Span::owned("DRIVER_LICENCE".to_owned(), 28, 41, 0.6)];
+        let resp = combine(text, detect::scan(text), ner);
+        assert_eq!(
+            resp.redacted_text,
+            "email [EMAIL_ADDRESS], TFN [AU_TFN], call [PHONE_NUMBER]"
+        );
+        let got: Vec<(&str, usize, usize)> = resp
+            .findings
+            .iter()
+            .map(|f| (f.entity_type.as_str(), f.start, f.end))
+            .collect();
+        assert_eq!(
+            got,
+            [
+                ("EMAIL_ADDRESS", 6, 26),
+                ("AU_TFN", 32, 41),
+                ("PHONE_NUMBER", 48, 60),
+            ]
+        );
+    }
+
+    #[test]
+    fn au_tfn_wins_over_same_span_ner_driver_licence() {
+        let text = "email jane.doe@example.com, TFN 123456782, call 0412 345 678";
+        let ner = vec![Span::owned("DRIVER_LICENCE".to_owned(), 32, 41, 0.6)];
+        let resp = combine(text, detect::scan(text), ner);
+        assert_eq!(
+            resp.redacted_text,
+            "email [EMAIL_ADDRESS], TFN [AU_TFN], call [PHONE_NUMBER]"
+        );
+        assert!(!resp
+            .findings
+            .iter()
+            .any(|f| f.entity_type == "DRIVER_LICENCE"));
+        assert_eq!(
+            resp.findings
+                .iter()
+                .filter(|f| f.entity_type == "AU_TFN")
+                .count(),
+            1
+        );
+    }
+
+    #[test]
+    fn bank_account_overlapping_acn_does_not_redact_acn_label() {
+        let text = "Supplier ACN: 004 085 616.";
+        let ner = vec![Span::owned("BANK_ACCOUNT".to_owned(), 9, 25, 0.6)];
+        let resp = combine(text, detect::scan(text), ner);
+        assert_eq!(resp.redacted_text, "Supplier ACN: [AU_ACN].");
+        let types: Vec<&str> = resp
+            .findings
+            .iter()
+            .map(|f| f.entity_type.as_str())
+            .collect();
+        assert_eq!(types, ["AU_ACN"]);
+    }
+
+    #[test]
+    fn non_overlapping_ner_driver_licence_still_redacted_beside_tfn() {
+        let text = "TFN 123456782, licence AB123456";
+        let ner = vec![
+            Span::owned("DRIVER_LICENCE".to_owned(), 0, 13, 0.6),
+            Span::owned("DRIVER_LICENCE".to_owned(), 23, 31, 0.6),
+        ];
+        let resp = combine(text, detect::scan(text), ner);
+        assert_eq!(resp.redacted_text, "TFN [AU_TFN], licence [DRIVER_LICENCE]");
+        let got: Vec<(&str, usize, usize)> = resp
+            .findings
+            .iter()
+            .map(|f| (f.entity_type.as_str(), f.start, f.end))
+            .collect();
+        assert_eq!(got, [("AU_TFN", 4, 13), ("DRIVER_LICENCE", 23, 31)]);
+    }
 }
 
 #[cfg(test)]

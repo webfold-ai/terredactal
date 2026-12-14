@@ -682,7 +682,10 @@ fn bare_word(w: &str) -> String {
 /// Narrow a model span `[start, end)` of `text` to the part that is the entity: for `PERSON` the
 /// leading honorific is cut ("Dr Emily Carter" gives "Emily Carter"); for `LOCATION` a span of
 /// generic nouns is dropped, a trailing facility word is cut and a comma-joined pair of capitalised
-/// names ("Inverness, Scotland") becomes two spans. Returns the byte ranges to report (usually one).
+/// names ("Inverness, Scotland") becomes two spans; for structured identifier classes
+/// (`DRIVER_LICENCE`, `PASSPORT_NUMBER`, `BANK_ACCOUNT`) a span with no ASCII digit is dropped so a
+/// bare field label ("TFN", "ACN") is never redacted as an identifier number. Returns the byte
+/// ranges to report (usually one).
 fn refine(entity_type: &str, text: &str, start: usize, end: usize) -> Vec<(usize, usize)> {
     let Some(span) = text.get(start..end) else {
         return Vec::new();
@@ -733,6 +736,12 @@ fn refine(entity_type: &str, text: &str, start: usize, end: usize) -> Vec<(usize
             }
             out.push((start + words[from].0, start + upto));
             out
+        }
+        "DRIVER_LICENCE" | "PASSPORT_NUMBER" | "BANK_ACCOUNT" => {
+            if !span.as_bytes().iter().any(u8::is_ascii_digit) {
+                return Vec::new();
+            }
+            vec![(start, end)]
         }
         _ => vec![(start, end)],
     }
@@ -1210,6 +1219,37 @@ mod tests {
         assert!(!is_bare_street("Victoria"));
         assert!(!is_bare_street("Flat 4 Smith Street"));
         assert!(is_bare_street("Pacific Highway"));
+    }
+
+    #[test]
+    fn digitless_identifier_spans_are_dropped() {
+        for (entity, text, span) in [
+            ("DRIVER_LICENCE", "TFN 123456782", "TFN"),
+            (
+                "DRIVER_LICENCE",
+                "bring your driver licence",
+                "driver licence",
+            ),
+            ("PASSPORT_NUMBER", "show passport at gate", "passport"),
+            ("BANK_ACCOUNT", "Supplier ACN: 004 085 616", "ACN"),
+        ] {
+            assert_eq!(
+                refined(entity, text, span),
+                Vec::<String>::new(),
+                "{entity}:{span:?}"
+            );
+        }
+        for (entity, text, span) in [
+            ("DRIVER_LICENCE", "licence AB123456 on file", "AB123456"),
+            (
+                "PASSPORT_NUMBER",
+                "passport PA1234567 verified",
+                "PA1234567",
+            ),
+            ("BANK_ACCOUNT", "acct 012-345 67890", "012-345 67890"),
+        ] {
+            assert_eq!(refined(entity, text, span), [span], "{entity}:{span:?}");
+        }
     }
 
     fn titled(text: &str) -> Vec<&str> {
