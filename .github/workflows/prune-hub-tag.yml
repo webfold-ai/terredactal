@@ -1,0 +1,139 @@
+name: prune-hub-tag
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Docker Hub tag to delete (vX.Y.Z; must not exist in git)'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  prune:
+    name: prune stale Docker Hub tag
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: read
+    timeout-minutes: 5
+    steps:
+      - name: checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: validate tag
+        shell: bash
+        env:
+          TARGET_TAG: ${{ inputs.tag }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +x
+          set -euo pipefail
+
+          # Hard-coded refusal of protected tags and numeric aliases.
+          case "$TARGET_TAG" in
+            latest|v0.1.0|v0.1.1|0|0.1|0.1.1)
+              echo "Refusing protected tag: $TARGET_TAG" >&2
+              exit 1
+              ;;
+          esac
+
+          # Require strict vMAJOR.MINOR.PATCH shape (also blocks bare numeric aliases and path characters).
+          if [[ "$TARGET_TAG" == *$'\n'* || ! "$TARGET_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Refusing tag (must match ^v[0-9]+\\.[0-9]+\\.[0-9]+$): $TARGET_TAG" >&2
+            exit 1
+          fi
+
+          # Refuse any tag that exists on git origin (read via GitHub API with the job token).
+          remote_tags="$(gh api repos/webfold-ai/terredactal/git/refs/tags --paginate --jq '.[].ref')"
+          if [ -z "$remote_tags" ]; then
+            echo "Refusing: GitHub API returned no git tags" >&2
+            exit 1
+          fi
+          while IFS= read -r ref; do
+            [ -n "$ref" ] || continue
+            name="${ref#refs/tags/}"
+            name="${name%'^{}'}"
+            if [ "$name" = "$TARGET_TAG" ]; then
+              echo "Refusing tag that exists in git: $TARGET_TAG" >&2
+              exit 1
+            fi
+          done <<< "$remote_tags"
+
+          echo "Validated tag for deletion: $TARGET_TAG"
+
+      - name: delete Docker Hub tag and re-read public tags
+        shell: bash
+        env:
+          TARGET_TAG: ${{ inputs.tag }}
+          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+        run: |
+          set +x
+          set -euo pipefail
+
+          # Re-assert strict tag shape in this step so the URL path cannot carry arbitrary characters.
+          if [[ "$TARGET_TAG" == *$'\n'* || ! "$TARGET_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Refusing invalid tag format" >&2
+            exit 1
+          fi
+
+          if [ -z "${DOCKERHUB_TOKEN:-}" ]; then
+            echo "DOCKERHUB_TOKEN secret is not set" >&2
+            exit 1
+          fi
+
+          # Obtain a Docker Hub JWT. DOCKERHUB_TOKEN is read from env by jq and piped to curl stdin;
+          # it never appears in process argv or logs.
+          login_resp="$(
+            jq -n '{username: "webfold", password: env.DOCKERHUB_TOKEN}' | \
+            curl -sS -m 20 -X POST \
+              -H 'Content-Type: application/json' \
+              --data-binary @- \
+              -w '\n%{http_code}' \
+              'https://hub.docker.com/v2/users/login'
+          )"
+          unset DOCKERHUB_TOKEN
+
+          login_status="${login_resp##*$'\n'}"
+          login_body="${login_resp%$'\n'*}"
+          unset login_resp
+
+          if [ "$login_status" != "200" ]; then
+            unset login_body
+            echo "Docker Hub login failed: HTTP ${login_status}" >&2
+            exit 1
+          fi
+
+          hub_jwt="$(printf '%s' "$login_body" | jq -er '.token')"
+          unset login_body
+
+          if [[ ! "$hub_jwt" =~ ^[A-Za-z0-9._-]+$ ]]; then
+            unset hub_jwt
+            echo "Unexpected token shape from Docker Hub login" >&2
+            exit 1
+          fi
+
+          # Send the JWT through curl stdin (-K -) so it never appears in process argv.
+          delete_status="$(
+            printf 'header = "Authorization: JWT %s"\n' "$hub_jwt" | \
+            curl -sS -m 20 -o /dev/null -w '%{http_code}' \
+              -X DELETE \
+              -K - \
+              "https://hub.docker.com/v2/repositories/webfold/terredactal/tags/${TARGET_TAG}"
+          )"
+          unset hub_jwt
+
+          echo "delete_http_status=${delete_status}"
+
+          tags_json="$(curl -sS -m 20 'https://hub.docker.com/v2/repositories/webfold/terredactal/tags?page_size=50')"
+          printf '%s\n' "$tags_json" | jq -r '"count=\(.count)", (.results[] | "\(.name)\t\(.digest)")'
+
+          if [ "$delete_status" != "204" ]; then
+            echo "Expected HTTP 204 from tag delete, got HTTP ${delete_status}" >&2
+            exit 1
+          fi

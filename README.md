@@ -202,9 +202,7 @@ TLS before exposing it. The model cache lives in the `pii-model-cache` volume.
 The image is `docker.io/webfold/terredactal` (`v0.1.1`, and `latest`), built
 from this repository's `Dockerfile` on the project's own build host. It is
 built and tested before it is pushed; registry publication is a separate
-owner-held step, so a pull is not claimed here until it has happened. The
-first publication was tagged `v0.2.0`; that tag remains as an alias for the
-same image.
+owner-held step, so a pull is not claimed here until it has happened.
 
 It is `linux/amd64` only. A single-arch image that exists is worth more than
 the multi-arch promise in the release workflow, which needs a runner that can
