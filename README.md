@@ -15,35 +15,32 @@ permissive-only dependencies, single static binary.
 
 ## Try it
 
-Two lines to a first redaction, against an image that is `linux/amd64` only:
-the release workflow publishes it to Docker Hub on a version tag, and
-`webfold/terredactal:v0.1.1` is there now. The GLiNER-PII model loads on
-first start, so the second line waits for `/healthz` first (cold start
-measured at 37 s on the build box; 22–39 s across re-measurements).
+Two lines to a first redaction against `docker.io/webfold/terredactal:v0.1.1`
+(published on Docker Hub for `linux/amd64` and `linux/arm64`). The GLiNER-PII
+model downloads and loads on first start, so the second line waits for
+`/healthz` first (first-boot startup time depends on network and CPU and is not
+in a committed benchmark; see
+[`benchmarks/presidio-h2h/README.md`](benchmarks/presidio-h2h/README.md) for
+unaudited synthetic cached-model timings).
 
 ```bash
 docker run -d -p 127.0.0.1:7780:7780 webfold/terredactal:v0.1.1
 for i in $(seq 1 60); do curl -sf http://127.0.0.1:7780/healthz >/dev/null && break; sleep 1; done; curl -s http://127.0.0.1:7780/redact -H 'content-type: application/json' -d '{"text":"email jane.doe@example.com, TFN 123456782, call 0412 345 678"}' | jq
 ```
 
-The second line's real output after the wait, from a fresh container on the
-build box:
+Real output from `pii-svc` built from this revision with the GLiNER-PII NER
+pass active (the published `v0.1.1` image predates the NER/TFN overlap fix
+until the next tagged release):
 
 ```json
 {
-  "redacted_text": "email [EMAIL_ADDRESS], [DRIVER_LICENCE] [AU_TFN], call [PHONE_NUMBER]",
+  "redacted_text": "email [EMAIL_ADDRESS], TFN [AU_TFN], call [PHONE_NUMBER]",
   "findings": [
     {
       "entity_type": "EMAIL_ADDRESS",
       "start": 6,
       "end": 26,
       "score": 1.0
-    },
-    {
-      "entity_type": "DRIVER_LICENCE",
-      "start": 28,
-      "end": 31,
-      "score": 0.6
     },
     {
       "entity_type": "AU_TFN",
@@ -199,20 +196,19 @@ TLS before exposing it. The model cache lives in the `pii-model-cache` volume.
 
 ### Pre-built image (Docker Hub)
 
-The image is `docker.io/webfold/terredactal` (`v0.1.1`, and `latest`), built
-from this repository's `Dockerfile` on the project's own build host. It is
-built and tested before it is pushed; registry publication is a separate
-owner-held step, so a pull is not claimed here until it has happened.
+The release workflow (`.github/workflows/release.yml`) builds multi-arch images
+(`linux/amd64` and `linux/arm64`) from this repository's `Dockerfile` and tags
+them on `docker.io/webfold/terredactal` (`v0.1.1`, `0.1.1`, `0.1`, `0`, and
+`latest` for the `v0.1.1` release).
 
-It is `linux/amd64` only. A single-arch image that exists is worth more than
-the multi-arch promise in the release workflow, which needs a runner that can
-emulate both architectures before it can keep it.
-
-It carries no cosign signature: keyless signing needs the GitHub Actions OIDC
-identity, which a build-host push does not have. The release workflow
-(`.github/workflows/release.yml`) keeps the signing, SBOM and attestation steps
-as the reproducible record for when self-hosted runners exist. Until then,
-identify the image by its digest:
+For `v0.1.1` (`sha256:28ec68c35608e44eb7ce00b69b560c601075d59cc8ac9df6f9bfd25653e11575`),
+the release workflow pushed keyless Sigstore/cosign OCI referrer bundles
+(`application/vnd.dev.sigstore.bundle.v0.3+json`, certificate identity
+`https://github.com/webfold-ai/terredactal/.github/workflows/release.yml@refs/tags/v0.1.1`)
+and Buildx provenance/SBOM manifests; the workflow's standalone `attest SBOM`
+step failed on that run, so no `actions/attest-sbom` attestation is attached.
+An independent `cosign verify` receipt is not recorded in this repository —
+identify and pin the image by its digest:
 
 ```bash
 docker inspect --format '{{index .RepoDigests 0}}' docker.io/webfold/terredactal:v0.1.1
