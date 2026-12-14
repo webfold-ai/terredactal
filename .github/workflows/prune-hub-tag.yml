@@ -30,6 +30,7 @@ jobs:
         shell: bash
         env:
           TARGET_TAG: ${{ inputs.tag }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set +x
           set -euo pipefail
@@ -48,17 +49,18 @@ jobs:
             exit 1
           fi
 
-          # Refuse any tag that exists on git origin (annotated or lightweight).
-          remote_tags="$(git ls-remote --tags origin)"
+          # Refuse any tag that exists on git origin (read via GitHub API with the job token).
+          remote_tags="$(gh api repos/webfold-ai/terredactal/git/refs/tags --paginate --jq '.[].ref')"
           if [ -z "$remote_tags" ]; then
-            echo "Refusing: git ls-remote --tags origin returned no tags" >&2
+            echo "Refusing: GitHub API returned no git tags" >&2
             exit 1
           fi
-          while IFS=$'\t' read -r _sha ref; do
+          while IFS= read -r ref; do
+            [ -n "$ref" ] || continue
             name="${ref#refs/tags/}"
             name="${name%'^{}'}"
             if [ "$name" = "$TARGET_TAG" ]; then
-              echo "Refusing tag that exists on git origin: $TARGET_TAG" >&2
+              echo "Refusing tag that exists in git: $TARGET_TAG" >&2
               exit 1
             fi
           done <<< "$remote_tags"
