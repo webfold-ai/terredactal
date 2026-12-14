@@ -1,0 +1,3 @@
+[[target]]
+registry = "docker.io"
+repository = "webfold/terredactal"
