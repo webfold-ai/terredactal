@@ -15,7 +15,7 @@ docker compose logs -f pii-svc
 
 The compose service binds to `127.0.0.1:7780`. Front it with a reverse proxy and TLS before exposing it. The GLiNER model cache lives in the `pii-model-cache` volume.
 
-A pre-built image is on Docker Hub: `webfold/terredactal:v0.1.1` (`linux/amd64` only; `v0.2.0` is an alias of the same image). Pull it and publish it on loopback only, with the environment variables in [configuration](/configuration):
+A pre-built image is on Docker Hub: `webfold/terredactal:v0.1.1`. Pull it and publish it on loopback only, with the environment variables in [configuration](/configuration):
 
 ```bash
 docker pull webfold/terredactal:v0.1.1
