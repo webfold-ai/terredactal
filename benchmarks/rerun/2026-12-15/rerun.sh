@@ -37,7 +37,8 @@ export PATH=$W/.cargo/bin:$PATH
 rustc --version; cargo --version
 
 step "clone"
-git init -q $W/terredactal && git -C $W/terredactal fetch -q --depth 1 origin https://github.com/webfold-ai/terredactal 84347dc5ee4b36ed5c17ab2be9fceb6f1e5851b2 && git -C $W/terredactal checkout -q FETCH_HEAD; echo "checkout-exit=$?"
+# a bare sha fetch into a fresh repository needs no remote name (a remote named origin would be taken as the repository)
+git init -q $W/terredactal && git -C $W/terredactal fetch -q --depth 1 https://github.com/webfold-ai/terredactal 84347dc5ee4b36ed5c17ab2be9fceb6f1e5851b2 && git -C $W/terredactal checkout -q FETCH_HEAD; echo "checkout-exit=$?"
 S=$W/terredactal
 echo "terredactal_head=$(git -C $S rev-parse HEAD)"
 cd $S || exit 2
@@ -186,8 +187,8 @@ grep -cE '^(warning|error)' $W/clippy-full.log | sed 's/^/clippy-warning-error-l
 grep -E '^(warning|error)' $W/clippy-full.log | sort | uniq -c | sort -rn | head -30
 grep -vE '^\s+(Compiling|Checking|Downloading|Downloaded)' $W/clippy-full.log | tail -200 > $OUT/clippy.log
 
-step "clippy parity: the same command on main (origin/main tip) in this clone"
-git fetch -q --depth 1 origin main; echo "fetch-main-exit=$?"
+step "clippy parity: the same command on main's tip in this clone"
+git fetch -q --depth 1 https://github.com/webfold-ai/terredactal main; echo "fetch-main-exit=$?"
 MAIN_SHA=$(git rev-parse FETCH_HEAD); echo "main_head=$MAIN_SHA"
 git checkout -q FETCH_HEAD; echo "checkout-main-exit=$?"
 cargo clippy --workspace --all-targets --all-features -- -D warnings > $W/clippy-main-full.log 2>&1; echo "clippy-main-exit=$?"

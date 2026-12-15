@@ -31,7 +31,8 @@ export PATH=$W/.cargo/bin:$PATH
 rustc --version; cargo --version
 
 step "clone and build pii-svc (no-default-features)"
-git init -q $W/terredactal && git -C $W/terredactal fetch -q --depth 1 origin https://github.com/webfold-ai/terredactal c841d8fba7087eaaf38ab4b1080af5d77af9fc2b && git -C $W/terredactal checkout -q FETCH_HEAD; echo "checkout-exit=$?"
+# a bare sha fetch into a fresh repository needs no remote name (a remote named origin would be taken as the repository)
+git init -q $W/terredactal && git -C $W/terredactal fetch -q --depth 1 https://github.com/webfold-ai/terredactal c841d8fba7087eaaf38ab4b1080af5d77af9fc2b && git -C $W/terredactal checkout -q FETCH_HEAD; echo "checkout-exit=$?"
 S=$W/terredactal
 echo "terredactal_head=$(git -C $S rev-parse HEAD)"
 cd $S || exit 2
