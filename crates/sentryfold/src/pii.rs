@@ -94,7 +94,7 @@ mod tests {
 
     #[test]
     fn clean_text_has_no_findings() {
-        assert!(types("what's the weather like today?").is_empty());
+        assert_eq!(types("what's the weather like today?"), Vec::<String>::new());
     }
 
     #[test]
@@ -110,7 +110,7 @@ mod tests {
     #[test]
     fn an_email_is_not_block_severity() {
         let findings = PiiScanner::new().scan("jsmith@example.com");
-        assert!(!findings.is_empty());
+        assert_ne!(findings.len(), 0, "a PEM block must be found");
         assert!(!findings.iter().any(is_block_severity));
     }
 
