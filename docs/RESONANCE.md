@@ -33,7 +33,7 @@ half of its own characters lie inside gold spans.
 | terredactal, deterministic tier | 63.4 | 1.000 on PHONE; exact F1 0.997 over its 11 types | 0.995 exact | 35 | regex + checksum, one DFA sweep |
 | **resonance web, bundled English seed** | **605.9** | **0.288** | **0.046** | 1,601 | one bit array, one load/byte |
 | resonance web, a public-domain novel as prose corpus | 285.0 | 0.409 | 0.100 | 2,166 | same, wider prose |
-| Presidio 2.2.366, shipped defaults (whole corpus, 4 cores, for scale) | 0.041 | exact F1 0.852 over the 11 shared types | 0.830 exact | 561 | spaCy NER + pattern recognizers |
+| Presidio 2.2.366, defaults + the four AU recognizers (whole corpus, 4 cores, for scale) | 0.040 | exact F1 0.852 over the 11 shared types | 0.830 exact | 561 | spaCy NER + pattern recognizers |
 
 Read the table this way. The resonance web is the fast tier by a wide margin and it flags every kind
 of span with one mechanism, names and identifiers alike (per-type recall is in the receipt). It is a

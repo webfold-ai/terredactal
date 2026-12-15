@@ -1,4 +1,10 @@
 #!/bin/bash
+#
+# Pins (added after the round, at the independent review's finding): the commit, the toolchain and the package
+# versions are those the round used - machine.txt, pip-freeze.txt and run.log record them - and every download is
+# checked against its publisher's digest (the Gutenberg text: the sha256 in run.log; the Fluent Bit package: the
+# trixie Packages entry of packages.fluentbit.io; the Vector tarball: the GitHub release asset digest; the Logstash
+# image: the Docker Hub tag digest). The round itself cloned the branch head, then at the commit below.
 # Item 542, round 7: the integration proofs only (Fluent Bit, Logstash, Vector) at the branch head, in one
 # container. Everything this prints also lands in $W/r7-int.out (copied into the artifact as run.log).
 # Needs: a Debian 13 container with network. Nothing outside /root, /opt and /tmp is written.
@@ -20,12 +26,12 @@ apt-get install -y -qq build-essential pkg-config git curl ca-certificates jq ut
 
 step "rustup"
 curl --proto =https --tlsv1.2 -sSf https://sh.rustup.rs -o /tmp/rustup.sh; echo "rustup-download-exit=$?"
-sh /tmp/rustup.sh -y --profile minimal > /tmp/rustup.log 2>&1; echo "rustup-exit=$?"
+sh /tmp/rustup.sh -y --default-toolchain 1.100.1 --profile minimal > /tmp/rustup.log 2>&1; echo "rustup-exit=$?"
 export PATH=$W/.cargo/bin:$PATH
 rustc --version; cargo --version
 
 step "clone and build pii-svc (no-default-features)"
-git clone -q --depth 1 --single-branch --branch yokoszn/sweep-542-readme-truth https://github.com/webfold-ai/terredactal $W/terredactal; echo "clone-exit=$?"
+git init -q $W/terredactal && git -C $W/terredactal fetch -q --depth 1 origin https://github.com/webfold-ai/terredactal c841d8fba7087eaaf38ab4b1080af5d77af9fc2b && git -C $W/terredactal checkout -q FETCH_HEAD; echo "checkout-exit=$?"
 S=$W/terredactal
 echo "terredactal_head=$(git -C $S rev-parse HEAD)"
 cd $S || exit 2
@@ -37,19 +43,21 @@ sha256sum $W/pii-svc-det 2>/dev/null
 
 step "Fluent Bit 5.2.1 (release .deb), Vector 0.63.0 (release tarball), Logstash 9.5.7 (Docker Hub image unpacked)"
 curl -sSL --max-time 300 -o /tmp/fluent-bit.deb https://packages.fluentbit.io/debian/trixie/pool/main/f/fluent-bit/fluent-bit_5.2.1_amd64.deb; echo "fluent-bit-download-exit=$? bytes=$(stat -c %s /tmp/fluent-bit.deb 2>/dev/null)"
+echo "e2ff136deeb2f73fc1330c525309d162d5a4903d3fde5da3b21cc417bda928b3  /tmp/fluent-bit.deb" | sha256sum -c - || echo "FLUENT-BIT-DIGEST-MISMATCH"
 apt-get install -y -qq /tmp/fluent-bit.deb > /tmp/apt-fb.log 2>&1; echo "apt-fluent-bit-exit=$?"; tail -5 /tmp/apt-fb.log
 FLUENT_BIT_BIN=$(command -v fluent-bit 2>/dev/null || ls /opt/fluent-bit/bin/fluent-bit 2>/dev/null | head -1); echo "fluent_bit_bin=$FLUENT_BIT_BIN"
 [ -n "$FLUENT_BIT_BIN" ] && echo "fluent-bit: $("$FLUENT_BIT_BIN" --version 2>&1 | head -1)"
 mkdir -p $W/vector
 curl -sSL --max-time 600 -o /tmp/vector.tar.gz https://github.com/vectordotdev/vector/releases/download/v0.63.0/vector-0.63.0-x86_64-unknown-linux-musl.tar.gz; echo "vector-download-exit=$? bytes=$(stat -c %s /tmp/vector.tar.gz 2>/dev/null)"
+echo "f69d412daca83eb4bd7bf561c92202b2ddf29123a8766412866a3d3a9a11f2cf  /tmp/vector.tar.gz" | sha256sum -c - || echo "VECTOR-DIGEST-MISMATCH"
 tar -xzf /tmp/vector.tar.gz -C $W/vector --strip-components=1; echo "vector-untar-exit=$?"
 VECTOR_BIN=$(find $W/vector -type f -name vector 2>/dev/null | head -1); echo "vector_bin=$VECTOR_BIN"
 [ -n "$VECTOR_BIN" ] && echo "vector: $("$VECTOR_BIN" --version 2>&1 | head -1)"
 LOGSTASH_HOME=""
-skopeo copy docker://docker.io/library/logstash:9.5.7 oci:/opt/logstash-oci:9.5.7 > $W/skopeo.log 2>&1; echo "skopeo-exit=$?"; tail -3 $W/skopeo.log
+skopeo copy docker://docker.io/library/logstash@sha256:60be486d4cf722a63a5051694ac5e6c81a20f60eb9b7266e525cfbbba48cb0ba oci:/opt/logstash-oci:9.5.7 > $W/skopeo.log 2>&1; echo "skopeo-exit=$?"; tail -3 $W/skopeo.log
 umoci unpack --image /opt/logstash-oci:9.5.7 /opt/logstash-rootfs > $W/umoci.log 2>&1; echo "umoci-exit=$?"; tail -3 $W/umoci.log
 LOGSTASH_HOME=$(ls -d /opt/logstash-rootfs/rootfs/usr/share/logstash /opt/logstash-rootfs/usr/share/logstash 2>/dev/null | head -1)
-skopeo inspect docker://docker.io/library/logstash:9.5.7 > $OUT/integrations/logstash-image-inspect.json 2>/dev/null
+skopeo inspect docker://docker.io/library/logstash@sha256:60be486d4cf722a63a5051694ac5e6c81a20f60eb9b7266e525cfbbba48cb0ba > $OUT/integrations/logstash-image-inspect.json 2>/dev/null
 ENV_LS_JAVA=$(jq -r '.Env[]? | select(startswith("LS_JAVA_HOME="))' $OUT/integrations/logstash-image-inspect.json 2>/dev/null | cut -d= -f2)
 RROOT=$(dirname "$LOGSTASH_HOME" | sed 's#/usr/share/logstash##')
 [ -n "$ENV_LS_JAVA" ] && export LS_JAVA_HOME="$RROOT$ENV_LS_JAVA"

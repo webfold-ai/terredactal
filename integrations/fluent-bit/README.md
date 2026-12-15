@@ -1,7 +1,7 @@
 # Fluent Bit → pii-svc — redact `message` in flight, fail closed
 
 **Status: TESTED** (Fluent Bit 5.2.1, 2026-12-15, against `pii-svc` built from this repository at
-`84347dc5ee4b`; the proof script and its output are committed here and under
+`c841d8fba70`; the proof script and its output are committed here and under
 [`benchmarks/rerun/2026-12-15/integrations-r7/`](../../benchmarks/rerun/2026-12-15/integrations-r7/)). Every record's `message` goes through `POST /redact`; a record whose redaction did not come
 back as `pii-svc`'s `RedactResponse` is dropped, never shipped unredacted.
 

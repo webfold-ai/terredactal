@@ -45,7 +45,7 @@ presidio_h2h --corpus corpus/corpus.jsonl --arm ner --sweeps 0 --out terredactal
 integrations/fluent-bit/run-proof.sh; integrations/logstash/run-proof.sh; integrations/vector/run-proof-native.sh
 ```
 
-`rerun.sh` is the whole round in the order it ran; `run.log` is its console, with every exit line.
+`rerun.sh` is the whole round in the order it ran, pinned after the round (at the independent review's finding) to the commit, the toolchain, the package versions and the download digests the round used - `machine.txt`, `pip-freeze.txt` and `run.log` record them; the round itself cloned the branch head, then at `84347dc5ee4b`. The digest checks for the Fluent Bit package, the Vector tarball and the Logstash image come from their publishers' metadata of that day; the round recorded their sizes, which match. `run.log` is the console, with every exit line.
 
 ## Files
 
@@ -91,7 +91,7 @@ The 11 to 13 November 2026 tables (`../presidio-h2h/results/`) were measured on 
 
 ### The integration proofs (round 7, a second container)
 
-The three integration proofs ran in a second ephemeral container on 2026-12-15 at the same commit, from `r7-int.sh` (the same shape as this round: toolchain, clone, `pii-svc` built `--no-default-features`, Fluent Bit 5.2.1 from its release package, Vector 0.63.0 from its release tarball, Logstash 9.5.7 unpacked from its Docker Hub image). Its machine line is `integrations-r7/machine.txt`. The benchmark rows above are this round's and were not touched by that one.
+The three integration proofs ran in a second ephemeral container on 2026-12-15 at `c841d8fba70`, the branch head that round cloned (the same library, harness and service binary as this round - sha256 `cb48951f...` in both machine lines - plus that commit's two integration fixes), from `r7-int.sh` (the same shape as this round: toolchain, clone, `pii-svc` built `--no-default-features`, Fluent Bit 5.2.1 from its release package, Vector 0.63.0 from its release tarball, Logstash 9.5.7 unpacked from its Docker Hub image). Its machine line is `integrations-r7/machine.txt`. The benchmark rows above are this round's and were not touched by that one.
 
 #### Fluent Bit 5.2.1 - passed
 

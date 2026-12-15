@@ -205,7 +205,7 @@ What each step establishes:
 ## Proof at the head (native processes)
 
 [`./run-proof-native.sh`](run-proof-native.sh) is the same proof with Vector and `pii-svc` run as native processes against the
-service built from this repository (`84347dc5ee4b`, 2026-12-15); `vector.toml` runs as committed. Its output,
+service built from this repository (`c841d8fba70`, 2026-12-15); `vector.toml` runs as committed. Its output,
 as written to stdout (also under [`benchmarks/rerun/2026-12-15/integrations-r7/`](../../benchmarks/rerun/2026-12-15/integrations-r7/)):
 
 ```text

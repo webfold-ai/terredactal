@@ -160,7 +160,7 @@ Speed and memory, same corpus, same container:
 | Peak resident memory | **11 MB** | 801 MB | 156 MB |
 | Cold start to first result | **0.011 s** | 1.399 s | 0.720 s |
 
-1,499x the throughput, 73x the memory, 127x the cold start of Presidio's shipped configuration. The NER tier costs what its model costs: 7.6 documents a second in 1,187 MB against Presidio's spaCy arm at 112.2 in 779 MB and its transformers arm at 5.6 in 1,552 MB (300 documents, same session). The opt-in resonance web runs at 605.9 MB/s on one core against the deterministic tier's 63.4 MB/s on the same text, but with its bundled prose seed it is a coarse flag: on this corpus it finds 0.288 of the gold spans and only 0.046 of its spans lie mostly inside them, so it redacts 2.8 characters for every gold character ([`docs/RESONANCE.md`](docs/RESONANCE.md)).
+1,499x the throughput, 73x the memory, 127x the cold start of Presidio's shipped configuration. The NER tier costs what its model costs: 7.6 documents a second in 1,187 MB against Presidio's spaCy arm at 112.2 in 779 MB and its transformers arm at 5.6 in 1,552 MB (300 documents, same session). The opt-in resonance web runs at 605.9 MB/s on one core against the deterministic tier's 63.4 MB/s on the same text; with its bundled prose seed on this corpus it finds 0.288 of the gold spans, 0.046 of its spans lie mostly inside them, and it redacts 2.8 characters for every gold character ([`docs/RESONANCE.md`](docs/RESONANCE.md)).
 
 ## Limits
 

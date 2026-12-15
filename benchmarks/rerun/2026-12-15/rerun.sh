@@ -1,4 +1,10 @@
 #!/bin/bash
+#
+# Pins (added after the round, at the independent review's finding): the commit, the toolchain and the package
+# versions are those the round used - machine.txt, pip-freeze.txt and run.log record them - and every download is
+# checked against its publisher's digest (the Gutenberg text: the sha256 in run.log; the Fluent Bit package: the
+# trixie Packages entry of packages.fluentbit.io; the Vector tarball: the GitHub release asset digest; the Logstash
+# image: the Docker Hub tag digest). The round itself cloned the branch head, then at the commit below.
 # Item 542 rerun, round 6: terredactal against Microsoft Presidio at the branch head, the format and
 # lint checks, and the integration proofs, in one container. Everything this prints also lands in
 # $W/r6.out (copied into the artifact as run.log).
@@ -26,12 +32,12 @@ python3 --version
 
 step "rustup"
 curl --proto =https --tlsv1.2 -sSf https://sh.rustup.rs -o /tmp/rustup.sh; echo "rustup-download-exit=$?"
-sh /tmp/rustup.sh -y --profile minimal --component rustfmt,clippy > /tmp/rustup.log 2>&1; echo "rustup-exit=$?"
+sh /tmp/rustup.sh -y --default-toolchain 1.100.1 --profile minimal --component rustfmt,clippy > /tmp/rustup.log 2>&1; echo "rustup-exit=$?"
 export PATH=$W/.cargo/bin:$PATH
 rustc --version; cargo --version
 
 step "clone"
-git clone -q --depth 1 --single-branch --branch yokoszn/sweep-542-readme-truth https://github.com/webfold-ai/terredactal $W/terredactal; echo "clone-exit=$?"
+git init -q $W/terredactal && git -C $W/terredactal fetch -q --depth 1 origin https://github.com/webfold-ai/terredactal 84347dc5ee4b36ed5c17ab2be9fceb6f1e5851b2 && git -C $W/terredactal checkout -q FETCH_HEAD; echo "checkout-exit=$?"
 S=$W/terredactal
 echo "terredactal_head=$(git -C $S rev-parse HEAD)"
 cd $S || exit 2
@@ -42,8 +48,8 @@ step "python venv, presidio, spacy model"
 python3 -m venv $W/venv; echo "venv-exit=$?"
 PY=$W/venv/bin/python
 $PY -m pip install -q --upgrade pip > /tmp/pip0.log 2>&1; echo "pip-upgrade-exit=$?"
-$PY -m pip install -q presidio-analyzer==2.2.366 presidio-anonymizer==2.2.366 tldextract==5.4.0 "spacy>=3.8,<3.9" > /tmp/pip1.log 2>&1; echo "pip-presidio-exit=$?"; tail -3 /tmp/pip1.log
-$PY -m pip install -q https://github.com/explosion/spacy-models/releases/download/en_core_web_lg-3.8.0/en_core_web_lg-3.8.0-py3-none-any.whl > /tmp/pip2.log 2>&1; echo "pip-spacy-model-exit=$?"; tail -3 /tmp/pip2.log
+$PY -m pip install -q presidio-analyzer==2.2.366 presidio-anonymizer==2.2.366 tldextract==5.4.0 spacy==3.8.21 > /tmp/pip1.log 2>&1; echo "pip-presidio-exit=$?"; tail -3 /tmp/pip1.log
+$PY -m pip install -q https://github.com/explosion/spacy-models/releases/download/en_core_web_lg-3.8.0/en_core_web_lg-3.8.0-py3-none-any.whl#sha256=293e9547a655b25499198ab15a525b05b9407a75f10255e405e8c3854329ab63 > /tmp/pip2.log 2>&1; echo "pip-spacy-model-exit=$?"; tail -3 /tmp/pip2.log
 $PY -m pip freeze > $OUT/pip-freeze-stage1.txt
 grep -iE '^(presidio|spacy|en-core-web|tldextract)' $OUT/pip-freeze-stage1.txt
 
@@ -120,6 +126,7 @@ if [ -x "$B" ]; then
 
   step "resonance tier with a public-domain novel as the prose corpus (PII_RESONANCE_PROSE), same corpus"
   curl -sSL --max-time 120 -o $W/pg1342.txt https://www.gutenberg.org/cache/epub/1342/pg1342.txt; echo "novel-download-exit=$? bytes=$(stat -c %s $W/pg1342.txt 2>/dev/null) sha256=$(sha256sum $W/pg1342.txt 2>/dev/null | cut -c1-64)"
+  echo "3f6bb9d6f78e0293b56acd4714dd68cb7d6d1d293402031ce9d5a216bcaf9d75  $W/pg1342.txt" | sha256sum -c - || echo "NOVEL-DIGEST-MISMATCH"
   PII_RESONANCE_PROSE=$W/pg1342.txt python3 $H/rss_run.py "$B" --corpus "$C" --arm resonance --sweeps 5 \
     --out "$F/terredactal_resonance_novel.findings.jsonl" > "$RAW/terredactal_resonance_novel.stats" 2> "$RAW/terredactal_resonance_novel.time"; echo "resonance-novel-exit=$?"
   PII_RESONANCE_PROSE=$W/pg1342.txt python3 $H/rss_run.py "$B" --corpus "$C" --arm resonance --sweeps 1 > /dev/null 2> "$RAW/rss_terredactal_resonance_novel.err"
@@ -192,7 +199,7 @@ grep -E '^\s+--> ' $W/clippy-main-full.log | sed 's/^[ *]*//' | sort > $W/clippy
 echo "branch locations: $(wc -l < $W/clippy-branch-loc.txt); main locations: $(wc -l < $W/clippy-main-loc.txt)"
 if diff -q $W/clippy-branch-loc.txt $W/clippy-main-loc.txt > /dev/null; then echo "clippy locations identical on the branch and on main"; else echo "clippy locations DIFFER between the branch and main:"; diff $W/clippy-branch-loc.txt $W/clippy-main-loc.txt | head -20; fi
 grep -vE '^\s+(Compiling|Checking|Downloading|Downloaded)' $W/clippy-main-full.log | tail -200 > $OUT/clippy-main.log
-git checkout -q yokoszn/sweep-542-readme-truth; echo "back-on-branch=$(git rev-parse HEAD)"
+git checkout -q 84347dc5ee4b36ed5c17ab2be9fceb6f1e5851b2; echo "back-on-branch=$(git rev-parse HEAD)"
 git status --short | head -5
 
 step "NER tier: build with the ner feature, model download"
@@ -275,8 +282,8 @@ else
 fi
 
 step "Presidio transformers arm on the same subset (torch CPU, transformers 4.x, model cached offline)"
-$PY -m pip install -q torch --index-url https://download.pytorch.org/whl/cpu > /tmp/pip3.log 2>&1; echo "pip-torch-exit=$?"; tail -3 /tmp/pip3.log
-$PY -m pip install -q "transformers<5" > /tmp/pip4.log 2>&1; echo "pip-transformers-exit=$?"; tail -3 /tmp/pip4.log
+$PY -m pip install -q torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu > /tmp/pip3.log 2>&1; echo "pip-torch-exit=$?"; tail -3 /tmp/pip3.log
+$PY -m pip install -q transformers==4.57.6 huggingface_hub==0.36.2 > /tmp/pip4.log 2>&1; echo "pip-transformers-exit=$?"; tail -3 /tmp/pip4.log
 $PY -m pip freeze > $OUT/pip-freeze.txt
 grep -iE '^(presidio|spacy|en-core-web|tldextract|torch|transformers|huggingface)' $OUT/pip-freeze.txt
 if [ -f "$SUB" ]; then
@@ -308,11 +315,13 @@ step "integrations: Fluent Bit 5.2.1 (release .deb), Logstash 9.5.7 (release tar
 mkdir -p $OUT/integrations
 apt-get install -y -qq skopeo umoci > /tmp/apt2.log 2>&1; echo "apt-skopeo-umoci-exit=$?"
 curl -sSL --max-time 300 -o /tmp/fluent-bit.deb https://packages.fluentbit.io/debian/trixie/pool/main/f/fluent-bit/fluent-bit_5.2.1_amd64.deb; echo "fluent-bit-download-exit=$? bytes=$(stat -c %s /tmp/fluent-bit.deb 2>/dev/null)"
+echo "e2ff136deeb2f73fc1330c525309d162d5a4903d3fde5da3b21cc417bda928b3  /tmp/fluent-bit.deb" | sha256sum -c - || echo "FLUENT-BIT-DIGEST-MISMATCH"
 apt-get install -y -qq /tmp/fluent-bit.deb > /tmp/apt-fb.log 2>&1; echo "apt-fluent-bit-exit=$?"; tail -5 /tmp/apt-fb.log
 FLUENT_BIT_BIN=$(command -v fluent-bit 2>/dev/null || ls /opt/fluent-bit/bin/fluent-bit 2>/dev/null | head -1); echo "fluent_bit_bin=$FLUENT_BIT_BIN"
 [ -n "$FLUENT_BIT_BIN" ] && echo "fluent-bit: $("$FLUENT_BIT_BIN" --version 2>&1 | head -1)"
 mkdir -p $W/vector
 curl -sSL --max-time 600 -o /tmp/vector.tar.gz https://github.com/vectordotdev/vector/releases/download/v0.63.0/vector-0.63.0-x86_64-unknown-linux-musl.tar.gz; echo "vector-download-exit=$? bytes=$(stat -c %s /tmp/vector.tar.gz 2>/dev/null)"
+echo "f69d412daca83eb4bd7bf561c92202b2ddf29123a8766412866a3d3a9a11f2cf  /tmp/vector.tar.gz" | sha256sum -c - || echo "VECTOR-DIGEST-MISMATCH"
 tar -xzf /tmp/vector.tar.gz -C $W/vector --strip-components=1; echo "vector-untar-exit=$?"
 ls $W/vector $W/vector/bin 2>/dev/null | head -12
 VECTOR_BIN=$(find $W/vector -type f -name vector 2>/dev/null | head -1); echo "vector_bin=$VECTOR_BIN"
@@ -326,10 +335,10 @@ if curl -sfIL --max-time 20 "$LS_URL" > /dev/null 2>&1; then
   echo "logstash_source=release tarball"
 else
   echo "logstash tarball not reachable from this network; unpacking docker.io/library/logstash:9.5.7"
-  skopeo copy docker://docker.io/library/logstash:9.5.7 oci:/opt/logstash-oci:9.5.7 > $W/skopeo.log 2>&1; echo "skopeo-exit=$?"; tail -3 $W/skopeo.log
+  skopeo copy docker://docker.io/library/logstash@sha256:60be486d4cf722a63a5051694ac5e6c81a20f60eb9b7266e525cfbbba48cb0ba oci:/opt/logstash-oci:9.5.7 > $W/skopeo.log 2>&1; echo "skopeo-exit=$?"; tail -3 $W/skopeo.log
   umoci unpack --image /opt/logstash-oci:9.5.7 /opt/logstash-rootfs > $W/umoci.log 2>&1; echo "umoci-exit=$?"; tail -3 $W/umoci.log
   LOGSTASH_HOME=$(ls -d /opt/logstash-rootfs/rootfs/usr/share/logstash /opt/logstash-rootfs/usr/share/logstash 2>/dev/null | head -1)
-  skopeo inspect docker://docker.io/library/logstash:9.5.7 > $OUT/integrations/logstash-image-inspect.json 2>/dev/null
+  skopeo inspect docker://docker.io/library/logstash@sha256:60be486d4cf722a63a5051694ac5e6c81a20f60eb9b7266e525cfbbba48cb0ba > $OUT/integrations/logstash-image-inspect.json 2>/dev/null
   ENV_LS_JAVA=$(jq -r '.Env[]? | select(startswith("LS_JAVA_HOME="))' $OUT/integrations/logstash-image-inspect.json 2>/dev/null | cut -d= -f2)
   RROOT=$(dirname "$LOGSTASH_HOME" | sed 's#/usr/share/logstash##')
   [ -n "$ENV_LS_JAVA" ] && export LS_JAVA_HOME="$RROOT$ENV_LS_JAVA"

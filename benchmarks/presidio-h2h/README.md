@@ -43,7 +43,7 @@ Rerun of 2026-12-15 ([`../rerun/2026-12-15/machine.txt`](../rerun/2026-12-15/mac
 | rustc / cargo | 1.100.1 / 1.100.1 |
 | terredactal | `84347dc5ee4b`; `pii-svc` example `presidio_h2h`, `--no-default-features` for `det` and `resonance`, the `ner` feature for `ner`, both `--release --locked` |
 | CPU | 12th Gen Intel(R) Core(TM) i7-12700KF, 4 vCPUs (host cpuset 0,7,11,16) in an ephemeral unprivileged LXC container, 6,144 MB |
-| Load | nothing else ran in the container; the host's 1-minute load average was 1.6 to 2.2 during the runs |
+| Load | nothing else ran in the container (cpulimit 4); the host's 1-minute load average, read by every run before its timed sweeps (`loadavg_before` in the 16 `raw/*.stats` files), ranged from 1.44 to 3.26 |
 
 The 11 to 13 November runs used Python 3.13.18, presidio 2.2.366, spaCy 3.8.18 / 3.8.0, rustc 1.97.0, on a shared virtual machine
 ("Intel(R) Xeon(R) Processor @ 2.30GHz", 4 cores, other builds running during the session).
@@ -116,7 +116,7 @@ Raw output: [`../rerun/2026-12-15/results.md`](../rerun/2026-12-15/results.md), 
 | vs presidio-patterns | presidio-patterns | 11 | 0.809 | 0.907 | 0.855 | 0.876 | 0.981 | 0.925 | 6,686 | 783 |
 | vs presidio-patterns | terredactal-det | 11 | 0.995 | 1.000 | 0.997 | 0.995 | 1.000 | 0.997 | 6,686 | 35 |
 
-Scored types: default pair = CREDIT_CARD, EMAIL, IBAN, IP_ADDRESS, PHONE, URL, US_SSN; AU and patterns pairs add F.
+Scored types: default pair = CREDIT_CARD, EMAIL, IBAN, IP_ADDRESS, PHONE, URL, US_SSN; the AU and patterns pairs add AU_ABN, AU_ACN, AU_MEDICARE, AU_TFN.
 
 **Supported by one tool only** (not counted against the other):
 - Presidio only in these tables: PERSON (2,773 gold), LOCATION (939 gold); exact F1 0.788 and 0.754 for presidio-au. terredactal's NER tier is compared on them below.
@@ -231,7 +231,7 @@ The NER configuration was frozen before this set was scored. Re-run 2026-12-15 a
 | PERSON | 192 | 0.973 / 0.948 / 0.960 | 0.855 / 0.859 / 0.857 | 0.830 / 0.812 / 0.821 |
 | LOCATION | 211 | 0.972 / 0.976 / 0.974 | 0.946 / 0.829 / 0.884 | 0.878 / 0.782 / 0.827 |
 
-Relaxed PERSON F1: 0.960 is the exact figure; the relaxed ones are in the reports (the transformers model finds the names but its spans are off more often).
+Relaxed PERSON F1 (the reports' relaxed column): 0.976 terredactal, 0.914 spaCy, 0.942 transformers (the transformers model finds the names but its spans are off more often).
 The set is short sentences in the style of a person writing test cases, by the author of the tool being tested. It is a
 check on short prose, not a sample of real documents.
 
