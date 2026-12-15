@@ -94,7 +94,10 @@ mod tests {
 
     #[test]
     fn clean_text_has_no_findings() {
-        assert_eq!(types("what's the weather like today?"), Vec::<String>::new());
+        assert_eq!(
+            types("what's the weather like today?"),
+            Vec::<String>::new()
+        );
     }
 
     #[test]
