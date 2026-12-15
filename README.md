@@ -2,7 +2,7 @@
 
 ![pii-svc social preview](assets/social-card.png)
 
-> **Preview build.** Research code, not published to crates.io (`publish = false`), no stability, compatibility or support guarantee, results not peer reviewed.
+> **Preview build.** Research code, no stability, compatibility or support guarantee, results not peer reviewed. The workspace crates are not on crates.io: they publish to the Webfold private Cargo registry (freighter).
 
 [![tests](https://github.com/webfold-ai/terredactal/actions/workflows/tests.yml/badge.svg)](https://github.com/webfold-ai/terredactal/actions/workflows/tests.yml)
 [![codeql](https://github.com/webfold-ai/terredactal/actions/workflows/codeql.yml/badge.svg)](https://github.com/webfold-ai/terredactal/actions/workflows/codeql.yml)
@@ -213,6 +213,10 @@ identify and pin the image by its digest:
 ```bash
 docker inspect --format '{{index .RepoDigests 0}}' docker.io/webfold/terredactal:v0.1.1
 ```
+
+### Crates
+
+The Rust crates (`pii-core`, `pii-client`, `sentryfold`) are published to the Webfold private Cargo registry, `freighter`, and not to crates.io: each manifest's `publish` list names that registry, which a consumer configures by that name in its own Cargo config. `pii-svc` and `corpusforge` are binaries and stay `publish = false`; they ship as the Docker image above.
 
 ### Kubernetes (Helm)
 

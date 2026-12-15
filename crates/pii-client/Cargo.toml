@@ -3,7 +3,8 @@ name = "pii-client"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-publish = false
+# Published to the Webfold private registry (freighter), never to crates.io.
+publish = ["freighter"]
 authors.workspace = true
 rust-version.workspace = true
 repository.workspace = true
