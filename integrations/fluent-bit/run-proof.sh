@@ -165,7 +165,7 @@ stop_pii
 
 echo
 echo "== diff against expected.out"
-normalize < "$PROOF_DIR/1-happy/out.jsonl" > "$PROOF_DIR/actual.out"
+if [ -f "$PROOF_DIR/1-happy/out.jsonl" ]; then normalize < "$PROOF_DIR/1-happy/out.jsonl" > "$PROOF_DIR/actual.out"; else : > "$PROOF_DIR/actual.out"; fi
 if diff -u expected.out "$PROOF_DIR/actual.out" > "$PROOF_DIR/diff.txt"; then
   echo "identical: $(lines "$PROOF_DIR/actual.out") lines match expected.out"
 else

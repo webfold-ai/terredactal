@@ -6,11 +6,13 @@
 
 Every prediction counts for every gold type: a gold span is found when a prediction covers at least
 half of it (relaxed, as in score.py: greedy one-to-one on the overlap ratio), and a prediction is
-right when it overlaps a gold span of any type by at least one code point. Hard negatives are the
-corpus's lookalike spans (score.py's definition): a prediction overlapping one is a false positive
-on that negative. Precision here therefore has the same denominator as the number of spans the
-service would redact. Offsets in the findings are UTF-8 bytes and are converted here, as score.py
-does for terredactal output.
+right when at least half of its own characters lie inside gold spans of any type (a prediction that
+merely touches a gold span is counted separately, as the overlap precision: one span covering a whole
+paragraph touches every gold span in it). Hard negatives are the corpus's lookalike spans (score.py's
+definition): a prediction overlapping one is a false positive on that negative. Offsets in the findings are UTF-8 bytes and are converted here, as score.py
+does for terredactal output. The resonance web works on bytes and a span can end inside a multi-byte
+character (the merge drops such a span from the redacted text); here its start is rounded down and its
+end up to the character boundary, and the number of snapped spans is reported.
 """
 
 import argparse
@@ -18,6 +20,30 @@ import json
 from collections import Counter, defaultdict
 
 import score
+
+
+def load_terredactal_snapped(path, texts):
+    """score.load_terredactal, with byte offsets that fall inside a character rounded outward
+    (the start down, the end up). Returns the predictions and the number of snapped spans."""
+    out, snapped = {}, 0
+    for d in score.load_jsonl(path):
+        text = texts[d["id"]]
+        boundaries = set(score.cp_map(text))  # byte offsets that start a character, plus len(bytes)
+        byte_cp = score.cp_map(text)
+        n_bytes = len(text.encode("utf-8"))
+        preds = []
+        for f in d["findings"]:
+            s_, e_ = f["start"], f["end"]
+            s2, e2 = s_, e_
+            while s2 > 0 and s2 not in boundaries:
+                s2 -= 1
+            while e2 < n_bytes and e2 not in boundaries:
+                e2 += 1
+            if (s2, e2) != (s_, e_):
+                snapped += 1
+            preds.append((score.common(f["type"]), byte_cp[s2], byte_cp[e2]))
+        out[d["id"]] = preds
+    return out, snapped
 
 
 def match(gold_spans, pred_spans):
@@ -51,10 +77,10 @@ def main():
 
     gold, neg = score.load_gold(args.gold)
     texts = score.load_texts(args.corpus)
-    preds = score.load_terredactal(args.findings, texts)
+    preds, snapped = load_terredactal_snapped(args.findings, texts)
     score.check_inventory(args.label, preds, ["SECRET"])
 
-    n_gold = n_pred = n_gold_found = n_pred_right = 0
+    n_gold = n_pred = n_gold_found = n_pred_right = n_pred_touch = 0
     per_type = defaultdict(lambda: [0, 0])  # type -> [found, gold]
     neg_fp = 0
     neg_fp_by_cat = Counter()
@@ -74,8 +100,14 @@ def main():
         for t in types:
             per_type[t][1] += 1
         spans_neg = neg.get(doc_id, [])
+        inside = bytearray(len(texts[doc_id]) + 1)
+        for gs, ge in gspans:
+            for k in range(gs, ge):
+                inside[k] = 1
         for ps, pe in pspans:
             if any(min(pe, ge) - max(ps, gs) > 0 for gs, ge in gspans):
+                n_pred_touch += 1
+            if sum(inside[ps:pe]) * 2 >= (pe - ps):
                 n_pred_right += 1
             hit = [c for c, ns, ne in spans_neg if min(pe, ne) - max(ps, ns) > 0]
             if hit:
@@ -84,6 +116,7 @@ def main():
 
     recall = n_gold_found / n_gold if n_gold else 0.0
     precision = n_pred_right / n_pred if n_pred else 0.0
+    touch = n_pred_touch / n_pred if n_pred else 0.0
     f1 = 2 * precision * recall / (precision + recall) if precision + recall else 0.0
     emitted = sorted(score.native_types(preds))
     out = {
@@ -93,25 +126,30 @@ def main():
         "gold_spans": n_gold,
         "predictions": n_pred,
         "gold_found_relaxed": n_gold_found,
-        "predictions_overlapping_gold": n_pred_right,
+        "predictions_half_inside_gold": n_pred_right,
+        "predictions_overlapping_gold": n_pred_touch,
         "recall": recall,
         "precision": precision,
+        "overlap_precision": touch,
         "f1": f1,
         "hard_negative_fp": neg_fp,
         "hard_negative_fp_by_category": dict(sorted(neg_fp_by_cat.items())),
         "redacted_chars": n_pred_chars,
         "gold_chars": n_gold_chars,
+        "snapped_spans": snapped,
         "per_type": {t: {"found": v[0], "gold": v[1], "recall": v[0] / v[1] if v[1] else 0.0}
                      for t, v in sorted(per_type.items())},
     }
     lines = [
         f"# {args.label}: type-agnostic scores ({len(gold)} documents)",
         "",
-        "A gold span is found when a prediction covers at least half of it; a prediction is right when it overlaps a gold span of any type.",
+        "A gold span is found when a prediction covers at least half of it. A prediction is right when at least half of its characters lie inside gold spans (precision); the overlap column counts every prediction that touches a gold span.",
         "",
-        "| predictions | gold spans | gold found (recall) | predictions overlapping gold (precision) | F1 | hard-negative FP | redacted chars / gold chars |",
-        "|---|---|---|---|---|---|---|",
-        f"| {n_pred:,} | {n_gold:,} | {n_gold_found:,} ({recall:.3f}) | {n_pred_right:,} ({precision:.3f}) | {f1:.3f} | {neg_fp:,} | {n_pred_chars:,} / {n_gold_chars:,} |",
+        f"Spans whose byte offsets fell inside a multi-byte character, rounded outward for scoring: {snapped} of {n_pred:,}.",
+        "",
+        "| predictions | gold spans | gold found (recall) | predictions half inside gold (precision) | predictions touching gold (overlap precision) | F1 | hard-negative FP | redacted chars / gold chars |",
+        "|---|---|---|---|---|---|---|---|",
+        f"| {n_pred:,} | {n_gold:,} | {n_gold_found:,} ({recall:.3f}) | {n_pred_right:,} ({precision:.3f}) | {n_pred_touch:,} ({touch:.3f}) | {f1:.3f} | {neg_fp:,} | {n_pred_chars:,} / {n_gold_chars:,} |",
         "",
         "Hard-negative false positives by category: "
         + (", ".join(f"{k} {v}" for k, v in sorted(neg_fp_by_cat.items())) or "none"),

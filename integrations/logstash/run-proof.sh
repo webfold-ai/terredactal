@@ -19,7 +19,7 @@
 #   PII_SVC_BIN       default ./target/release/pii-svc
 #   PROOF_DIR         default ./.proof (must not exist)
 #   PII_SVC_PORT      default 7780 (loopback only)
-#   LS_JAVA_OPTS      optional; the proof sets -Xmx512m unless it is already set
+#   LS_JAVA_OPTS      optional; the proof sets -Xms256m -Xmx512m unless it is already set
 
 set -eu
 
@@ -48,7 +48,8 @@ if [ -e "$PROOF_DIR" ]; then echo "PROOF_DIR exists: $PROOF_DIR (remove it first
 case "$PROOF_DIR" in /*) ;; *) PROOF_DIR="$PWD/$PROOF_DIR" ;; esac
 mkdir -p "$PROOF_DIR"
 PROOF_DIR="$(cd "$PROOF_DIR" && pwd)"
-export LS_JAVA_OPTS="${LS_JAVA_OPTS:--Xmx512m}"
+# Logstash's jvm.options sets -Xms1g; a smaller -Xmx alone makes the initial heap exceed the maximum.
+export LS_JAVA_OPTS="${LS_JAVA_OPTS:--Xms256m -Xmx512m}"
 
 PII_PID=""
 LS_PID=""
@@ -76,7 +77,7 @@ wait_lines() { # wait_lines <file> <minimum lines> <timeout ms>
   _end=$(( $(now) + $3 ))
   while [ "$(now)" -lt "$_end" ]; do
     if [ "$(lines "$1")" -ge "$2" ]; then return 0; fi
-    if ! running "$LS_PID"; then echo "Logstash exited early; its log (tail):" >&2; tail -40 "$PROOF_DIR/logstash.log" >&2; return 1; fi
+    if ! running "$LS_PID"; then echo "Logstash exited early; its log (tail):" >&2; tail -40 "$1/logstash.log" >&2; return 1; fi
     sleep 0.5
   done
   return 1
@@ -192,7 +193,7 @@ stop_pii
 
 echo
 echo "== diff against expected.out"
-normalize < "$PROOF_DIR/1-happy/out.jsonl" > "$PROOF_DIR/actual.out"
+if [ -f "$PROOF_DIR/1-happy/out.jsonl" ]; then normalize < "$PROOF_DIR/1-happy/out.jsonl" > "$PROOF_DIR/actual.out"; else : > "$PROOF_DIR/actual.out"; fi
 if diff -u expected.out "$PROOF_DIR/actual.out" > "$PROOF_DIR/diff.txt"; then
   echo "identical: $(lines "$PROOF_DIR/actual.out") lines match expected.out"
 else

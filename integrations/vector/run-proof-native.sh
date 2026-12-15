@@ -3,7 +3,7 @@
 # with Vector and pii-svc run as native processes (run-proof.sh is the same proof in containers).
 #
 #   1. happy path   pii-svc (bearer token) + Vector; fixture.log in; sink output diffed against
-#                   expected.out. `timestamp` and `host` are replaced with placeholders first:
+#                   expected.out. `timestamp`, `host` and `file` are replaced with placeholders first:
 #                   they differ per run. Everything else is byte-for-byte what the sink wrote.
 #   2. fail closed  pii-svc stopped while Vector keeps running; one more line is appended. It
 #                   must reach neither the sink nor stdout, only the dead-letter file.
@@ -63,7 +63,8 @@ absent() { ! grep -q -- "$@"; } # exits 0 when the pattern is not in the file
 notfile() { [ ! -e "$1" ]; }
 running() { kill -0 "$1" 2>/dev/null; }
 hex() { od -An -N16 -tx1 /dev/urandom | tr -d ' \n'; }
-normalize() { jq -c '.timestamp = "<timestamp>" | .host = "<host>"'; }
+# `file` is a placeholder too: natively it is the run directory's path, where run-proof.sh mounts /vector/in.
+normalize() { jq -c '.timestamp = "<timestamp>" | .host = "<host>" | .file = "<file>"'; }
 avail_mb() { awk '/MemAvailable:/{print int($2/1024)}' /proc/meminfo; }
 
 wait_lines() { # wait_lines <run dir> <out.jsonl|data/dead-letter.log|data/received.log> <minimum lines> <timeout ms>
@@ -253,7 +254,7 @@ stop_pii
 
 echo
 echo "== diff against expected.out"
-normalize < "$PROOF_DIR/1-happy/out.jsonl" > "$PROOF_DIR/actual.out"
+if [ -f "$PROOF_DIR/1-happy/out.jsonl" ]; then normalize < "$PROOF_DIR/1-happy/out.jsonl" > "$PROOF_DIR/actual.out"; else : > "$PROOF_DIR/actual.out"; fi
 if diff -u expected.out "$PROOF_DIR/actual.out" > "$PROOF_DIR/diff.txt"; then
   echo "identical: $(wc -l < "$PROOF_DIR/actual.out" | tr -d ' ') lines match expected.out"
 else
