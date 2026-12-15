@@ -170,21 +170,21 @@ mod inner {
             let blob = match std::env::var("PII_SONG_MODEL") {
                 Ok(v) => v,
                 Err(e) => {
-                    eprintln!("[NER] PII_SONG_MODEL missing: {e}");
+                    tracing::warn!("[NER] PII_SONG_MODEL missing: {e}");
                     return None;
                 }
             };
             let layout = match std::env::var("PII_SONG_LAYOUT") {
                 Ok(v) => v,
                 Err(e) => {
-                    eprintln!("[NER] PII_SONG_LAYOUT missing: {e}");
+                    tracing::warn!("[NER] PII_SONG_LAYOUT missing: {e}");
                     return None;
                 }
             };
-            eprintln!("[NER] loading blob={blob:?} layout={layout:?}");
+            tracing::debug!("[NER] loading blob={blob:?} layout={layout:?}");
             let result = Self::load(&blob, &layout);
             if let Err(ref e) = result {
-                eprintln!("[NER] load failed: {e}");
+                tracing::warn!("[NER] load failed: {e}");
             }
             Some(result)
         }
@@ -193,17 +193,17 @@ mod inner {
             let blob = blob.into();
             let layout = layout.into();
             if !blob.exists() {
-                bail!("PII_SONG_MODEL path not found: {blob:?}");
+                bail!("PII_SONG_MODEL path not found: {}", blob.display());
             }
             if !layout.exists() {
-                bail!("PII_SONG_LAYOUT path not found: {layout:?}");
+                bail!("PII_SONG_LAYOUT path not found: {}", layout.display());
             }
 
             let tok_path = std::env::var("PII_SONG_TOKENIZER").context(
                 "PII_SONG_TOKENIZER must point to tokenizer.json when PII_NER_BACKEND=song",
             )?;
             let tokenizer = Tokenizer::from_file(&tok_path)
-                .map_err(|e| anyhow::anyhow!("load tokenizer from {tok_path:?}: {e}"))?;
+                .map_err(|e| anyhow::anyhow!("load tokenizer from {tok_path}: {e}"))?;
 
             let threads: c_int = std::env::var("PII_SONG_THREADS")
                 .ok()
@@ -213,7 +213,7 @@ mod inner {
             // Layout first line (from writeLayout): "H L NH NKV HD DFF VOC theta eps"
             // No "cfg" prefix — field indices: [0]=H [1]=L [2]=NH [3]=NKV [4]=HD [5]=DFF [6]=VOC
             let layout_text = std::fs::read_to_string(&layout)
-                .with_context(|| format!("read layout {layout:?}"))?;
+                .with_context(|| format!("read layout {}", layout.display()))?;
             let voc: c_int = layout_text
                 .split_ascii_whitespace()
                 .nth(6)
@@ -224,9 +224,9 @@ mod inner {
                 .context("layout path contains null byte")?;
             let c_blob = CString::new(blob.to_string_lossy().as_bytes())
                 .context("blob path contains null byte")?;
-            eprintln!("[song_init] layout={layout:?} blob={blob:?} threads={threads}");
+            tracing::debug!("[song_init] layout={layout:?} blob={blob:?} threads={threads}");
             unsafe { song_init(c_layout.as_ptr(), c_blob.as_ptr(), threads) };
-            eprintln!("[song_init] done");
+            tracing::debug!("[song_init] done");
 
             Ok(SongNerEngine {
                 vocab_size: voc,
@@ -235,38 +235,44 @@ mod inner {
         }
 
         pub fn scan(&self, text: &str) -> Result<Vec<Span>> {
+            // EOS token for SmolLM2-Instruct: <|im_end|> = token 2.
+            const EOS: c_int = 2;
+
             let prompt = build_ner_prompt(text);
             let enc = self
                 .tokenizer
                 .encode(prompt.as_str(), false) // false: BOS already in ChatML template
                 .map_err(|e| anyhow::anyhow!("tokenize: {e}"))?;
-            let ids: Vec<c_int> = enc.get_ids().iter().map(|&id| id as c_int).collect();
-            let n_prompt = ids.len() as c_int;
+            // Token ids are bounded by the vocabulary, which is a c_int; the
+            // fallback can never trigger and never wraps silently.
+            let ids: Vec<c_int> = enc
+                .get_ids()
+                .iter()
+                .map(|&id| c_int::try_from(id).unwrap_or(c_int::MAX))
+                .collect();
+            let n_prompt = c_int::try_from(ids.len()).unwrap_or(c_int::MAX);
 
             let generated_ids = unsafe {
                 // song_prime returns the first generated token (argmax after the last prime step).
-                eprintln!("[song_prime] n_prompt={n_prompt}");
+                tracing::debug!("[song_prime] n_prompt={n_prompt}");
                 let first_tok = song_prime(ids.as_ptr(), n_prompt);
-                eprintln!("[song_prime] → {first_tok}");
+                tracing::debug!("[song_prime] → {first_tok}");
                 let mut tok = first_tok;
-                let mut gen: Vec<u32> = vec![first_tok as u32];
-
-                // EOS token for SmolLM2-Instruct: <|im_end|> = token 2.
-                const EOS: c_int = 2;
+                let mut gen: Vec<u32> = vec![u32::try_from(first_tok).unwrap_or(0)];
                 if first_tok == EOS {
                     gen.clear();
                 } else {
                     for step_idx in 0..MAX_DECODE - 1 {
                         tok = song_decode_one(
                             tok,
-                            n_prompt + step_idx as c_int,
+                            n_prompt + c_int::try_from(step_idx).unwrap_or(c_int::MAX),
                             self.vocab_size,
                             std::ptr::null_mut(),
                         );
                         if tok == EOS {
                             break;
                         }
-                        gen.push(tok as u32);
+                        gen.push(u32::try_from(tok).unwrap_or(0));
                         // Check for JSON completion every 16 tokens.
                         if step_idx % 16 == 15 {
                             if let Ok(partial) = self.tokenizer.decode(&gen, true) {
@@ -285,8 +291,8 @@ mod inner {
                 .decode(&generated_ids, true)
                 .map_err(|e| anyhow::anyhow!("detokenize: {e}"))?;
             if std::env::var("PII_NER_DEBUG").is_ok() {
-                eprintln!("[NER DEBUG] input: {:?}", &text[..text.len().min(80)]);
-                eprintln!(
+                tracing::debug!("[NER DEBUG] input: {:?}", &text[..text.len().min(80)]);
+                tracing::debug!(
                     "[NER DEBUG] generated ({} tokens): {:?}",
                     generated_ids.len(),
                     &generated_text[..generated_text.len().min(200)]
