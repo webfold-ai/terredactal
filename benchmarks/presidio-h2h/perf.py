@@ -37,6 +37,7 @@ TOOLS = [
     ("Presidio, defaults + AU, whole corpus", "presidio_au", "presidio_au", False),
     ("Presidio, pattern recognizers only, whole corpus", "presidio_patterns", "presidio_patterns", False),
     ("terredactal, NER off (patterns only), whole corpus", "terredactal_det", "terredactal_det", False),
+    ("terredactal, resonance web only, whole corpus", "terredactal_resonance", "terredactal_resonance", True),
 ]
 
 
