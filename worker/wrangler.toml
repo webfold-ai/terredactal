@@ -5,11 +5,12 @@
 #
 #   POST /redact        -> the worker (pademelon contract)
 #   GET  /healthz        -> the worker ("ok")
-#   everything else      -> the static Dioxus web app (served by Cloudflare's
-#                           asset CDN; the worker forwards misses to it so that
-#                           client-side routes resolve to index.html)
+#   everything else      -> the static files staged in ./public (served by Cloudflare's
+#                           asset CDN; unmatched paths resolve to index.html, so a
+#                           client-side-routed app works)
 #
-# Build the static app into ./public first:  ./build-assets.sh   (see README.md)
+# Stage the static assets into ./public before a deploy (see README.md). CI validates the
+# bundle with a placeholder public/index.html.
 name = "pii-redactor"
 main = "build/worker/shim.mjs"
 compatibility_date = "2024-11-01"

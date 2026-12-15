@@ -71,7 +71,7 @@ with a reason:
 | `PII_SVC_URL` is not set | `PII_SVC_URL is not set` |
 | `pii-svc` cannot be reached | `pii-svc call failed: … Request failed after 3 retries …` |
 | the answer is not JSON | `pii-svc answer was not JSON: …` |
-| the answer is JSON without a string `redacted_text` and an array `findings` | `pii-svc answer is not a RedactResponse (redacted_text string + findings array)` |
+| the answer is JSON without a string `redacted_text` and an array `findings` | `pii-svc answer lacks the RedactResponse shape (redacted_text string + findings array)` |
 
 **`http_request` does not expose the HTTP status.** Measured: with the wrong token, Vector did
 not report `401`. `http_request` returned `pii-svc`'s `401` body (`unauthorized`) as text, and
@@ -224,10 +224,10 @@ on, other Vector versions.
 
 - **Only `.message` is redacted.** Any other field is shipped as it was. Structured logs with
   PII in several fields need a request per field, or a different design.
-- **One blocking request per event.** Vector's own documentation of `http_request`: *"performs
-  synchronous blocking operations and is not recommended for frequent or performance-critical
-  workflows due to potential network-related delays."* This proof ran nine events; it is not
-  a throughput measurement.
+- **One blocking request per event.** Vector's own documentation of `http_request` flags it as
+  performing synchronous, blocking operations that make it unsuitable for frequent or
+  performance-critical workflows (network-related delays). This proof ran nine events; it is no
+  throughput measurement.
 - **Little retry, no backpressure to the source.** `http_request` retried a refused connection
   three times inside the call, with no setting of its own. When `pii-svc` is down, events fail
   one by one and are dead-lettered. Keep `pii-svc` local to the shipper and restart it first.

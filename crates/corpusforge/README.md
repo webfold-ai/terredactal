@@ -24,19 +24,11 @@ line) or `PII_IDENTITY_TERMS` (see `pii-core::identity`).
 
 ## Build
 
-`pii-core` is a **path dependency** (`../pii-svc/crates/pii-core`); check out
-[`webfold-ai/terredactal`](https://github.com/webfold-ai/terredactal) beside this repo:
-
-```text
-<workspace>/
-  pii-svc/         # provides pii-core
-  corpusforge/     # this repo
-```
+`corpusforge` is a workspace member of [`webfold-ai/terredactal`](https://github.com/webfold-ai/terredactal)
+(`crates/corpusforge`) and depends on `pii-core` through the workspace, with `default-features = false`:
+the deterministic passes only, no ONNX runtime and no model download.
 
 ```sh
-cargo build --release
+cargo build --release -p corpusforge
 PII_IDENTITY_FILE=identity.tsv ./target/release/corpusforge scan ./some/dir
 ```
-
-(Until `pii-svc`'s identity/secret detection lands on `main`, build against its
-`feat/identity-denylist` branch.)

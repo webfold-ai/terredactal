@@ -47,7 +47,7 @@ In scope:
 Out of scope:
 
 - Findings against the **GLiNER-PII model itself** (model bias, training-data
-  coverage gaps that are documented in the README's "Caveats" section). Report
+  coverage gaps that are documented in the README's "Limits" section). Report
   these upstream to the model publisher; we'll happily link.
 - Lack of rate-limiting in the bundled service. `pii-svc` is intended to run
   behind a trusted ingress (reverse proxy, mesh, or in-cluster); the README and
@@ -69,4 +69,7 @@ We follow coordinated disclosure. Once a fix is available we'll:
 
 Thank you for helping keep `pii-svc` trustworthy.
 
-Note: this is a preview build; the response times above are targets for a best-effort process, not a commitment. There are no supported versions.
+## Supported versions
+
+The newest tagged release of this repository is the supported version; security fixes ship in
+the next tagged release and are listed in `CHANGELOG.md`.

@@ -1,0 +1,83 @@
+# Copy voice gate - refused patterns.
+#
+# One rule per line:  kind<TAB>value<TAB>label
+#   phrase          a literal, case-insensitive sentence fragment
+#   regex           a case-insensitive regular expression, any section
+#   regex_benefit   a case-insensitive regular expression, benefit/feature sections only
+#
+# The gate reports the longest match in a sentence, so a specific sentence
+# beats the generic fragment it contains. Edit this file, not the script.
+#
+# Seed set: real sentences from webfold.ai, 2026-12-11 (the webfold gate, verbatim), the framings
+# refused in superdocuments by Orca item 541, and the framings refused in terredactal by Orca item
+# 542 (the README's preview blockquote, the "unaudited" hedges, the benchmarks preamble, the
+# integrations' UNTESTED rows, the limits page, the security note, the resonance note's title).
+phrase	without mistaking a walkthrough for a live swarm controller	walkthrough-vs-live-controller
+phrase	without mistaking	without-mistaking
+phrase	narrower evidence than	narrower-evidence-than
+phrase	Enforced budgets are not claimed	enforced-budgets-not-claimed
+phrase	Reported staging checks	reported-staging-checks
+phrase	remains a private-beta evaluation	remains-private-beta-evaluation
+phrase	does not qualify	does-not-qualify
+phrase	is not a live audit-trail guarantee	not-audit-trail-guarantee
+phrase	not its entire identity	not-entire-identity
+phrase	not claimed	not-claimed
+phrase	not a guarantee	not-a-guarantee
+
+# Disclaimer-form families: the shape of the disease, not just the sentences.
+regex	^\s*It does not\b	disclaimer-form-it-does-not
+regex	\bare not claimed\b	disclaimer-form-are-not-claimed
+regex_benefit	\bis not a\b	negation-in-benefit
+
+# Framings refused by the owner order of 2026-12-14 (items 540, 541, 542): no research-build, preview,
+# unstable or not-production-ready framing; no pointing at evidence an outside reader cannot check.
+phrase	research build	research-build
+phrase	research code	research-code
+phrase	not production-ready	not-production-ready
+phrase	production-ready	production-ready-framing
+phrase	may change without notice	may-change-without-notice
+phrase	separate repository that is not public	private-evidence-repository
+phrase	is not public	not-public-evidence
+phrase	do not quote	do-not-quote
+phrase	cannot be checked from	cannot-be-checked-from-here
+phrase	treat them as	treat-as-reported
+phrase	treat it as	treat-as-reported
+phrase	treat the output as	treat-as-reported
+phrase	reported results, not as verified	reported-not-verified
+phrase	test suite was not run	test-suite-not-run
+phrase	was not run when	was-not-run-when
+phrase	was not run	was-not-run
+phrase	nothing was run	nothing-was-run
+phrase	nothing here has been executed	nothing-executed
+phrase	nothing here was run	nothing-was-run
+phrase	hardened toward	hardened-toward
+phrase	known gaps	known-gaps-list
+regex	\bunstable\b	unstable
+regex	\b(early|technology|limited|developer|private)[- ]preview\b	preview-framing
+regex	\bpreview (build|release|feature)\b	preview-framing
+regex	\bnot yet production\b	not-yet-production
+phrase	preview build	preview-build
+phrase	not peer reviewed	not-peer-reviewed
+phrase	no stability, compatibility or support guarantee	no-stability-guarantee
+phrase	no supported versions	no-supported-versions
+phrase	There are no supported versions	no-supported-versions
+phrase	best-effort process, not a commitment	best-effort-not-a-commitment
+phrase	makes no performance or accuracy claim	makes-no-claim
+regex	\bmakes no (performance|throughput|accuracy|speed) claim	makes-no-claim
+phrase	not in a claim register	not-in-claim-register
+phrase	must not be cited	must-not-be-cited
+phrase	say nothing about	say-nothing-about
+phrase	unaudited	unaudited
+phrase	untested	untested
+phrase	Not evidence	not-evidence
+phrase	not evidence	not-evidence
+phrase	not a claim	not-a-claim
+phrase	read with care	read-with-care
+phrase	with caution	with-caution
+phrase	first pass, not a guarantee	first-pass-not-a-guarantee
+phrase	owner to confirm	owner-to-confirm
+phrase	not committed benchmark	not-in-benchmark
+phrase	not in a committed benchmark	not-in-benchmark
+phrase	results have not been	results-not-peer-reviewed
+phrase	owner rules; until then	proposed-until-owner-rules
+phrase	PROPOSED	proposed-framing

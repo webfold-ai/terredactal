@@ -1,33 +1,30 @@
-# Fluent Bit → pii-svc — UNTESTED
+# Fluent Bit → pii-svc — redact `message` in flight, fail closed
 
-**Status: not run.** The option names below were read from Fluent Bit's documentation for the
-`http` output and the `lua` filter on 2026-12-10. Nothing here has been executed against
-`pii-svc`. Treat it as the order in which to verify, not as a working integration.
+**Status: TESTED** (Fluent Bit 5.2.1, 2026-12-15, against `pii-svc` built from this repository's
+`main` at the commit named under [Proof](#proof); the proof script and its output are committed
+here). Every record's `message` goes through `POST /redact`; a record whose redaction did not come
+back as `pii-svc`'s `RedactResponse` is dropped, never shipped unredacted.
 
-The contract being implemented is the same for every shipper (see [`../README.md`](../README.md)):
+The contract is the same for every shipper (see [`../README.md`](../README.md)):
 
 ```text
-POST $PII_SVC_URL/redact      body {"text": <the log message>}      one request per event
+POST $PII_SVC_URL/redact      body {"text": <the log message>}      one request per record
                               header Authorization: Bearer $PII_SVC_TOKEN   only when the token is set
-200 + {"redacted_text": ...}  -> replace the message with redacted_text, pass the event on
-anything else                 -> do not ship the event
+200 + {"redacted_text": ...}  -> replace the message with redacted_text, pass the record on
+anything else                 -> drop the record
 ```
 
-## The `http` output is not the redaction step
+## Why a filter, not the `http` output
 
-`[OUTPUT] Name http` speaks `pii-svc`'s wire: it POSTs JSON bodies, takes arbitrary `header`
-pairs, and retries. But an output *delivers* records to an endpoint and discards the response.
-Pointed at `/redact` it would send every raw record to `pii-svc`, which redacts it and returns
-the result nowhere, and Fluent Bit would count the delivery as done. `log_response_payload`
-(default `true`) copies that response into Fluent Bit's own log, which is not a place to put
-redacted text either.
+`[OUTPUT] Name http` speaks `pii-svc`'s wire: it POSTs JSON bodies, takes arbitrary `header` pairs,
+and retries. But an output *delivers* records to an endpoint and discards the response. Pointed at
+`/redact` it would send every raw record to `pii-svc`, which redacts it and returns the result
+nowhere, and Fluent Bit would count the delivery as done. `log_response_payload` (default `true`)
+copies that response into Fluent Bit's own log, which is the wrong place for redacted text. The
+`http` output is for the leg *after* redaction.
 
-A filter has to make the call, because only a filter can rewrite the record.
-
-## Leg 1: redact in flight
-
-Fluent Bit has no built-in filter that calls an HTTP service and uses the response. Its
-documented escape hatch is the `lua` filter. Its callback returns `code, timestamp, record`:
+Fluent Bit has no built-in filter that calls an HTTP service and uses the response. Its documented
+escape hatch is the `lua` filter, whose callback returns `code, timestamp, record`:
 
 | return code | effect |
 |---|---|
@@ -37,81 +34,65 @@ documented escape hatch is the `lua` filter. Its callback returns `code, timesta
 
 Two things follow for fail-closed. With `protected_mode on` (the default) a Lua error drops the
 record, which is the right direction. But `0` keeps the **original** record, so a callback that
-"fails soft" with `return 0, 0, record` ships unredacted text. Fail closed means: every failure
-path returns `-1`.
+"fails soft" with `return 0, 0, record` ships unredacted text. Fail closed means: every failure path
+returns `-1`. Fluent Bit's Lua has no HTTP client, so [`pii_redact.lua`](pii_redact.lua) runs `curl`
+once per record through `io.popen` (the request body and the `Authorization` header go through a
+temp file each, so the token never appears on a command line), checks the answer's shape, and
+returns `1` with the new `message`, or `-1` on anything else.
 
-The `lua` filter's documentation describes the standard Lua library and the record, and does
-not document an HTTP client. Calling `pii-svc` from Lua therefore means one of:
+## The configuration
 
-- shelling out from the callback (`io.popen` with `curl`: one process per record), or
-- putting something that *can* make the call in front of Fluent Bit, for example Vector with
-  [`../vector/vector.toml`](../vector/vector.toml), or
-- a WASM filter.
+[`fluent-bit.conf`](fluent-bit.conf): a `tail` input over JSON-lines files (`{"message": ...}` per
+line), the `lua` filter, and a `file` output in `plain` format (JSON lines). The paths and the
+service address come from the environment, which Fluent Bit expands in configuration values:
 
-None of the three is verified here.
+| variable | read by | meaning |
+|---|---|---|
+| `PII_SVC_URL` | the Lua script | required, e.g. `http://pii-svc:7780`; the script adds `/redact` |
+| `PII_SVC_TOKEN` | the Lua script | optional: sent as `Authorization: Bearer <token>` when set and non-empty |
+| `PII_SVC_FIXTURE_DIR` | the config | the directory the `tail` input reads (`*.jsonl`) |
+| `PII_SVC_RUN_DIR` | the config | where the tail position database and `out.jsonl` go |
+| `PII_SVC_DIR` | the config | the directory holding `pii_redact.lua` (this one) |
 
-```ini
-[FILTER]
-    Name              lua
-    Match             *
-    script            pii_redact.lua
-    call              redact
-    protected_mode    on
+Point `Path` at your logs and replace the `file` output with your shipper output. For an HTTP
+receiver, `[OUTPUT] Name http` takes the bearer token as a `header` line; it delivers redacted
+records, which is what it is for.
+
+## Proof
+
+Produced by [`./run-proof.sh`](run-proof.sh) on 2026-12-15, as written to stdout. The script
+starts `pii-svc` (built from this repository, `--no-default-features`, so no model download) with a
+token generated at run time, runs Fluent Bit natively with `fluent-bit.conf` unchanged, and feeds
+it `fixture.jsonl` with the key-shaped value assembled at run time. It needs `curl`, `jq`, the
+Fluent Bit binary (`FLUENT_BIT_BIN`) and the `pii-svc` binary (`PII_SVC_BIN`).
+
+```text
+<!-- PROOF-OUTPUT -->
 ```
 
-```lua
--- pii_redact.lua: shape only. The HTTP call is the part Fluent Bit does not provide.
-function redact(tag, ts, record)
-  local ok, redacted = pcall(call_pii_svc, record.MESSAGE)   -- to be written
-  if not ok or redacted == nil then
-    return -1, 0, nil            -- fail closed: 401, 400, 5xx, timeout, refused connection
-  end
-  record.MESSAGE = redacted
-  return 1, ts, record
-end
-```
+What each step establishes:
 
-## Leg 2: ship the redacted records onward with the `http` output
+1. **Happy path.** Nine records in, nine out. With every record reduced to `{"message": ...}` the
+   output is identical to [`expected.out`](expected.out). `PII_SVC_TOKEN` was set on the server,
+   so a `200` means the bearer header was sent.
+2. **Fail closed.** `pii-svc` stopped while Fluent Bit kept running; a record appended afterwards
+   did not appear in the output. Fluent Bit stayed up. (A dropped record leaves no trace in
+   Fluent Bit's log; the check is that the output is unchanged after a fixed wait.)
+3. **Wrong token.** A fresh Fluent Bit with a token the server answers with `401` produced an
+   empty output; Fluent Bit stayed up.
 
-After leg 1 the records are redacted; the `http` output is for delivering them to whatever
-comes next.
+Not measured: throughput, behaviour under load, a hung (rather than refused) `pii-svc`, NER on,
+other Fluent Bit versions.
 
-```ini
-[OUTPUT]
-    Name              http
-    Match             *
-    Host              logs.example.invalid
-    Port              443
-    URI               /v1/logs
-    Format            json_lines
-    Json_Date_Key     false
-    Http_Method       POST
-    header            Authorization Bearer ${DOWNSTREAM_TOKEN}
-    tls               on
-    tls.verify        on
-```
+## Limits
 
-Fields, as documented for the `http` output on 2026-12-10:
-
-- `Host` / `Port` (default `80`) / `URI`: the target.
-- `Http_Method`: `POST` (default), `PUT`, or `PATCH`.
-- `Format`: `json` (default), `json_stream`, `json_lines`, `msgpack`, `gelf`.
-- `Json_Date_Key`: name of the time key in the output record; `false` removes it.
-- `header`: one `Name Value` pair per line, repeatable.
-- `body_key` / `headers_key`: send one request **per record** using a record key as the raw
-  body (`headers_key` is required alongside it). Together with `Format json` +
-  `Json_Date_Key false` these are the two ways to make the output produce a `{"text": ...}`
-  body — which, per the first section, is the thing not to point at `/redact`.
-- `http.response_timeout`: default `60s`. `workers`: default `2`.
-- Retries are the generic output scheduler's (`Retry_Limit` and friends), not specific to this
-  output; read them before relying on a number.
-
-## Limits, stated before they are measured
-
-- The `lua` callback runs synchronously on the flush path, once per record. A slow `pii-svc`
-  slows the pipeline; it does not drop data by itself.
-- If leg 1 shells out to `curl`, that is a process per record. Not a throughput design.
-- Nothing here is TLS between Fluent Bit and `pii-svc`; `pii-svc` speaks plain HTTP, so keep it
-  on a private network or loopback.
-- The token would be read from the environment by the Lua script (`os.getenv`), which is
-  readable by anything that can read the Fluent Bit process's environment.
+- **One `curl` process per record.** The `lua` callback runs synchronously on the flush path; a
+  slow `pii-svc` slows the pipeline, and a process per record caps throughput. Point `pii-svc`
+  at the same host.
+- **Only `message` is redacted.** Any other field of the record ships as it was.
+- **Dropped records are gone.** Fluent Bit has no dead-letter sink for a record a filter returns
+  `-1` for. If the record must be kept for replay, write it from the Lua script before returning
+  `-1` (the pattern [`../logstash/pipeline.conf`](../logstash/pipeline.conf) uses).
+- **The token is an environment variable.** `os.getenv` reads it, so anything that can read the
+  Fluent Bit process's environment can read it.
+- **No TLS to `pii-svc`.** `pii-svc` speaks plain HTTP: keep it on a private network or loopback.

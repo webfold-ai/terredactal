@@ -43,10 +43,9 @@ Cloudflare Pages, root directory `docs`, production branch `main`:
 | Build output directory | `dist` |
 | Root directory | `docs` |
 
-The custom hostname is **PROPOSED**: `terredactal.docs.webfold.ai`. The
-Cloudflare Pages custom hostname is attached after the owner rules; until then
-the `*.pages.dev` URL is the live one. Every page's header links back to
-[webfold.ai](https://webfold.ai).
+The site's intended custom hostname is `terredactal.docs.webfold.ai` (the origin the checks
+read, `site.mjs`); it did not resolve on 2026-12-15, so the `*.pages.dev` URL of the Pages
+project is the live one. Every page's header links back to [webfold.ai](https://webfold.ai).
 
 ## Rendering check
 
