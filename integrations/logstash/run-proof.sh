@@ -78,7 +78,7 @@ wait_lines() { # wait_lines <file> <minimum lines> <timeout ms>
   _end=$(( $(now) + $3 ))
   while [ "$(now)" -lt "$_end" ]; do
     if [ "$(lines "$1")" -ge "$2" ]; then return 0; fi
-    if ! running "$LS_PID"; then echo "Logstash exited early; its log (tail):" >&2; tail -40 "$1/logstash.log" >&2; return 1; fi
+    if ! running "$LS_PID"; then echo "Logstash exited early; its log (tail):" >&2; tail -40 "$(dirname "$1")/logstash.log" >&2; return 1; fi
     sleep 0.5
   done
   return 1

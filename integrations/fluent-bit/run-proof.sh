@@ -91,7 +91,8 @@ stop_pii() {
 start_fb() { # start_fb <run dir> <fixture dir> <token>
   mkdir -p "$1"
   : > "$1/fluent-bit.log"
-  PII_SVC_FIXTURE_DIR="$2" PII_SVC_RUN_DIR="$1" PII_SVC_DIR="$SCRIPT_DIR" \
+  : > "$1/lua.log"
+  PII_SVC_FIXTURE_DIR="$2" PII_SVC_RUN_DIR="$1" PII_SVC_DIR="$SCRIPT_DIR" PII_REDACT_DEBUG="$1/lua.log" \
     PII_SVC_URL="http://127.0.0.1:$PORT" PII_SVC_TOKEN="$3" \
     "$FLUENT_BIT_BIN" -c "$SCRIPT_DIR/fluent-bit.conf" > "$1/fluent-bit.log" 2>&1 &
   FB_PID=$!
@@ -128,6 +129,8 @@ if wait_lines "$RUN/out.jsonl" "$N" 60000; then
 else
   echo "FAIL  fewer than $N events in the sink after 60s" >&2
   FAILURES=$((FAILURES + 1))
+  echo "the lua filter's decisions (lua.log), first lines:"; head -12 "$RUN/lua.log" 2>/dev/null
+  echo "Fluent Bit's own log (tail):"; tail -12 "$RUN/fluent-bit.log" 2>/dev/null
 fi
 
 echo

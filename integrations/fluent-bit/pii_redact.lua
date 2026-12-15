@@ -10,6 +10,28 @@
 -- and the Authorization header go through a temp file each, so the token never appears on a
 -- command line. Needs curl on PATH.
 
+-- Diagnostics: with PII_REDACT_DEBUG set to a writable path, every decision is appended there
+-- (one line each, no token, no message text). The proof reads it when a step fails.
+local DEBUG_PATH = os.getenv('PII_REDACT_DEBUG')
+local function log(line)
+  if not DEBUG_PATH then
+    return
+  end
+  local f = io.open(DEBUG_PATH, 'a')
+  if f then
+    f:write(os.date('!%Y-%m-%dT%H:%M:%SZ'), ' ', line, '\n')
+    f:close()
+  end
+end
+if DEBUG_PATH then
+  log(('load: io=%s io.popen=%s io.open=%s os.getenv=%s os.tmpname=%s os.date=%s'):format(
+    type(io), type(io and io.popen), type(io and io.open), type(os.getenv), type(os.tmpname), type(os.date)))
+  local probe = io.popen and io.popen("curl --version 2>&1 | head -1")
+  if probe then
+    log('load: curl: ' .. tostring(probe:read('*a')):gsub('%s+$', '') .. ' close=' .. tostring(probe:close()))
+  end
+end
+
 local function json_escape(s)
   return (s:gsub('[%c"\\]', function(c)
     local map = { ['"'] = '\\"', ['\\'] = '\\\\', ['\n'] = '\\n', ['\r'] = '\\r', ['\t'] = '\\t' }
@@ -94,8 +116,17 @@ local function parse_response(s)
   return value
 end
 
+local temp_counter = 0
+local function tempname()
+  if os.tmpname then
+    return os.tmpname()
+  end
+  temp_counter = temp_counter + 1
+  return '/tmp/pii_redact_' .. tostring(os.time()) .. '_' .. tostring(temp_counter)
+end
+
 local function write_temp(text)
-  local path = os.tmpname()
+  local path = tempname()
   local f = io.open(path, 'w')
   if not f then
     return nil
@@ -107,11 +138,21 @@ end
 
 function redact(tag, ts, record)
   local base = os.getenv('PII_SVC_URL')
-  if not base or base == '' or type(record['message']) ~= 'string' then
+  if not base or base == '' then
+    log('drop: PII_SVC_URL is not set')
+    return -1, 0, nil
+  end
+  if type(record) ~= 'table' or type(record['message']) ~= 'string' then
+    local keys = {}
+    if type(record) == 'table' then
+      for k, v in pairs(record) do keys[#keys + 1] = tostring(k) .. ':' .. type(v) end
+    end
+    log('drop: no string message (record is ' .. type(record) .. '; keys: ' .. table.concat(keys, ',') .. ')')
     return -1, 0, nil
   end
   local body = write_temp('{"text":' .. json_escape(record['message']) .. '}')
   if not body then
+    log('drop: could not write the request body to a temp file')
     return -1, 0, nil
   end
   local cmd = "curl -s -m 10 -X POST -H 'content-type: application/json' -d @" .. body
@@ -126,6 +167,12 @@ function redact(tag, ts, record)
     cmd = cmd .. ' -H @' .. header
   end
   cmd = cmd .. " '" .. base:gsub('/+$', '') .. "/redact'"
+  if not io.popen then
+    log('drop: io.popen is not available in this Lua runtime')
+    os.remove(body)
+    if header then os.remove(header) end
+    return -1, 0, nil
+  end
   local h = io.popen(cmd)
   local out, ok
   if h then
@@ -136,13 +183,20 @@ function redact(tag, ts, record)
   if header then
     os.remove(header)
   end
-  if not ok or not out then
+  if not h then
+    log('drop: io.popen returned nothing')
+    return -1, 0, nil
+  end
+  if not ok then
+    log('drop: curl did not exit cleanly; its output was ' .. #out .. ' bytes: ' .. tostring(out):sub(1, 120))
     return -1, 0, nil
   end
   local redacted = parse_response(out)
   if not redacted then
+    log('drop: the answer is not a RedactResponse; it was: ' .. tostring(out):sub(1, 120))
     return -1, 0, nil
   end
+  log('ok: message redacted')
   record['message'] = redacted
   return 1, ts, record
 end
