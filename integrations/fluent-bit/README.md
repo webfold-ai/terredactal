@@ -120,7 +120,7 @@ other Fluent Bit versions.
 - **Only `message` is redacted.** Any other field of the record ships as it was.
 - **Dropped records are gone.** Fluent Bit has no dead-letter sink for a record a filter returns
   `-1` for. If the record must be kept for replay, write it from the Lua script before returning
-  `-1` (the pattern [`../logstash/pipeline.conf`](../logstash/pipeline.conf) uses).
+  `-1`, to a file kept where the original log already lives.
 - **The token is an environment variable.** `os.getenv` reads it, so anything that can read the
   Fluent Bit process's environment can read it.
 - **No TLS to `pii-svc`.** `pii-svc` speaks plain HTTP: keep it on a private network or loopback.

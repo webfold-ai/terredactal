@@ -95,7 +95,7 @@ The three integration proofs ran in a second ephemeral container on 2026-12-15 a
 
 #### Fluent Bit 5.2.1 - passed
 
-Exit code 0. Transcript: `integrations-r7/fluent-bit-proof.txt`; run directory: `integrations-r7/fluent-bit-run/` (the sink output, the service log, the filter's decision log). The committed configuration and filter are [`integrations/fluent-bit/`](../../integrations/fluent-bit/).
+Exit code 0. Transcript: `integrations-r7/fluent-bit-proof.txt`; run directory: `integrations-r7/fluent-bit-run/` (the sink output, the service log, the filter's decision log). The committed configuration and filter are [`integrations/fluent-bit/`](../../../integrations/fluent-bit/).
 
 ```text
 host: 4 cpus, 6144 MB RAM, load 4.16 3.73 2.85
