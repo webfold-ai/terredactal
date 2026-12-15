@@ -1,8 +1,8 @@
 # Fluent Bit → pii-svc — redact `message` in flight, fail closed
 
-**Status: TESTED** (Fluent Bit 5.2.1, 2026-12-15, against `pii-svc` built from this repository's
-`main` at the commit named under [Proof](#proof); the proof script and its output are committed
-here). Every record's `message` goes through `POST /redact`; a record whose redaction did not come
+**Status: TESTED** (Fluent Bit 5.2.1, 2026-12-15, against `pii-svc` built from this repository at
+`84347dc5ee4b`; the proof script and its output are committed here and under
+[`benchmarks/rerun/2026-12-15/integrations-r7/`](../../benchmarks/rerun/2026-12-15/integrations-r7/)). Every record's `message` goes through `POST /redact`; a record whose redaction did not come
 back as `pii-svc`'s `RedactResponse` is dropped, never shipped unredacted.
 
 The contract is the same for every shipper (see [`../README.md`](../README.md)):
@@ -67,7 +67,35 @@ it `fixture.jsonl` with the key-shaped value assembled at run time. It needs `cu
 Fluent Bit binary (`FLUENT_BIT_BIN`) and the `pii-svc` binary (`PII_SVC_BIN`).
 
 ```text
-<!-- PROOF-OUTPUT -->
+host: 4 cpus, 6144 MB RAM, load 4.16 3.73 2.85
+fluent-bit --version: Fluent Bit v5.2.1
+pii-svc binary: <workdir>/pii-svc-det (sha256 cb48951fc5e40f30...)
+
+== 1. happy path
+timing: pii-svc healthy 4ms after it started; 9 events in the sink 3009ms after Fluent Bit started
+
+== 2. fail closed: pii-svc stopped while Fluent Bit keeps running
+PASS  sink output unchanged: 9 lines, expected 9
+PASS  appended line absent from the sink output
+PASS  Fluent Bit still running
+
+== 3. wrong token: pii-svc refuses, nothing may reach the sink
+what pii-svc answers that token, asked directly:
+unauthorized  -> HTTP 401
+PASS  sink output is empty (0 lines)
+PASS  Fluent Bit still running
+Fluent Bit log lines (tail):
+[2026/12/15 04:26:17.598] [ info] [input:tail:tail.0] db: delete unmonitored stale inodes from the database: count=0
+[2026/12/15 04:26:17.603] [ info] [sp] stream processor started
+[2026/12/15 04:26:17.603] [ info] [engine] Shutdown Grace Period=5, Shutdown Input Grace Period=2
+[2026/12/15 04:26:17.603] [ info] [output:file:file.0] worker #0 started
+[2026/12/15 04:26:17.638] [ info] [input:tail:tail.0] inotify_fs_add(): inode=1076743 watch_fd=1 name=<repo>/integrations/fluent-bit/.proof/in/app.jsonl
+
+== diff against expected.out
+identical: 9 lines match expected.out
+
+wall time: 34916ms; failures: 0
+run artifacts: <repo>/integrations/fluent-bit/.proof
 ```
 
 What each step establishes:

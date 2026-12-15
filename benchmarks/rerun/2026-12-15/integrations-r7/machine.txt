@@ -1,0 +1,13 @@
+date_utc=2026-12-15T04:23:59Z
+os=Debian GNU/Linux 13 (trixie)
+kernel=7.0.14-33-pve arch=x86_64
+vcpus=4 allowed_cpuset=6,9-11
+cpu_model=12th Gen Intel(R) Core(TM) i7-12700KF
+mem_total_mb=6144 swap_total_mb=2048
+container=ephemeral unprivileged LXC (Debian 13 template), 4 cores (cpulimit 4, cpuunits 20), 6144 MB memory, 2048 MB swap
+rustc=rustc 1.100.1 (20ddd0171 2026-11-25)
+terredactal_head=c841d8fba7087eaaf38ab4b1080af5d77af9fc2b
+fluent_bit=Fluent Bit v5.2.1
+vector=vector 0.63.0 (x86_64-unknown-linux-musl 62db166 2026-11-30 17:46:15.711340771)
+logstash=logstash 9.5.7
+pii_svc_sha256=cb48951fc5e40f30a5d9c2ce8cdef122843e05d3945f6cb813701f20a2384aae

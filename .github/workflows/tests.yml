@@ -56,7 +56,7 @@ jobs:
           README.md NOTICE SECURITY.md CHANGELOG.md CONTRIBUTING.md ATTRIBUTION.md
           deploy/README.md charts/pii-svc/README.md crates/corpusforge/README.md
           crates/sentryfold/README.md worker/README.md docs/README.md docs/RESONANCE.md
-          docs/docs integrations/vector integrations/fluent-bit integrations/logstash
+          docs/docs integrations/vector integrations/fluent-bit
       - name: "Benchmark index and evidence pages (per-claim tables: refused phrases only)"
         run: >-
           python3 work/bin/copy_voice_gate.py --evidence-budget 10000

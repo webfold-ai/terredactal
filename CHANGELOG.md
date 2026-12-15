@@ -20,9 +20,11 @@ release.
   its bundled prose seed a coarse flag (29% of the gold spans found, 5% of its spans mostly inside them). Numbers
   without a receipt (the resonance note's competitor table and multipliers, two figures in the 0.1.0 entry below)
   are removed.
-- **Integrations**: the Cribl note is removed (no in-pipeline HTTP call in its documented function set); Vector
-  gains a native-process proof at the head next to its container proof of 2026-12-10; the integration proofs
-  run the shippers as native processes against the service built from the repository.
+- **Integrations**: Fluent Bit 5.2.1 is tested, with a committed proof script and output (happy path, fail
+  closed, wrong token); Vector gains a native-process proof at the head next to its container proof of
+  2026-12-10; the Cribl note is removed (no in-pipeline HTTP call in its documented function set). A drafted
+  Logstash configuration failed its proof in the lane's last container round (its `ruby` filter's `init`
+  block, cut by Logstash's configuration parser at a regex literal) and is not shipped.
 - **The copy-voice gate** (`work/bin/copy_voice_gate.py`, webfold's with this repository's refused framings) runs in
   CI over the README and the docs.
 - **The docs site** gains a Benchmarks page; the Limits page states where Presidio is ahead; `worker/README.md`

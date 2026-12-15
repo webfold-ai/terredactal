@@ -29,15 +29,16 @@ the date and the versions it ran.
 | shipper | status | where |
 |---|---|---|
 | Vector 0.63.0 | **TESTED** (2026-12-10, in containers). The committed config was run against the `pii-svc` image; the sink's output was diffed against a committed `expected.out`; the fail-closed path and the bearer check were exercised. | [`vector/`](vector/) |
-| Fluent Bit 5.2.1 | **TESTED** (2026-12-15, native processes). A `lua` filter calls `pii-svc` once per record through `curl` and checks the answer's shape; a record that does not come back redacted is dropped. Happy path, fail-closed and a wrong token were exercised. | [`fluent-bit/`](fluent-bit/) |
-| Logstash 9.5.7 | **TESTED** (2026-12-15, native processes). A `ruby` filter calls `pii-svc` once per event through `net/http`; a failed event is cancelled and its unredacted copy goes to a dead-letter file with the reason. Happy path, fail-closed and a wrong token were exercised. | [`logstash/`](logstash/) |
+| Fluent Bit 5.2.1 | **TESTED** (2026-12-15, native processes, round 7 of the benchmark receipt). A `lua` filter calls `pii-svc` once per record through `curl` and checks the answer's shape; a record that does not come back redacted is dropped. Happy path, fail-closed and a wrong token were exercised. | [`fluent-bit/`](fluent-bit/) |
 
 Cribl Stream has no row: its documented pipeline functions (Eval, Code, Lookup; read on
 2026-12-10) make no in-pipeline HTTP call, so the redaction happens in the hop before it, for
 example Vector with [`vector/vector.toml`](vector/vector.toml).
 
-Re-running each directory's `run-proof.sh` is what keeps its row TESTED; each README says what
-its proof checks and what it needs.
+A Logstash configuration was drafted and taken through its proof in seven containers; its last
+failure (the `ruby` filter's `init` block, cut by Logstash's configuration parser at a regex
+literal) was not re-run, so it is not shipped. Re-running each directory's `run-proof.sh` is
+what keeps its row TESTED; each README says what its proof checks and what it needs.
 
 ## What applies to all of them
 

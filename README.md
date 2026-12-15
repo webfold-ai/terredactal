@@ -273,10 +273,9 @@ redact API; the workspace itself runs `pii-svc scan` in CI.
 ### Log pipelines
 
 [`integrations/`](integrations/README.md) holds the pipeline configurations the project tests, each with
-a committed proof script and output: [Vector](integrations/vector/README.md) (a `remap` transform),
-[Fluent Bit](integrations/fluent-bit/README.md) (a `lua` filter) and [Logstash](integrations/logstash/README.md)
-(a `ruby` filter). All three fail closed: an event whose redaction did not come back from `pii-svc` is
-never shipped unredacted.
+a committed proof script and output: [Vector](integrations/vector/README.md) (a `remap` transform) and
+[Fluent Bit](integrations/fluent-bit/README.md) (a `lua` filter). Both fail closed: an event whose redaction
+did not come back from `pii-svc` is never shipped unredacted.
 
 ### Rust SDK (`pii-client`)
 
@@ -330,7 +329,7 @@ crates/pii-client/              lib: async Rust SDK for the HTTP API
 crates/sentryfold/              lib: prompt-injection rules + in-process PII/secret scan over LLM request text
 crates/corpusforge/             bin: corpus-governance CLI (extract, scan, redact, ontology, corpus, AIBOM)
 benchmarks/                     the benchmark index and receipts (start at benchmarks/README.md)
-integrations/                   Vector, Fluent Bit and Logstash configurations with their proofs
+integrations/                   Vector and Fluent Bit configurations with their proofs
 worker/                         Cloudflare Worker — POST /redact + static assets at the edge
 openapi.yaml                    OpenAPI 3.1 spec for /healthz and /redact
 Dockerfile                      multi-stage: rust:1.86 builder -> debian-bookworm-slim runtime
