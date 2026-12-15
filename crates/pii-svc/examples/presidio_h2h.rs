@@ -13,6 +13,9 @@
 //! Arms:
 //! - `det`: the deterministic sweep only (regex + checksum + credentials + international IDs).
 //!   No NER model, no resonance pass, no identity denylist. This is the default offline tier.
+//! - `resonance`: the resonance web only (`pii-core::resonance`, the bundled English prose model
+//!   unless `PII_RESONANCE_PROSE` is set); every span is emitted as `SECRET`. Same sweep timing as
+//!   `det`, so the two tiers' MB/s come from one run.
 //! - `ner`: `det` plus the GLiNER-PII pass. Needs a build with the `ner` feature and the model in
 //!   the Hugging Face cache; exits 2 with the load error if either is missing.
 //!
@@ -49,7 +52,7 @@ fn parse_args() -> anyhow::Result<Args> {
     while let Some(flag) = it.next() {
         match flag.as_str() {
             "--corpus" => a.corpus = it.next().context("--corpus needs a path")?,
-            "--arm" => a.arm = it.next().context("--arm needs det|ner")?,
+            "--arm" => a.arm = it.next().context("--arm needs det|resonance|ner")?,
             "--out" => a.out = Some(it.next().context("--out needs a path")?),
             "--sweeps" => {
                 a.sweeps = it
@@ -63,7 +66,7 @@ fn parse_args() -> anyhow::Result<Args> {
         }
     }
     if a.corpus.is_empty() {
-        bail!("usage: presidio_h2h --corpus FILE [--arm det|ner] [--out FILE] [--sweeps N] [--first-only]");
+        bail!("usage: presidio_h2h --corpus FILE [--arm det|resonance|ner] [--out FILE] [--sweeps N] [--first-only]");
     }
     Ok(a)
 }
@@ -77,6 +80,16 @@ fn build_engine(arm: &str) -> anyhow::Result<Engine> {
     };
     match arm {
         "det" => Ok(Engine::new(det, None, None)),
+        "resonance" => Ok(Engine::new(
+            PassConfig {
+                regex: false,
+                ner: false,
+                identity: false,
+                resonance: true,
+            },
+            None,
+            None,
+        )),
         "ner" => {
             let ner = NerEngine::load(&NerConfig::from_env()).context("load the GLiNER model")?;
             Ok(Engine::new(
@@ -85,7 +98,7 @@ fn build_engine(arm: &str) -> anyhow::Result<Engine> {
                 None,
             ))
         }
-        other => bail!("unknown arm {other:?} (det|ner)"),
+        other => bail!("unknown arm {other:?} (det|resonance|ner)"),
     }
 }
 

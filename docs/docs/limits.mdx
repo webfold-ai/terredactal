@@ -1,22 +1,22 @@
 ---
 title: Limits
-description: What terredactal does not catch, what has not been measured, and where it should not be the only check.
+description: What terredactal does not catch, where it is behind Presidio, and where it should not be the only check.
 ---
-
-## Preview build
-
-This is research code, `publish = false`, with no stability, compatibility or support guarantee. Results have not been peer reviewed. Treat the output as a first pass, not a guarantee.
 
 ## What it cannot catch
 
 - **NER bias.** The GLiNER pass inherits the model's training distribution. It misses novel, domain-specific and cross-lingual entities: Aboriginal names and place names, unusual address forms, non-English text, niche identifiers. Health, justice and Aboriginal-heritage data needs a human in the loop.
 - **Secrets are shape-only.** A key is recognised by its shape, never verified against a provider, so a revoked key is still reported and a key in an unknown format is missed by the deterministic pass (the resonance pass is the opt-in answer to the latter).
 - **The identity denylist is literal.** It matches the terms you configure, not variants, transliterations or nicknames.
-- **Context-gated identifiers.** Some bare-digit IDs are only emitted near a matching keyword, so a number without its keyword is not reported.
+- **Context-gated identifiers.** Some bare-digit IDs are only emitted near a matching keyword, so a number without its keyword is not reported. `AU_ACN` is the worked example: nine digits with a valid check digit are one in ten random nine-digit numbers, so an ACN is reported only after an ACN or company keyword.
 
-## What has not been measured
+## Where it is behind Presidio
 
-The README makes no throughput or accuracy claim (it does give cold-start times). Throughput and recall comparisons were measured on a synthetic generated corpus, not real-world text, and must not be cited as results. The resonance design note's throughput figures are unaudited.
+The [benchmark](/benchmarks) scores terredactal ahead of Presidio's shipped configuration on the synthetic corpus as a whole (exact F1 0.997 against 0.852 over the eleven shared types) and on the hand-written name and place sets; the one synthetic type where Presidio is ahead on exact match is `AU_MEDICARE` (0.978 against 0.973). The public-corpus samples scored on 2026-11-13 (report-only, committed under [`benchmarks/presidio-h2h/results/public/`](https://github.com/webfold-ai/terredactal/tree/main/benchmarks/presidio-h2h/results/public)) name the other cases:
+
+- **Places on news text.** On the CoNLL-2003 sample, terredactal's LOCATION exact F1 is 0.701 against Presidio's 0.775 (precision 0.628 against 0.708).
+- **Phone and SSN layouts on Gretel's sample.** PHONE recall 0.527 against Presidio's 0.689; the corpus's `ssn` label includes UK National Insurance style values that no US SSN pattern accepts (recall 0.574 for both).
+- **SPY's phone numbers.** PHONE exact F1 0.219 against Presidio's 0.521 on 35 gold spans.
 
 ## Microsoft Presidio is the documented breadth fallback
 

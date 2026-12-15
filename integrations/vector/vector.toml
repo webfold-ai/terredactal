@@ -61,7 +61,7 @@ if rerr != null {
   abort "pii-svc answer was not JSON: " + to_string(rerr)
 }
 if !is_object(resp) || !is_string(resp.redacted_text) || !is_array(resp.findings) {
-  abort "pii-svc answer is not a RedactResponse (redacted_text string + findings array)"
+  abort "pii-svc answer lacks the RedactResponse shape (redacted_text string + findings array)"
 }
 .message = resp.redacted_text
 '''

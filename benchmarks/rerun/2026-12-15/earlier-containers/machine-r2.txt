@@ -1,0 +1,19 @@
+date_utc=2026-12-15T01:05:13Z
+os=Debian GNU/Linux 13 (trixie)
+kernel=7.0.14-33-pve arch=x86_64
+vcpus=4 allowed_cpuset=13,14,18,19
+cpu_model=12th Gen Intel(R) Core(TM) i7-12700KF
+mem_total_mb=6144 swap_total_mb=2048
+container=ephemeral unprivileged LXC (Debian 13 template), 4 cores (cpulimit 4, cpuunits 20), 6144 MB memory, 2048 MB swap
+loadavg_at_end=0.81 1.87 2.16
+rustc=rustc 1.100.1 (20ddd0171 2026-11-25)
+cargo=cargo 1.100.1 (3acc79c0c 2026-11-05)
+python=Python 3.13.5
+terredactal_head=b44c90949518eb28c13d180b28f80a0bf099a667
+huggingface_hub==0.36.2 presidio_analyzer==2.2.366 presidio_anonymizer==2.2.366 spacy==3.8.21 tldextract==5.4.0 torch==2.15.0+cpu transformers==4.57.6 
+binaries_sha256:
+222cca98ee30c7fc37a69c780829cd6a4c0551e5e8e56a7c90e2ed0cb0f78821  <repo>presidio_h2h_det
+05092ac3cc368bc127f72e072f9b59ba8703b38090df9221f819a3d00c986149  <repo>presidio_h2h_ner
+cb48951fc5e40f30a5d9c2ce8cdef122843e05d3945f6cb813701f20a2384aae  <repo>pii-svc-det
+cc061b8928152ee1df867065ecc25b6982e4d5f29791af3f862a7ace432aeb7b  <repo>pii-svc-ner
+hf_cache_bytes=1111729982

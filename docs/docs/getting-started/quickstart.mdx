@@ -15,7 +15,7 @@ curl http://127.0.0.1:7780/healthz
 ok
 ```
 
-`/healthz` returns `200 OK` with the literal body `ok` if the process is up. It does not verify that the GLiNER model loaded; the startup log says `PII NER pass enabled` or `PII NER pass disabled`.
+`/healthz` returns `200 OK` with the literal body `ok` if the process is up. It reports liveness only: whether the GLiNER model loaded is in the startup log (`PII NER pass enabled` or `PII NER pass disabled`).
 
 ## 2. Redact a block of text
 

@@ -1,0 +1,1 @@
+{"redacted_text":"email [EMAIL_ADDRESS], TFN [AU_TFN], call [PHONE_NUMBER]","findings":[{"entity_type":"EMAIL_ADDRESS","start":6,"end":26,"score":1.0},{"entity_type":"AU_TFN","start":32,"end":41,"score":1.0},{"entity_type":"PHONE_NUMBER","start":48,"end":60,"score":0.9}]}

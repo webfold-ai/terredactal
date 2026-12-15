@@ -43,6 +43,26 @@ jobs:
         # a dev-dependency, uses let-chains) and run on stable in the job above.
         run: cargo build --locked --workspace --no-default-features
 
+  copy-voice:
+    name: Copy-voice gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1d # v7.0.1
+        with:
+          persist-credentials: false
+      - name: README, NOTICE, SECURITY, CHANGELOG and the docs
+        run: >-
+          python3 work/bin/copy_voice_gate.py
+          README.md NOTICE SECURITY.md CHANGELOG.md CONTRIBUTING.md ATTRIBUTION.md
+          deploy/README.md charts/pii-svc/README.md crates/corpusforge/README.md
+          crates/sentryfold/README.md worker/README.md docs/README.md docs/RESONANCE.md
+          docs/docs integrations/vector integrations/fluent-bit
+      - name: "Benchmark index and evidence pages (per-claim tables: refused phrases only)"
+        run: >-
+          python3 work/bin/copy_voice_gate.py --evidence-budget 10000
+          benchmarks/README.md benchmarks/presidio-h2h/README.md benchmarks/rerun
+          integrations/README.md
+
   deny:
     name: cargo-deny
     runs-on: ubuntu-latest

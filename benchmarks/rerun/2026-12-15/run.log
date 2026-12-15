@@ -1,0 +1,583 @@
+# item 542 rerun, round 6, started 2026-12-15T02:58:35Z
+[02:58:35] apt
+apt-update-exit=0
+apt-exit=0
+Python 3.13.5
+[02:59:12] rustup
+rustup-download-exit=0
+rustup-exit=0
+rustc 1.100.1 (20ddd0171 2026-11-25)
+cargo 1.100.1 (3acc79c0c 2026-11-05)
+[02:59:20] clone
+clone-exit=0
+terredactal_head=84347dc5ee4b36ed5c17ab2be9fceb6f1e5851b2
+allowed_cpuset=0,7,11,16
+[02:59:21] python venv, presidio, spacy model
+venv-exit=0
+pip-upgrade-exit=0
+pip-presidio-exit=0
+pip-spacy-model-exit=0
+presidio_analyzer==2.2.366
+presidio_anonymizer==2.2.366
+spacy==3.8.21
+spacy-legacy==3.0.12
+spacy-loggers==1.0.5
+tldextract==5.4.0
+[02:59:48] corpus: self-test, regeneration, checksums
+checksum and PRNG vectors ok
+self-test-exit=0
+regen-exit=0
+identical: corpus/corpus.jsonl
+identical: corpus/gold.jsonl
+identical: corpus/manifest.json
+checksums-exit=0
+corpus/corpus.jsonl: OK
+corpus/gold.jsonl: OK
+corpus/manifest.json: OK
+[02:59:49] inventory (Presidio registry)
+inventory-exit=0
+presidio-default 20 CREDIT_CARD, CRYPTO, DATE_TIME, EMAIL_ADDRESS, IBAN_CODE, IP_ADDRESS, LOCATION, MAC_ADDRESS, MEDICAL_LICENSE, NRP, PERSON, PHONE_NUMBER, UK_NHS, URL, US_BANK_NUMBER, US_DRIVER_LICENSE, US_ITIN, US_PASSPORT, US_SSN, UUID
+presidio-au 24 AU_ABN, AU_ACN, AU_MEDICARE, AU_TFN, CREDIT_CARD, CRYPTO, DATE_TIME, EMAIL_ADDRESS, IBAN_CODE, IP_ADDRESS, LOCATION, MAC_ADDRESS, MEDICAL_LICENSE, NRP, PERSON, PHONE_NUMBER, UK_NHS, URL, US_BANK_NUMBER, US_DRIVER_LICENSE, US_ITIN, US_PASSPORT, US_SSN, UUID
+presidio-patterns 21 AU_ABN, AU_ACN, AU_MEDICARE, AU_TFN, CREDIT_CARD, CRYPTO, DATE_TIME, EMAIL_ADDRESS, IBAN_CODE, IP_ADDRESS, MAC_ADDRESS, MEDICAL_LICENSE, PHONE_NUMBER, UK_NHS, URL, US_BANK_NUMBER, US_DRIVER_LICENSE, US_ITIN, US_PASSPORT, US_SSN, UUID
+terredactal-det 42 AE_EID, API_KEY, AU_ABN, AU_ACN, AU_MEDICARE, AU_TFN, CN_RIC, CREDIT_CARD, DE_STEUER_ID, EMAIL_ADDRESS, ES_DNI, ES_NIE, FR_NIR, IBAN, ID_NIK, IL_ID, IN_AADHAAR, IN_PAN, IP_ADDRESS, IT_CF, JP_CORP, JP_MYNUMBER, KR_RRN, MY_NRIC, NL_BSN, NZ_IRD, PHONE_NUMBER, PH_TIN, PL_NIP, PL_PESEL, PRIVATE_KEY, SA_ID, SECRET, SG_NRIC, TH_NID, TR_TCKN, TW_NID, UK_NHS, UK_NINO, URL, US_SSN, VN_CCCD
+terredactal-ner 52 ADDRESS, AE_EID, API_KEY, AU_ABN, AU_ACN, AU_MEDICARE, AU_TFN, BANK_ACCOUNT, CN_RIC, CREDIT_CARD, DATE_OF_BIRTH, DE_STEUER_ID, DRIVER_LICENCE, EMAIL_ADDRESS, ES_DNI, ES_NIE, FR_NIR, IBAN, ID_NIK, IL_ID, IN_AADHAAR, IN_PAN, IP_ADDRESS, IT_CF, JP_CORP, JP_MYNUMBER, KR_RRN, LOCATION, MY_NRIC, NL_BSN, NZ_IRD, ORGANIZATION, PASSPORT_NUMBER, PASSWORD, PERSON, PHONE_NUMBER, PH_TIN, PL_NIP, PL_PESEL, PRIVATE_KEY, SA_ID, SECRET, SG_NRIC, TH_NID, TR_TCKN, TW_NID, UK_NHS, UK_NINO, URL, USERNAME, US_SSN, VN_CCCD
+[02:59:51] build: det example (no-default-features)
+build-det-exit=0
+warning: unused workspace dependency `pii-client`
+warning: workspace (manifest) generated 1 warning
+warning: `package.homepage` is redundant with `package.repository`
+warning: `pii-client` (manifest) generated 1 warning
+warning: `package.homepage` is redundant with `package.repository`
+warning: `pii-svc` (manifest) generated 1 warning
+warning: `package.homepage` is redundant with `package.repository`
+warning: `sentryfold` (manifest) generated 1 warning
+warning: `package.homepage` is redundant with `package.repository`
+warning: `pii-core` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+warning: `package.homepage` is redundant with `package.repository`
+warning: `corpusforge` (manifest) generated 2 warnings
+det-example-copied
+222cca98ee30c7fc37a69c780829cd6a4c0551e5e8e56a7c90e2ed0cb0f78821  <workdir>/presidio_h2h_det
+[03:00:16] throughput: Presidio (3 sweeps per arm, findings written), terredactal det (5 sweeps)
+presidio-default-exit=0
+presidio-au-exit=0
+presidio-patterns-exit=0
+terredactal-det-exit=0
+[03:02:22] peak RSS (one sweep, no output) and five cold starts per arm
+default: MAXRSS_KB 820720 cold-starts: WALL_S 1.411 WALL_S 1.399 WALL_S 1.403 WALL_S 1.372 WALL_S 1.376 
+au: MAXRSS_KB 821576 cold-starts: WALL_S 1.363 WALL_S 1.375 WALL_S 1.415 WALL_S 1.395 WALL_S 1.374 
+patterns: MAXRSS_KB 159460 cold-starts: WALL_S 0.762 WALL_S 0.730 WALL_S 0.715 WALL_S 0.713 WALL_S 0.720 
+det: MAXRSS_KB 11496 cold-starts: WALL_S 0.011 WALL_S 0.012 WALL_S 0.011 WALL_S 0.011 WALL_S 0.020 
+[03:03:24] resonance tier: findings, 5 sweeps, RSS, five cold starts
+resonance-exit=0
+resonance: MAXRSS_KB 11240 cold-starts: WALL_S 0.002 WALL_S 0.002 WALL_S 0.002 WALL_S 0.002 WALL_S 0.002 
+# resonance: type-agnostic scores (2000 documents)
+
+A gold span is found when a prediction covers at least half of it. A prediction is right when at least half of its characters lie inside gold spans (precision); the overlap column counts every prediction that touches a gold span.
+
+Spans whose byte offsets fell inside a multi-byte character, rounded outward for scoring: 0 of 4,591.
+
+| predictions | gold spans | gold found (recall) | predictions half inside gold (precision) | predictions touching gold (overlap precision) | F1 | hard-negative FP | redacted chars / gold chars |
+|---|---|---|---|---|---|---|---|
+| 4,591 | 10,398 | 2,992 (0.288) | 209 (0.046) | 2,996 (0.653) | 0.079 | 1,601 | 453,612 / 164,813 |
+
+Hard-negative false positives by category: abn_lookalike_11_digits 111, card_lookalike_16_digits 85, git_sha 22, medicare_lookalike_10_digits 69, order_number 527, tfn_lookalike_9_digits 84, timestamp 518, uuid 80, version_string 105
+
+## Recall per gold type
+
+| type | gold | found | recall |
+|---|---|---|---|
+| AU_ABN | 481 | 97 | 0.202 |
+| AU_ACN | 379 | 74 | 0.195 |
+| AU_MEDICARE | 328 | 71 | 0.216 |
+| AU_TFN | 352 | 52 | 0.148 |
+| CREDIT_CARD | 462 | 156 | 0.338 |
+| EMAIL | 1,573 | 761 | 0.484 |
+| IBAN | 389 | 174 | 0.447 |
+| IP_ADDRESS | 893 | 115 | 0.129 |
+| LOCATION | 939 | 131 | 0.140 |
+| PERSON | 2,773 | 767 | 0.277 |
+| PHONE | 1,044 | 236 | 0.226 |
+| URL | 519 | 308 | 0.593 |
+| US_SSN | 266 | 50 | 0.188 |
+
+resonance-score-exit=0
+[03:03:25] pinned single-core sweeps (det and resonance) on the first allowed CPU
+pinned_cpu=0
+pinned-det-exit=0
+pinned-resonance-exit=0
+[03:03:25] one concatenated text: pinned per-byte sweeps, det and resonance (20 sweeps each)
+concat-exit=0 bytes=699135
+pinned-one-det-exit=0
+pinned-one-resonance-exit=0
+STATS {"arm":"det","bytes":683517,"docs":1,"findings_per_sweep":6721,"init_s":2.22e-7,"loadavg_after":1.63,"loadavg_before":1.63,"ner_active":false,"ner_threads_env":null,"sweep_cpu_s":[0.009999999999
+STATS {"arm":"resonance","bytes":683517,"docs":1,"findings_per_sweep":3090,"init_s":0.000658599,"loadavg_after":1.63,"loadavg_before":1.63,"ner_active":false,"ner_threads_env":null,"sweep_cpu_s":[0.0,
+[03:03:25] resonance tier with a public-domain novel as the prose corpus (PII_RESONANCE_PROSE), same corpus
+novel-download-exit=0 bytes=772386 sha256=3f6bb9d6f78e0293b56acd4714dd68cb7d6d1d293402031ce9d5a216bcaf9d75
+resonance-novel-exit=0
+pinned-one-resonance-novel-exit=0
+# resonance, prose corpus: Project Gutenberg 1342 (a public-domain novel): type-agnostic scores (2000 documents)
+
+A gold span is found when a prediction covers at least half of it. A prediction is right when at least half of its characters lie inside gold spans (precision); the overlap column counts every prediction that touches a gold span.
+
+Spans whose byte offsets fell inside a multi-byte character, rounded outward for scoring: 4 of 14,497.
+
+| predictions | gold spans | gold found (recall) | predictions half inside gold (precision) | predictions touching gold (overlap precision) | F1 | hard-negative FP | redacted chars / gold chars |
+|---|---|---|---|---|---|---|---|
+| 14,497 | 10,398 | 4,249 (0.409) | 1,445 (0.100) | 4,719 (0.326) | 0.160 | 2,166 | 414,078 / 164,813 |
+
+Hard-negative false positives by category: abn_lookalike_11_digits 116, card_lookalike_16_digits 122, git_sha 45, medicare_lookalike_10_digits 97, order_number 605, tfn_lookalike_9_digits 135, timestamp 713, uuid 125, version_string 208
+
+## Recall per gold type
+
+| type | gold | found | recall |
+|---|---|---|---|
+| AU_ABN | 481 | 186 | 0.387 |
+| AU_ACN | 379 | 134 | 0.354 |
+| AU_MEDICARE | 328 | 122 | 0.372 |
+| AU_TFN | 352 | 120 | 0.341 |
+| CREDIT_CARD | 462 | 263 | 0.569 |
+| EMAIL | 1,573 | 719 | 0.457 |
+| IBAN | 389 | 224 | 0.576 |
+| IP_ADDRESS | 893 | 254 | 0.284 |
+| LOCATION | 939 | 276 | 0.294 |
+| PERSON | 2,773 | 1,265 | 0.456 |
+| PHONE | 1,044 | 422 | 0.404 |
+| URL | 519 | 173 | 0.333 |
+| US_SSN | 266 | 91 | 0.342 |
+
+resonance-novel-score-exit=0
+# resonance, prose corpus: Project Gutenberg 1342 (a public-domain novel): type-agnostic scores (2000 documents)
+
+A gold span is found when a prediction covers at least half of it. A prediction is right when at least half of its characters lie inside gold spans (precision); the overlap column counts every prediction that touches a gold span.
+
+Spans whose byte offsets fell inside a multi-byte character, rounded outward for scoring: 4 of 14,497.
+
+| predictions | gold spans | gold found (recall) | predictions half inside gold (precision) | predictions touching gold (overlap precision) | F1 | hard-negative FP | redacted chars / gold chars |
+|---|---|---|---|---|---|---|---|
+| 14,497 | 10,398 | 4,249 (0.409) | 1,445 (0.100) | 4,719 (0.326) | 0.160 | 2,166 | 414,078 / 164,813 |
+[03:03:27] score and summarise
+score-exit=0
+perf-exit=0
+| tool | docs timed | docs/s (wall) | docs per CPU-second | MB/s (UTF-8, wall) | sweeps | peak RSS MB | cold start s (median) | model load / init s | load avg before |
+|---|---|---|---|---|---|---|---|---|---|
+| Presidio, shipped defaults, whole corpus | 2,000 | 120.6 | 120.7 | 0.041 | 3 | 801 | 1.399 (5 runs) | 0.7 | 2.2 |
+| Presidio, defaults + AU, whole corpus | 2,000 | 117.7 | 117.9 | 0.040 | 3 | 802 | 1.375 (5 runs) | 0.6 | 1.7 |
+| Presidio, pattern recognizers only, whole corpus | 2,000 | 316.7 | 317.1 | 0.108 | 3 | 156 | 0.720 (5 runs) | 0.1 | 1.5 |
+| terredactal, NER off (patterns only), whole corpus | 2,000 | 180,758.0 | 200,000.0 | 61.595 | 5 | 11 | 0.011 (5 runs) | 0.0 | 1.4 |
+| terredactal, resonance web only, whole corpus | 2,000 | 1,303,220.3 | 200,000.0 | 444.084 | 5 | 11 | 0.002 (5 runs) | 0.0 | 1.6 |
+| terredactal, resonance web only, prose corpus = a public-domain novel, whole corpus | 2,000 | 885,587.8 | nan | 301.772 | 5 | 12 | 0.006 (5 runs) | 0.0 | 1.6 |
+# Scores (2000 documents)
+
+self-check ok: gold vs gold = 1.000 for every type; exact TP <= relaxed TP
+
+## Headline: presidio-default vs terredactal-det
+
+Scored types (7): CREDIT_CARD, EMAIL, IBAN, IP_ADDRESS, PHONE, URL, US_SSN
+
+| system | exact P | exact R | exact F1 | relaxed P | relaxed R | relaxed F1 | gold | hard-neg FP |
+|---|---|---|---|---|---|---|---|---|
+| presidio-default | 0.723 | 0.842 | 0.778 | 0.805 | 0.938 | 0.867 | 5146 | 525 |
+| terredactal-det | 0.997 | 1.000 | 0.998 | 0.997 | 1.000 | 0.998 | 5146 | 17 |
+
+Supported by presidio-default only (not scored against the other tool): LOCATION, PERSON
+
+| type | gold | exact P | exact R | exact F1 | relaxed R | relaxed F1 |
+|---|---|---|---|---|---|---|
+| LOCATION | 939 | 0.699 | 0.816 | 0.753 | 0.826 | 0.763 |
+| PERSON | 2773 | 0.794 | 0.782 | 0.788 | 0.930 | 0.937 |
+
+Supported by terredactal-det only (not scored against the other tool): AU_ABN, AU_ACN, AU_MEDICARE, AU_TFN
+
+| type | gold | exact P | exact R | exact F1 | relaxed R | relaxed F1 |
+|---|---|---|---|---|---|---|
+| AU_ABN | 481 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 |
+| AU_ACN | 379 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 |
+| AU_MEDICARE | 328 | 0.948 | 1.000 | 0.973 | 1.000 | 0.973 |
+| AU_TFN | 352 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 |
+
+## Headline: presidio-au vs terredactal-det
+
+Scored types (11): AU_ABN, AU_ACN, AU_MEDICARE, AU_TFN, CREDIT_CARD, EMAIL, IBAN, IP_ADDRESS, PHONE, URL, US_SSN
+
+| system | exact P | exact R | exact F1 | relaxed P | relaxed R | relaxed F1 | gold | hard-neg FP |
+|---|---|---|---|---|---|---|---|---|
+| presidio-au | 0.830 | 0.876 | 0.852 | 0.900 | 0.950 | 0.924 | 6686 | 561 |
+| terredactal-det | 0.995 | 1.000 | 0.997 | 0.995 | 1.000 | 0.997 | 6686 | 35 |
+
+Supported by presidio-au only (not scored against the other tool): LOCATION, PERSON
+
+[03:03:27] README example through the service (deterministic tier)
+build-svc-det-exit=0
+healthz: ok HTTP 200
+redact-exit=0
+{"redacted_text":"email [EMAIL_ADDRESS], TFN [AU_TFN], call [PHONE_NUMBER]","findings":[{"entity_type":"EMAIL_ADDRESS","start":6,"end":26,"score":1.0},{"entity_type":"AU_TFN","start":32,"end":41,"score":1.0},{"entity_type":"PHONE_NUMBER","start":48,"end":60,"score":0.9}]}
+[2m2026-12-15T03:03:36.632218Z[0m [32m INFO[0m [2mpii_core[0m[2m:[0m PII identity-denylist pass idle — no terms configured (PII_IDENTITY_FILE / PII_IDENTITY_TERMS)
+[2m2026-12-15T03:03:36.632236Z[0m [32m INFO[0m [2mpii_core[0m[2m:[0m PII NER pass disabled by PII_NER
+[2m2026-12-15T03:03:36.632238Z[0m [32m INFO[0m [2mpii_svc[0m[2m:[0m pii-svc starting [3mner_active[0m[2m=[0mfalse [3mauth[0m[2m=[0mfalse
+[2m2026-12-15T03:03:36.632269Z[0m [32m INFO[0m [2mpii_svc[0m[2m:[0m listening [3maddr[0m[2m=[0m0.0.0.0:7780
+[2m2026-12-15T03:03:36.654531Z[0m [32m INFO[0m [2mpii_svc[0m[2m:[0m shutdown signal received
+[03:03:36] cargo test --workspace --all-features
+test-exit=0
+test-result-lines=8 passed=164 failed=0 ignored=1
+     Running unittests src/main.rs (target/debug/build/corpusforge/2e88acf4c788b7db/out/corpusforge-2e88acf4c788b7db)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (target/debug/build/pii-client/1ff4f662f2e972a1/out/pii_client-1ff4f662f2e972a1)
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (target/debug/build/pii-core/76a28f396fe7bbec/out/pii_core-76a28f396fe7bbec)
+test result: ok. 132 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.38s
+     Running unittests src/main.rs (target/debug/build/pii-svc/fdae0a43c4c382a0/out/pii_svc-fdae0a43c4c382a0)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (target/debug/build/sentryfold/314fda8cbdd3da46/out/sentryfold-314fda8cbdd3da46)
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
+   Doc-tests pii_client
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+   Doc-tests pii_core
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+   Doc-tests sentryfold
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+[03:04:07] cargo fmt --all -- --check
+fmt-exit=0
+[03:04:07] cargo clippy --workspace --all-targets --all-features -- -D warnings
+clippy-exit=101
+clippy-warning-error-lines=112
+     10 error: use of `eprintln!`
+      5 warning: `package.homepage` is redundant with `package.repository`
+      4 warning: pii-core@0.1.1:   146 |   if(QN[l]) rnh(q,NH,QN[l]); if(KN[l]) rnh(k,NKV,KN[l]);
+      4 warning: pii-core@0.1.1:   134 |   for(int j=0;j<blkS;j++) rec[j]=sc*codeN(wOff,j,bits)+mn; fwht(rec,blkS);
+      4 warning: pii-core@0.1.1:    27 |   if(s<e && jFn) jFn(t,s,e); atomic_fetch_add_explicit(&pDn,1,memory_order_release);
+      4 warning: pii-core@0.1.1:       |   ^~
+      2 warning: pii-core@0.1.1: csrc/song/qfwd_lib.c:70:15: warning: unused parameter 't' [-Wunused-parameter]
+      2 warning: pii-core@0.1.1: csrc/song/qfwd_lib.c:65:14: warning: unused parameter 't' [-Wunused-parameter]
+      2 warning: pii-core@0.1.1: csrc/song/qfwd_lib.c:47:16: warning: unused parameter 't' [-Wunused-parameter]
+      2 warning: pii-core@0.1.1: csrc/song/qfwd_lib.c:27:3: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+      2 warning: pii-core@0.1.1: csrc/song/qfwd_lib.c:27:30: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+      2 warning: pii-core@0.1.1: csrc/song/qfwd_lib.c:177:41: warning: unused parameter 'vocab_size' [-Wunused-parameter]
+      2 warning: pii-core@0.1.1: csrc/song/qfwd_lib.c:146:3: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+      2 warning: pii-core@0.1.1: csrc/song/qfwd_lib.c:146:30: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+      2 warning: pii-core@0.1.1: csrc/song/qfwd_lib.c:134:60: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'for'
+      2 warning: pii-core@0.1.1: csrc/song/qfwd_lib.c:134:3: warning: this 'for' clause does not guard... [-Wmisleading-indentation]
+      2 warning: pii-core@0.1.1: csrc/song/qfwd_lib.c: In function 'wMain':
+      2 warning: pii-core@0.1.1: csrc/song/qfwd_lib.c: In function 'step':
+      2 warning: pii-core@0.1.1: csrc/song/qfwd_lib.c: In function 'song_decode_one':
+      2 warning: pii-core@0.1.1: csrc/song/qfwd_lib.c: In function 'jQ8':
+      2 warning: pii-core@0.1.1: csrc/song/qfwd_lib.c: In function 'jMvQ':
+      2 warning: pii-core@0.1.1: csrc/song/qfwd_lib.c: In function 'jBf16':
+      2 warning: pii-core@0.1.1: csrc/song/qfwd_lib.c: In function 'gatherRow':
+      2 warning: pii-core@0.1.1: In file included from csrc/song/qfwd_lib.c:12:
+      2 warning: pii-core@0.1.1:   177 | int song_decode_one(int tok,int pos,int vocab_size,double* logits_out){
+      2 warning: pii-core@0.1.1:    70 | void jMvQ(int t,int s,int e){
+      2 warning: pii-core@0.1.1:    65 | void jQ8(int t,int s,int e){
+      2 warning: pii-core@0.1.1:    47 | void jBf16(int t,int s,int e){
+      2 warning: pii-core@0.1.1:       |   ^~~
+      2 warning: pii-core@0.1.1:       |          ~~~~^
+[03:04:16] clippy parity: the same command on main (origin/main tip) in this clone
+fetch-main-exit=0
+main_head=2397da6bde12c95e8f16b04c2c181031774e66de
+checkout-main-exit=0
+clippy-main-exit=101
+branch error lines: 22; main error lines: 22
+branch locations: 28; main locations: 28
+clippy locations identical on the branch and on main
+back-on-branch=84347dc5ee4b36ed5c17ab2be9fceb6f1e5851b2
+[03:04:19] NER tier: build with the ner feature, model download
+build-ner-exit=0
+warning: unused workspace dependency `pii-client`
+warning: workspace (manifest) generated 1 warning
+warning: `package.homepage` is redundant with `package.repository`
+warning: `pii-client` (manifest) generated 1 warning
+warning: `package.homepage` is redundant with `package.repository`
+warning: `pii-svc` (manifest) generated 1 warning
+warning: `package.homepage` is redundant with `package.repository`
+warning: `sentryfold` (manifest) generated 1 warning
+warning: `package.homepage` is redundant with `package.repository`
+warning: `pii-core` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+warning: `package.homepage` is redundant with `package.repository`
+warning: `corpusforge` (manifest) generated 2 warnings
+ner-example-copied
+05092ac3cc368bc127f72e072f9b59ba8703b38090df9221f819a3d00c986149  <workdir>/presidio_h2h_ner
+[03:04:55] NER first start (includes the model download): spawn to first result
+ner-first-exit=0
+FIRST_RESULT 7
+WALL_S 17.753 MAXRSS_KB 1208520 CPU_S 2.597 EXIT 0
+hf_cache_bytes=673414206
+[03:05:13] NER whole-corpus findings (one pass, untimed)
+ner-full-exit=0
+WALL_S 250.184 MAXRSS_KB 1189780 CPU_S 497.838 EXIT 0
+[03:09:23] subset (first 300 documents): NER 2 sweeps, det 5 sweeps, RSS, cold starts
+ner-subset-exit=0
+det-subset-exit=0
+[03:12:44] Presidio au arm on the same subset (spaCy), then RSS and cold starts
+presidio-au-subset-exit=0
+[03:13:01] hand-written sets: handset and mailset (PERSON, LOCATION), acnset2 and acndev (AU_ACN); terredactal NER and Presidio au
+handset-ner-exit=0
+handset-ner-report-exit=0
+handset-presidio-exit=0
+handset-presidio-report-exit=0
+mailset-ner-exit=0
+mailset-ner-report-exit=0
+mailset-presidio-exit=0
+mailset-presidio-report-exit=0
+acnset2-det-exit=0
+acnset2-det-report-exit=0
+acnset2-presidio-exit=0
+acnset2-presidio-report-exit=0
+acndev-det-exit=0
+acndev-det-report-exit=0
+acndev-presidio-exit=0
+acndev-presidio-report-exit=0
+[03:13:20] corpus PERSON / LOCATION with the NER tier (score.py, pair presidio-au:terredactal-ner)
+score-ner-exit=0
+# Scores (2000 documents)
+
+self-check ok: gold vs gold = 1.000 for every type; exact TP <= relaxed TP
+
+## Headline: presidio-au vs terredactal-ner
+
+Scored types (13): AU_ABN, AU_ACN, AU_MEDICARE, AU_TFN, CREDIT_CARD, EMAIL, IBAN, IP_ADDRESS, LOCATION, PERSON, PHONE, URL, US_SSN
+
+| system | exact P | exact R | exact F1 | relaxed P | relaxed R | relaxed F1 | gold | hard-neg FP |
+|---|---|---|---|---|---|---|---|---|
+| presidio-au | 0.808 | 0.846 | 0.826 | 0.892 | 0.934 | 0.912 | 10398 | 619 |
+| terredactal-ner | 0.991 | 0.978 | 0.985 | 0.992 | 0.978 | 0.985 | 10398 | 35 |
+
+## Headline: presidio-default vs terredactal-ner
+
+Scored types (9): CREDIT_CARD, EMAIL, IBAN, IP_ADDRESS, LOCATION, PERSON, PHONE, URL, US_SSN
+
+| system | exact P | exact R | exact F1 | relaxed P | relaxed R | relaxed F1 | gold | hard-neg FP |
+|---|---|---|---|---|---|---|---|---|
+| presidio-default | 0.740 | 0.820 | 0.778 | 0.833 | 0.924 | 0.876 | 8858 | 583 |
+| terredactal-ner | 0.992 | 0.974 | 0.983 | 0.992 | 0.975 | 0.983 | 8858 | 17 |
+
+Supported by terredactal-ner only (not scored against the other tool): AU_ABN, AU_ACN, AU_MEDICARE, AU_TFN
+
+| type | gold | exact P | exact R | exact F1 | relaxed R | relaxed F1 |
+|---|---|---|---|---|---|---|
+| AU_ABN | 481 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 |
+| AU_ACN | 379 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 |
+| AU_MEDICARE | 328 | 0.948 | 1.000 | 0.973 | 1.000 | 0.973 |
+| AU_TFN | 352 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 |
+
+## Per type, exact match
+
+| type | gold | presidio-au P / R / F1 | presidio-default P / R / F1 | terredactal-ner P / R / F1 |
+|---|---|---|---|---|
+| AU_ABN | 481 | 1.000 / 1.000 / 1.000 | n/a | 1.000 / 1.000 / 1.000 |
+| AU_ACN | 379 | 0.969 / 1.000 / 0.984 | n/a | 1.000 / 1.000 / 1.000 |
+| AU_MEDICARE | 328 | 1.000 / 0.957 / 0.978 | n/a | 0.948 / 1.000 / 0.973 |
+| AU_TFN | 352 | 0.962 / 0.997 / 0.979 | n/a | 1.000 / 1.000 / 1.000 |
+| CREDIT_CARD | 462 | 1.000 / 1.000 / 1.000 | 1.000 / 1.000 / 1.000 | 1.000 / 1.000 / 1.000 |
+[03:13:21] README example through the service (NER tier on)
+build-svc-ner-exit=0
+healthz: ok HTTP 200
+redact-exit=0
+{"redacted_text":"email [EMAIL_ADDRESS], TFN [AU_TFN], call [PHONE_NUMBER]","findings":[{"entity_type":"EMAIL_ADDRESS","start":6,"end":26,"score":1.0},{"entity_type":"AU_TFN","start":32,"end":41,"score":1.0},{"entity_type":"PHONE_NUMBER","start":48,"end":60,"score":0.9}]}
+[2m2026-12-15T03:13:40.536423Z[0m [32m INFO[0m [2mpii_core[0m[2m:[0m PII NER pass enabled (GLiNER model loaded)
+[2m2026-12-15T03:13:40.536441Z[0m [32m INFO[0m [2mpii_svc[0m[2m:[0m pii-svc starting [3mner_active[0m[2m=[0mtrue [3mauth[0m[2m=[0mfalse
+[03:13:41] Presidio transformers arm on the same subset (torch CPU, transformers 4.x, model cached offline)
+pip-torch-exit=0
+pip-transformers-exit=0
+huggingface_hub==0.36.2
+presidio_analyzer==2.2.366
+presidio_anonymizer==2.2.366
+spacy==3.8.21
+spacy-legacy==3.0.12
+spacy-loggers==1.0.5
+tldextract==5.4.0
+torch==2.15.0+cpu
+transformers==4.57.6
+model-download-exit=0
+
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]
+Fetching 7 files:  14%|█▍        | 1/7 [00:00<00:01,  3.08it/s]
+Fetching 7 files: 100%|██████████| 7/7 [00:09<00:00,  1.39s/it]
+Fetching 7 files: 100%|██████████| 7/7 [00:09<00:00,  1.39s/it]
+transformers model cached at <hf-home>/hub/models--StanfordAIMI--stanford-deidentifier-base/snapshots/661b9c1c717d3165512d440abc3700c386aefab6
+hf_cache_bytes_after_transformers_model=1111729576
+presidio-transformers-subset-exit=0
+Device set to use cpu
+WALL_S 119.530 MAXRSS_KB 1578780 CPU_S 119.370 EXIT 0
+handset-presidio-transformers-exit=0
+handset-transformers-report-exit=0
+mailset-presidio-transformers-exit=0
+mailset-transformers-report-exit=0
+[03:18:08] integrations: Fluent Bit 5.2.1 (release .deb), Logstash 9.5.7 (release tarball, else the Docker Hub image unpacked), Vector 0.63.0 (release tarball)
+apt-skopeo-umoci-exit=0
+fluent-bit-download-exit=0 bytes=66074772
+apt-fluent-bit-exit=0
+Unpacking fluent-bit (5.2.1) ...
+Setting up libyaml-0-2:amd64 (0.2.5-2) ...
+Setting up libpq5:amd64 (17.12-0+deb13u1) ...
+Setting up fluent-bit (5.2.1) ...
+Processing triggers for libc-bin (2.41-12+deb13u6) ...
+fluent_bit_bin=/opt/fluent-bit/bin/fluent-bit
+fluent-bit: Fluent Bit v5.2.1
+vector-download-exit=0 bytes=57434880
+vector-untar-exit=0
+<workdir>/vector:
+vector-x86_64-unknown-linux-musl
+vector_bin=<workdir>/vector/vector-x86_64-unknown-linux-musl/bin/vector
+vector: vector 0.63.0 (x86_64-unknown-linux-musl 62db166 2026-11-30 17:46:15.711340771)
+logstash tarball not reachable from this network; unpacking docker.io/library/logstash:9.5.7
+skopeo-exit=0
+Copying blob sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1
+Copying config sha256:dd32e1fd97621911a4c99b150f253690e35eff2f0c7517a75e7a9287705d49b0
+Writing manifest to image destination
+umoci-exit=0
+logstash_source=docker.io/library/logstash:9.5.7 unpacked with umoci; image root=<image rootfs>/usr/share
+logstash_home=<logstash home>
+logstash_user=logstash
+ls_java_home=<logstash home>/jdk
+logstash version: logstash 9.5.7
+[03:18:55] proof: fluent-bit
+fluent-bit-proof-exit=1
+
+== 3. wrong token: pii-svc refuses, nothing may reach the sink
+what pii-svc answers that token, asked directly:
+unauthorized  -> HTTP 401
+PASS  sink output is empty (0 lines)
+PASS  Fluent Bit still running
+Fluent Bit log lines (tail):
+[2026/12/15 03:20:06.617] [ info] [input:tail:tail.0] db: delete unmonitored stale inodes from the database: count=0
+[2026/12/15 03:20:06.623] [ info] [sp] stream processor started
+[2026/12/15 03:20:06.623] [ info] [engine] Shutdown Grace Period=5, Shutdown Input Grace Period=2
+[2026/12/15 03:20:06.623] [ info] [output:file:file.0] worker #0 started
+[2026/12/15 03:20:06.663] [ info] [input:tail:tail.0] inotify_fs_add(): inode=436927 watch_fd=1 name=<repo>/integrations/fluent-bit/.proof/in/app.jsonl
+
+== diff against expected.out
+DIFFERENT: see <repo>/integrations/fluent-bit/.proof/diff.txt
+--- expected.out	2026-12-15 03:04:19.611469814 +0000
++++ <repo>/integrations/fluent-bit/.proof/actual.out	2026-12-15 03:20:27.547904428 +0000
+@@ -1,9 +0,0 @@
+-{"message":"2026-12-10T03:00:00Z INFO  auth login ok user=[EMAIL_ADDRESS] via=web"}
+-{"message":"2026-12-10T03:00:01Z INFO  payroll new employee tax_file_number=[AU_TFN] start=2027-01-04"}
+-{"message":"2026-12-10T03:00:02Z INFO  billing supplier abn=[AU_ABN] paid=10450.75 ref=INV-20931"}
+-{"message":"2026-12-10T03:00:03Z INFO  claims card medicare=[AU_MEDICARE] item=23 benefit=42.60"}
+-{"message":"2026-12-10T03:00:04Z ERROR storage could not read object: aws_access_key_id=[API_KEY] region=ap-southeast-2 bucket=reports"}
+-{"message":"2026-12-10T03:00:05Z INFO  request done method=GET path=/v1/orders/123456789 status=200 ms=12"}
+-{"message":"2026-12-10T03:00:06Z WARN  order 987654321 rejected: reference number checksum mismatch"}
+-{"message":"2026-12-10T03:00:07Z INFO  support ticket created customer_id=C-8841 subject=\"report export\""}
+-{"message":"2026-12-10T03:00:08Z INFO  refund issued to card [CREDIT_CARD] amount=42.60"}
+
+wall time: 91844ms; failures: 3
+run artifacts: <repo>/integrations/fluent-bit/.proof
+[03:20:27] proof: logstash
+logstash-proof-exit=1
+Using LS_JAVA_HOME defined java: <logstash home>/jdk.
+WARNING: Logstash comes bundled with the recommended JDK(Temurin-21.0.13+9), but is overridden by the version defined in LS_JAVA_HOME. Consider clearing LS_JAVA_HOME to use the bundled JDK.
+Sending Logstash logs to <logstash home>/logs which is now configured via log4j2.properties
+[2026-12-15T03:20:40,999][INFO ][logstash.runner          ] Log4j configuration path used is: <logstash home>/config/log4j2.properties
+[2026-12-15T03:20:41,002][INFO ][logstash.runner          ] Starting Logstash {"logstash.version" => "9.5.7", "jruby.version" => "jruby 10.0.8.x (3.4.12) 2026-11-05 ef393d4e54 OpenJDK 64-Bit Server VM 21.0.13+9-LTS on 21.0.13+9-LTS +indy +jit [x86_64-linux]"}
+[2026-12-15T03:20:41,002][INFO ][logstash.runner          ] JVM bootstrap flags: [-Xms1g, -Xmx1g, -Djava.awt.headless=true, -Dfile.encoding=UTF-8, -XX:+HeapDumpOnOutOfMemoryError, -Djava.security.egd=file:/dev/urandom, -Xms256m, -Xmx512m, -Djruby.regexp.interruptible=true, -Djruby.compile.invokedynamic=true, -Djdk.io.File.enableADS=true, -Dlog4j2.isThreadContextMapInheritable=true, --add-exports=jdk.compiler/com.sun.tools.javac.api=ALL-UNNAMED, --add-exports=jdk.compiler/com.sun.tools.javac.file=ALL-UNNAMED, --add-exports=jdk.compiler/com.sun.tools.javac.parser=ALL-UNNAMED, --add-exports=jdk.compiler/com.sun.tools.javac.tree=ALL-UNNAMED, --add-exports=jdk.compiler/com.sun.tools.javac.util=ALL-UNNAMED, --add-opens=java.base/java.security=ALL-UNNAMED, --add-opens=java.base/java.io=ALL-UNNAMED, --add-opens=java.base/java.nio.channels=ALL-UNNAMED, --add-opens=java.base/sun.nio.ch=ALL-UNNAMED, --add-opens=java.management/sun.management=ALL-UNNAMED, -Dio.netty.allocator.maxOrder=11, -XX:-UseBASE64Intrinsics]
+[2026-12-15T03:20:41,018][INFO ][org.logstash.jackson.StreamReadConstraintsUtil] Jackson default value override `logstash.jackson.stream-read-constraints.max-string-length` configured to `200000000` (logstash default)
+[2026-12-15T03:20:41,018][INFO ][org.logstash.jackson.StreamReadConstraintsUtil] Jackson default value override `logstash.jackson.stream-read-constraints.max-number-length` configured to `10000` (logstash default)
+[2026-12-15T03:20:41,018][INFO ][org.logstash.jackson.StreamReadConstraintsUtil] Jackson default value override `logstash.jackson.stream-read-constraints.max-nesting-depth` configured to `1000` (logstash default)
+[2026-12-15T03:20:41,086][WARN ][logstash.config.source.multilocal] Ignoring the 'pipelines.yml' file because command line options are specified
+[2026-12-15T03:20:41,427][INFO ][logstash.agent           ] Successfully started Logstash API endpoint {port: 9600, ssl_enabled: false}
+[2026-12-15T03:20:41,726][WARN ][deprecation.logstash.codecs.jsonlines] The default value for `decode_size_limit_bytes`, currently at 512Mb, will be lowered in a future version to prevent Out of Memory errors from abnormally large messages or missing delimiters. Please set a value that reflects the largest expected message size (e.g. 20971520 for 20Mb)
+[2026-12-15T03:20:41,727][INFO ][logstash.codecs.jsonlines] ECS compatibility is enabled but `target` option was not specified. This may cause fields to be set at the top-level of the event where they are likely to clash with the Elastic Common Schema. It is recommended to set the `target` option to avoid potential schema conflicts (if your data is ECS compliant or non-conflicting, feel free to ignore this message)
+[2026-12-15T03:20:41,728][ERROR][logstash.outputs.file    ] Unknown setting 'format' for file
+[2026-12-15T03:20:41,732][ERROR][logstash.agent           ] Failed to execute action {action: LogStash::PipelineAction::Create/pipeline_id:main, exception: "Java::JavaLang::IllegalStateException", message: "Unable to configure plugins: (ConfigurationError) Something is wrong with your configuration.", backtrace: ["org.logstash.config.ir.CompiledPipeline.<init>(CompiledPipeline.java:167)", "org.logstash.execution.AbstractPipelineExt.initialize(AbstractPipelineExt.java:246)", "org.logstash.execution.AbstractPipelineExt$INVOKER$i$initialize.call(AbstractPipelineExt$INVOKER$i$initialize.gen)", "org.jruby.internal.runtime.methods.JavaMethod$JavaMethodN.call(JavaMethod.java:845)", "org.jruby.ir.runtime.IRRuntimeHelpers.instanceSuper(IRRuntimeHelpers.java:1416)", "org.jruby.ir.instructions.InstanceSuperInstr.interpret(InstanceSuperInstr.java:128)", "org.jruby.ir.interpreter.InterpreterEngine.processCall(InterpreterEngine.java:372)", "org.jruby.ir.interpreter.StartupInterpreterEngine.interpret(StartupInterpreterEngine.java:66)", "org.jruby.internal.runtime.methods.MixedModeIRMethod.INTERPRET_METHOD(MixedModeIRMethod.java:133)", "org.jruby.internal.runtime.methods.MixedModeIRMethod.call(MixedModeIRMethod.java:120)", "org.jruby.runtime.callsite.CachingCallSite.cacheAndCall(CachingCallSite.java:446)", "org.jruby.runtime.callsite.CachingCallSite.call(CachingCallSite.java:92)", "org.jruby.RubyClass.newInstance(RubyClass.java:1050)", "org.jruby.RubyClass$INVOKER$i$newInstance.call(RubyClass$INVOKER$i$newInstance.gen)", "org.jruby.runtime.callsite.CachingCallSite.cacheAndCall(CachingCallSite.java:446)", "org.jruby.runtime.callsite.CachingCallSite.call(CachingCallSite.java:92)", "org.jruby.ir.instructions.CallBase.interpret(CallBase.java:551)", "org.jruby.ir.interpreter.InterpreterEngine.processCall(InterpreterEngine.java:372)", "org.jruby.ir.interpreter.StartupInterpreterEngine.interpret(StartupInterpreterEngine.java:66)", "org.jruby.internal.runtime.methods.MixedModeIRMethod.INTERPRET_METHOD(MixedModeIRMethod.java:133)", "org.jruby.internal.runtime.methods.MixedModeIRMethod.call(MixedModeIRMethod.java:120)", "org.jruby.ir.targets.indy.InvokeSite.performIndirectCall(InvokeSite.java:893)", "org.jruby.ir.targets.indy.InvokeSite.invoke(InvokeSite.java:797)", "opt.logstash_minus_rootfs.rootfs.usr.share.logstash.logstash_minus_core.lib.logstash.agent.️❤ {} converge_state #0(<logstash home>/logstash-core/lib/logstash/agent.rb:450)", "org.jruby.runtime.CompiledIRBlockBody.callDirect(CompiledIRBlockBody.java:141)", "org.jruby.runtime.MixedModeIRBlockBody.callDirect(MixedModeIRBlockBody.java:105)", "org.jruby.runtime.IRBlockBody.call(IRBlockBody.java:66)", "org.jruby.runtime.IRBlockBody.call(IRBlockBody.java:60)", "org.jruby.runtime.Block.call(Block.java:150)", "org.jruby.RubyProc.call(RubyProc.java:396)", "org.jruby.internal.runtime.RubyRunnable.run(RubyRunnable.java:123)", "java.base/java.lang.Thread.run(Thread.java:1583)"], cause: {exception: Java::OrgJrubyExceptions::Exception, message: "(ConfigurationError) Something is wrong with your configuration.", backtrace: ["RUBY.config_init(<logstash home>/logstash-core/lib/logstash/config/mixin.rb:111)", "RUBY.initialize(<logstash home>/logstash-core/lib/logstash/outputs/base.rb:80)", "org.logstash.plugins.factory.ContextualizerExt.initialize(org/logstash/plugins/factory/ContextualizerExt.java:97)", "org.jruby.RubyClass.new(org/jruby/RubyClass.java:1050)", "org.logstash.plugins.factory.ContextualizerExt.initialize_plugin(org/logstash/plugins/factory/ContextualizerExt.java:80)", "org.logstash.plugins.factory.ContextualizerExt.initialize_plugin(org/logstash/plugins/factory/ContextualizerExt.java:53)", "org.jruby.RubyClass.new(org/jruby/RubyClass.java:1050)", "org.logstash.config.ir.compiler.OutputDelegatorExt.initialize(org/logstash/config/ir/compiler/OutputDelegatorExt.java:79)", "org.logstash.config.ir.compiler.OutputDelegatorExt.initialize(org/logstash/config/ir/compiler/OutputDelegatorExt.java:56)", "org.logstash.plugins.factory.PluginFactoryExt.plugin(org/logstash/plugins/factory/PluginFactoryExt.java:241)", "org.logstash.execution.AbstractPipelineExt.initialize(org/logstash/execution/AbstractPipelineExt.java:246)", "RUBY.initialize(<logstash home>/logstash-core/lib/logstash/java_pipeline.rb:47)", "org.jruby.RubyClass.new(org/jruby/RubyClass.java:1050)", "RUBY.execute(<logstash home>/logstash-core/lib/logstash/pipeline_action/create.rb:50)", "opt.logstash_minus_rootfs.rootfs.usr.share.logstash.logstash_minus_core.lib.logstash.agent.converge_state(<logstash home>/logstash-core/lib/logstash/agent.rb:450)"]}}
+[2026-12-15T03:20:41,740][INFO ][logstash.runner          ] Logstash shut down.
+[2026-12-15T03:20:41,741][FATAL][org.logstash.Logstash    ] Logstash stopped processing because of an error: (SystemExit) exit
+org.jruby.exceptions.SystemExit: (SystemExit) exit
+	at org.jruby.RubyKernel.exit(org/jruby/RubyKernel.java:976)
+	at org.jruby.RubyKernel.exit(org/jruby/RubyKernel.java:934)
+	at opt.logstash_minus_rootfs.rootfs.usr.share.logstash.lib.bootstrap.environment.<main>(<logstash home>/lib/bootstrap/environment.rb:90)
+FAIL  fewer than 9 events in the dead-letter file after 120s
+
+== diff against expected.out
+DIFFERENT: see <repo>/integrations/logstash/.proof/diff.txt
+--- expected.out	2026-12-15 03:04:19.611469814 +0000
++++ <repo>/integrations/logstash/.proof/actual.out	2026-12-15 03:20:42.278520087 +0000
+@@ -1,9 +0,0 @@
+-{"message":"2026-12-10T03:00:00Z INFO  auth login ok user=[EMAIL_ADDRESS] via=web"}
+-{"message":"2026-12-10T03:00:01Z INFO  payroll new employee tax_file_number=[AU_TFN] start=2027-01-04"}
+-{"message":"2026-12-10T03:00:02Z INFO  billing supplier abn=[AU_ABN] paid=10450.75 ref=INV-20931"}
+-{"message":"2026-12-10T03:00:03Z INFO  claims card medicare=[AU_MEDICARE] item=23 benefit=42.60"}
+-{"message":"2026-12-10T03:00:04Z ERROR storage could not read object: aws_access_key_id=[API_KEY] region=ap-southeast-2 bucket=reports"}
+-{"message":"2026-12-10T03:00:05Z INFO  request done method=GET path=/v1/orders/123456789 status=200 ms=12"}
+-{"message":"2026-12-10T03:00:06Z WARN  order 987654321 rejected: reference number checksum mismatch"}
+-{"message":"2026-12-10T03:00:07Z INFO  support ticket created customer_id=C-8841 subject=\"report export\""}
+-{"message":"2026-12-10T03:00:08Z INFO  refund issued to card [CREDIT_CARD] amount=42.60"}
+
+wall time: 14659ms; failures: 4
+run artifacts: <repo>/integrations/logstash/.proof
+[03:20:42] proof: vector (native)
+vector-proof-exit=0
+vector.toml paths: /vector/in and /vector/data are real directories for this proof
+host: 4 cpus, 6144 MB RAM, 6001 MB available, load 1.77 2.37 2.42
+pii-svc binary: <workdir>/pii-svc-det sha256:cb48951fc5e40f30a5d9c2ce8cdef122843e05d3945f6cb813701f20a2384aae
+vector  binary: <workdir>/vector/vector-x86_64-unknown-linux-musl/bin/vector sha256:075368b3b7bce5c14b4094fb5f2a67febaa7b86ffb173191aa67501ee8e72884
+vector  --version: vector 0.63.0 (x86_64-unknown-linux-musl 62db166 2026-11-30 17:46:15.711340771)
+
+== 1. happy path
+timing: pii-svc healthy 4ms after it started; 9 events in the sink 207ms after Vector started
+
+== 2. fail closed: pii-svc stopped while Vector keeps running
+PASS  sink output unchanged: 9 lines, expected 9
+PASS  appended line absent from the sink output
+PASS  appended line is in the dead-letter file (1 line there)
+PASS  dead-letter copy carries the drop reason
+PASS  Vector still running
+dead-letter line as written:
+{"file":"/vector/in/app.log","host":"<host>","message":"2026-12-10T03:00:09Z INFO  FAIL_CLOSED_SENTINEL payroll tax_file_number=123 456 782 sent while pii-svc is down","metadata":{"dropped":{"component_id":"redact","component_kind":"transform","component_type":"remap","message":"pii-svc call failed: function call error for \"http_request\" at (977:1116): HTTP request failed: Request failed after 3 retries (url: http://127.0.0.1:7780/redact, method: POST, headers: { \"Authorization\": \"***\", \"Content-Type\": \"application/json\" })","reason":"abort"}},"source_type":"file","timestamp":"2026-12-15T03:20:46.673842853Z"}
+
+== 3. wrong token: pii-svc refuses, nothing may reach the sink
+PASS  sink output is empty (0 lines); all 9 events went to the dead-letter file
+PASS  exactly 9 events in the dead-letter file
+PASS  dead-letter copies say the answer was not pii-svc's JSON
+PASS  Vector still running
+what pii-svc answers that token, asked directly:
+unauthorized  -> HTTP 401
+
+== 4. onward: the README's http sink, received by a loopback that checks the bearer token
+PASS  receiver got all 9 events (9 lines)
+PASS  every received event carries the bearer token (9 of 9)
+PASS  received messages are the redacted messages
+PASS  nothing dead-lettered
+one received event as written (token masked):
+{"authorization":"Bearer <token>","file":"/vector/in/app.log","host":"<host>","message":"2026-12-10T03:00:00Z INFO  auth login ok user=[EMAIL_ADDRESS] via=web","path":"/v1/logs","source_type":"file","timestamp":"2026-12-15T03:20:56.920913530Z"}
+
+== diff against expected.out
+identical: 9 lines match expected.out
+
+wall time: 17838ms; failures: 0
+run artifacts: <repo>/integrations/vector/.proof-native
+[03:21:00] perf.py over the raw directory again (subset rows included)
+perf-exit=0
+| tool | docs timed | docs/s (wall) | docs per CPU-second | MB/s (UTF-8, wall) | sweeps | peak RSS MB | cold start s (median) | model load / init s | load avg before |
+|---|---|---|---|---|---|---|---|---|---|
+| Presidio, defaults + AU (spaCy en_core_web_lg), subset | 300 | 112.2 | 112.6 | 0.038 | 2 | 779 | 1.435 (3 runs) | 0.9 | 2.7 |
+| Presidio, AU + transformers NER (stanford-deidentifier-base), subset | 300 | 5.6 | 5.6 | 0.002 | 2 | 1,552 | 4.768 (3 runs) | 0.9 | 2.0 |
+| terredactal, NER on (patterns + GLiNER-PII), subset | 300 | 7.6 | 3.8 | 0.003 | 2 | 1,187 | 1.447 (3 runs) | 1.1 | 2.8 |
+| terredactal, NER off (patterns only), subset | 300 | 107,162.0 | 30,000.0 | 36.713 | 5 | 11 | 0.012 (5 runs) | 0.0 | 3.3 |
+| Presidio, shipped defaults, whole corpus | 2,000 | 120.6 | 120.7 | 0.041 | 3 | 801 | 1.399 (5 runs) | 0.7 | 2.2 |
+| Presidio, defaults + AU, whole corpus | 2,000 | 117.7 | 117.9 | 0.040 | 3 | 802 | 1.375 (5 runs) | 0.6 | 1.7 |
+| Presidio, pattern recognizers only, whole corpus | 2,000 | 316.7 | 317.1 | 0.108 | 3 | 156 | 0.720 (5 runs) | 0.1 | 1.5 |
+| terredactal, NER off (patterns only), whole corpus | 2,000 | 180,758.0 | 200,000.0 | 61.595 | 5 | 11 | 0.011 (5 runs) | 0.0 | 1.4 |
+| terredactal, resonance web only, whole corpus | 2,000 | 1,303,220.3 | 200,000.0 | 444.084 | 5 | 11 | 0.002 (5 runs) | 0.0 | 1.6 |
+| terredactal, resonance web only, prose corpus = a public-domain novel, whole corpus | 2,000 | 885,587.8 | nan | 301.772 | 5 | 12 | 0.006 (5 runs) | 0.0 | 1.6 |
+[03:21:00] machine line
+date_utc=2026-12-15T02:58:35Z
+os=Debian GNU/Linux 13 (trixie)
+kernel=7.0.14-33-pve arch=x86_64
+vcpus=4 allowed_cpuset=0,7,11,16
+cpu_model=12th Gen Intel(R) Core(TM) i7-12700KF
+mem_total_mb=6144 swap_total_mb=2048
+container=ephemeral unprivileged LXC (Debian 13 template), 4 cores (cpulimit 4, cpuunits 20), 6144 MB memory, 2048 MB swap
+loadavg_at_end=3.61 2.74 2.54
+rustc=rustc 1.100.1 (20ddd0171 2026-11-25)
+cargo=cargo 1.100.1 (3acc79c0c 2026-11-05)
+python=Python 3.13.5
+terredactal_head=84347dc5ee4b36ed5c17ab2be9fceb6f1e5851b2
+huggingface_hub==0.36.2 presidio_analyzer==2.2.366 presidio_anonymizer==2.2.366 spacy==3.8.21 tldextract==5.4.0 torch==2.15.0+cpu transformers==4.57.6 
+binaries_sha256:
+222cca98ee30c7fc37a69c780829cd6a4c0551e5e8e56a7c90e2ed0cb0f78821  <repo>presidio_h2h_det
+05092ac3cc368bc127f72e072f9b59ba8703b38090df9221f819a3d00c986149  <repo>presidio_h2h_ner
+cb48951fc5e40f30a5d9c2ce8cdef122843e05d3945f6cb813701f20a2384aae  <repo>pii-svc-det
+cc061b8928152ee1df867065ecc25b6982e4d5f29791af3f862a7ace432aeb7b  <repo>pii-svc-ner
+hf_cache_bytes=1111729576
+[03:21:00] end

@@ -5,7 +5,7 @@ description: Every PII_* environment variable the service reads, with its defaul
 
 The service is configured entirely through the environment. Booleans accept `true`/`false`, `1`/`0`, `yes`/`no` and `on`/`off`, case-insensitive.
 
-Each table below lists every `PII_*` variable the code reads, its default, and the file and line that reads it. `HF_TOKEN`, `HF_HOME`, `RUST_LOG` and the `OTEL_*` variables are not `PII_*` but are read by the service or its dependencies, so they are listed too.
+Each table below lists every `PII_*` variable the code reads, its default, and the file and line that reads it (line numbers as of commit `2397da6b`, 2026-12-14). `HF_TOKEN`, `HF_HOME`, `RUST_LOG` and the `OTEL_*` variables are not `PII_*` but are read by the service or its dependencies, so they are listed too.
 
 ## Service
 
@@ -13,7 +13,7 @@ Each table below lists every `PII_*` variable the code reads, its default, and t
 |---|---|---|---|
 | `PII_SVC_PORT` | `7780` | Listen port. The bind address is `0.0.0.0`; publish it on loopback (`-p 127.0.0.1:7780:7780`) and front it with a reverse proxy. | `crates/pii-svc/src/main.rs:69` |
 | `PII_SVC_TOKEN` | *(unset)* | If set and non-empty, `POST /redact` requires `Authorization: Bearer <token>`. `/healthz` stays open. | `crates/pii-svc/src/main.rs:76` |
-| `RUST_LOG` | `info` | `tracing` EnvFilter. | `crates/pii-svc/src/main.rs:115` |
+| `RUST_LOG` | `info` | `tracing` EnvFilter. | `crates/pii-svc/src/main.rs:116` |
 | `OTEL_EXPORTER_OTLP_ENDPOINT` | *(unset)* | OTLP/HTTP collector endpoint for span export. | `crates/pii-svc/src/main.rs:122` |
 | `OTEL_SERVICE_NAME` | `pii-svc` | Resource `service.name` for exported spans. | `crates/pii-svc/src/main.rs:126` |
 
@@ -39,7 +39,7 @@ Each table below lists every `PII_*` variable the code reads, its default, and t
 | `PII_MODEL_ID` | `knowledgator/gliner-pii-base-v1.0` | Hugging Face Hub repo for the GLiNER-PII model. `urchade/gliner_multi_pii-v1` is an alternative. | `crates/pii-core/src/ner.rs:88` |
 | `PII_LABELS` | *(built-in PII set)* | Comma-separated override of the NER entity labels. | `crates/pii-core/src/ner.rs:94` |
 | `PII_NER_THRESHOLD` | `0.4` | The model's probability cut-off for a span (`0 < t < 1`; other values are ignored). | `crates/pii-core/src/ner.rs:104` |
-| `PII_NER_THREADS` | *(`gline-rs` default, 4)* | ONNX Runtime threads for the NER pass. | `crates/pii-core/src/ner.rs:845` |
+| `PII_NER_THREADS` | *(`gline-rs` default, 4)* | ONNX Runtime threads for the NER pass. | `crates/pii-core/src/ner.rs:854` |
 | `HF_TOKEN` | *(unset)* | Hugging Face token, for gated repos or rate limits (read by `hf-hub`/`gline-rs`). | *(dependency)* |
 | `HF_HOME` | *(`hf-hub` default)* | Model cache directory. The compose volume mounts `/var/cache/pii-model` (read by `hf-hub`). | *(dependency)* |
 

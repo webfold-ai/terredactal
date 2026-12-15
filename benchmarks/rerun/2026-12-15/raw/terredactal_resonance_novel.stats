@@ -1,0 +1,1 @@
+STATS {"arm":"resonance","bytes":681518,"docs":2000,"findings_per_sweep":14497,"init_s":0.005753491,"loadavg_after":1.63,"loadavg_before":1.63,"ner_active":false,"ner_threads_env":null,"sweep_cpu_s":[0.01,0.0,0.0,0.0,0.009999999999999998],"sweep_s":[0.002697206,0.002258387,0.002275814,0.002242482,0.002233868]}
