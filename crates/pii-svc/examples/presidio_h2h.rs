@@ -80,7 +80,16 @@ fn build_engine(arm: &str) -> anyhow::Result<Engine> {
     };
     match arm {
         "det" => Ok(Engine::new(det, None, None)),
-        "resonance" => Ok(Engine::new(PassConfig { resonance: true, ..det }, None, None)),
+        "resonance" => Ok(Engine::new(
+            PassConfig {
+                regex: false,
+                ner: false,
+                identity: false,
+                resonance: true,
+            },
+            None,
+            None,
+        )),
         "ner" => {
             let ner = NerEngine::load(&NerConfig::from_env()).context("load the GLiNER model")?;
             Ok(Engine::new(
