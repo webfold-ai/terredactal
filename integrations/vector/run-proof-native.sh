@@ -11,8 +11,10 @@
 #   4. onward       the README's http sink delivers the redacted events to a loopback receiver
 #                   that checks the bearer token.
 #
-# The only change to vector.toml is its two path prefixes: /vector/in and /vector/data (the
-# container mounts of run-proof.sh) point at each run's directory. Everything else is as committed.
+# vector.toml is used as committed. Its two path prefixes, /vector/in and /vector/data, are the
+# container mounts of run-proof.sh; here they are real directories (created and emptied per run
+# when the proof can write them, which as root it can), or, when they cannot be created, each
+# run's directory through a copy of the config with the two prefixes rewritten.
 #
 # Exit 0 only if every check passes. Needs: the Vector binary (VECTOR_BIN, or vector on PATH), the
 # pii-svc binary (PII_SVC_BIN, default target/release/pii-svc; `cargo build --release -p pii-svc
@@ -45,6 +47,15 @@ PROOF_DIR="$(cd "$PROOF_DIR" && pwd)"
 
 PII_PID=""
 VEC_PID=""
+IN=""
+DATA=""
+if mkdir -p /vector/in /vector/data 2>/dev/null; then
+  IN=/vector/in
+  DATA=/vector/data
+  echo "vector.toml paths: /vector/in and /vector/data are real directories for this proof"
+else
+  echo "vector.toml paths: /vector/in and /vector/data cannot be created; each run rewrites the two prefixes into its own directory"
+fi
 cleanup() {
   [ -n "$VEC_PID" ] && kill "$VEC_PID" 2>/dev/null
   [ -n "$PII_PID" ] && kill "$PII_PID" 2>/dev/null
@@ -63,14 +74,19 @@ absent() { ! grep -q -- "$@"; } # exits 0 when the pattern is not in the file
 notfile() { [ ! -e "$1" ]; }
 running() { kill -0 "$1" 2>/dev/null; }
 hex() { od -An -N16 -tx1 /dev/urandom | tr -d ' \n'; }
-# `file` is a placeholder too: natively it is the run directory's path, where run-proof.sh mounts /vector/in.
-normalize() { jq -c '.timestamp = "<timestamp>" | .host = "<host>" | .file = "<file>"'; }
+# `file` is a placeholder when the proof rewrote the path prefixes (then it is the run directory's
+# path, where run-proof.sh mounts /vector/in); with the real /vector/in it is compared as written.
+normalize() {
+  if [ "$IN" = /vector/in ]; then jq -c '.timestamp = "<timestamp>" | .host = "<host>"'
+  else jq -c '.timestamp = "<timestamp>" | .host = "<host>" | .file = "<file>"'; fi
+}
 avail_mb() { awk '/MemAvailable:/{print int($2/1024)}' /proc/meminfo; }
 
-wait_lines() { # wait_lines <run dir> <out.jsonl|data/dead-letter.log|data/received.log> <minimum lines> <timeout ms>
+wait_lines() { # wait_lines <run dir> <file under it, or under $DATA when it starts with data/> <minimum lines> <timeout ms>
   _end=$(( $(now) + $4 ))
   while [ "$(now)" -lt "$_end" ]; do
-    if [ -f "$1/$2" ] && [ "$(wc -l < "$1/$2")" -ge "$3" ]; then return 0; fi
+    case "$2" in data/*) F="$DATA/${2#data/}";; *) F="$1/$2";; esac
+    if [ -f "$F" ] && [ "$(wc -l < "$F")" -ge "$3" ]; then return 0; fi
     if ! running "$VEC_PID"; then echo "Vector exited early; its log:" >&2; cat "$1/vector.log" >&2; return 1; fi
     sleep 0.2
   done
@@ -95,12 +111,26 @@ stop_pii() {
   PII_PID=""
 }
 
-start_vector() { # start_vector <run dir> <token> [config file, default the run's copy of vector.toml]
+start_vector() { # start_vector <run dir> <token> [config file; default vector.toml as committed, or the run's copy]
   mkdir -p "$1/log" "$1/data"
-  cp "$PROOF_DIR/app.log" "$1/log/app.log"
-  CFG="${3:-$1/vector.toml}"
-  if [ ! -f "$CFG" ]; then
-    sed -e "s#/vector/in#$1/log#g" -e "s#/vector/data#$1/data#g" vector.toml > "$CFG"
+  if [ -z "$IN" ]; then
+    IN="$1/log"
+    DATA="$1/data"
+  else
+    # the fixed directories are the mount points of the container proof: fresh for every run
+    find "$IN" -mindepth 1 -delete 2>/dev/null
+    find "$DATA" -mindepth 1 -delete 2>/dev/null
+  fi
+  mkdir -p "$IN" "$DATA"
+  cp "$PROOF_DIR/app.log" "$IN/app.log"
+  CFG="${3:-}"
+  if [ -z "$IN" ] || [ "$IN" != /vector/in ]; then
+    CFG="${3:-$1/vector.toml}"
+    if [ ! -f "$CFG" ]; then
+      sed -e "s#/vector/in#$IN#g" -e "s#/vector/data#$DATA#g" vector.toml > "$CFG"
+    fi
+  elif [ -z "$CFG" ]; then
+    CFG="$PWD/vector.toml"
   fi
   # Vector's stdout (the console sink) and stderr (its own log) land in separate files.
   PII_SVC_URL="http://127.0.0.1:$PORT" PII_SVC_TOKEN="$2" \
@@ -114,6 +144,7 @@ stop_vector() {
   running "$VEC_PID" && kill -9 "$VEC_PID" 2>/dev/null
   wait "$VEC_PID" 2>/dev/null || true
   VEC_PID=""
+  if [ "$DATA" != "$RUN/data" ]; then cp -a "$DATA/." "$RUN/data/" 2>/dev/null; fi   # the artifacts of the run, for the record
 }
 
 echo "host: $(nproc) cpus, $(awk '/MemTotal:/{print int($2/1024)}' /proc/meminfo) MB RAM, $(avail_mb) MB available, load $(cut -d' ' -f1-3 /proc/loadavg)"
@@ -147,18 +178,18 @@ sleep 2 # anything wrongly on its way to the sink would arrive here
 echo
 echo "== 2. fail closed: pii-svc stopped while Vector keeps running"
 stop_pii
-printf '%s\n' '2026-12-10T03:00:09Z INFO  FAIL_CLOSED_SENTINEL payroll tax_file_number=123 456 782 sent while pii-svc is down' >> "$RUN/log/app.log"
+printf '%s\n' '2026-12-10T03:00:09Z INFO  FAIL_CLOSED_SENTINEL payroll tax_file_number=123 456 782 sent while pii-svc is down' >> "$IN/app.log"
 if wait_lines "$RUN" data/dead-letter.log 1 30000; then
   sleep 2
   OUT_N=$(wc -l < "$RUN/out.jsonl" | tr -d ' ')
-  DL_N=$(wc -l < "$RUN/data/dead-letter.log" | tr -d ' ')
+  DL_N=$(wc -l < "$DATA/dead-letter.log" | tr -d ' ')
   check "sink output unchanged: $OUT_N lines, expected $N" test "$OUT_N" -eq "$N"
   check "appended line absent from the sink output" absent FAIL_CLOSED_SENTINEL "$RUN/out.jsonl"
-  check "appended line is in the dead-letter file ($DL_N line there)" grep -q FAIL_CLOSED_SENTINEL "$RUN/data/dead-letter.log"
-  check "dead-letter copy carries the drop reason" grep -q 'pii-svc call failed' "$RUN/data/dead-letter.log"
+  check "appended line is in the dead-letter file ($DL_N line there)" grep -q FAIL_CLOSED_SENTINEL "$DATA/dead-letter.log"
+  check "dead-letter copy carries the drop reason" grep -q 'pii-svc call failed' "$DATA/dead-letter.log"
   check "Vector still running" running "$VEC_PID"
   echo "dead-letter line as written:"
-  cat "$RUN/data/dead-letter.log"
+  cat "$DATA/dead-letter.log"
 else
   echo "FAIL  the appended line never reached the dead-letter file" >&2
   FAILURES=$((FAILURES + 1))
@@ -175,10 +206,10 @@ start_vector "$RUN" "$WRONG_TOKEN"
 if wait_lines "$RUN" data/dead-letter.log "$N" 60000; then
   sleep 2
   OUT_N=$(wc -l < "$RUN/out.jsonl" | tr -d ' ')
-  DL_N=$(wc -l < "$RUN/data/dead-letter.log" | tr -d ' ')
+  DL_N=$(wc -l < "$DATA/dead-letter.log" | tr -d ' ')
   check "sink output is empty ($OUT_N lines); all $DL_N events went to the dead-letter file" test "$OUT_N" -eq 0
   check "exactly $N events in the dead-letter file" test "$DL_N" -eq "$N"
-  check "dead-letter copies say the answer was not pii-svc's JSON" grep -q 'pii-svc answer was not JSON' "$RUN/data/dead-letter.log"
+  check "dead-letter copies say the answer was not pii-svc's JSON" grep -q 'pii-svc answer was not JSON' "$DATA/dead-letter.log"
   check "Vector still running" running "$VEC_PID"
   echo "what pii-svc answers that token, asked directly:"
   curl -s -w '  -> HTTP %{http_code}\n' -H 'content-type: application/json' \
@@ -194,10 +225,9 @@ echo "== 4. onward: the README's http sink, received by a loopback that checks t
 RUN="$PROOF_DIR/4-onward"
 # A proof-only copy of vector.toml: [sinks.out] becomes the http sink block from the README's
 # "Shipping onward" (with the run-time token in place of its placeholder), and a loopback
-# http_server source that rejects a wrong bearer receives it into a file. The /vector/in and
-# /vector/data prefixes point at this run's directory.
+# http_server source that rejects a wrong bearer receives it into a file.
 {
-  sed -e "s#/vector/in#$RUN/log#g" -e "s#/vector/data#$RUN/data#g" vector.toml \
+  sed -e "s#/vector/in#$IN#g" -e "s#/vector/data#$DATA#g" vector.toml \
     | awk '/^\[sinks\.out\]/{skip=1} /^\[sinks\.dead_letter\]/{skip=0} !skip'
   cat <<EOF
 
@@ -229,22 +259,22 @@ framing.method = "newline_delimited"
 [sinks.received]
 type = "file"
 inputs = ["receiver"]
-path = "$RUN/data/received.log"
+path = "$DATA/received.log"
 encoding.codec = "json"
 EOF
 } > "$PROOF_DIR/vector-onward.toml"
 start_vector "$RUN" "$TOKEN" "$PROOF_DIR/vector-onward.toml"
 if wait_lines "$RUN" data/received.log "$N" 60000; then
   sleep 2
-  R_N=$(wc -l < "$RUN/data/received.log" | tr -d ' ')
-  A_N=$(jq -r '.authorization // .Authorization // empty' "$RUN/data/received.log" | grep -cxF "Bearer $TOKEN" || true)
+  R_N=$(wc -l < "$DATA/received.log" | tr -d ' ')
+  A_N=$(jq -r '.authorization // .Authorization // empty' "$DATA/received.log" | grep -cxF "Bearer $TOKEN" || true)
   check "receiver got all $N events ($R_N lines)" test "$R_N" -eq "$N"
   check "every received event carries the bearer token ($A_N of $R_N)" test "$A_N" -eq "$R_N"
   check "received messages are the redacted messages" \
-    test "$(jq -r '.message' "$RUN/data/received.log" | sha256sum)" = "$(jq -r '.message' "$PROOF_DIR/1-happy/out.jsonl" | sha256sum)"
-  check "nothing dead-lettered" notfile "$RUN/data/dead-letter.log"
+    test "$(jq -r '.message' "$DATA/received.log" | sha256sum)" = "$(jq -r '.message' "$PROOF_DIR/1-happy/out.jsonl" | sha256sum)"
+  check "nothing dead-lettered" notfile "$DATA/dead-letter.log"
   echo "one received event as written (token masked):"
-  head -1 "$RUN/data/received.log" | jq -c 'if .authorization then .authorization = "Bearer <token>" else .Authorization = "Bearer <token>" end'
+  head -1 "$DATA/received.log" | jq -c 'if .authorization then .authorization = "Bearer <token>" else .Authorization = "Bearer <token>" end'
 else
   echo "FAIL  fewer than $N events reached the receiver after 60s" >&2
   FAILURES=$((FAILURES + 1))

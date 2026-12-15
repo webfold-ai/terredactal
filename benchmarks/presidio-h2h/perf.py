@@ -38,6 +38,7 @@ TOOLS = [
     ("Presidio, pattern recognizers only, whole corpus", "presidio_patterns", "presidio_patterns", False),
     ("terredactal, NER off (patterns only), whole corpus", "terredactal_det", "terredactal_det", False),
     ("terredactal, resonance web only, whole corpus", "terredactal_resonance", "terredactal_resonance", True),
+    ("terredactal, resonance web only, prose corpus = a public-domain novel, whole corpus", "terredactal_resonance_novel", "terredactal_resonance_novel", True),
 ]
 
 
@@ -74,7 +75,8 @@ def main():
         _, rss_sweep_kb = err_fields(os.path.join(raw, f"{key}.time"))
         rss_path = os.path.join(raw, f"rss_{key}.err")
         rss_kb = err_fields(rss_path)[1] if os.path.exists(rss_path) else rss_sweep_kb
-        firsts = sorted(glob.glob(os.path.join(raw, f"first_{first_key}_*.err")))
+        # the numbered runs of this key only: first_<key>_<digit>.err, not another key that starts with it
+        firsts = sorted(glob.glob(os.path.join(raw, f"first_{first_key}_[0-9].err")))
         first = statistics.median(err_fields(p)[0] for p in firsts) if firsts else float("nan")
         rows.append(
             dict(

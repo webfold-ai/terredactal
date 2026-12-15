@@ -20,6 +20,7 @@
 #   PROOF_DIR         default ./.proof (must not exist)
 #   PII_SVC_PORT      default 7780 (loopback only)
 #   LS_JAVA_OPTS      optional; the proof sets -Xms256m -Xmx512m unless it is already set
+#   LOGSTASH_USER     as root, the user Logstash runs as (default "logstash"; Logstash refuses root)
 
 set -eu
 
@@ -101,9 +102,27 @@ stop_pii() {
   PII_PID=""
 }
 
+# Logstash refuses to run as root ("Logstash cannot be run as superuser"), so as root it runs as
+# LOGSTASH_USER (default "logstash", which must exist), through setpriv, with the run directory its own.
+LS_USER=""
+if [ "$(id -u)" = 0 ]; then
+  LS_USER="${LOGSTASH_USER:-logstash}"
+  id "$LS_USER" > /dev/null 2>&1 || { echo "running as root and no user $LS_USER for Logstash: create it or set LOGSTASH_USER" >&2; exit 2; }
+  command -v setpriv > /dev/null 2>&1 || { echo "missing: setpriv" >&2; exit 2; }
+fi
+
 start_ls() { # start_ls <run dir> <fixture> <token>
   mkdir -p "$1"
   : > "$1/dead-letter.jsonl"
+  if [ -n "$LS_USER" ]; then
+    chown -R "$LS_USER" "$1"
+    setpriv --reuid="$LS_USER" --regid="$LS_USER" --init-groups env \
+      FIXTURE="$2" SINCE_DB="$1/sincedb" OUT="$1/out.jsonl" LS_JAVA_OPTS="$LS_JAVA_OPTS" \
+      PII_SVC_URL="http://127.0.0.1:$PORT" PII_SVC_TOKEN="$3" PII_SVC_DEAD_LETTER="$1/dead-letter.jsonl" \
+      "$LS_BIN" -f "$PWD/pipeline.conf" -w 1 --log.level info > "$1/logstash.log" 2>&1 &
+    LS_PID=$!
+    return
+  fi
   FIXTURE="$2" SINCE_DB="$1/sincedb" OUT="$1/out.jsonl" \
     PII_SVC_URL="http://127.0.0.1:$PORT" PII_SVC_TOKEN="$3" PII_SVC_DEAD_LETTER="$1/dead-letter.jsonl" \
     "$LS_BIN" -f "$PWD/pipeline.conf" -w 1 --log.level info > "$1/logstash.log" 2>&1 &
@@ -125,6 +144,7 @@ echo "pii-svc binary: $PII_SVC_BIN (sha256 $(sha256sum "$PII_SVC_BIN" | cut -c1-
 # committed. fixture.log carries the placeholder __RUNTIME_KEY_ID__.
 TOKEN="$(hex)"
 sed "s/__RUNTIME_KEY_ID__/AKIA$(hex | cut -c1-16 | tr 'a-f' 'A-F')/" fixture.log > "$PROOF_DIR/app.log"
+if [ -n "$LS_USER" ]; then chown -R "$LS_USER" "$PROOF_DIR"; chmod -R a+rX "$PROOF_DIR"; fi
 N=$(wc -l < "$PROOF_DIR/app.log" | tr -d ' ')
 
 echo
