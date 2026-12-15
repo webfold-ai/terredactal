@@ -3,11 +3,13 @@ title: Overview
 description: What terredactal is, the two surfaces it exposes, and the passes behind a finding.
 ---
 
-terredactal is a Rust workspace with three relevant crates:
+terredactal is a Rust workspace of five crates:
 
 - `pii-core` - the detection engine and wire types, as a library.
 - `pii-svc` - the HTTP server and CLI around it (`GET /healthz`, `POST /redact`, `--stdin`, `scan`).
 - `pii-client` - an async Rust client for the HTTP API.
+- `sentryfold` - prompt-injection rules and the deterministic PII and secret scan over LLM request text.
+- `corpusforge` - the corpus-governance CLI (extract, scan, redact, ontology, corpus, AIBOM).
 
 ## The two surfaces
 

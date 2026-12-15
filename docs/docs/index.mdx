@@ -1,6 +1,6 @@
 ---
 title: terredactal
-description: Self-hosted PII detection and redaction for free-form text, with a deterministic pass, a GLiNER NER pass, and an opt-in prose-membership detector.
+description: Self-hosted PII detection and redaction for free-form text, with a deterministic pass, a GLiNER NER pass, and an opt-in prose-membership detector. Benchmarked against Microsoft Presidio on a 2,000-document synthetic corpus.
 ---
 
 terredactal finds personally-identifiable information and credentials in free-form text and replaces each detected span with `[ENTITY_TYPE]`. It runs as a self-hosted HTTP service, a CLI, or a Rust library (`pii-core`), with no managed cloud and no data leaving the host.
@@ -23,8 +23,11 @@ The deterministic pass is regex plus checksum validation. A contextual NER pass 
   <Card title="API reference" href="/api-reference" icon="folder">
     `GET /healthz` and `POST /redact`, from the OpenAPI spec.
   </Card>
+  <Card title="Benchmarks" href="/benchmarks" icon="activity">
+    Every measured number with its receipt: accuracy, speed, memory, cold start.
+  </Card>
   <Card title="Limits" href="/limits" icon="alert-triangle">
-    What it does not catch, and what has not been measured.
+    What it does not catch, and where Presidio is ahead.
   </Card>
   <Card title="Use as a library" href="/library" icon="code">
     Call `pii-core` from Rust instead of the HTTP service.
@@ -50,7 +53,7 @@ The second command returns:
 {"redacted_text":"email [EMAIL_ADDRESS], TFN [AU_TFN], call [PHONE_NUMBER]","findings":[{"entity_type":"EMAIL_ADDRESS","start":6,"end":26,"score":1.0},{"entity_type":"AU_TFN","start":32,"end":41,"score":1.0},{"entity_type":"PHONE_NUMBER","start":48,"end":60,"score":0.9}]}
 ```
 
-That output is from a local build of the service. Byte offsets in `findings` index the original `text`; `end` is exclusive.
+That is the output of the service built from this repository on 2026-12-15, with the NER pass on or off (the receipt is in [`benchmarks/rerun/2026-12-15/`](https://github.com/webfold-ai/terredactal/tree/main/benchmarks/rerun/2026-12-15)). Byte offsets in `findings` index the original `text`; `end` is exclusive.
 
 ## Licence
 

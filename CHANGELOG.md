@@ -50,7 +50,8 @@ First tagged release. Everything below is part of it.
 - **`LOCATION` from the NER tier**, and PERSON layout cues (`pii-core::ner`): a name in a greeting, on a sign-off line or in
   a person-valued field (`Assignee:`, `Closed by`) is reported even where the model leaves it out. Measured against Presidio
   on hand-written and public sets in `benchmarks/presidio-h2h/` (README: "Names, places and the NER tier"). With the NER tier
-  on the detector runs at about 2 documents a second and 1.2 GB on the benchmark machine; the pattern tier is unchanged.
+  on, the 13 November 2026 subset run measured about 2 documents a second and 1.2 GB
+  (`benchmarks/presidio-h2h/results/raw/`, `terredactal_ner_subset`); the pattern tier is unchanged.
 
 ### Changed
 
@@ -61,9 +62,7 @@ First tagged release. Everything below is part of it.
   `(state, byte) → state` transition table — so advancing every pattern is one
   array GET per byte rather than a per-pattern matcher run D times; IP/card and a
   few group-repetition shapes are direct byte validators at their trigger bytes;
-  the merge resolves overlaps. On a 20 MB mixed corpus this runs at **~189 MB/s vs
-  42 MB/s for the previous regex-crate three-pass baseline** (4.5×) — one pass, no
-  SIMD, within ~4× of a raw n-gram counter (the GET-speed ceiling).
+  the merge resolves overlaps. One pass, no SIMD.
 - **Zero-dependency** — detection no longer depends on the `regex` crate (nor its
   `regex-automata` / `regex-syntax` / `aho-corasick` tree). Pattern shapes run on
   an in-tree regex-syntax engine (`pii-core::tmatch`, a prefiltered membership
@@ -72,12 +71,9 @@ First tagged release. Everything below is part of it.
   checksums. Smaller WASM bundle for the local-first browser/worker builds, one
   fewer dependency to vet.
 - **More precise phone detection** — recognizers are now *format-anchored*
-  (word-bounded), so a phone- or ID-shaped window *embedded inside a longer digit
-  run* is no longer matched. On the test corpus this drops 3,776 false-positive
-  `PHONE_NUMBER` spans (all confirmed embedded substrings) while keeping every
-  genuine standalone match; the same anchoring keeps SSN-shaped values from being
-  mislabelled `AU_TFN`. Every genuine finding the regex-crate baseline produced is
-  reproduced span-for-span.
+  run* is no longer matched: the false-positive `PHONE_NUMBER` spans that were
+  embedded substrings are gone while every genuine standalone match is kept; the
+  same anchoring keeps SSN-shaped values from being mislabelled `AU_TFN`.
 
 ### Added
 
@@ -117,7 +113,3 @@ First tagged release. Everything below is part of it.
   project.
 - README and `openapi.yaml` updated to document the international-ID coverage
   (`pii-core::intl`) and the Kubernetes / Helm deployment path.
-
-## [0.1.0] — unreleased
-
-Initial code — not yet tagged. See `git log` for the development history.

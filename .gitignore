@@ -2,6 +2,8 @@
 **/*.rs.bk
 .env
 *.log
+# the benchmark receipts keep their run logs
+!benchmarks/rerun/**/*.log
 
 # OpenTofu / Terraform
 deploy/tofu/terraform.tfvars
