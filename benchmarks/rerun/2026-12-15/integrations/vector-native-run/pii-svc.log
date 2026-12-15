@@ -1,0 +1,6 @@
+[2m2026-12-15T03:20:54.207431Z[0m [32m INFO[0m [2mpii_core[0m[2m:[0m PII identity-denylist pass idle — no terms configured (PII_IDENTITY_FILE / PII_IDENTITY_TERMS)
+[2m2026-12-15T03:20:54.207442Z[0m [32m INFO[0m [2mpii_core[0m[2m:[0m PII NER pass disabled by PII_NER
+[2m2026-12-15T03:20:54.207444Z[0m [32m INFO[0m [2mpii_svc[0m[2m:[0m pii-svc starting [3mner_active[0m[2m=[0mfalse [3mauth[0m[2m=[0mtrue
+[2m2026-12-15T03:20:54.207484Z[0m [32m INFO[0m [2mpii_svc[0m[2m:[0m listening [3maddr[0m[2m=[0m0.0.0.0:7780
+[2m2026-12-15T03:21:00.265334Z[0m [32m INFO[0m [2mpii_svc[0m[2m:[0m shutdown signal received
+[2m2026-12-15T03:21:00.265385Z[0m [32m INFO[0m [2mpii_svc[0m[2m:[0m pii-svc stopped

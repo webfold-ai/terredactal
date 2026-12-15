@@ -1,0 +1,98 @@
+{
+  "label": "resonance",
+  "docs": 2000,
+  "emitted_types": [
+    "SECRET"
+  ],
+  "gold_spans": 10398,
+  "predictions": 4591,
+  "gold_found_relaxed": 2992,
+  "predictions_half_inside_gold": 209,
+  "predictions_overlapping_gold": 2996,
+  "recall": 0.28774764377764955,
+  "precision": 0.04552385101285123,
+  "overlap_precision": 0.652581137007188,
+  "f1": 0.0786108687325159,
+  "hard_negative_fp": 1601,
+  "hard_negative_fp_by_category": {
+    "abn_lookalike_11_digits": 111,
+    "card_lookalike_16_digits": 85,
+    "git_sha": 22,
+    "medicare_lookalike_10_digits": 69,
+    "order_number": 527,
+    "tfn_lookalike_9_digits": 84,
+    "timestamp": 518,
+    "uuid": 80,
+    "version_string": 105
+  },
+  "redacted_chars": 453612,
+  "gold_chars": 164813,
+  "snapped_spans": 0,
+  "per_type": {
+    "AU_ABN": {
+      "found": 97,
+      "gold": 481,
+      "recall": 0.20166320166320167
+    },
+    "AU_ACN": {
+      "found": 74,
+      "gold": 379,
+      "recall": 0.19525065963060687
+    },
+    "AU_MEDICARE": {
+      "found": 71,
+      "gold": 328,
+      "recall": 0.21646341463414634
+    },
+    "AU_TFN": {
+      "found": 52,
+      "gold": 352,
+      "recall": 0.14772727272727273
+    },
+    "CREDIT_CARD": {
+      "found": 156,
+      "gold": 462,
+      "recall": 0.33766233766233766
+    },
+    "EMAIL": {
+      "found": 761,
+      "gold": 1573,
+      "recall": 0.4837889383343929
+    },
+    "IBAN": {
+      "found": 174,
+      "gold": 389,
+      "recall": 0.4473007712082262
+    },
+    "IP_ADDRESS": {
+      "found": 115,
+      "gold": 893,
+      "recall": 0.12877939529675253
+    },
+    "LOCATION": {
+      "found": 131,
+      "gold": 939,
+      "recall": 0.1395101171458999
+    },
+    "PERSON": {
+      "found": 767,
+      "gold": 2773,
+      "recall": 0.2765957446808511
+    },
+    "PHONE": {
+      "found": 236,
+      "gold": 1044,
+      "recall": 0.2260536398467433
+    },
+    "URL": {
+      "found": 308,
+      "gold": 519,
+      "recall": 0.5934489402697495
+    },
+    "US_SSN": {
+      "found": 50,
+      "gold": 266,
+      "recall": 0.18796992481203006
+    }
+  }
+}

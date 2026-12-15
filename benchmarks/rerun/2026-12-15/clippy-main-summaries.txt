@@ -1,0 +1,9 @@
+     10 error: use of `eprintln!`
+      2 error: unnecessary `Debug` formatting in `eprintln!` args
+      2 error: unnecessary `Debug` formatting in `bail!` args
+      2 error: casting `usize` to `i32` may wrap around the value on targets with 32-bit wide pointers
+      2 error: casting `i32` to `u32` may lose the sign of the value
+      1 error: unnecessary `Debug` formatting in `format!` args
+      1 error: could not compile `pii-core` (lib) due to 21 previous errors
+      1 error: casting `u32` to `i32` may wrap around the value
+      1 error: adding items after statements is confusing, since items exist from the start of the scope

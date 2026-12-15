@@ -1,12 +1,13 @@
-# The Resonance Web — why pii-svc is 10–28× faster than every competitor
+# The Resonance Web — one hashed lookup per byte, and what it measures
 
-> **Unaudited figures, SYNTHETIC corpus.** The throughput, recall and precision figures in this document were measured on a generated synthetic corpus, are not in a claim register (no receipt, control and same-data baseline linked from this repository), and must not be cited as results. Preview build; see the README.
-
-`pii-svc` ships an optional detector (`PII_RESONANCE=1`) that, on the same machine and
-corpus, runs at **284 MB/s while finding 97% of all PII** — more than an order of magnitude
-faster than the next Rust scanner, and with higher recall. This document explains *why*, from
-first principles. It assumes you know what regex, tries, SIMD, and a hashmap are; the point is
-to show that the speed is not a tuning win — it comes from **asking a different question**.
+`pii-svc` ships an optional detector (`PII_RESONANCE=1`) that models ordinary prose once and flags
+every span the prose corpus has never produced: one hash and one load per byte. On the benchmark
+machine it runs at **606 MB/s on one core, 9.6x the deterministic
+tier on the same text**. What it finds depends on the prose corpus it is given: with the bundled
+English seed, 0.288 of the gold spans of the 2,000-document synthetic corpus at a
+precision of 0.046; with a public-domain novel as the corpus, 0.409 at
+0.100. This document explains the design. It assumes you know what regex,
+tries, SIMD and a hashmap are; the point is to show where the speed comes from and what it costs.
 
 The one-sentence version:
 
@@ -19,25 +20,31 @@ The one-sentence version:
 
 ## 1. The measurement
 
-All Rust detectors, same machine, same 2000-document corpus, scored against the gold spans:
+Rerun of 2026-12-15 ([`benchmarks/rerun/2026-12-15/`](../benchmarks/rerun/2026-12-15/README.md)), one container, the same
+2,000-document synthetic corpus and gold spans for every row, the same `Engine::redact` call for both
+terredactal tiers. Throughput is the median of in-process sweeps over the documents joined into one
+683,517-byte text on one pinned core (1.7 and 15.8 ns per byte); the type-agnostic
+scores are from [`benchmarks/presidio-h2h/resonance_score.py`](../benchmarks/presidio-h2h/resonance_score.py):
+a gold span is found when a prediction covers at least half of it, a prediction is right when at least
+half of its own characters lie inside gold spans.
 
-| detector | MB/s | recall | precision | how it works |
-|---|---:|---:|---:|---|
-| cloakrs | 10.1 | 77.7% | 100.0% | regex + checksums |
-| worka | 16.2 | 80.8% | 68.9% | regex |
-| pii-svc (default tier) | 21.7 | 88.2% | 98.8% | regex + checksum + secret patterns |
-| **pii-svc — resonance web** | **284.4** | **97.2%** | 99.9%\* | one hashmap, one load/byte |
+| Detector (same text, same core) | MB/s | Found (recall) | Right (precision) | Hard-negative false positives | How it works |
+|---|---:|---:|---:|---:|---|
+| terredactal, deterministic tier | 63.4 | 1.000 on PHONE; exact F1 0.997 over its 11 types | 0.995 exact | 35 | regex + checksum, one DFA sweep |
+| **resonance web, bundled English seed** | **605.9** | **0.288** | **0.046** | 1,601 | one bit array, one load/byte |
+| resonance web, a public-domain novel as prose corpus | 285.0 | 0.409 | 0.100 | 2,166 | same, wider prose |
+| Presidio 2.2.366, shipped defaults (whole corpus, 4 cores, for scale) | 0.041 | exact F1 0.852 over the 11 shared types | 0.830 exact | 561 | spaCy NER + pattern recognizers |
 
-The Python tools never get close (relative speeds are machine-independent): the published
-benchmark put the regex tier at ~40× `datafog` and ~3000× `presidio`, which makes the
-resonance web **~500× datafog and ~37,000× presidio** — while detecting *more*, including the
-names and addresses those tools need a model for.
-
-\* Precision of 99.9% is flattered by the benchmark corpus's repetitive generated prose; on
-diverse real-world English a held-out slice measured 96%. Precision is the one tunable
-(§11) — speed is not affected by it.
-
----
+Read the table this way. The resonance web is the fast tier by a wide margin and it flags every kind
+of span with one mechanism, names and identifiers alike (per-type recall is in the receipt). It is a
+span finder, not a typer: everything it flags is `SECRET`. What it finds is a property of the prose
+corpus. The bundled seed is a few hundred words, so nearly every window is unseen and whole sentences
+come out as single spans: it touches 65% of the gold spans but redacts
+2.8 characters for every gold character. A novel covers more
+of ordinary English, so its spans are shorter and three times as many: more gold inside them (recall
+0.288 to 0.409) and one in ten mostly PII instead of one in twenty
+(0.046 to 0.100). Neither is a detector to run unattended on this
+corpus; §12 says what tuning the corpus costs and what it buys.
 
 ## 2. The idea: invert the question
 
@@ -123,7 +130,7 @@ the pipeline only grows.
 There is no pipeline, no per-family pass, no growing list. There is **one table** (the prose
 windows) and **one operation per byte** (hash, load, test). The PII is wherever the read comes
 back "unseen." A redacted copy is the same pass plus an `O(text)` rewrite that inserts
-`[TYPE]` at each span (280 MB/s end-to-end, §1's 284 is detection-only-as-a-service).
+`[TYPE]` at each span; the figures in §1 are for this whole call, redaction included.
 
 This is the textbook **hashmap win** — collapse a search to *one hash + one cache-friendly
 probe* — applied not to "look up a value" but to "is this window in the prose set."
@@ -141,7 +148,7 @@ The entire hot loop, per byte:
    seen    =  word & (1 << (slot & 63)) != 0  ; and + test
 ```
 
-≈ **5.5 cycles per byte.** One multiply, one shift, one load, a couple of ALU ops. The 8-byte
+One multiply, one shift, one load, a couple of ALU ops: 1.7 ns per byte for the whole call on one pinned core of the benchmark machine (§1). The 8-byte
 key is crunched entirely in registers and resolved with a *single* memory access — see §7 for
 why that "single" is the whole game.
 
@@ -191,9 +198,8 @@ load `i` returns; you eat the full latency `k` times.
                         └────── 1 load ──────┘
 ```
 
-The hashmap hashes all 8 bytes *in registers* and does **one** load. We measured exactly this:
-the Aho-Corasick prefix-trie version of the secret detector ran **19.6 MB/s**; the regex tier
-it replaced ran 24; the hashmap web runs 284. The trie is the wrong shape for "is this known"
+The hashmap hashes all 8 bytes *in registers* and does **one** load; the measured gap between the
+two tiers on the same text is in §1 (606 against 63 MB/s). The trie is the wrong shape for "is this known"
 — and it's also solving the wrong problem (matching `N` *known* patterns), when our `N` is
 infinite and unlistable.
 
@@ -227,12 +233,12 @@ SIMD's job, everywhere it appears in this space — simdjson's structural-charac
 scan* cheap: classify many **adjacent** bytes per instruction. It works because the data is
 read in order and the decision is local.
 
-Our read is not a scan. Each byte's answer is "is *this window* in the prose set," resolved by
+Our read is a membership lookup, not a scan. Each byte's answer is "is *this window* in the prose set," resolved by
 hashing to a **random** table slot. To vectorise it you would hash 8 windows at once (the
 multiply vectorises fine) and then **gather** 8 bits from 8 unrelated addresses — and a
 hardware gather over random addresses is micro-coded as ~8 serial loads, so it does **not**
 parallelise the part that actually costs. Worse: the scalar out-of-order core *already*
-overlaps those loads (≈5.5 cycles/byte means the single load is mostly hidden), and a gather
+overlaps those loads (1.7 ns per byte means the single load is mostly hidden), and a gather
 would *serialise* them.
 
 So, unlike the competitors, **SIMD is not headroom we're leaving on the table — the operation
@@ -251,9 +257,12 @@ token**, thousands of FLOPs each, plus a model to ship and a runtime to load. It
 zoo to catch the *fuzzy* classes (PERSON, ADDRESS) that no regex can.
 
 We catch those classes **for free and without a model.** A specific name or address is
-content the prose model has not seen (the held-out measurement: 100% recall on PERSON/ADDRESS
-spans). The "model" is a bit array built by counting n-grams over **unlabelled** prose — no
-GPU, no training, no inference. One load per byte does what a Transformer did per token.
+content the prose corpus has not seen — when the corpus is wide enough for ordinary prose to be
+"seen": with the bundled seed the rerun finds 767 of the
+2773 gold PERSON spans and 131 of the
+939 LOCATION spans (§1), so this is the claim the prose corpus has to
+earn. The "model" is a bit array built by counting n-grams over **unlabelled** prose — no GPU,
+no training, no inference. One load per byte does what a Transformer did per token.
 
 ---
 
@@ -270,10 +279,11 @@ modern CPU is **how many dependent memory accesses you do per byte**, because an
 | Aho-Corasick trie | a node hop | up to `k` dependent loads / key |
 | **resonance web** | 1 multiply, 1 shift, 1 bit-test | **1 load / byte, pipelined** |
 
-≈ **5.5 cycles/byte**, and because consecutive windows hash to unrelated slots the loads
-**pipeline** (the out-of-order core overlaps them) — so even the one load is largely hidden.
-That is the entire 10–28× — not a faster regex, but *the absence of regex*; not a faster trie,
-but *one load instead of k*; not a faster NER, but *no NER.*
+1.7 ns per byte on one pinned core of the benchmark machine, and because consecutive windows
+hash to unrelated slots the loads **pipeline** (the out-of-order core overlaps them) — so even
+the one load is largely hidden. That is the entire 9.6× over the deterministic
+tier on the same text — not a faster regex, but *the absence of regex*; not a faster trie, but
+*one load instead of k*; not a faster NER, but *no NER.*
 
 ---
 
@@ -282,9 +292,9 @@ but *one load instead of k*; not a faster NER, but *no NER.*
 - **Precision depends on prose coverage.** PII is "unseen by the prose model," so *genuinely
   novel prose* (a rare phrasing the model never saw) reads as unseen too — a false positive.
   The fix is data, not code: point `PII_RESONANCE_PROSE` at a corpus representative of your
-  traffic (and/or raise `KGRAM`). The benchmark's 99.9% is on repetitive generated prose; a
-  held-out diverse slice was 96%. Speed (§11) does not move with this knob — it's
-  data-independent.
+  traffic (and/or raise `KGRAM`). On the synthetic corpus the bundled seed reaches a precision of
+  0.046 and a public-domain novel 0.100 (§1). Speed (§11) does not move with this
+  knob: it is data-independent.
 - **It is the *detector*, not the *typer*.** The web finds *where* the PII is (and redacts it)
   in one pass; *which* type (EMAIL vs SSN vs SECRET) is a cheap secondary read of the flagged
   span, only on the few spans found. For redaction — the common case — the span is all you
@@ -304,5 +314,6 @@ The detector is the **suffix-filtration membership read** — the data's own con
 structure, the prose as the "rest state" certified once and each coordinate read against it.
 The four-merge hashmap discipline (Set / Map / Accumulator / Graph, one `insert_with`, the
 merge the only freedom) is vendored in `crates/pii-core/src/hash.rs`; the detector is in
-`crates/pii-core/src/resonance.rs`. The numbers in §1 are measured on one machine against the
-same labelled corpus, scored vs gold.
+`crates/pii-core/src/resonance.rs`. The numbers in §1 are the rerun of 2026-12-15
+([`benchmarks/rerun/2026-12-15/`](../benchmarks/rerun/2026-12-15/README.md)), scored against the gold spans by
+[`benchmarks/presidio-h2h/resonance_score.py`](../benchmarks/presidio-h2h/resonance_score.py).

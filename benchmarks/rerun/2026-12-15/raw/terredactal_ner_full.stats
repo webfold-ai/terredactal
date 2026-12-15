@@ -1,0 +1,1 @@
+STATS {"arm":"ner","bytes":681518,"docs":2000,"findings_per_sweep":0,"init_s":1.137431644,"loadavg_after":3.01,"loadavg_before":3.01,"ner_active":true,"ner_threads_env":"2","sweep_cpu_s":[],"sweep_s":[]}

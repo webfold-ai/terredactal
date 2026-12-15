@@ -1,0 +1,2 @@
+model name	: 12th Gen Intel(R) Core(TM) i7-12700KF
+cpu MHz		: 4800.000

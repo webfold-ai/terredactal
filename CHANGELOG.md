@@ -7,6 +7,28 @@ release.
 
 ## [Unreleased]
 
+### Changed
+
+- **README truth pass and a reproducible benchmark index** (Orca item 542). The preview-build framing is gone
+  from the README, `NOTICE`, `SECURITY.md` and the docs site; the benchmark numbers are re-measured at the head in
+  one ephemeral container and receipted under `benchmarks/rerun/2026-12-15/` (machine, commands, raw output);
+  `benchmarks/README.md` is the index that names, for every number, its command, corpus, machine, date and
+  committed raw output. The deterministic tier scores exact F1 0.997 against Presidio 2.2.366's 0.852 on the
+  2,000-document synthetic corpus (the 13 November figures, unchanged), at 180,758 against 120.6 documents a second
+  with 11 MB against 801 MB of peak RSS and 0.011 s against 1.40 s cold start (1,499x, 73x, 127x). The resonance
+  web, measured for the first time: 606 MB/s alone against the deterministic tier's 63 MB/s on one core, and with
+  its bundled prose seed a coarse flag (29% of the gold spans found, 5% of its spans mostly inside them). Numbers
+  without a receipt (the resonance note's competitor table and multipliers, two figures in the 0.1.0 entry below)
+  are removed.
+- **Integrations**: the Cribl note is removed (no in-pipeline HTTP call in its documented function set); Vector
+  gains a native-process proof at the head next to its container proof of 2026-12-10; the integration proofs
+  run the shippers as native processes against the service built from the repository.
+- **The copy-voice gate** (`work/bin/copy_voice_gate.py`, webfold's with this repository's refused framings) runs in
+  CI over the README and the docs.
+- **The docs site** gains a Benchmarks page; the Limits page states where Presidio is ahead; `worker/README.md`
+  and `wrangler.toml` describe the repository as it is (the script that built the app which left this repository
+  in September is removed); `deploy/README.md` and the corpusforge README no longer name sibling checkouts.
+
 ## [0.1.1] - 2026-12-10
 
 The release whose image is built on the project's own build host, not by hosted CI.

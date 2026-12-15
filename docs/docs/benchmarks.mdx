@@ -1,0 +1,42 @@
+---
+title: Benchmarks
+description: Every measured number with its receipt - accuracy, speed, memory and cold start against Microsoft Presidio, the NER tier, and the resonance web.
+---
+
+Every number on this page was produced by one script in one container on 2026-12-15, at commit `84347dc5ee4b`, and committed with its machine line, its commands and its raw output under [`benchmarks/rerun/2026-12-15/`](https://github.com/webfold-ai/terredactal/tree/main/benchmarks/rerun/2026-12-15). The per-number index is [`benchmarks/README.md`](https://github.com/webfold-ai/terredactal/blob/main/benchmarks/README.md).
+
+## Accuracy against Presidio 2.2.366
+
+On the 2,000-document synthetic corpus ([what it is](https://github.com/webfold-ai/terredactal/blob/main/benchmarks/presidio-h2h/README.md)), exact F1 over the types both systems support, scored by one scorer:
+
+| Comparison | terredactal | Presidio | Gold spans |
+|---|---:|---:|---:|
+| Deterministic tier against defaults + the four AU recognizers (11 types) | **0.997** | 0.852 | 6,686 |
+| Deterministic tier against the shipped defaults (7 types) | **0.998** | 0.778 | 5,146 |
+| NER tier, names and places included (13 types) | **0.985** | 0.826 | 10,398 |
+
+Names and places on 244 held-out hand-written sentences, exact F1: PERSON **0.960** against Presidio's spaCy arm 0.857 and its transformers arm 0.821; LOCATION **0.974** against 0.884 and 0.827.
+
+## Speed and memory
+
+4 vCPUs of a 12th Gen Intel(R) Core(TM) i7-12700KF, 6,144 MB container; throughput is the median of in-process sweeps over the 2,000 documents.
+
+| System | Documents per second | Peak RSS | Cold start |
+|---|---:|---:|---:|
+| terredactal, deterministic tier | **180,758** | **11 MB** | **0.011 s** |
+| Presidio, shipped defaults | 120.6 | 801 MB | 1.399 s |
+| Presidio, pattern recognizers only | 316.7 | 156 MB | 0.720 s |
+
+That is 1,499x the throughput, 73x the memory and 127x the cold start of Presidio's shipped defaults.
+
+## The NER tier
+
+With GLiNER-PII on, on the same 300 documents for every row: terredactal 7.6 documents a second in 1,187 MB; Presidio's spaCy arm 112.2 in 779 MB; Presidio's transformers arm 5.6 in 1,552 MB. The GLiNER-PII weights, 673 MB, download on first start.
+
+## The resonance web
+
+With the bundled English seed as its prose corpus, the opt-in resonance pass finds 0.288 of the gold spans on this corpus, and 0.046 of its spans lie mostly inside gold spans (0.653 merely touch one): it redacts 2.8 characters for every gold character. It runs at 605.9 MB/s on one core, 9.6x the deterministic tier's 63.4 MB/s on the same text. Its precision follows from the prose corpus it is given (0.100 with a public-domain novel as the corpus); the design note is [`docs/RESONANCE.md`](https://github.com/webfold-ai/terredactal/blob/main/docs/RESONANCE.md).
+
+## Limits
+
+The corpus is synthetic: generated templates and small name lists, which is also where Presidio's recognizers are at their weakest (its PHONE precision is 0.519 on it). On real text the [Limits](/limits) page names where Presidio is ahead. One container, one run per measurement; absolute rates move with the cores the host assigns, as the receipt records.

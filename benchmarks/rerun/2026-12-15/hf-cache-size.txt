@@ -1,0 +1,6 @@
+hf_cache_bytes=673414206
+0 <hf-home>/hub/models--knowledgator--gliner-pii-base-v1.0/blobs/4811a898785c678e05053f8d709c8333f38f4ec8.lock
+0 <hf-home>/hub/models--knowledgator--gliner-pii-base-v1.0/blobs/c6ccec44625d46bfe3191152e41d6564b69bc9d4313b7f3e419e8372679e9fed.lock
+40 <hf-home>/hub/models--knowledgator--gliner-pii-base-v1.0/refs/main
+8649232 <hf-home>/hub/models--knowledgator--gliner-pii-base-v1.0/blobs/4811a898785c678e05053f8d709c8333f38f4ec8
+664764803 <hf-home>/hub/models--knowledgator--gliner-pii-base-v1.0/blobs/c6ccec44625d46bfe3191152e41d6564b69bc9d4313b7f3e419e8372679e9fed

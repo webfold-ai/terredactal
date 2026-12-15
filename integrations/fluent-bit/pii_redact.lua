@@ -150,7 +150,7 @@ function redact(tag, ts, record)
     log('drop: no string message (record is ' .. type(record) .. '; keys: ' .. table.concat(keys, ',') .. ')')
     return -1, 0, nil
   end
-  local body = write_temp('{"text":' .. json_escape(record['message']) .. '}')
+  local body = write_temp('{"text":"' .. json_escape(record['message']) .. '"}')
   if not body then
     log('drop: could not write the request body to a temp file')
     return -1, 0, nil

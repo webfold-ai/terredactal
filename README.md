@@ -131,47 +131,44 @@ Five passes (the fifth opt-in), then merge — on overlap the **earlier start wi
    8-byte windows, a hashmap) and flags every span the prose model has never
    produced. PII is "not prose," so one pass catches structured IDs, random
    secrets (including formats nobody has invented yet), **and** names/addresses
-   with no model to ship. One register-hash + one memory load
-   per byte — see **[`docs/RESONANCE.md`](docs/RESONANCE.md)** for the design
-   and "Benchmarks" below for what it measures. Point
-   `PII_RESONANCE_PROSE` at a representative corpus to tune precision; with
+   with no model to ship — at the precision the prose corpus buys: with the
+   bundled seed it flags most prose on the benchmark corpus (Benchmarks below),
+   so it is a net to tune on your own traffic rather than a drop-in detector
+   (Limits). One register-hash + one memory load per byte — see
+   **[`docs/RESONANCE.md`](docs/RESONANCE.md)** for the design and what it
+   measures. Point `PII_RESONANCE_PROSE` at a representative corpus; with
    `PII_RESONANCE` off, behaviour is byte-identical to the prior release.
 
-### Performance
+## Benchmarks
 
-This README makes no performance or accuracy claim. A throughput and recall comparison against other detectors,
-and a head-to-head against Microsoft Presidio, were measured on a **SYNTHETIC** generated corpus (templates and
-small name lists) and are written up with their commands and commit hashes in
-[`benchmarks/presidio-h2h/README.md`](benchmarks/presidio-h2h/README.md) and
-[`docs/RESONANCE.md`](docs/RESONANCE.md). Those figures are not in a claim register with a receipt, a control and a
-same-data baseline, say nothing about real-world text, and must not be cited as results. The earlier table of
-MB/s, recall and precision (including two unnamed-in-source competitors) was removed from this README for that reason.
+Measured on 2026-12-15 at commit `84347dc5ee4b`, in one ephemeral container (4 vCPUs of a 12th Gen Intel(R) Core(TM) i7-12700KF, 6,144 MB) with presidio-analyzer 2.2.366, spaCy 3.8.21 and `en_core_web_lg` installed from PyPI; every number's command, corpus, machine, date and raw output is in [`benchmarks/README.md`](benchmarks/README.md), the receipts under [`benchmarks/rerun/2026-12-15/`](benchmarks/rerun/2026-12-15/README.md).
 
-[gline-rs]: https://crates.io/crates/gline-rs
-[gliner-pii]: https://huggingface.co/knowledgator/gliner-pii-base-v1.0
+On the 2,000-document synthetic corpus ([generator committed](benchmarks/presidio-h2h/gen_corpus.py), seed `20261111`), exact F1 over the types both systems support:
 
-### Caveats — read before you trust this for high-stakes data
+| Comparison | terredactal | Presidio |
+|---|---:|---:|
+| Deterministic tier against Presidio's defaults plus its four Australian recognizers (11 types, 6,686 gold spans) | **0.997** | 0.852 |
+| Deterministic tier against Presidio's shipped defaults (7 types) | **0.998** | 0.778 |
+| NER tier, names and places included (13 types) | **0.985** | 0.826 |
+| Hand-written held-out sentences (244), PERSON / LOCATION F1 | **0.960 / 0.974** | 0.857 / 0.884 (spaCy) |
 
-- **GLiNER bias.** The NER pass inherits the model's training distribution: it
-  misses novel, domain-specific, and cross-lingual entities (Aboriginal
-  names / place names, unusual address forms, non-English text, niche
-  identifiers). **Health, justice, and Aboriginal-heritage data needs a human
-  in the loop** — treat `pii-svc` output as a first pass, not a guarantee.
-- **Microsoft Presidio is the documented fallback for breadth.**
-  [Presidio](https://github.com/microsoft/presidio) (Python, MIT) ships a much
-  wider recognizer set (spaCy/transformers NER + dozens of pattern recognizers
-  + context enhancement). Where the GLiNER model's coverage isn't enough, run
-  Presidio alongside (or instead). The wire contract is endpoint-shaped, so a
-  thin Presidio adapter that emits `{redacted_text, findings}` plugs in the
-  same way.
-- **The `pii` / `redact` / `presidio` crates on crates.io are toys** —
-  single-regex demos, abandoned, or wrappers around nothing. Don't use them.
-  `gline-rs` + a real GLiNER-PII model is the actual Rust-native option;
-  Presidio is the breadth fallback.
-- `gline-rs` is young and its public API has moved between releases. Everything
-  `gline-rs`-specific is isolated in `crates/pii-core/src/ner.rs`, behind the
-  `ner` cargo feature and the `PII_NER` env flag — see the module docs there
-  for the call sites to revisit on a bump.
+Speed and memory, same corpus, same container:
+
+| | terredactal, deterministic tier | Presidio, shipped defaults | Presidio, patterns only |
+|---|---:|---:|---:|
+| Documents per second | **180,758** | 120.6 | 316.7 |
+| Peak resident memory | **11 MB** | 801 MB | 156 MB |
+| Cold start to first result | **0.011 s** | 1.399 s | 0.720 s |
+
+1,499x the throughput, 73x the memory, 127x the cold start of Presidio's shipped configuration. The NER tier costs what its model costs: 7.6 documents a second in 1,187 MB against Presidio's spaCy arm at 112.2 in 779 MB and its transformers arm at 5.6 in 1,552 MB (300 documents, same session). The opt-in resonance web runs at 605.9 MB/s on one core against the deterministic tier's 63.4 MB/s on the same text, but with its bundled prose seed it is a coarse flag: on this corpus it finds 0.288 of the gold spans and only 0.046 of its spans lie mostly inside them, so it redacts 2.8 characters for every gold character ([`docs/RESONANCE.md`](docs/RESONANCE.md)).
+
+## Limits
+
+- **GLiNER bias.** The NER pass inherits the model's training distribution: it misses novel, domain-specific and cross-lingual entities (Aboriginal names and place names, unusual address forms, non-English text, niche identifiers). Health, justice and Aboriginal-heritage data needs a human in the loop.
+- **Where Presidio is ahead.** On news text and on some public-corpus samples Presidio's spaCy arm scores higher on places and on phone layouts (the [Limits page](docs/docs/limits.mdx) names them with their receipts). Where the GLiNER model's coverage is not enough, run [Presidio](https://github.com/microsoft/presidio) (Python, MIT) alongside or instead: its recognizer set is much wider (spaCy/transformers NER plus dozens of pattern recognizers and context enhancement), and the wire contract is endpoint-shaped, so a thin Presidio adapter that emits `{redacted_text, findings}` plugs in the same way.
+- **The resonance web is a coarse flag with its bundled prose seed.** It is the fastest tier and the only one that needs no patterns, but on the benchmark corpus its default seed flags most prose (Benchmarks above): point `PII_RESONANCE_PROSE` at text like your traffic before relying on it.
+- **The `pii` / `redact` / `presidio` crates on crates.io are toys** - single-regex demos, abandoned, or wrappers around nothing. `gline-rs` + a real GLiNER-PII model is the actual Rust-native option.
+- **`gline-rs` is young** and its public API has moved between releases. Everything `gline-rs`-specific is isolated in `crates/pii-core/src/ner.rs`, behind the `ner` cargo feature and the `PII_NER` env flag - see the module docs there for the call sites to revisit on a bump.
 
 ## Run it
 

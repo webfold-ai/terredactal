@@ -1,0 +1,1 @@
+STATS {"arm":"det","bytes":102777,"docs":300,"findings_per_sweep":1026,"init_s":2.44e-7,"loadavg_after":3.26,"loadavg_before":3.26,"ner_active":false,"ner_threads_env":"2","sweep_cpu_s":[0.0,0.0,0.009999999999999998,0.0,0.0],"sweep_s":[0.002915772,0.002864779,0.0027995,0.002798656,0.002782906]}

@@ -1,0 +1,98 @@
+{
+  "label": "resonance, prose corpus: Project Gutenberg 1342 (a public-domain novel)",
+  "docs": 2000,
+  "emitted_types": [
+    "SECRET"
+  ],
+  "gold_spans": 10398,
+  "predictions": 14497,
+  "gold_found_relaxed": 4249,
+  "predictions_half_inside_gold": 1445,
+  "predictions_overlapping_gold": 4719,
+  "recall": 0.40863627620696286,
+  "precision": 0.09967579499206733,
+  "overlap_precision": 0.3255156239221908,
+  "f1": 0.16026039120986643,
+  "hard_negative_fp": 2166,
+  "hard_negative_fp_by_category": {
+    "abn_lookalike_11_digits": 116,
+    "card_lookalike_16_digits": 122,
+    "git_sha": 45,
+    "medicare_lookalike_10_digits": 97,
+    "order_number": 605,
+    "tfn_lookalike_9_digits": 135,
+    "timestamp": 713,
+    "uuid": 125,
+    "version_string": 208
+  },
+  "redacted_chars": 414078,
+  "gold_chars": 164813,
+  "snapped_spans": 4,
+  "per_type": {
+    "AU_ABN": {
+      "found": 186,
+      "gold": 481,
+      "recall": 0.3866943866943867
+    },
+    "AU_ACN": {
+      "found": 134,
+      "gold": 379,
+      "recall": 0.35356200527704484
+    },
+    "AU_MEDICARE": {
+      "found": 122,
+      "gold": 328,
+      "recall": 0.3719512195121951
+    },
+    "AU_TFN": {
+      "found": 120,
+      "gold": 352,
+      "recall": 0.3409090909090909
+    },
+    "CREDIT_CARD": {
+      "found": 263,
+      "gold": 462,
+      "recall": 0.5692640692640693
+    },
+    "EMAIL": {
+      "found": 719,
+      "gold": 1573,
+      "recall": 0.4570883661792753
+    },
+    "IBAN": {
+      "found": 224,
+      "gold": 389,
+      "recall": 0.5758354755784062
+    },
+    "IP_ADDRESS": {
+      "found": 254,
+      "gold": 893,
+      "recall": 0.284434490481523
+    },
+    "LOCATION": {
+      "found": 276,
+      "gold": 939,
+      "recall": 0.2939297124600639
+    },
+    "PERSON": {
+      "found": 1265,
+      "gold": 2773,
+      "recall": 0.4561846375766318
+    },
+    "PHONE": {
+      "found": 422,
+      "gold": 1044,
+      "recall": 0.4042145593869732
+    },
+    "URL": {
+      "found": 173,
+      "gold": 519,
+      "recall": 0.3333333333333333
+    },
+    "US_SSN": {
+      "found": 91,
+      "gold": 266,
+      "recall": 0.34210526315789475
+    }
+  }
+}
