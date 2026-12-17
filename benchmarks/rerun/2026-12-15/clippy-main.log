@@ -1,0 +1,200 @@
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#print_stderr
+
+error: unnecessary `Debug` formatting in `bail!` args
+   --> crates/pii-core/src/ner_song.rs:196:56
+    |
+196 |                 bail!("PII_SONG_MODEL path not found: {blob:?}");
+    |                                                        ^^^^
+    |
+    = help: use `Display` formatting and change this to `blob.display()`
+    = note: switching to `Display` formatting will change how the value is shown; escaped characters will no longer be escaped and surrounding quotes will be removed
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#unnecessary_debug_formatting
+    = note: `-D clippy::unnecessary-debug-formatting` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::unnecessary_debug_formatting)]`
+
+error: unnecessary `Debug` formatting in `bail!` args
+   --> crates/pii-core/src/ner_song.rs:199:57
+    |
+199 |                 bail!("PII_SONG_LAYOUT path not found: {layout:?}");
+    |                                                         ^^^^^^
+    |
+    = help: use `Display` formatting and change this to `layout.display()`
+    = note: switching to `Display` formatting will change how the value is shown; escaped characters will no longer be escaped and surrounding quotes will be removed
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#unnecessary_debug_formatting
+
+error: unnecessary `Debug` formatting in `format!` args
+   --> crates/pii-core/src/ner_song.rs:216:56
+    |
+216 |                 .with_context(|| format!("read layout {layout:?}"))?;
+    |                                                        ^^^^^^
+    |
+    = help: use `Display` formatting and change this to `layout.display()`
+    = note: switching to `Display` formatting will change how the value is shown; escaped characters will no longer be escaped and surrounding quotes will be removed
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#unnecessary_debug_formatting
+
+error: unnecessary `Debug` formatting in `eprintln!` args
+   --> crates/pii-core/src/ner_song.rs:227:44
+    |
+227 |             eprintln!("[song_init] layout={layout:?} blob={blob:?} threads={threads}");
+    |                                            ^^^^^^
+    |
+    = help: use `Display` formatting and change this to `layout.display()`
+    = note: switching to `Display` formatting will change how the value is shown; escaped characters will no longer be escaped and surrounding quotes will be removed
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#unnecessary_debug_formatting
+
+error: unnecessary `Debug` formatting in `eprintln!` args
+   --> crates/pii-core/src/ner_song.rs:227:60
+    |
+227 |             eprintln!("[song_init] layout={layout:?} blob={blob:?} threads={threads}");
+    |                                                            ^^^^
+    |
+    = help: use `Display` formatting and change this to `blob.display()`
+    = note: switching to `Display` formatting will change how the value is shown; escaped characters will no longer be escaped and surrounding quotes will be removed
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#unnecessary_debug_formatting
+
+error: use of `eprintln!`
+   --> crates/pii-core/src/ner_song.rs:227:13
+    |
+227 |             eprintln!("[song_init] layout={layout:?} blob={blob:?} threads={threads}");
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#print_stderr
+
+error: use of `eprintln!`
+   --> crates/pii-core/src/ner_song.rs:229:13
+    |
+229 |             eprintln!("[song_init] done");
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#print_stderr
+
+error: casting `u32` to `i32` may wrap around the value
+   --> crates/pii-core/src/ner_song.rs:243:66
+    |
+243 |             let ids: Vec<c_int> = enc.get_ids().iter().map(|&id| id as c_int).collect();
+    |                                                                  ^^^^^^^^^^^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#cast_possible_wrap
+    = note: `-D clippy::cast-possible-wrap` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::cast_possible_wrap)]`
+
+error: casting `usize` to `i32` may wrap around the value on targets with 32-bit wide pointers
+   --> crates/pii-core/src/ner_song.rs:244:28
+    |
+244 |             let n_prompt = ids.len() as c_int;
+    |                            ^^^^^^^^^^^^^^^^^^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#cast_possible_wrap
+
+error: adding items after statements is confusing, since items exist from the start of the scope
+   --> crates/pii-core/src/ner_song.rs:255:17
+    |
+255 |                 const EOS: c_int = 2;
+    |                 ^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#items_after_statements
+    = note: `-D clippy::items-after-statements` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::items_after_statements)]`
+
+error: use of `eprintln!`
+   --> crates/pii-core/src/ner_song.rs:248:17
+    |
+248 |                 eprintln!("[song_prime] n_prompt={n_prompt}");
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#print_stderr
+
+error: use of `eprintln!`
+   --> crates/pii-core/src/ner_song.rs:250:17
+    |
+250 |                 eprintln!("[song_prime] → {first_tok}");
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#print_stderr
+
+error: casting `i32` to `u32` may lose the sign of the value
+   --> crates/pii-core/src/ner_song.rs:252:46
+    |
+252 |                 let mut gen: Vec<u32> = vec![first_tok as u32];
+    |                                              ^^^^^^^^^^^^^^^^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#cast_sign_loss
+    = note: `-D clippy::cast-sign-loss` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::cast_sign_loss)]`
+
+error: casting `usize` to `i32` may wrap around the value on targets with 32-bit wide pointers
+   --> crates/pii-core/src/ner_song.rs:262:40
+    |
+262 | ...                   n_prompt + step_idx as c_int,
+    |                                  ^^^^^^^^^^^^^^^^^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#cast_possible_wrap
+
+error: casting `i32` to `u32` may lose the sign of the value
+   --> crates/pii-core/src/ner_song.rs:269:34
+    |
+269 |                         gen.push(tok as u32);
+    |                                  ^^^^^^^^^^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#cast_sign_loss
+
+error: use of `eprintln!`
+   --> crates/pii-core/src/ner_song.rs:288:17
+    |
+288 |                 eprintln!("[NER DEBUG] input: {:?}", &text[..text.len().min(80)]);
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#print_stderr
+
+error: use of `eprintln!`
+   --> crates/pii-core/src/ner_song.rs:289:17
+    |
+289 | /                 eprintln!(
+290 | |                     "[NER DEBUG] generated ({} tokens): {:?}",
+291 | |                     generated_ids.len(),
+292 | |                     &generated_text[..generated_text.len().min(200)]
+293 | |                 );
+    | |_________________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#print_stderr
+
+warning: pii-core@0.1.1: csrc/song/qfwd_lib.c: In function 'wMain':
+warning: pii-core@0.1.1: csrc/song/qfwd_lib.c:27:3: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+warning: pii-core@0.1.1:    27 |   if(s<e && jFn) jFn(t,s,e); atomic_fetch_add_explicit(&pDn,1,memory_order_release);
+warning: pii-core@0.1.1:       |   ^~
+warning: pii-core@0.1.1: In file included from csrc/song/qfwd_lib.c:12:
+warning: pii-core@0.1.1: csrc/song/qfwd_lib.c:27:30: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+warning: pii-core@0.1.1:    27 |   if(s<e && jFn) jFn(t,s,e); atomic_fetch_add_explicit(&pDn,1,memory_order_release);
+warning: pii-core@0.1.1:       |                              ^~~~~~~~~~~~~~~~~~~~~~~~~
+warning: pii-core@0.1.1: csrc/song/qfwd_lib.c: In function 'jBf16':
+warning: pii-core@0.1.1: csrc/song/qfwd_lib.c:47:16: warning: unused parameter 't' [-Wunused-parameter]
+warning: pii-core@0.1.1:    47 | void jBf16(int t,int s,int e){
+warning: pii-core@0.1.1:       |            ~~~~^
+warning: pii-core@0.1.1: csrc/song/qfwd_lib.c: In function 'jQ8':
+warning: pii-core@0.1.1: csrc/song/qfwd_lib.c:65:14: warning: unused parameter 't' [-Wunused-parameter]
+warning: pii-core@0.1.1:    65 | void jQ8(int t,int s,int e){
+warning: pii-core@0.1.1:       |          ~~~~^
+warning: pii-core@0.1.1: csrc/song/qfwd_lib.c: In function 'jMvQ':
+warning: pii-core@0.1.1: csrc/song/qfwd_lib.c:70:15: warning: unused parameter 't' [-Wunused-parameter]
+warning: pii-core@0.1.1:    70 | void jMvQ(int t,int s,int e){
+warning: pii-core@0.1.1:       |           ~~~~^
+warning: pii-core@0.1.1: csrc/song/qfwd_lib.c: In function 'gatherRow':
+warning: pii-core@0.1.1: csrc/song/qfwd_lib.c:134:3: warning: this 'for' clause does not guard... [-Wmisleading-indentation]
+warning: pii-core@0.1.1:   134 |   for(int j=0;j<blkS;j++) rec[j]=sc*codeN(wOff,j,bits)+mn; fwht(rec,blkS);
+warning: pii-core@0.1.1:       |   ^~~
+warning: pii-core@0.1.1: csrc/song/qfwd_lib.c:134:60: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'for'
+warning: pii-core@0.1.1:   134 |   for(int j=0;j<blkS;j++) rec[j]=sc*codeN(wOff,j,bits)+mn; fwht(rec,blkS);
+warning: pii-core@0.1.1:       |                                                            ^~~~
+warning: pii-core@0.1.1: csrc/song/qfwd_lib.c: In function 'step':
+warning: pii-core@0.1.1: csrc/song/qfwd_lib.c:146:3: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+warning: pii-core@0.1.1:   146 |   if(QN[l]) rnh(q,NH,QN[l]); if(KN[l]) rnh(k,NKV,KN[l]);
+warning: pii-core@0.1.1:       |   ^~
+warning: pii-core@0.1.1: csrc/song/qfwd_lib.c:146:30: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+warning: pii-core@0.1.1:   146 |   if(QN[l]) rnh(q,NH,QN[l]); if(KN[l]) rnh(k,NKV,KN[l]);
+warning: pii-core@0.1.1:       |                              ^~
+warning: pii-core@0.1.1: csrc/song/qfwd_lib.c: In function 'song_decode_one':
+warning: pii-core@0.1.1: csrc/song/qfwd_lib.c:177:41: warning: unused parameter 'vocab_size' [-Wunused-parameter]
+warning: pii-core@0.1.1:   177 | int song_decode_one(int tok,int pos,int vocab_size,double* logits_out){
+warning: pii-core@0.1.1:       |                                     ~~~~^~~~~~~~~~
+error: could not compile `pii-core` (lib) due to 21 previous errors
+warning: build failed, waiting for other jobs to finish...

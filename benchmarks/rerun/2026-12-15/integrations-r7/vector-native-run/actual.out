@@ -1,0 +1,9 @@
+{"file":"/vector/in/app.log","host":"<host>","message":"2026-12-10T03:00:00Z INFO  auth login ok user=[EMAIL_ADDRESS] via=web","source_type":"file","timestamp":"<timestamp>"}
+{"file":"/vector/in/app.log","host":"<host>","message":"2026-12-10T03:00:01Z INFO  payroll new employee tax_file_number=[AU_TFN] start=2027-01-04","source_type":"file","timestamp":"<timestamp>"}
+{"file":"/vector/in/app.log","host":"<host>","message":"2026-12-10T03:00:02Z INFO  billing supplier abn=[AU_ABN] paid=10450.75 ref=INV-20931","source_type":"file","timestamp":"<timestamp>"}
+{"file":"/vector/in/app.log","host":"<host>","message":"2026-12-10T03:00:03Z INFO  claims card medicare=[AU_MEDICARE] item=23 benefit=42.60","source_type":"file","timestamp":"<timestamp>"}
+{"file":"/vector/in/app.log","host":"<host>","message":"2026-12-10T03:00:04Z ERROR storage could not read object: aws_access_key_id=[API_KEY] region=ap-southeast-2 bucket=reports","source_type":"file","timestamp":"<timestamp>"}
+{"file":"/vector/in/app.log","host":"<host>","message":"2026-12-10T03:00:05Z INFO  request done method=GET path=/v1/orders/123456789 status=200 ms=12","source_type":"file","timestamp":"<timestamp>"}
+{"file":"/vector/in/app.log","host":"<host>","message":"2026-12-10T03:00:06Z WARN  order 987654321 rejected: reference number checksum mismatch","source_type":"file","timestamp":"<timestamp>"}
+{"file":"/vector/in/app.log","host":"<host>","message":"2026-12-10T03:00:07Z INFO  support ticket created customer_id=C-8841 subject=\"report export\"","source_type":"file","timestamp":"<timestamp>"}
+{"file":"/vector/in/app.log","host":"<host>","message":"2026-12-10T03:00:08Z INFO  refund issued to card [CREDIT_CARD] amount=42.60","source_type":"file","timestamp":"<timestamp>"}

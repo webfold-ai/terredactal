@@ -1,7 +1,6 @@
 # deploy/ — provision + configure
 
-Same shape as `databend-deploy/deploy/` and `lakehouse-deploy/deploy/` — `tofu` makes the box,
-`ansible` puts the stack on it. (You can also skip both and just `cargo run -p pii-svc` or
+`tofu` makes the VM, `ansible` puts the stack on it. (You can also skip both and just `cargo run -p pii-svc` or
 `docker compose up -d --build` by hand — see `../README.md`.)
 
 **For Kubernetes**, use the Helm chart in [`../charts/pii-svc/`](../charts/pii-svc/)
@@ -33,11 +32,11 @@ user-data) shifts between provider minor versions and may differ from your
 own conventions — pin the provider version (`bpg/proxmox ~> 0.66`,
 `cloudflare ~> 4.40`) and `tofu plan` before `apply`. The VM needs outbound internet (cloud-init
 pulls Docker; the build pulls crates; first run pulls the GLiNER model). `qemu-guest-agent` must be
-in the template for the IP outputs to populate. The R2 bucket is purely for parity with the sibling
-repos — leave `create_r2_bucket = false`.
+in the template for the IP outputs to populate. The R2 bucket is optional and unused (`pii-svc` is stateless) —
+leave `create_r2_bucket = false`.
 
-To slot this into `tascloud-infra` instead of running it standalone, wrap it with a `terragrunt.hcl`
-that sets the `inputs` and a remote backend.
+To run it as one module of a larger Terraform estate instead of standalone, wrap it with a
+`terragrunt.hcl` that sets the `inputs` and a remote backend.
 
 ## 2. Ansible — install + run
 

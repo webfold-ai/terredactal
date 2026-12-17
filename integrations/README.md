@@ -1,7 +1,7 @@
 # Integrations
 
 `pii-svc` is a redaction side-car: an HTTP service that takes a piece of text and returns it
-redacted. It does not collect, ship or store logs. Every integration here is therefore one
+redacted. Nothing is collected, shipped or stored by it. Every integration here is therefore one
 shape:
 
 ```text
@@ -18,20 +18,27 @@ use the response, the integration is configuration. Where it cannot, that is sta
 | What is on the wire? | `POST /redact` with `{"text": "..."}` → `200` `{"redacted_text": "...", "findings": [...]}`; `400` for any other body; `401` when the server has `PII_SVC_TOKEN` set and the request lacks `Authorization: Bearer <token>`. `GET /healthz` → `ok` (liveness only). |
 | Can it batch? | No. `RedactRequest` has one `text` field and `additionalProperties: false`. One request per event. |
 | What happens when redaction fails? | The event must not ship as-is. Most shippers default to the opposite (pass the original through when a transform errors), so each config names the switch that makes it fail closed and says whether failed events are dropped or dead-lettered. |
-| Which part of the event is redacted? | Only the text that is sent. A log line with PII in two fields needs two calls, or a redesign. |
+| Which part of the event is redacted? | Only the text that is sent. A log line with PII in two fields needs two calls, or a redesign: the other fields are invisible to `pii-svc`. |
 | Was it run? | See the table. |
 
 ## Status
 
+Every row was run against `pii-svc`; each directory holds the proof script and its output, with
+the date and the versions it ran.
+
 | shipper | status | where |
 |---|---|---|
-| Vector 0.63.0 | **TESTED.** The committed config was run against the `pii-svc` image; the sink's output was diffed against a committed `expected.out`; the fail-closed path and the bearer check were exercised and recorded. | [`vector/`](vector/) |
-| Fluent Bit | **UNTESTED.** Config shape and option names read from Fluent Bit's docs on 2026-12-10; nothing was run. | [`fluent-bit/README.md`](fluent-bit/README.md) |
-| Cribl Stream | **UNTESTED.** See the note: the function set documented on 2026-12-10 has no in-pipeline HTTP call, so the pattern differs. | [`cribl/README.md`](cribl/README.md) |
-| Logstash | **UNTESTED.** Config shape and option names read from Elastic's docs on 2026-12-10; nothing was run. | [`logstash/README.md`](logstash/README.md) |
+| Vector 0.63.0 | **TESTED** (2026-12-10, in containers). The committed config was run against the `pii-svc` image; the sink's output was diffed against a committed `expected.out`; the fail-closed path and the bearer check were exercised. | [`vector/`](vector/) |
+| Fluent Bit 5.2.1 | **TESTED** (2026-12-15, native processes, round 7 of the benchmark receipt). A `lua` filter calls `pii-svc` once per record through `curl` and checks the answer's shape; a record that does not come back redacted is dropped. Happy path, fail-closed and a wrong token were exercised. | [`fluent-bit/`](fluent-bit/) |
 
-An UNTESTED note is a place to start verifying, not a working integration. Re-running
-`vector/run-proof.sh` is what keeps the Vector row TESTED; see its README for what it checks.
+Cribl Stream has no row: its documented pipeline functions (Eval, Code, Lookup; read on
+2026-12-10) make no in-pipeline HTTP call, so the redaction happens in the hop before it, for
+example Vector with [`vector/vector.toml`](vector/vector.toml).
+
+A Logstash configuration was drafted and taken through its proof in seven containers; its last
+failure (the `ruby` filter's `init` block, cut by Logstash's configuration parser at a regex
+literal) was not re-run, so it is not shipped. Re-running each directory's `run-proof.sh` is
+what keeps its row TESTED; each README says what its proof checks and what it needs.
 
 ## What applies to all of them
 
@@ -41,7 +48,7 @@ An UNTESTED note is a place to start verifying, not a working integration. Re-ru
 - **The token is a shared secret.** `PII_SVC_TOKEN` is whatever the shipper presents and the
   server accepts; it carries no scopes and does not expire. Generate it per deployment.
 - **Redaction is only as wide as the field you send.** `pii-svc` redacts the text it is given;
-  it does not know a log event's other fields exist.
+  a log event's other fields are invisible to it.
 - **Fixtures carry no real PII and no credentials.** The identifiers in `vector/fixture.log`
   are published test values (the ATO's test TFN, the ABN from its algorithm description, a
   Visa test card number), a Medicare-shaped number from this repository's own tests, or

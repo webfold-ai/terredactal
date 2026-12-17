@@ -1,15 +1,15 @@
-# pii-worker — Cloudflare Worker (static app + `/redact` API)
+# pii-worker — Cloudflare Worker (`/redact` API and static assets)
 
-A [workers-rs](https://github.com/cloudflare/workers-rs) Worker that does two
-things with one Rust engine ([`pii-core`](../crates/pii-core), the regex+checksum
-/ secrets / intl / identity / resonance tier — no ONNX, so it runs in the Workers
-wasm sandbox):
+A [workers-rs](https://github.com/cloudflare/workers-rs) Worker that runs the deterministic tier of
+[`pii-core`](../crates/pii-core) (regex + checksum, secrets, international IDs, identity, resonance;
+no ONNX, so it fits the Workers wasm sandbox) and does two things with it:
 
-1. **Serves the static [Dioxus app](../app)** at a public URL. Redaction *in that
-   app* still happens entirely in the browser — the Worker is just its CDN, so
-   the hosted page is as private as the local build (no text egress).
-2. **`POST /redact`** — the pademelon PII-backend contract, for programmatic
-   clients that want a hosted endpoint instead of self-hosting `pii-svc`.
+1. **`POST /redact`** — the `pii-svc` wire contract, for programmatic clients that want a hosted
+   endpoint instead of self-hosting `pii-svc`.
+2. **Serves the static files staged in `./public/`** at the Worker's URL. The browser app that used
+   to live in this repository was split out on 2026-09-27 and is built from its own repository;
+   its static build is staged into `public/` before a deploy, and redaction in that app still happens
+   entirely in the browser.
 
 ```text
 GET  /healthz                    -> 200 "ok"
@@ -34,12 +34,12 @@ target (`rustup target add wasm32-unknown-unknown`), and
 `cargo install worker-build@0.8`.
 
 ```bash
-./build-assets.sh        # builds the Dioxus web app -> ./public  (needs `dx`)
+mkdir -p public && cp -a <the web app's static build>/. public/   # optional: the static assets
 npx wrangler deploy      # builds the worker wasm (via ./build.sh) + uploads ./public
 ```
 
-`wrangler dev` runs it locally. `wrangler deploy --dry-run` validates the bundle
-without publishing.
+`wrangler deploy --dry-run` validates the bundle without publishing; CI runs it with a
+placeholder `public/index.html` ([`apps.yml`](../.github/workflows/apps.yml)).
 
 ## Files
 
@@ -49,7 +49,6 @@ worker/
   src/lib.rs         the fetch handler: /healthz, /redact, else -> ASSETS
   wrangler.toml      build command + [assets] (static app, SPA fallback)
   build.sh           wraps `worker-build` (see note below)
-  build-assets.sh    builds the web app and stages it into ./public
   .cargo/config.toml enables the wasm reference-types feature
 ```
 

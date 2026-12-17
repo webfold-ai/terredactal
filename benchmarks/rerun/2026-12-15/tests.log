@@ -1,0 +1,330 @@
+warning: unused workspace dependency `pii-client`
+  --> Cargo.toml:36:1
+   |
+36 | pii-client = { path = "crates/pii-client", version = "0.1.0", default-features = false }
+   | ^^^^^^^^^^
+   |
+   = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `pii-client`
+warning: workspace (manifest) generated 1 warning
+warning: `package.homepage` is redundant with `package.repository`
+  --> crates/pii-client/Cargo.toml:10:1
+   |
+ 9 | repository.workspace = true
+   | ----------
+10 | homepage.workspace = true
+   | ^^^^^^^^
+   |
+   = note: `cargo::redundant_homepage` is set to `warn` by default
+help: consider removing `package.homepage`
+warning: `pii-client` (manifest) generated 1 warning
+warning: `package.homepage` is redundant with `package.repository`
+ --> crates/pii-svc/Cargo.toml:9:1
+  |
+8 | repository.workspace = true
+  | ----------
+9 | homepage.workspace = true
+  | ^^^^^^^^
+  |
+  = note: `cargo::redundant_homepage` is set to `warn` by default
+help: consider removing `package.homepage`
+warning: `pii-svc` (manifest) generated 1 warning
+warning: `package.homepage` is redundant with `package.repository`
+  --> crates/sentryfold/Cargo.toml:10:1
+   |
+ 9 | repository.workspace = true
+   | ----------
+10 | homepage.workspace = true
+   | ^^^^^^^^
+   |
+   = note: `cargo::redundant_homepage` is set to `warn` by default
+help: consider removing `package.homepage`
+warning: `sentryfold` (manifest) generated 1 warning
+warning: `package.homepage` is redundant with `package.repository`
+  --> crates/pii-core/Cargo.toml:10:1
+   |
+ 9 | repository.workspace = true
+   | ----------
+10 | homepage.workspace = true
+   | ^^^^^^^^
+   |
+   = note: `cargo::redundant_homepage` is set to `warn` by default
+help: consider removing `package.homepage`
+warning: `pii-core` (manifest) generated 1 warning
+warning: missing `[lints]` to inherit `[workspace.lints]`
+  --> crates/corpusforge/Cargo.toml
+   = note: `cargo::missing_lints_inheritance` is set to `warn` by default
+help: to inherit `workspace.lints, add:
+   |
+36 ~ serde_json = { workspace = true }
+37 + [lints]
+38 + workspace = true
+   |
+help: to clarify your intent to not inherit, add:
+   |
+36 ~ serde_json = { workspace = true }
+37 + [lints]
+   |
+warning: `package.homepage` is redundant with `package.repository`
+ --> crates/corpusforge/Cargo.toml:9:1
+  |
+8 | repository.workspace = true
+  | ----------
+9 | homepage.workspace = true
+  | ^^^^^^^^
+  |
+  = note: `cargo::redundant_homepage` is set to `warn` by default
+help: consider removing `package.homepage`
+warning: `corpusforge` (manifest) generated 2 warnings
+warning: pii-core@0.1.1: csrc/song/qfwd_lib.c: In function 'wMain':
+warning: pii-core@0.1.1: csrc/song/qfwd_lib.c:27:3: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+warning: pii-core@0.1.1:    27 |   if(s<e && jFn) jFn(t,s,e); atomic_fetch_add_explicit(&pDn,1,memory_order_release);
+warning: pii-core@0.1.1:       |   ^~
+warning: pii-core@0.1.1: In file included from csrc/song/qfwd_lib.c:12:
+warning: pii-core@0.1.1: csrc/song/qfwd_lib.c:27:30: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+warning: pii-core@0.1.1:    27 |   if(s<e && jFn) jFn(t,s,e); atomic_fetch_add_explicit(&pDn,1,memory_order_release);
+warning: pii-core@0.1.1:       |                              ^~~~~~~~~~~~~~~~~~~~~~~~~
+warning: pii-core@0.1.1: csrc/song/qfwd_lib.c: In function 'jBf16':
+warning: pii-core@0.1.1: csrc/song/qfwd_lib.c:47:16: warning: unused parameter 't' [-Wunused-parameter]
+warning: pii-core@0.1.1:    47 | void jBf16(int t,int s,int e){
+warning: pii-core@0.1.1:       |            ~~~~^
+warning: pii-core@0.1.1: csrc/song/qfwd_lib.c: In function 'jQ8':
+warning: pii-core@0.1.1: csrc/song/qfwd_lib.c:65:14: warning: unused parameter 't' [-Wunused-parameter]
+warning: pii-core@0.1.1:    65 | void jQ8(int t,int s,int e){
+warning: pii-core@0.1.1:       |          ~~~~^
+warning: pii-core@0.1.1: csrc/song/qfwd_lib.c: In function 'jMvQ':
+warning: pii-core@0.1.1: csrc/song/qfwd_lib.c:70:15: warning: unused parameter 't' [-Wunused-parameter]
+warning: pii-core@0.1.1:    70 | void jMvQ(int t,int s,int e){
+warning: pii-core@0.1.1:       |           ~~~~^
+warning: pii-core@0.1.1: csrc/song/qfwd_lib.c: In function 'gatherRow':
+warning: pii-core@0.1.1: csrc/song/qfwd_lib.c:134:3: warning: this 'for' clause does not guard... [-Wmisleading-indentation]
+warning: pii-core@0.1.1:   134 |   for(int j=0;j<blkS;j++) rec[j]=sc*codeN(wOff,j,bits)+mn; fwht(rec,blkS);
+warning: pii-core@0.1.1:       |   ^~~
+warning: pii-core@0.1.1: csrc/song/qfwd_lib.c:134:60: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'for'
+warning: pii-core@0.1.1:   134 |   for(int j=0;j<blkS;j++) rec[j]=sc*codeN(wOff,j,bits)+mn; fwht(rec,blkS);
+warning: pii-core@0.1.1:       |                                                            ^~~~
+warning: pii-core@0.1.1: csrc/song/qfwd_lib.c: In function 'step':
+warning: pii-core@0.1.1: csrc/song/qfwd_lib.c:146:3: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+warning: pii-core@0.1.1:   146 |   if(QN[l]) rnh(q,NH,QN[l]); if(KN[l]) rnh(k,NKV,KN[l]);
+warning: pii-core@0.1.1:       |   ^~
+warning: pii-core@0.1.1: csrc/song/qfwd_lib.c:146:30: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+warning: pii-core@0.1.1:   146 |   if(QN[l]) rnh(q,NH,QN[l]); if(KN[l]) rnh(k,NKV,KN[l]);
+warning: pii-core@0.1.1:       |                              ^~
+warning: pii-core@0.1.1: csrc/song/qfwd_lib.c: In function 'song_decode_one':
+warning: pii-core@0.1.1: csrc/song/qfwd_lib.c:177:41: warning: unused parameter 'vocab_size' [-Wunused-parameter]
+warning: pii-core@0.1.1:   177 | int song_decode_one(int tok,int pos,int vocab_size,double* logits_out){
+warning: pii-core@0.1.1:       |                                     ~~~~^~~~~~~~~~
+    Finished `test` profile [unoptimized] target(s) in 30.18s
+     Running unittests src/main.rs (target/debug/build/corpusforge/2e88acf4c788b7db/out/corpusforge-2e88acf4c788b7db)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/pii-client/1ff4f662f2e972a1/out/pii_client-1ff4f662f2e972a1)
+
+running 7 tests
+test client_impl::tests::base_url_must_be_absolute ... ok
+test client_impl::tests::empty_token_treated_as_unset ... ok
+test client_impl::tests::base_url_normalises_trailing_slash ... ok
+test client_impl::tests::with_token_none_clears ... ok
+test client_impl::tests::healthz_round_trip ... ok
+test client_impl::tests::surfaces_non_2xx_with_body ... ok
+test client_impl::tests::redact_round_trip_with_bearer ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/pii-core/76a28f396fe7bbec/out/pii_core-76a28f396fe7bbec)
+
+running 132 tests
+test detect::tests::acn_inside_an_abn_is_not_reported ... ok
+test detect::tests::acn_column_header_in_delimited_text ... ok
+test detect::tests::acn_digit_run_boundaries ... ok
+test detect::tests::acn_invalid_check_digit_is_not_reported_even_with_the_keyword ... ok
+test detect::tests::acn_every_written_form ... ok
+test detect::tests::acn_needs_a_keyword_directly_before_it ... ok
+test detect::tests::acn_label_after_the_number ... ok
+test detect::tests::acn_more_keywords_fillers_and_markup ... ok
+test detect::tests::au_ids_grouped_and_bare ... ok
+test detect::tests::credit_card_luhn ... ok
+test detect::tests::acn_versus_tfn ... ok
+test detect::tests::email_and_ips ... ok
+test detect::tests::iban_and_url_do_not_take_trailing_punctuation ... ok
+test detect::tests::international_ids_and_context ... ok
+test detect::tests::medicare_spaced_4_5_1_is_whole ... ok
+test detect::tests::phone_embedded_in_digit_run_is_not_matched ... ok
+test detect::tests::phone_keeps_its_opening_parenthesis ... ok
+test detect::tests::phones_au_us_intl ... ok
+test detect::tests::secret_assignments_and_prose ... ok
+test detect::tests::secrets_keys_pem_jwt ... ok
+test detect::tests::ssn_shaped_is_not_labelled_au_tfn ... ok
+test identity::tests::empty_list_is_none ... ok
+test detect::tests::uk_nhs_needs_its_keyword ... ok
+test identity::tests::full_name_wins_over_parts_on_overlap ... ok
+test identity::tests::redacts_bare_name_case_insensitively ... ok
+test intl::tests::aadhaar_roundtrip ... ok
+test identity::tests::username_typed_separately_and_word_bounded ... ok
+test intl::tests::china_ric_roundtrip ... ok
+test intl::tests::france_nir_roundtrip ... ok
+test intl::tests::germany_steuer_id ... ok
+test intl::tests::india_pan ... ok
+test intl::tests::iban_valid_and_invalid ... ok
+test intl::tests::israel_id ... ok
+test intl::tests::italy_codice_fiscale_roundtrip ... ok
+test intl::tests::japan_corp_roundtrip ... ok
+test intl::tests::japan_mynumber_roundtrip ... ok
+test intl::tests::korea_rrn_roundtrip ... ok
+test intl::tests::netherlands_bsn ... ok
+test intl::tests::nhs_check_digit ... ok
+test intl::tests::nz_ird_roundtrip ... ok
+test intl::tests::poland_nip_roundtrip ... ok
+test intl::tests::pesel_roundtrip ... ok
+test intl::tests::saudi_roundtrip ... ok
+test intl::tests::singapore_nric ... ok
+test intl::tests::spain_dni ... ok
+test intl::tests::spain_nie ... ok
+test intl::tests::ssn_ranges ... ok
+test intl::tests::thailand_roundtrip ... ok
+test intl::tests::taiwan_roundtrip ... ok
+test intl::tests::turkey_roundtrip ... ok
+test intl::tests::uae_eid_roundtrip ... ok
+test merge::tests::apply_replaces_with_labels ... ok
+test merge::tests::longer_span_wins_on_overlap ... ok
+test merge::tests::out_of_range_spans_dropped ... ok
+test merge::tests::weak_identifier_overlapping_strong_span_is_dropped_wholesale ... ok
+test merge::tests::weak_span_far_from_strong_ones_is_untouched ... ok
+test merge::tests::weak_span_inside_a_strong_one_is_dropped ... ok
+test merge::tests::weak_span_split_by_a_strong_one_keeps_both_sides ... ok
+test merge::tests::weak_span_that_starts_earlier_does_not_delete_a_strong_one ... ok
+test ner::tests::a_facility_word_after_a_place_is_cut ... ok
+test ner::tests::a_road_on_its_own_is_a_place_and_an_address_stays_one ... ok
+test ner::tests::a_greeting_a_sign_off_or_a_field_gives_the_name_away ... ok
+test ner::tests::a_title_introduces_a_name ... ok
+test ner::tests::a_title_is_not_part_of_the_name ... ok
+test ner::tests::config_from_env_defaults ... ok
+test ner::tests::digitless_identifier_spans_are_dropped ... ok
+test ner::tests::entity_normalisation ... ok
+test ner::tests::generic_nouns_are_not_places ... ok
+test ner::tests::chunking_without_line_breaks_cuts_between_tokens ... ok
+test ner::tests::layout_cues_leave_companies_sentences_and_labels_alone ... ok
+test ner::tests::hf_home_decides_where_the_model_is_looked_for ... ok
+test ner::tests::long_text_is_cut_into_covering_chunks ... ok
+test ner::tests::model_span_applies_the_refinement_with_offsets_into_the_full_text ... ok
+test ner::tests::model_span_uses_model_offsets_and_checks_them ... ok
+test ner::tests::short_text_is_one_chunk ... ok
+test ner::tests::threshold_env_is_validated ... ok
+test ner::tests::token_split_matches_the_model_splitter ... ok
+test ner::tests::two_places_joined_by_a_comma_are_two_spans ... ok
+test ner_merge_tests::a_name_tagged_twice_is_reported_once_with_its_type_and_offsets ... ok
+test ner_merge_tests::an_acn_is_not_swallowed_by_a_bank_account_span ... ok
+test ner_merge_tests::au_tfn_wins_over_overlapping_ner_driver_licence_and_keeps_label_unredacted ... ok
+test ner_merge_tests::au_tfn_wins_over_same_span_ner_driver_licence ... ok
+test ner_merge_tests::bank_account_overlapping_acn_does_not_redact_acn_label ... ok
+test ner_merge_tests::name_inside_an_email_or_url_is_not_reported ... ok
+test ner_merge_tests::name_next_to_a_phone_number_does_not_delete_it ... ok
+test ner_merge_tests::non_overlapping_ner_driver_licence_still_redacted_beside_tfn ... ok
+test ner_song::tests::empty_entities_array_yields_no_spans ... ok
+test ner_song::tests::byte_offsets_correct_with_multibyte_chars ... ok
+test ner_song::tests::entity_type_normalised_to_upper_snake ... ok
+test ner_song::tests::from_env_returns_none_without_feature_or_env_vars ... ok
+test ner_song::tests::missing_start_field_skipped ... ok
+test ner_song::tests::missing_entity_type_field_skipped ... ok
+test ner_song::tests::no_json_at_all_yields_empty ... ok
+test ner_song::tests::off_offsets_with_text_not_in_document_dropped ... ok
+test ner_song::tests::parses_valid_json ... ok
+test ner_song::tests::out_of_bounds_end_dropped ... ok
+test ner_song::tests::prompt_contains_text_and_instruction ... ok
+test ner_song::tests::relocation_picks_occurrence_nearest_to_start ... ok
+test ner_song::tests::relocation_does_not_panic_on_multibyte_needle ... ok
+test ner_song::tests::slightly_off_offsets_relocated_to_text ... ok
+test ner_song::tests::start_equals_end_dropped ... ok
+test ner_song::tests::start_after_end_dropped ... ok
+test ner_song::tests::tokenizer_tests::prompt_tokenizes_and_decodes_cleanly ... ok
+test ner_song::tests::strips_garbage_prefix_before_brace ... ok
+test ner_song::tests::tokenizer_tests::tokenizer_produces_nonzero_ids ... ok
+test ner_song::tests::tokenizer_tests::tokenizer_round_trips_ascii ... ok
+test ner_song::tests::tokenizer_tests::tokenizer_round_trips_utf8 ... ok
+test ner_song::tests::truncated_json_yields_empty ... ok
+test regex_pass::tests::abn_checksum ... ok
+test ner_song::tests::valid_and_invalid_entities_mixed ... ok
+test regex_pass::tests::acn_checksum ... ok
+test regex_pass::tests::luhn_validates_known_test_card ... ok
+test regex_pass::tests::medicare_checksum ... ok
+test regex_pass::tests::medicare_leading_digit_is_2_to_6 ... ok
+test regex_pass::tests::tfn_checksum ... ok
+test resonance::tests::finds_high_entropy_secret_against_prose_model ... ok
+test resonance::tests::calibrated_score_increases_with_span_length ... ok
+test resonance::tests::kn_model_assigns_higher_prob_to_common_byte ... ok
+test detect::tests::acn_random_invalid_checksum_with_keyword_is_never_reported ... ok
+test resonance::tests::kn_calibrated_score_is_higher_for_random_span ... ok
+test resonance::tests::repair_compresses_repetitive_input ... ok
+test resonance::tests::repair_window_finds_secret_and_maps_bytes_correctly ... ok
+test resonance::tests::verbatim_prose_has_no_irreducible_run ... ok
+test resonance_pass_tests::resonance_catches_unknown_prefix_secret ... ok
+test tmatch::tests::class_quantifier_and_boundary ... ok
+test tmatch::tests::dfa_matches_shapes_and_boundaries ... ok
+test tmatch::tests::lit_prefix_then_class ... ok
+test tmatch::tests::literal_alternation ... ok
+test tmatch::tests::tagged_dispatch_keeps_alt_index_and_all_overlaps ... ok
+test resonance::tests::probe_corpus_rates_english_prose_well ... ok
+test detect::tests::acn_random_valid_checksum_without_context_is_never_reported ... ok
+test resonance::tests::probe_corpus_rates_random_bytes_poor ... ok
+
+test result: ok. 132 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.38s
+
+     Running unittests src/main.rs (target/debug/build/pii-svc/fdae0a43c4c382a0/out/pii_svc-fdae0a43c4c382a0)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/sentryfold/314fda8cbdd3da46/out/sentryfold-314fda8cbdd3da46)
+
+running 24 tests
+test pii::tests::a_pem_private_key_is_found_and_is_block_severity ... ok
+test pii::tests::clean_text_has_no_findings ... ok
+test pii::tests::an_email_is_not_block_severity ... ok
+test pii::tests::an_email_is_found ... ok
+test regex_lite::tests::class_with_leading_dash_is_a_literal_alternative_not_a_range_start ... ok
+test regex_lite::tests::digit_shorthand_and_bounded_quantifier ... ok
+test pii::tests::the_scan_is_deterministic_and_ignores_the_environment ... ok
+test regex_lite::tests::case_insensitive_flag_and_alternation_group ... ok
+test regex_lite::tests::literal_and_anychar_and_quantifiers ... ok
+test regex_lite::tests::unsupported_constructs_refuse_to_compile ... ok
+test regex_lite::tests::negated_class ... ok
+test rules::tests::delimiter_injection_matches_literal_token ... ok
+test rules::tests::every_built_in_rule_compiles ... ok
+test rules::tests::instruction_override_matches_known_phrasing ... ok
+test tests::a_known_jailbreak_phrasing_is_blocked ... ok
+test tests::a_benign_request_is_allowed ... ok
+test tests::a_leaked_private_key_is_blocked ... ok
+test tests::agent::non_utf8_body_is_treated_as_opaque_not_scanned ... ok
+test tests::an_injection_block_wins_over_a_pii_flag ... ok
+test tests::an_email_is_flagged_not_blocked ... ok
+test tests::local_scan_alone_never_flags_pii ... ok
+test tests::clean_text_is_allowed_by_the_combined_scan ... ok
+test tests::scan_with_an_empty_ruleset_always_allows ... ok
+test tests::agent::a_real_uds_round_trip_blocks_an_injection_and_allows_a_benign_request ... ok
+
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
+
+   Doc-tests pii_client
+
+running 1 test
+test crates/pii-client/src/client_impl.rs - client_impl::Client::with_token (line 83) - compile ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+   Doc-tests pii_core
+
+running 1 test
+test crates/pii-core/src/ner.rs - ner (line 12) ... ignored
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests sentryfold
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

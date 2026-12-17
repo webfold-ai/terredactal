@@ -71,7 +71,7 @@ with a reason:
 | `PII_SVC_URL` is not set | `PII_SVC_URL is not set` |
 | `pii-svc` cannot be reached | `pii-svc call failed: … Request failed after 3 retries …` |
 | the answer is not JSON | `pii-svc answer was not JSON: …` |
-| the answer is JSON without a string `redacted_text` and an array `findings` | `pii-svc answer is not a RedactResponse (redacted_text string + findings array)` |
+| the answer is JSON without a string `redacted_text` and an array `findings` | `pii-svc answer lacks the RedactResponse shape (redacted_text string + findings array)` |
 
 **`http_request` does not expose the HTTP status.** Measured: with the wrong token, Vector did
 not report `401`. `http_request` returned `pii-svc`'s `401` body (`unauthorized`) as text, and
@@ -202,6 +202,54 @@ What each step establishes:
    source configured to require the same bearer token. Every received event carried the header.
    A wrong token at that receiver was not tried.
 
+## Proof at the head (native processes)
+
+[`./run-proof-native.sh`](run-proof-native.sh) is the same proof with Vector and `pii-svc` run as native processes against the
+service built from this repository (`c841d8fba70`, 2026-12-15); `vector.toml` runs as committed. Its output,
+as written to stdout (also under [`benchmarks/rerun/2026-12-15/integrations-r7/`](../../benchmarks/rerun/2026-12-15/integrations-r7/)):
+
+```text
+vector.toml paths: /vector/in and /vector/data are real directories for this proof
+host: 4 cpus, 6144 MB RAM, 6003 MB available, load 2.64 3.36 2.76
+pii-svc binary: <workdir>/pii-svc-det sha256:cb48951fc5e40f30a5d9c2ce8cdef122843e05d3945f6cb813701f20a2384aae
+vector  binary: <workdir>/vector/vector-x86_64-unknown-linux-musl/bin/vector sha256:075368b3b7bce5c14b4094fb5f2a67febaa7b86ffb173191aa67501ee8e72884
+vector  --version: vector 0.63.0 (x86_64-unknown-linux-musl 62db166 2026-11-30 17:46:15.711340771)
+
+== 1. happy path
+timing: pii-svc healthy 4ms after it started; 9 events in the sink 206ms after Vector started
+
+== 2. fail closed: pii-svc stopped while Vector keeps running
+PASS  sink output unchanged: 9 lines, expected 9
+PASS  appended line absent from the sink output
+PASS  appended line is in the dead-letter file (1 line there)
+PASS  dead-letter copy carries the drop reason
+PASS  Vector still running
+dead-letter line as written:
+{"file":"/vector/in/app.log","host":"<host>","message":"2026-12-10T03:00:09Z INFO  FAIL_CLOSED_SENTINEL payroll tax_file_number=123 456 782 sent while pii-svc is down","metadata":{"dropped":{"component_id":"redact","component_kind":"transform","component_type":"remap","message":"pii-svc call failed: function call error for \"http_request\" at (977:1116): HTTP request failed: Request failed after 3 retries (url: http://127.0.0.1:7780/redact, method: POST, headers: { \"Authorization\": \"***\", \"Content-Type\": \"application/json\" })","reason":"abort"}},"source_type":"file","timestamp":"2026-12-15T04:26:55.089050491Z"}
+
+== 3. wrong token: pii-svc refuses, nothing may reach the sink
+PASS  sink output is empty (0 lines); all 9 events went to the dead-letter file
+PASS  exactly 9 events in the dead-letter file
+PASS  dead-letter copies say the answer was not pii-svc's JSON
+PASS  Vector still running
+what pii-svc answers that token, asked directly:
+unauthorized  -> HTTP 401
+
+== 4. onward: the README's http sink, received by a loopback that checks the bearer token
+PASS  receiver got all 9 events (9 lines)
+PASS  every received event carries the bearer token (9 of 9)
+PASS  received messages are the redacted messages
+PASS  nothing dead-lettered
+one received event as written (token masked):
+{"authorization":"Bearer <token>","file":"/vector/in/app.log","host":"<host>","message":"2026-12-10T03:00:00Z INFO  auth login ok user=[EMAIL_ADDRESS] via=web","path":"/v1/logs","source_type":"file","timestamp":"2026-12-15T04:27:02.647103556Z"}
+
+== diff against expected.out
+identical: 9 lines match expected.out
+
+wall time: 14982ms; failures: 0
+run artifacts: <repo>/integrations/vector/.proof-native
+```
+
 Two earlier runs of the same script found the two behaviours the README now states, and are
 the reason for the checks as written:
 
@@ -224,10 +272,10 @@ on, other Vector versions.
 
 - **Only `.message` is redacted.** Any other field is shipped as it was. Structured logs with
   PII in several fields need a request per field, or a different design.
-- **One blocking request per event.** Vector's own documentation of `http_request`: *"performs
-  synchronous blocking operations and is not recommended for frequent or performance-critical
-  workflows due to potential network-related delays."* This proof ran nine events; it is not
-  a throughput measurement.
+- **One blocking request per event.** Vector's own documentation of `http_request` flags it as
+  performing synchronous, blocking operations that make it unsuitable for frequent or
+  performance-critical workflows (network-related delays). This proof ran nine events; it is no
+  throughput measurement.
 - **Little retry, no backpressure to the source.** `http_request` retried a refused connection
   three times inside the call, with no setting of its own. When `pii-svc` is down, events fail
   one by one and are dead-lettered. Keep `pii-svc` local to the shipper and restart it first.
