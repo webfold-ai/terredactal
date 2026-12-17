@@ -208,6 +208,10 @@ identify and pin the image by its digest:
 docker inspect --format '{{index .RepoDigests 0}}' docker.io/webfold/terredactal:v0.1.1
 ```
 
+### Crates
+
+The Rust crates (`pii-core`, `pii-client`, `sentryfold`) are published to the Webfold private Cargo registry, `freighter`, and not to crates.io: each manifest's `publish` list names that registry, which a consumer configures by that name in its own Cargo config. `pii-svc` and `corpusforge` are binaries and stay `publish = false`; they ship as the Docker image above.
+
 ### Kubernetes (Helm)
 
 A production Helm chart lives in [`charts/pii-svc/`](charts/pii-svc/) — a

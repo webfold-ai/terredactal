@@ -3,7 +3,8 @@ name = "pii-client"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-publish = false
+# Published to the Webfold private registry (freighter), never to crates.io.
+publish = ["freighter"]
 authors.workspace = true
 rust-version.workspace = true
 repository.workspace = true
@@ -23,6 +24,7 @@ client = ["dep:reqwest", "dep:url", "dep:thiserror"]
 blocking = ["client", "reqwest/blocking"]
 
 [dependencies]
+# The version beside the path is what `cargo publish` resolves from the configured registry.
 pii-core = { workspace = true, default-features = false }
 serde = { workspace = true }
 serde_json = { workspace = true }

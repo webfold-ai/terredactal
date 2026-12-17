@@ -30,8 +30,8 @@ repository = "https://github.com/webfold-ai/terredactal"
 homepage = "https://github.com/webfold-ai/terredactal"
 
 [workspace.dependencies]
-# `version` alongside `path` so `cargo publish` resolves the dep against
-# crates.io while local dev still uses the in-tree path.
+# `version` alongside `path` so `cargo publish` resolves the dep against the
+# configured registry while local dev still uses the in-tree path.
 pii-core = { path = "crates/pii-core", version = "0.1.0", default-features = false }
 pii-client = { path = "crates/pii-client", version = "0.1.0", default-features = false }
 reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }

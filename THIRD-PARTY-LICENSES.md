@@ -8,7 +8,7 @@ preserved. Runtime model assets and copied source are recorded in `ATTRIBUTION.m
 
 Lockfile SHA256:
 
-- Main: `cba43b09b1ba9fdb57d9fec5131b541891b073ba418625e2f0dae4fd39b53c0c`
+- Main: `3a945afe74ab66f816dc5e1f801ef7af48a76db47ed88cab9aeff7ffc03df917`
 - Worker: `f58782c2bd1c73ff1964329d09a4d584755358d03b878c0a39b6e4b6cb697587`
 
 The local dirs-sys copy retains both upstream licence texts and documents the
@@ -235,7 +235,6 @@ single dependency removal in `vendor/dirs-sys/WEBFOLD-CHANGES.md`.
 | regex | 1.12.4 | MIT OR Apache-2.0 | crates.io | main |
 | regex-automata | 0.4.14 | MIT OR Apache-2.0 | crates.io | main |
 | regex-syntax | 0.8.11 | MIT OR Apache-2.0 | crates.io | main |
-| relayfold-agents | 0.1.0 | Apache-2.0 | git+https://github.com/webfold-ai/relayfold?rev=afed0355a5b51777b085473a29720d35ecdf671d#afed0355a5b51777b085473a29720d35ecdf671d | main |
 | reqwest | 0.12.28 | MIT OR Apache-2.0 | crates.io | main |
 | reqwest | 0.13.4 | MIT OR Apache-2.0 | crates.io | main |
 | ring | 0.17.14 | Apache-2.0 AND ISC | crates.io | main |
