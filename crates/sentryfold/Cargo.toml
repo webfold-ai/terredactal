@@ -17,8 +17,8 @@ readme = "README.md"
 [dependencies]
 # The deterministic regex + checksum + secrets pass, called in-process. Replaces the old HTTP
 # consult with a pii-svc instance: no network hop, no fail-open timeout, no second deployment.
-# The published crate resolves pii-core from the private registry; local builds use the path.
-pii-core = { path = "../pii-core", version = "0.1.1", default-features = false, registry = "freighter" }
+# The version beside the path is what `cargo publish` resolves from the configured registry.
+pii-core = { workspace = true, default-features = false }
 
 [lints]
 workspace = true

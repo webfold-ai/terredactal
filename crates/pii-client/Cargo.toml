@@ -24,8 +24,8 @@ client = ["dep:reqwest", "dep:url", "dep:thiserror"]
 blocking = ["client", "reqwest/blocking"]
 
 [dependencies]
-# The published crate resolves pii-core from the private registry; local builds use the path.
-pii-core = { path = "../pii-core", version = "0.1.1", default-features = false, registry = "freighter" }
+# The version beside the path is what `cargo publish` resolves from the configured registry.
+pii-core = { workspace = true, default-features = false }
 serde = { workspace = true }
 serde_json = { workspace = true }
 reqwest = { workspace = true, optional = true }
