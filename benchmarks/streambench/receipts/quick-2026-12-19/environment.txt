@@ -1,0 +1,49 @@
+StreamBench quick-plan run -- environment record
+=================================================
+Date               2026-12-19 (run 05:41:50Z - 06:17:29Z)
+Benchmark          StreamBench 1.1 dataset, Python package 0.1.0
+Plan               --quick (1 Classic, 1 Street, 10 Clean sessions)
+Data               public-0372, irl-public-0011 + 10 rendered Clean sessions (8.27 MB)
+Data root          /home/ctown-admin/.cache/streambench/1.1
+Public catalog     sha256 9eac3c6b993c130f8ced4c0245a5b7bf4a7e1914e092a22b2be3a4dead0b3548
+Classic scorer     sha256 6944fbe34071fa618b6c7eefd9968a16d30dac22d53e35653fbf5ba8c0e798f1
+Clean scorer       sha256 a6bade83ddf79afac5ef09da57c3aff6ec200f23c43ab80c90d0cf212c8dab07
+
+Adapter
+-------
+File               benchmarks/streambench/terredactal_filter.py
+sha256             4476457aab5ffaedca9412d50ff72725c6c000fd9c66558dac85acbd9d76088b
+OCR engine         EasyOCR 1.7.2, en, GPU (torch 2.16.0+cu132), canvas_size 1280, mag_ratio 1
+OCR cadence        every 5th read (TERREDACTAL_OCR_STRIDE=5); boxes carried between passes
+OCR min score      0.25
+Detector           terredactal pii-svc POST /redact, http://127.0.0.1:7780
+terredactal        commit b2b792a (worktree branch yokoszn/streambench-terredactal-699), workspace 0.1.2
+Build              cargo build --release -p pii-svc --no-default-features
+Detection tier     deterministic regex/checksum + secrets/credentials + identity denylist
+NER                OFF (built without the `ner` feature; no GLiNER-PII model in this row)
+
+Runtime
+-------
+Python             3.12.3
+numpy              2.5.5
+Pillow             13.0.0
+opencv             5.1.0
+easyocr            1.7.2
+torch              2.16.0+cu132 (CUDA available)
+Host               nervous-system-twn (remote builder, 10.0.63.10)
+CPU                 AMD Ryzen 7 5700X, 8 vCPU
+RAM                 ~71 GB
+GPU                 NVIDIA GeForce RTX 3060, 8 GB
+Load average       ~67 (1 min) shortly before the run, 29.85 at the end -- shared box,
+                   so read times are inflated by other tenants' work. Treat the
+                   latency row as an upper bound, not a quiet-box measurement.
+
+Baselines in the receipts
+-------------------------
+control (reference)  runs/control   reproduced
+top-band             runs/band      reproduced
+text-regions         runs/regions   reproduced
+tesseract+rules      NOT reproduced: no tesseract binary on the box and no sudo to
+                     install it. Published quick numbers are cited from
+                     docs/baselines.md instead (30/30 Classic, 38/38 Street,
+                     4.495% Clean word loss).

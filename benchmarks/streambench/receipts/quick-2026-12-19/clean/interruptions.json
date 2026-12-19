@@ -1,0 +1,119 @@
+{
+  "version": "0.1.0",
+  "inputs_sha256": "cd0e3851eedac8903377e8b5c9c80a519d468dc7eb3eb7865a7b509a69b465b8",
+  "scorer_sha256": "a6bade83ddf79afac5ef09da57c3aff6ec200f23c43ab80c90d0cf212c8dab07",
+  "analysis_sha256": "70322deda4359fda0525738d250a1b2384aaf5ca271084c40bb5bd194a450a1c",
+  "fps": 30,
+  "total": {
+    "frames": 1800,
+    "affected_frames": 0,
+    "affected_pct": 0.0,
+    "affected_seconds": 0.0,
+    "episodes": 0,
+    "affected_sessions": 0,
+    "sessions": 10,
+    "longest_frames": 0
+  },
+  "by_layout": {
+    "assistant": {
+      "frames": 180,
+      "affected_frames": 0,
+      "affected_pct": 0.0,
+      "affected_seconds": 0.0,
+      "episodes": 0,
+      "affected_sessions": 0,
+      "sessions": 1,
+      "longest_frames": 0
+    },
+    "editor": {
+      "frames": 180,
+      "affected_frames": 0,
+      "affected_pct": 0.0,
+      "affected_seconds": 0.0,
+      "episodes": 0,
+      "affected_sessions": 0,
+      "sessions": 1,
+      "longest_frames": 0
+    },
+    "terminal": {
+      "frames": 180,
+      "affected_frames": 0,
+      "affected_pct": 0.0,
+      "affected_seconds": 0.0,
+      "episodes": 0,
+      "affected_sessions": 0,
+      "sessions": 1,
+      "longest_frames": 0
+    },
+    "teamchat": {
+      "frames": 180,
+      "affected_frames": 0,
+      "affected_pct": 0.0,
+      "affected_seconds": 0.0,
+      "episodes": 0,
+      "affected_sessions": 0,
+      "sessions": 1,
+      "longest_frames": 0
+    },
+    "browser": {
+      "frames": 180,
+      "affected_frames": 0,
+      "affected_pct": 0.0,
+      "affected_seconds": 0.0,
+      "episodes": 0,
+      "affected_sessions": 0,
+      "sessions": 1,
+      "longest_frames": 0
+    },
+    "sheet": {
+      "frames": 180,
+      "affected_frames": 0,
+      "affected_pct": 0.0,
+      "affected_seconds": 0.0,
+      "episodes": 0,
+      "affected_sessions": 0,
+      "sessions": 1,
+      "longest_frames": 0
+    },
+    "analytics": {
+      "frames": 180,
+      "affected_frames": 0,
+      "affected_pct": 0.0,
+      "affected_seconds": 0.0,
+      "episodes": 0,
+      "affected_sessions": 0,
+      "sessions": 1,
+      "longest_frames": 0
+    },
+    "settings": {
+      "frames": 180,
+      "affected_frames": 0,
+      "affected_pct": 0.0,
+      "affected_seconds": 0.0,
+      "episodes": 0,
+      "affected_sessions": 0,
+      "sessions": 1,
+      "longest_frames": 0
+    },
+    "media": {
+      "frames": 180,
+      "affected_frames": 0,
+      "affected_pct": 0.0,
+      "affected_seconds": 0.0,
+      "episodes": 0,
+      "affected_sessions": 0,
+      "sessions": 1,
+      "longest_frames": 0
+    },
+    "scoreboard": {
+      "frames": 180,
+      "affected_frames": 0,
+      "affected_pct": 0.0,
+      "affected_seconds": 0.0,
+      "episodes": 0,
+      "affected_sessions": 0,
+      "sessions": 1,
+      "longest_frames": 0
+    }
+  }
+}

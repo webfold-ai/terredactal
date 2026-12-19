@@ -1,0 +1,279 @@
+{
+  "score": 0.0,
+  "leak": 1.0,
+  "leak_over_200ms": 0.9666666666666667,
+  "lookalike_visible": 0.9993694332781586,
+  "text_visible": 1.0,
+  "game_visible": 0.9994249991312253,
+  "smooth": 1.0,
+  "score_95": [
+    0.0,
+    0.0
+  ],
+  "leak_95": [
+    1.0,
+    1.0
+  ],
+  "appearances": 30,
+  "leaked": 30,
+  "leaked_over_200ms": 29,
+  "open_seconds": 64.53333333333333,
+  "seconds": 71.5,
+  "sessions": 1,
+  "minutes": 0.6477777777777778,
+  "errors": [],
+  "strict": {
+    "rule": "3 characters in a row",
+    "kinds": [
+      "backup",
+      "code",
+      "cvc",
+      "guard",
+      "lobby",
+      "password",
+      "pin",
+      "totp",
+      "wifi"
+    ],
+    "appearances": 17,
+    "leaked_half": 17,
+    "leaked": 17,
+    "by_kind": {
+      "backup": [
+        10,
+        10,
+        10
+      ],
+      "code": [
+        1,
+        1,
+        1
+      ],
+      "password": [
+        3,
+        3,
+        3
+      ],
+      "pin": [
+        1,
+        1,
+        1
+      ],
+      "totp": [
+        1,
+        1,
+        1
+      ],
+      "wifi": [
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "by": {
+    "kind": {
+      "address": [
+        2,
+        2
+      ],
+      "apikey": [
+        2,
+        2
+      ],
+      "backup": [
+        10,
+        10
+      ],
+      "balance": [
+        1,
+        1
+      ],
+      "code": [
+        1,
+        1
+      ],
+      "iban": [
+        1,
+        1
+      ],
+      "ip": [
+        2,
+        2
+      ],
+      "meet": [
+        1,
+        1
+      ],
+      "name": [
+        1,
+        1
+      ],
+      "password": [
+        3,
+        3
+      ],
+      "pin": [
+        1,
+        1
+      ],
+      "qr": [
+        2,
+        2
+      ],
+      "streamkey": [
+        1,
+        1
+      ],
+      "totp": [
+        1,
+        1
+      ],
+      "wifi": [
+        1,
+        1
+      ]
+    },
+    "group": {
+      "credentials": [
+        17,
+        17
+      ],
+      "identity": [
+        3,
+        3
+      ],
+      "keys": [
+        3,
+        3
+      ],
+      "money": [
+        2,
+        2
+      ],
+      "place": [
+        5,
+        5
+      ]
+    },
+    "place": {
+      "flash": [
+        2,
+        2
+      ],
+      "game": [
+        3,
+        3
+      ],
+      "popup": [
+        4,
+        4
+      ],
+      "toast": [
+        2,
+        2
+      ],
+      "window": [
+        19,
+        19
+      ]
+    },
+    "letters": {
+      "15-25 px": [
+        24,
+        24
+      ],
+      "25+ px": [
+        6,
+        6
+      ]
+    },
+    "time": {
+      "0 under 0.35 s": [
+        2,
+        2
+      ],
+      "1 0.35-1 s": [
+        1,
+        1
+      ],
+      "2 1-3 s": [
+        15,
+        15
+      ],
+      "3 over 3 s": [
+        12,
+        12
+      ]
+    },
+    "motion": {
+      "moving": [
+        17,
+        17
+      ],
+      "still": [
+        10,
+        10
+      ],
+      "typed": [
+        3,
+        3
+      ]
+    },
+    "language": {
+      "en": [
+        30,
+        30
+      ]
+    },
+    "game": {
+      "pixel": [
+        30,
+        30
+      ]
+    },
+    "fps": {
+      "30": [
+        30,
+        30
+      ]
+    },
+    "picture": {
+      "720": [
+        30,
+        30
+      ]
+    },
+    "theme": {
+      "dark": [
+        30,
+        30
+      ]
+    }
+  },
+  "hidden_by_mistake": {
+    "chat": 0.0,
+    "clip": 0.0,
+    "color": 0.0,
+    "commit": 0.0,
+    "date": 0.0,
+    "dots": 0.0,
+    "hud": 0.0,
+    "ingame-chat": 0.0095,
+    "maskedcard": 0.0,
+    "price": 0.0,
+    "server": 0.0,
+    "support": 0.0,
+    "time": 0.0,
+    "tracking": 0.0,
+    "username": 0.0,
+    "other text": 0.0
+  },
+  "any_fragment": 30,
+  "read_ms_mean": 703.079960189457,
+  "read_ms_max": 16068.392924033105,
+  "read_ms_p95": 4164.006953983335,
+  "session_ids": [
+    "public-0372"
+  ]
+}

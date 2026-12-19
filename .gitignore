@@ -4,6 +4,10 @@
 *.log
 # the benchmark receipts keep their run logs
 !benchmarks/rerun/**/*.log
+!benchmarks/streambench/**/*.log
+
+# Python bytecode from the benchmark adapters
+__pycache__/
 
 # OpenTofu / Terraform
 deploy/tofu/terraform.tfvars

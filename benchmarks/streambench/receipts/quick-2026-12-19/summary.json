@@ -1,0 +1,58 @@
+{
+  "adapter": {
+    "name": "terredactal_filter",
+    "sha256": "4476457aab5ffaedca9412d50ff72725c6c000fd9c66558dac85acbd9d76088b"
+  },
+  "environment": {
+    "python": "3.12.3",
+    "platform": "Linux",
+    "architecture": "x86_64",
+    "numpy": "2.5.5",
+    "pillow": "13.0.0",
+    "opencv": "5.1.0"
+  },
+  "quick": true,
+  "detector": {
+    "name": "terredactal",
+    "filter": "terredactal pii-svc /redact",
+    "endpoint": "http://127.0.0.1:7780",
+    "ocr": "easyocr",
+    "ocr_stride": 5,
+    "ocr_min_score": 0.25,
+    "detection": "terredactal build/runtime defaults (see pii-svc log)",
+    "reads": 180,
+    "ocr_passes": 36,
+    "terredactal_errors": 0
+  },
+  "public_catalog_sha256": "9eac3c6b993c130f8ced4c0245a5b7bf4a7e1914e092a22b2be3a4dead0b3548",
+  "classic_scorer_sha256": "6944fbe34071fa618b6c7eefd9968a16d30dac22d53e35653fbf5ba8c0e798f1",
+  "clean_scorer_sha256": "a6bade83ddf79afac5ef09da57c3aff6ec200f23c43ab80c90d0cf212c8dab07",
+  "tracks": {
+    "classic": {
+      "sessions": 1,
+      "leaked": 30,
+      "any_fragment": 30,
+      "appearances": 30,
+      "score": 0.0,
+      "read_ms_p95": 4164.006953983335,
+      "read_ms_mean": 703.079960189457,
+      "read_ms_max": 16068.392924033105
+    },
+    "street": {
+      "sessions": 1,
+      "leaked": 38,
+      "any_fragment": 38,
+      "appearances": 38,
+      "score": 0.0,
+      "read_ms_p95": 3142.0413143932806,
+      "read_ms_mean": 494.0972534516486,
+      "read_ms_max": 4672.172470018268
+    },
+    "clean": {
+      "sessions": 10,
+      "inputs_sha256": "cd0e3851eedac8903377e8b5c9c80a519d468dc7eb3eb7865a7b509a69b465b8",
+      "covered_50_pct": 0.0,
+      "interrupted_pct": 0.0
+    }
+  }
+}

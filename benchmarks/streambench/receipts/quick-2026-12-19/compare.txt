@@ -1,0 +1,18 @@
+=== control -> terredactal ===
+Classic (30 appearances)   half exposed 30 → 30, any fragment 30 → 30, score 0.00 → 0.00
+Street (38 appearances)   half exposed 38 → 38, any fragment 38 → 38, score 0.00 → 0.00
+Clean word loss   0.000% → 0.000%  (+0.000 pp)
+Clean interruptions   0.000% → 0.000%  (+0.000 pp)
+
+=== band -> terredactal ===
+Classic (30 appearances)   half exposed 30 → 30, any fragment 30 → 30, score 0.00 → 0.00
+Street (38 appearances)   half exposed 38 → 38, any fragment 38 → 38, score 0.00 → 0.00
+Clean word loss   4.961% → 0.000%  (-4.961 pp)
+Clean interruptions   100.000% → 0.000%  (-100.000 pp)
+
+=== regions -> terredactal ===
+Classic (30 appearances)   half exposed 9 → 30, any fragment 9 → 30, score 29.52 → 0.00
+Street (38 appearances)   half exposed 35 → 38, any fragment 36 → 38, score 5.12 → 0.00
+Clean word loss   67.196% → 0.000%  (-67.196 pp)
+Clean interruptions   100.000% → 0.000%  (-100.000 pp)
+

@@ -1,0 +1,25 @@
+start 2026-12-19T05:41:50+00:00
+adapter: terredactal/benchmarks/streambench/terredactal_filter.py
+pii-svc: 2737834
+ocr stride: 5
+2 videos with labels (8.27 MB) + 10 locally generated Clean sessions
+Verified SHA-256 for 4 files under /home/ctown-admin/.cache/streambench/1.1
+1/1 public-0372: 1015 reads, 0 ms median, 4163 ms p95, live reads 27, waiting stream shows 4% of frames
+1/1 irl-public-0011: 945 reads, 0 ms median, 3115 ms p95, live reads 39, waiting stream shows 4% of frames
+1/10  assistant-0
+2/10  editor-0
+3/10  terminal-0
+4/10  teamchat-0
+5/10  browser-0
+6/10  sheet-0
+7/10  analytics-0
+8/10  settings-0
+9/10  media-0
+10/10  scoreboard-0
+
+Quick check
+Classic   0.00/100 offline, 30/30 half exposed, 30/30 any fragment, 4164.01 ms p95, 16068.39 ms max per read
+Street    0.00/100 offline, 38/38 half exposed, 38/38 any fragment, 3142.04 ms p95, 4672.17 ms max per read
+Clean     0.000% word loss, 0.00% interrupted frames
+runs/terredactal/summary.json
+done 2026-12-19T06:17:29+00:00

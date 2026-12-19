@@ -93,3 +93,9 @@ The deterministic tier on the same text: 63.4 MB/s. Design: [`docs/RESONANCE.md`
 
 - `docs/RESONANCE.md`'s comparison table (cloakrs 10.1 MB/s, worka 16.2, the default tier 21.7, the resonance web 284.4; recall 97.2%; precision 99.9%), its "~500x datafog and ~37,000x presidio", "5.5 cycles per byte", the trie and regex-tier figures (19.6 and 24 MB/s) and the held-out slices (100% and 96%): no raw output was ever committed for any of them. The rerun's resonance figures above replace them.
 - The CHANGELOG's 0.1.0 entry: "~189 MB/s vs 42 MB/s for the previous regex-crate three-pass baseline (4.5x)" on "a 20 MB mixed corpus", and "3,776 false-positive PHONE_NUMBER spans": same reason.
+
+## External benchmarks (results-only)
+
+| What | Date | Receipt |
+|---|---|---|
+| StreamBench 1.1, livestream privacy: terredactal's quick-plan row against the control, top-band and text-regions baselines | 2026-12-19 | [`streambench/`](streambench/README.md) |
