@@ -18,3 +18,9 @@ vendor/dirs-sys contains the source and tests of published dirs-sys 0.5.0, with
 its option-ext call replaced by standard Option equality and that dependency
 removed. Both upstream licence texts and the original authorship metadata are
 retained; see vendor/dirs-sys/WEBFOLD-CHANGES.md for the source revision and checksum.
+
+aquasecurity/leaky-repo (MIT, Copyright (c) 2019 Dylan Katz):
+crates/pii-core/tests/fixtures/leaky-repo/ is the upstream tree at commit
+75fb8f059b1a729174e2fdcf4b09af9dd3aa98bb, vendored unmodified as test data (deliberately fake,
+non-functional planted secrets). The upstream MIT text is kept in that directory as LICENSE and
+the attribution in NOTICE and ATTRIBUTION.md beside it.

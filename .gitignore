@@ -1,6 +1,8 @@
 /target
 **/*.rs.bk
 .env
+# ...except the vendored leaky-repo corpus, which is upstream test data kept byte-identical
+!crates/pii-core/tests/fixtures/leaky-repo/**
 *.log
 # the benchmark receipts keep their run logs
 !benchmarks/rerun/**/*.log

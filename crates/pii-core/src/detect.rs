@@ -1161,6 +1161,9 @@ pub fn scan(text: &str) -> Vec<Span> {
     // across the sweep; `touched` lists the alts to read out and reset, so the cost is O(accepts).
     let mut best: Vec<usize> = vec![0usize; reg.dfa.alt_count()];
     let mut touched: Vec<u32> = Vec::new();
+    // password spans of `scheme://user:PASS@host`; an email-shaped run inside userinfo is a
+    // credential, not an address, so it is removed from the EMAIL spans below.
+    let mut url_creds: Vec<(usize, usize)> = Vec::new();
 
     let mut i = 0;
     while i < n {
@@ -1269,6 +1272,7 @@ pub fn scan(text: &str) -> Vec<Span> {
         }
         if b == b':' {
             if let Some((s, e)) = url_cred_at(t, i) {
+                url_creds.push((s, e));
                 insert_with_ord(
                     &mut out,
                     (235, s),
@@ -1293,7 +1297,12 @@ pub fn scan(text: &str) -> Vec<Span> {
         i = if maxend > i { maxend } else { i + 1 };
     }
 
-    out.into_values().collect()
+    out.into_values()
+        .filter(|s| {
+            !(s.entity_type == "EMAIL_ADDRESS"
+                && url_creds.iter().any(|&(a, b)| s.start < b && a < s.end))
+        })
+        .collect()
 }
 
 #[cfg(test)]
@@ -1763,12 +1772,18 @@ mod tests {
             red("the secret to success is persistence"),
             "the secret to success is persistence"
         );
-        // a connection-string password is redacted; here it is also email-shaped
-        // (`s3cr3tpw@db.internal`), so in the unified scan the longer EMAIL span wins the merge —
-        // the value is still hidden, which is what matters for redaction.
-        let c = red("DATABASE_URL=postgres://app:s3cr3tpw@db.internal:5432/prod");
+        // a connection-string password is redacted as the credential it is: even when it is
+        // email-shaped (`s3cr3tpw@db.internal`), the userinfo of a URL is not an address, so the
+        // EMAIL span inside it is dropped and the SECRET password span survives.
+        let url = "DATABASE_URL=postgres://app:s3cr3tpw@db.internal:5432/prod";
+        let c = red(url);
         assert!(!c.contains("s3cr3tpw"));
-        assert!(c.contains("[EMAIL_ADDRESS]") || c.contains("[SECRET]"));
+        assert!(c.contains("[SECRET]"), "{c}");
+        assert!(!c.contains("[EMAIL_ADDRESS]"), "{c}");
+        let pw = "DATABASE_URL=postgres://app:".len();
+        assert!(scan(url)
+            .iter()
+            .any(|s| s.entity_type == "SECRET" && s.start == pw && s.end == pw + 8));
     }
 
     #[test]

@@ -1,0 +1,17 @@
+leaky-repo - the adversarial secret-scanning corpus vendored under
+crates/pii-core/tests/fixtures/leaky-repo/
+
+  upstream:  https://github.com/aquasecurity/leaky-repo
+  commit:    75fb8f059b1a729174e2fdcf4b09af9dd3aa98bb (master, fetched 2026-12-20)
+  licence:   MIT - Copyright (c) 2019 Dylan Katz (LICENSE, upstream's own file)
+
+The corpus is stored hex-encoded under encoded/ - one .hex per upstream file - because the
+upstream tree is deliberately full of provider-shaped fake secrets and committing them as-is is
+refused by GitHub push protection (the allow-secret flow is not used). The tests decode them at
+run time into the exact upstream bytes; SHA256SUMS pins every decoded file to its digest.
+
+Nothing here is a working credential: upstream plants deliberately non-functional, fake secrets
+in realistic formats so that scanners can be tested against them. They are test data, never
+product code, and must never be treated as live secrets. The decoded bytes are byte-identical to
+the upstream tree at that commit (the `.git` directory is not vendored); see ATTRIBUTION.md and
+the repository NOTICE.

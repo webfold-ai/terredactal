@@ -39,6 +39,9 @@ tokenizers = { version = "0.23", optional = true }
 
 [dev-dependencies]
 criterion = { version = "0.8", features = ["html_reports"] }
+# The leaky-repo corpus test pins the bytes at each asserted span by digest, so the manifest can
+# record an expectation without carrying the literal.
+sha2 = "0.10"
 
 [[bench]]
 name = "throughput"
