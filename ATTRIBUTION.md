@@ -15,7 +15,7 @@ comments and git history; it records what the files say, not what the authors in
 | 7 | NER model | `knowledgator/gliner-pii-base-v1.0` (Hugging Face), Apache-2.0 per `.env.example`; `gline-rs` crate | Apache-2.0 (not independently checked) | Downloaded at run time, not vendored | n/a |
 | 8 | `models/smollm2-pii-merged/` (config and tokenizer files only) | A fine-tune of a SmolLM2 base model (Hugging Face) | Base model licence **UNVERIFIED** (believed Apache-2.0) | Config/tokenizer JSON only; no weights in the tree | **UNVERIFIED** |
 | 9 | `benchmarks/presidio-h2h/` | Microsoft Presidio (MIT) used as comparator; public NER corpora named in its README are downloaded, never committed ("some licences forbid redistribution") | Presidio MIT; corpus licences vary | The committed corpora are synthetic or hand-written; `results/findings/*.gz` hold Presidio and terredactal outputs on them | Corpus licences **UNVERIFIED** for any text derived from public corpora |
-| 10 | `crates/corpusforge/` | An older in-tree copy of the `webfold-ai/corpusforge` repository | Apache-2.0 | Same owner; duplicate | Recommend removing the duplicate |
+| 10 | `crates/corpusforge/` (retired) | An older in-tree copy of the `webfold-ai/corpusforge` repository; removed in favour of a tag dependency on the canonical repository | Apache-2.0 | Same owner; duplicate | Retired - depend on `webfold-ai/corpusforge` by tag, never copy it |
 | 11 | Cloudflare Worker (`worker/`) | Uses `workers-rs` (Apache-2.0 or MIT) | per crate | Dependency | n/a |
 
 Dependencies and their licences: [`THIRD-PARTY-LICENSES.md`](THIRD-PARTY-LICENSES.md) (main workspace; the excluded
