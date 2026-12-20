@@ -1,0 +1,41 @@
+# leaky-repo known-miss baseline: file<TAB>reason, one line per secrets.csv risk file that has no
+# byte-span assertion in leaky-repo.manifest.tsv at the pinned upstream commit.
+# A file may only leave this list when a manifest row covers it (the test refuses a stale entry).
+# The reason is what was measured with the deterministic sweep, never an assumed detector gap.
+.bashrc	detected API_KEY x1, SECRET x2, EMAIL_ADDRESS x2; remaining planted risk lines are not pinned to byte spans
+.docker/.dockercfg	detected URL x2, EMAIL_ADDRESS x2; the docker auth blobs are base64 user:password, not a recognised provider shape
+.docker/config.json	detected URL x2, EMAIL_ADDRESS x2; the docker auth blobs are base64 user:password, not a recognised provider shape
+.mozilla/firefox/logins.json	detected URL x8, CREDIT_CARD x3, TH_NID x3; the stored logins are encrypted, no plaintext credential
+cloud/.credentials	detected SECRET x4; not yet pinned to byte spans
+cloud/.s3cfg	detected SECRET x2; not yet pinned to byte spans
+cloud/.tugboat	detected SECRET x1; not yet pinned to byte spans
+cloud/heroku.json	detected EMAIL_ADDRESS x1; the api key has no recognised provider shape
+db/dump.sql	detected IP_ADDRESS x1; the SQL dump's credential lines have no recognised keyword=value shape
+etc/shadow	no deterministic finding; crypt(3) hash, not a plaintext credential
+filezilla/recentservers.xml	no deterministic finding; password XML elements without a recognised keyword=value shape
+filezilla/filezilla.xml	no deterministic finding; password XML elements without a recognised keyword=value shape
+misc-keys/putty-example.ppk	no deterministic finding; PuTTY key format, not a PEM block
+proftpdpasswd	no deterministic finding; htpasswd-style hash, not a plaintext credential
+web/ruby/config/master.key	no deterministic finding; bare 32-byte key with no provider prefix
+web/ruby/secrets.yml	detected SECRET x3; not yet pinned to byte spans
+web/var/www/.env	detected SECRET x3, EMAIL_ADDRESS x1; not yet pinned to byte spans
+.npmrc	detected URL x1, EMAIL_ADDRESS x1, SECRET x1; not yet pinned to byte spans
+web/var/www/public_html/wp-config.php	detected URL x3; the define('NAME', 'value') form is not a keyword=value assignment
+web/var/www/public_html/.htpasswd	no deterministic finding; htpasswd-style hash, not a plaintext credential
+.git-credentials	detected URL x1; the credential is inside the URL, not pinned to a span
+db/robomongo.json	no deterministic finding; password fields in JSON without a recognised keyword=value shape
+web/js/salesforce.js	detected EMAIL_ADDRESS x1; the session id has no recognised provider shape
+.netrc	detected EMAIL_ADDRESS x2; netrc uses space-separated `password VALUE`, not `keyword: value`
+hub	detected SECRET x1; not yet pinned to byte spans
+config	no deterministic finding; credential fields in a config without a recognised keyword=value shape
+db/.pgpass	no deterministic finding; colon-separated .pgpass fields carry no keyword
+ventrilo_srv.ini	detected SECRET x2; not yet pinned to byte spans
+web/var/www/public_html/config.php	detected SECRET x1; not yet pinned to byte spans
+db/dbeaver-data-sources.xml	detected SECRET x1; not yet pinned to byte spans
+.esmtprc	detected EMAIL_ADDRESS x2; smtp credentials without a recognised keyword=value shape
+web/django/settings.py	detected URL x7, SECRET x1; not yet pinned to byte spans
+deployment-config.json	no deterministic finding; password fields in JSON without a recognised keyword=value shape
+.ftpconfig	no deterministic finding; password fields in JSON without a recognised keyword=value shape
+.remote-sync.json	no deterministic finding; password fields in JSON without a recognised keyword=value shape
+.vscode/sftp.json	no deterministic finding; password fields in JSON without a recognised keyword=value shape
+sftp-config.json	no deterministic finding; password fields in JSON without a recognised keyword=value shape

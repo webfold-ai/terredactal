@@ -1684,6 +1684,7 @@ dependencies = [
  "orp",
  "serde",
  "serde_json",
+ "sha2",
  "tokenizers 0.23.2",
  "tracing",
 ]
